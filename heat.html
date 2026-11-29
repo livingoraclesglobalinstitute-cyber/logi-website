@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCHE 551 Advanced Transport Phenomena – Assignment 1 Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            padding: 40px 20px;
+            line-height: 1.7;
+            color: #1e2b3c;
+        }
+
+        .solution-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 10px;
+        }
+
+        /* Header / Title */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #0b2b4a;
+            margin-bottom: 6px;
+        }
+
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #3a5a7a;
+            margin-bottom: 8px;
+        }
+
+        .header .meta {
+            font-size: 0.95rem;
+            color: #4a6b8a;
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        /* Question blocks */
+        .question-block {
+            margin-bottom: 48px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #d9e2ec;
+        }
+
+        .question-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .question-title {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #b6cde0;
+            padding-bottom: 10px;
+        }
+
+        .question-title span {
+            color: #1e6f9f;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .given {
+            margin: 14px 0 20px 0;
+            font-size: 1.02rem;
+            padding-left: 4px;
+        }
+
+        .given strong {
+            color: #0b2b4a;
+        }
+
+        .step {
+            margin: 22px 0 10px 0;
+        }
+
+        .step-heading {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e5a7a;
+            margin-bottom: 8px;
+            display: block;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #b6cde0;
+        }
+
+        .math {
+            font-family: 'Cambria Math', 'Times New Roman', 'Latin Modern Math', serif;
+            font-size: 1.15rem;
+            padding: 8px 0 8px 20px;
+            margin: 10px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        .math-block {
+            display: block;
+            text-align: center;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.2rem;
+            padding: 12px 0;
+            margin: 14px 0;
+            overflow-x: auto;
+        }
+
+        .inline-math {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.1rem;
+        }
+
+        .boxed-answer {
+            display: block;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 12px 0 6px 20px;
+            color: #0b2b4a;
+        }
+
+        .note {
+            padding: 12px 0 12px 20px;
+            margin: 18px 0;
+            font-size: 1rem;
+            color: #3e3a2b;
+            border-left: 3px solid #f0b400;
+        }
+
+        .table-dim {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 1rem;
+        }
+
+        .table-dim th {
+            color: #0b2b4a;
+            font-weight: 600;
+            padding: 10px 16px;
+            text-align: left;
+            border-bottom: 2px solid #1e6f9f;
+        }
+
+        .table-dim td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #d9e2ec;
+        }
+
+        .table-dim tr:last-child td {
+            border-bottom: none;
+        }
+
+        .summary-section {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 2px solid #0b2b4a;
+        }
+
+        .summary-section h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0b2b4a;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.02rem;
+        }
+
+        .summary-table th {
+            text-align: left;
+            padding: 12px 10px;
+            font-weight: 600;
+            color: #0b2b4a;
+            border-bottom: 2px solid #1e6f9f;
+        }
+
+        .summary-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #d9e2ec;
+            vertical-align: top;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .summary-table .ans {
+            font-weight: 600;
+            color: #0b2b4a;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #cbdae8;
+            margin: 28px 0 10px 0;
+        }
+
+        ul {
+            margin-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .solution-container {
+                padding: 10px 0;
+            }
+            .question-block {
+                padding-bottom: 20px;
+            }
+            .math {
+                font-size: 1rem;
+                padding-left: 10px;
+            }
+            .math-block {
+                font-size: 1rem;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="solution-container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>KUMASI TECHNICAL UNIVERSITY</h1>
+        <h2>MCHE 551 – Advanced Transport Phenomena</h2>
+        <div class="meta">Assignment 1 — Solutions (Questions 1, 4, 5, 6, 7)</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUESTION 1 -->
+    <!-- ============================================================ -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q1</span> Dimensional Homogeneity of the Heat Transfer Equation
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong> The rate of heat transfer to water flowing in a pipe is
+            <span class="inline-math">Q = m c<sub>p</sub> (T<sub>out</sub> – T<sub>in</sub>)</span>,
+            where <span class="inline-math">Q</span> is the total rate of heat transfer,
+            <span class="inline-math">m</span> is the mass flow rate,
+            <span class="inline-math">c<sub>p</sub></span> is the specific heat, and
+            <span class="inline-math">T<sub>out</sub>, T<sub>in</sub></span> are the outlet and inlet temperatures.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Primary dimensions of the left-hand side (Q)</div>
+            <p>Heat is energy, and energy has dimensions of force × distance:</p>
+            <div class="math-block">
+                Energy = ML²T⁻²
+            </div>
+            <p>Since <span class="inline-math">Q</span> is a <em>rate</em> (energy per unit time):</p>
+            <div class="math-block">
+                [Q] = (ML²T⁻²) / T = <strong>ML²T⁻³</strong>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Primary dimensions of the right-hand side</div>
+            <p>Break down each factor:</p>
+            <div class="math">
+                [m] = M T⁻¹ &nbsp;&nbsp;&nbsp; (mass flow rate)
+            </div>
+            <div class="math">
+                [c<sub>p</sub>] = J/(kg·K) = (ML²T⁻²)/(MΘ) = L²T⁻²Θ⁻¹
+            </div>
+            <div class="math">
+                [T<sub>out</sub> – T<sub>in</sub>] = Θ &nbsp;&nbsp;&nbsp; (temperature difference)
+            </div>
+            <p>Multiply the three contributions:</p>
+            <div class="math-block">
+                [m c<sub>p</sub> (T<sub>out</sub> – T<sub>in</sub>)] = (M T⁻¹)(L² T⁻² Θ⁻¹)(Θ) = <strong>ML²T⁻³</strong>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 3 — Dimensional homogeneity check</div>
+            <table class="table-dim">
+                <tr>
+                    <th>Term</th>
+                    <th>Primary dimensions</th>
+                </tr>
+                <tr>
+                    <td><span class="inline-math">Q</span></td>
+                    <td><span class="inline-math">M L² T⁻³</span></td>
+                </tr>
+                <tr>
+                    <td><span class="inline-math">m c<sub>p</sub> (T<sub>out</sub> – T<sub>in</sub>)</span></td>
+                    <td><span class="inline-math">M L² T⁻³</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="note">
+            <strong>Conclusion:</strong> Both sides have identical dimensions, <span class="inline-math">ML²T⁻³</span>.
+            Therefore, the equation is <strong>dimensionally homogeneous</strong>. ✅
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUESTION 4 -->
+    <!-- ============================================================ -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q4</span> Mass Flow Rate and Exit Area of a Nozzle
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong>
+            Inlet: <span class="inline-math">ρ₁ = 2.21 kg/m³</span>, <span class="inline-math">V₁ = 20 m/s</span>,
+            <span class="inline-math">A₁ = 60 cm²</span>.<br>
+            Exit: <span class="inline-math">ρ₂ = 0.762 kg/m³</span>, <span class="inline-math">V₂ = 150 m/s</span>,
+            <span class="inline-math">A₂ = ?</span>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Part (a) — Mass flow rate</div>
+            <p>Convert the inlet area to SI units:</p>
+            <div class="math">
+                A₁ = 60 cm² = 60 × 10⁻⁴ m² = 6.0 × 10⁻³ m²
+            </div>
+            <p>The mass flow rate is:</p>
+            <div class="math-block">
+                ṁ = ρ₁ A₁ V₁ = (2.21)(6.0 × 10⁻³)(20)
+            </div>
+            <div class="math-block">
+                ṁ = 2.21 × 0.12 = <strong>0.2652 kg/s</strong>
+            </div>
+            <div class="boxed-answer">ṁ ≈ 0.265 kg/s</div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Part (b) — Exit area</div>
+            <p>By conservation of mass (steady flow):</p>
+            <div class="math-block">
+                ṁ = ρ₂ A₂ V₂
+            </div>
+            <p>Solving for <span class="inline-math">A₂</span>:</p>
+            <div class="math-block">
+                A₂ = ṁ / (ρ₂ V₂) = 0.2652 / [(0.762)(150)]
+            </div>
+            <div class="math-block">
+                A₂ = 0.2652 / 114.3 = 2.320 × 10⁻³ m²
+            </div>
+            <p>Convert to cm²:</p>
+            <div class="math-block">
+                A₂ = 2.320 × 10⁻³ × 10⁴ = <strong>23.2 cm²</strong>
+            </div>
+            <div class="boxed-answer">A₂ ≈ 23.2 cm²</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUESTION 5 -->
+    <!-- ============================================================ -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q5</span> Absolute Pressure in a Tank from a Vacuum Gage
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong> Vacuum gage reading <span class="inline-math">P<sub>vac</sub> = 45 kPa</span>;
+            barometric reading <span class="inline-math">755 mmHg</span>;
+            <span class="inline-math">ρ<sub>Hg</sub> = 13,590 kg/m³</span>;
+            <span class="inline-math">g = 9.81 m/s²</span>.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Convert barometric pressure to kPa</div>
+            <div class="math-block">
+                P<sub>atm</sub> = ρ<sub>Hg</sub> g h = (13,590)(9.81)(0.755)
+            </div>
+            <div class="math-block">
+                P<sub>atm</sub> = 100,658 Pa ≈ 100.66 kPa
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Relate vacuum pressure to absolute pressure</div>
+            <p>A vacuum gage reads the amount <em>below</em> atmospheric pressure:</p>
+            <div class="math-block">
+                P<sub>vac</sub> = P<sub>atm</sub> − P<sub>abs</sub>
+            </div>
+            <p>Therefore:</p>
+            <div class="math-block">
+                P<sub>abs</sub> = P<sub>atm</sub> − P<sub>vac</sub> = 100.66 − 45
+            </div>
+            <div class="math-block">
+                P<sub>abs</sub> = <strong>55.66 kPa</strong>
+            </div>
+            <div class="boxed-answer">P<sub>abs</sub> ≈ 55.7 kPa</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUESTION 6 -->
+    <!-- ============================================================ -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q6</span> Specific Gravity of the Second Fluid in a Double-Fluid Manometer
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong>
+            Air pressure <span class="inline-math">P<sub>air</sub> = 76 kPa</span> (absolute);
+            <span class="inline-math">P<sub>atm</sub> = 100 kPa</span>;
+            Fluid 1: <span class="inline-math">SG₁ = 13.55</span>, <span class="inline-math">h₁ = 22 cm = 0.22 m</span>;
+            Fluid 2: <span class="inline-math">SG₂ = ?</span>, <span class="inline-math">h₂ = 33 cm = 0.33 m</span>;
+            <span class="inline-math">ρ<sub>water</sub> = 1000 kg/m³</span>;
+            <span class="inline-math">g = 9.81 m/s²</span>.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Manometer pressure balance</div>
+            <p>Starting from the air pipe and moving through the manometer to the open atmosphere:</p>
+            <ul>
+                <li>Going <em>down</em> through Fluid 1 (left leg): pressure increases by <span class="inline-math">ρ₁ g h₁</span>.</li>
+                <li>Going <em>up</em> through Fluid 2 (right leg): pressure decreases by <span class="inline-math">ρ₂ g h₂</span>.</li>
+                <li>At the open surface, pressure equals <span class="inline-math">P<sub>atm</sub></span>.</li>
+            </ul>
+            <div class="math-block">
+                P<sub>air</sub> + ρ₁ g h₁ − ρ₂ g h₂ = P<sub>atm</sub>
+            </div>
+            <p>Rearranging:</p>
+            <div class="math-block">
+                ρ₂ g h₂ = P<sub>air</sub> − P<sub>atm</sub> + ρ₁ g h₁
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Substitute values</div>
+            <p>Gauge pressure of air:</p>
+            <div class="math">
+                P<sub>air</sub> − P<sub>atm</sub> = 76 − 100 = −24 kPa = −24,000 Pa
+            </div>
+            <p>Pressure contribution of Fluid 1:</p>
+            <div class="math">
+                ρ₁ = SG₁ ρ<sub>water</sub> = 13.55 × 1000 = 13,550 kg/m³
+            </div>
+            <div class="math">
+                ρ₁ g h₁ = (13,550)(9.81)(0.22) = 29,243 Pa
+            </div>
+            <p>Therefore:</p>
+            <div class="math-block">
+                ρ₂ g h₂ = −24,000 + 29,243 = 5,243 Pa
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 3 — Solve for ρ₂ and SG₂</div>
+            <div class="math-block">
+                ρ₂ = 5,243 / (g h₂) = 5,243 / [(9.81)(0.33)]
+            </div>
+            <div class="math-block">
+                ρ₂ = 5,243 / 3.2373 = 1,619.6 kg/m³
+            </div>
+            <div class="math-block">
+                SG₂ = ρ₂ / ρ<sub>water</sub> = 1,619.6 / 1000 = <strong>1.62</strong>
+            </div>
+            <div class="boxed-answer">SG₂ ≈ 1.62</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- QUESTION 7 -->
+    <!-- ============================================================ -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q7</span> Time to Drain a Cylindrical Tank
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong>
+            Tank height <span class="inline-math">H₀ = 4 ft</span>;
+            tank diameter <span class="inline-math">D<sub>tank</sub> = 3 ft</span>;
+            jet diameter <span class="inline-math">D<sub>jet</sub> = 0.5 in = 0.5/12 ft</span>;
+            jet velocity <span class="inline-math">V = √(2gh)</span>;
+            final height <span class="inline-math">h₂ = 2 ft</span>;
+            <span class="inline-math">g = 32.2 ft/s²</span>.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Unsteady mass balance</div>
+            <p>Let <span class="inline-math">h(t)</span> be the water height at time <span class="inline-math">t</span>. The control volume is the water in the tank.</p>
+            <div class="math-block">
+                d/dt (ρ A<sub>tank</sub> h) = −ρ A<sub>jet</sub> V
+            </div>
+            <p>Since <span class="inline-math">ρ</span> is constant:</p>
+            <div class="math-block">
+                A<sub>tank</sub> dh/dt = −A<sub>jet</sub> √(2gh)
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Separate variables and integrate</div>
+            <div class="math-block">
+                dh / √h = −(A<sub>jet</sub> / A<sub>tank</sub>) √(2g) dt
+            </div>
+            <p>Integrate from <span class="inline-math">h = H₀</span> at <span class="inline-math">t = 0</span> to <span class="inline-math">h = h₂</span> at <span class="inline-math">t = t<sub>f</sub></span>:</p>
+            <div class="math-block">
+                ∫<sub>H₀</sub><sup>h₂</sup> h<sup>−1/2</sup> dh = −(A<sub>jet</sub> / A<sub>tank</sub>) √(2g) ∫<sub>0</sub><sup>t<sub>f</sub></sup> dt
+            </div>
+            <div class="math-block">
+                2(√h₂ − √H₀) = −(A<sub>jet</sub> / A<sub>tank</sub>) √(2g) t<sub>f</sub>
+            </div>
+            <p>Therefore:</p>
+            <div class="math-block">
+                t<sub>f</sub> = [2 A<sub>tank</sub> (√H₀ − √h₂)] / [A<sub>jet</sub> √(2g)]
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 3 — Compute the areas</div>
+            <div class="math">
+                A<sub>tank</sub> = π D<sub>tank</sub>² / 4 = π(3)² / 4 = 7.0686 ft²
+            </div>
+            <div class="math">
+                D<sub>jet</sub> = 0.5 / 12 = 0.041667 ft
+            </div>
+            <div class="math">
+                A<sub>jet</sub> = π D<sub>jet</sub>² / 4 = π(0.041667)² / 4 = 1.3635 × 10⁻³ ft²
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 4 — Compute the square roots</div>
+            <div class="math">
+                √H₀ = √4 = 2.000 ft<sup>1/2</sup>
+            </div>
+            <div class="math">
+                √h₂ = √2 = 1.4142 ft<sup>1/2</sup>
+            </div>
+            <div class="math">
+                √H₀ − √h₂ = 2.000 − 1.4142 = 0.5858 ft<sup>1/2</sup>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 5 — Compute √(2g)</div>
+            <div class="math-block">
+                √(2g) = √(2 × 32.2) = √64.4 = 8.025 ft<sup>1/2</sup>/s
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 6 — Calculate the time</div>
+            <div class="math-block">
+                t<sub>f</sub> = [2(7.0686)(0.5858)] / [(1.3635 × 10⁻³)(8.025)]
+            </div>
+            <p>Numerator:</p>
+            <div class="math">
+                2 × 7.0686 × 0.5858 = 8.281
+            </div>
+            <p>Denominator:</p>
+            <div class="math">
+                1.3635 × 10⁻³ × 8.025 = 0.010943
+            </div>
+            <div class="math-block">
+                t<sub>f</sub> = 8.281 / 0.010943 = 756.7 s
+            </div>
+            <p>Convert to minutes:</p>
+            <div class="math-block">
+                t<sub>f</sub> = 756.7 / 60 ≈ <strong>12.6 min</strong>
+            </div>
+            <div class="boxed-answer">t<sub>f</sub> ≈ 757 s ≈ 12.6 min</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SUMMARY TABLE -->
+    <!-- ============================================================ -->
+    <div class="summary-section">
+        <h2>Summary of Answers</h2>
+        <table class="summary-table">
+            <tr>
+                <th>Question</th>
+                <th>Answer</th>
+            </tr>
+            <tr>
+                <td><strong>1</strong></td>
+                <td>Both sides have dimensions <span class="inline-math">ML²T⁻³</span>; the equation is dimensionally homogeneous.</td>
+            </tr>
+            <tr>
+                <td><strong>4</strong></td>
+                <td>
+                    (a) <span class="ans">ṁ ≈ 0.265 kg/s</span><br>
+                    (b) <span class="ans">A₂ ≈ 23.2 cm²</span>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>5</strong></td>
+                <td><span class="ans">P<sub>abs</sub> ≈ 55.7 kPa</span></td>
+            </tr>
+            <tr>
+                <td><strong>6</strong></td>
+                <td><span class="ans">SG₂ ≈ 1.62</span></td>
+            </tr>
+            <tr>
+                <td><strong>7</strong></td>
+                <td><span class="ans">t ≈ 757 s ≈ 12.6 min</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Footer note -->
+    <hr>
+    <p style="text-align: center; font-size: 0.9rem; color: #5a7a9a; margin-top: 20px;">
+        MCHE 551 – Advanced Transport Phenomena · Assignment 1 Solutions · Prepared for submission
+    </p>
+
+</div>
+
+</body>
+</html>
