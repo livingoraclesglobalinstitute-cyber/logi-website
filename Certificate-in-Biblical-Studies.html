@@ -203,8 +203,24 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
       this.slides = this.extractSlidesFromPage();
       if (!this.slides.length) return;
 
-      this.slideDuration = 6; // seconds per slide
-      this.totalDuration = this.slides.length * this.slideDuration;
+      // --- Content-aware slide durations ---
+      this.wordsPerSecond = 2.4;      // ~144 wpm reading pace
+      this.minSlideDuration = 5;      // seconds
+      this.maxSlideDuration = 30;     // cap
+
+      this.slides.forEach(s => {
+        const words = (s.narration || '').split(/\s+/).filter(Boolean).length;
+        s.duration = Math.min(
+          this.maxSlideDuration,
+          Math.max(this.minSlideDuration, words / this.wordsPerSecond + 1.5)
+        );
+      });
+
+      this.slideStartTimes = [];
+      let acc = 0;
+      this.slides.forEach(s => { this.slideStartTimes.push(acc); acc += s.duration; });
+      this.totalDuration = acc;
+
       this.currentTime = 0;
       this.isPlaying = false;
       this.voiceEnabled = true;
@@ -212,16 +228,27 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
       this.rafId = null;
       this.lastTimestamp = null;
 
+      // --- Avatar / GIF state ---
+      this.avatarCartoon = true;          // fallback cartoon presenter
+      this.avatarGif = null;
+      this.avatarGifFrames = null;        // populated if a GIF is decoded
+      this.avatarGifFrameIndex = 0;
+      this.avatarGifAccum = 0;
+
+      // Per-slide inline GIFs (optional). Any <img class="topic-gif"> in a
+      // section becomes that slide's illustration.
+      this.slides.forEach(s => { s.gif = null; s.gifFrames = null; });
+
       this.renderUI();
+      this.loadSlideGifs();
       this.drawFrame(0);
     }
 
-    // Automatically reads headings, paragraphs, and bullet points from your HTML page
+    // Automatically reads headings, paragraphs, bullet points, and <img class="topic-gif">
     extractSlidesFromPage() {
       const slides = [];
       const mainArea = document.querySelector('main, article, .module-content, .content') || document.body;
 
-      // 1. Title Slide from page <h1> or document.title
       const h1 = mainArea.querySelector('h1');
       const pageTitle = h1 ? h1.innerText.trim() : document.title;
       const firstPara = mainArea.querySelector('p');
@@ -233,16 +260,15 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
         narration: `${pageTitle}. ${firstPara ? firstPara.innerText.trim() : ''}`
       });
 
-      // 2. Section Slides from every <h2> or <h3> and its following text/list
       const headings = mainArea.querySelectorAll('h2, h3');
       headings.forEach((heading, idx) => {
-        // Skip navigation or footer headings
         if (heading.closest('nav, header, footer, #auto-lesson-video')) return;
 
         const title = heading.innerText.trim();
         let next = heading.nextElementSibling;
         const bullets = [];
         let summaryText = '';
+        let gifSrc = null;
 
         while (next && !['H1', 'H2', 'H3'].includes(next.tagName)) {
           if (next.tagName === 'UL' || next.tagName === 'OL') {
@@ -251,6 +277,11 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
             });
           } else if (next.tagName === 'P' && !summaryText) {
             summaryText = this.truncate(next.innerText.trim(), 180);
+          } else if (next.tagName === 'IMG' && !gifSrc) {
+            gifSrc = next.getAttribute('src');
+          } else if (!gifSrc && next.querySelector) {
+            const inlineImg = next.querySelector('img.topic-gif, img[data-slide-gif]');
+            if (inlineImg) gifSrc = inlineImg.getAttribute('src');
           }
           next = next.nextElementSibling;
         }
@@ -261,6 +292,7 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
             badge: `PART ${idx + 1}`,
             heading: title,
             items: bullets,
+            gifSrc,
             narration: `${title}. ${bullets.join('. ')}`
           });
         } else if (summaryText) {
@@ -269,12 +301,12 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
             badge: `PART ${idx + 1}`,
             heading: title,
             body: summaryText,
+            gifSrc,
             narration: `${title}. ${summaryText}`
           });
         }
       });
 
-      // 3. Outro Slide
       slides.push({
         type: 'outro',
         badge: 'END OF SUMMARY',
@@ -326,6 +358,31 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
       this.downloadBtn.addEventListener('click', () => this.exportVideo());
     }
 
+    // Load any per-slide GIFs found in the page as plain Images.
+    // (For export-safe animation you'd decode with gifuct-js — see notes below.)
+    loadSlideGifs() {
+      this.slides.forEach(s => {
+        if (!s.gifSrc) return;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => { s.gif = img; };
+        img.src = s.gifSrc;
+      });
+    }
+
+    getSlideAt(time) {
+      for (let i = this.slides.length - 1; i >= 0; i--) {
+        if (time >= this.slideStartTimes[i]) {
+          return {
+            index: i,
+            slide: this.slides[i],
+            localTime: time - this.slideStartTimes[i]
+          };
+        }
+      }
+      return { index: 0, slide: this.slides[0], localTime: time };
+    }
+
     speakSlide(slideIndex) {
       if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
       if (this.lastSpokenSlide === slideIndex) return;
@@ -359,7 +416,7 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
           return;
         }
 
-        const currentSlide = Math.min(Math.floor(this.currentTime / this.slideDuration), this.slides.length - 1);
+        const { index: currentSlide } = this.getSlideAt(this.currentTime);
         this.speakSlide(currentSlide);
         this.drawFrame(this.currentTime);
         this.rafId = requestAnimationFrame(loop);
@@ -378,11 +435,11 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
       const { ctx, canvas } = this;
       const w = canvas.width;
       const h = canvas.height;
-      const slideIndex = Math.min(Math.floor(time / this.slideDuration), this.slides.length - 1);
-      const slideLocalTime = time - slideIndex * this.slideDuration;
+
+      const { index: slideIndex, slide, localTime: slideLocalTime } = this.getSlideAt(time);
+
       const progress = Math.min(slideLocalTime / 0.5, 1);
       const ease = 1 - Math.pow(1 - progress, 3);
-      const slide = this.slides[slideIndex];
 
       // Background
       const grad = ctx.createLinearGradient(0, 0, w, h);
@@ -401,6 +458,18 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
       ctx.fillStyle = '#3b82f6';
       ctx.fillRect(0, h - 8, (time / this.totalDuration) * w, 8);
 
+      // --- Talking avatar (top right) ---
+      this.drawAvatar(time, this.isPlaying && this.voiceEnabled);
+
+      // --- Optional per-slide GIF (bottom right, below avatar) ---
+      if (slide.gif && slide.gif.complete && slide.gif.naturalWidth) {
+        const gw = 260;
+        const gh = gw * (slide.gif.naturalHeight / slide.gif.naturalWidth);
+        ctx.globalAlpha = ease;
+        ctx.drawImage(slide.gif, w - gw - 90, 300, gw, gh);
+        ctx.globalAlpha = 1;
+      }
+
       ctx.save();
       ctx.globalAlpha = ease;
       const yOffset = (1 - ease) * 25;
@@ -410,16 +479,17 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
       ctx.font = 'bold 22px system-ui, sans-serif';
       ctx.fillText(`${slide.badge}  •  SLIDE ${slideIndex + 1}/${this.slides.length}`, 90, 120 + yOffset);
 
-      // Heading
+      // Heading (leave room on the right for avatar + gif)
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 50px system-ui, sans-serif';
-      const nextY = this.wrapText(ctx, slide.heading, 90, 195 + yOffset, w - 180, 62);
+      const contentMaxWidth = w - 520;
+      const nextY = this.wrapText(ctx, slide.heading, 90, 195 + yOffset, contentMaxWidth, 62);
 
       // Content
       if (slide.type === 'title' || slide.type === 'outro') {
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '32px system-ui, sans-serif';
-        this.wrapText(ctx, slide.subtext, 90, nextY + 50 + yOffset, w - 180, 46);
+        this.wrapText(ctx, slide.subtext, 90, nextY + 50 + yOffset, contentMaxWidth, 46);
       } else if (slide.type === 'list') {
         ctx.font = '28px system-ui, sans-serif';
         let listY = nextY + 45;
@@ -429,18 +499,80 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
           ctx.fillStyle = '#38bdf8';
           ctx.fillText('▸', 90, listY);
           ctx.fillStyle = '#f1f5f9';
-          listY = this.wrapText(ctx, item, 130, listY, w - 220, 38) + 24;
+          listY = this.wrapText(ctx, item, 130, listY, contentMaxWidth - 40, 38) + 24;
         });
       } else if (slide.type === 'concept') {
         ctx.fillStyle = '#e2e8f0';
         ctx.font = '32px system-ui, sans-serif';
-        this.wrapText(ctx, slide.body, 90, nextY + 45 + yOffset, w - 180, 46);
+        this.wrapText(ctx, slide.body, 90, nextY + 45 + yOffset, contentMaxWidth, 46);
       }
 
       ctx.restore();
 
       this.scrubber.value = time.toFixed(1);
       this.timer.textContent = `${this.formatTime(time)} / ${this.formatTime(this.totalDuration)}`;
+    }
+
+    // Draws a simple cartoon "presenter" whose mouth animates while playing.
+    // Fully canvas-drawn, so it survives captureStream() export.
+    drawAvatar(time, speaking) {
+      const ctx = this.ctx;
+      const cx = this.canvas.width - 190;
+      const cy = 180;
+      const r = 90;
+
+      // Soft glow behind head
+      const glow = ctx.createRadialGradient(cx, cy, 20, cx, cy, r + 40);
+      glow.addColorStop(0, 'rgba(59,130,246,0.35)');
+      glow.addColorStop(1, 'rgba(59,130,246,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 40, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(cx - 30, cy - 22, 9, 0, Math.PI * 2);
+      ctx.arc(cx + 30, cy - 22, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes sparkle
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(cx - 27, cy - 25, 3, 0, Math.PI * 2);
+      ctx.arc(cx + 33, cy - 25, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mouth — open/close based on time when speaking
+      const openness = speaking
+        ? Math.abs(Math.sin(time * 12)) * 24 + 5
+        : 6;
+      ctx.fillStyle = '#7c2d12';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 40, 32, openness, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Small "sound wave" arcs when speaking
+      if (speaking) {
+        ctx.strokeStyle = 'rgba(96,165,250,0.9)';
+        ctx.lineWidth = 4;
+        for (let i = 0; i < 3; i++) {
+          const rad = 100 + i * 16;
+          const amp = Math.abs(Math.sin(time * 8 + i)) * 0.6 + 0.4;
+          ctx.globalAlpha = amp;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, -Math.PI / 4, Math.PI / 4);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
     }
 
     wrapText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -492,7 +624,7 @@ document.addEventListener('DOMContentLoaded',async()=>{const u=getAuth();if(u?.t
 
       recorder.start();
       const prevVoice = this.voiceEnabled;
-      this.voiceEnabled = false; // Mute speech during silent file render
+      this.voiceEnabled = false;
       this.play();
 
       const checkEnd = setInterval(() => {
