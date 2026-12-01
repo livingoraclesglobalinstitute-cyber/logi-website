@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/kkE49KM.png">
+  <link rel="shortcut icon" type="image/png" href="https://i.imgur.com/kkE49KM.png">
+  <meta name="description" content="LOGI LMS – Introduction to Biblical Studies">
+  <title>Introduction to Biblical Studies | LOGI LMS</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  
+  <style>
+    :root {
+      --p: #ff4b93;
+      --pd: #e93680;
+      --ink: #34343b;
+      --muted: #777780;
+      --line: #e9e8ef;
+      --soft: #f5f5f8;
+      --bg: #ffffff;
+      --success: #2e7d32;
+      --error: #b33;
+      --warn: #f0f7ff;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.65 Arial, sans-serif; color: var(--ink); background: #fbfafc; }
+    a { text-decoration: none; color: inherit; }
+    .inner { width: min(1160px, 92%); margin: auto; }
+    
+    .top { height: 66px; border-bottom: 1px solid var(--line); display: flex; align-items: center; position: sticky; top: 0; background: white; z-index: 50; box-shadow: 0 1px 6px rgba(0,0,0,0.02); }
+    .nav { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand span { color: var(--p); }
+    
+    .mobile-nav-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 18px; color: var(--ink); align-items: center; justify-content: center; }
+    .mobile-nav-toggle:hover { background: var(--soft); }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn { background: var(--p); color: white; border: 0; border-radius: 24px; padding: 10px 18px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--pd); }
+    .btn-outline { background: transparent; color: var(--pd); border: 1.5px solid var(--p); border-radius: 24px; padding: 9px 16px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.15s; }
+    .btn-outline:hover { background: #fff0f6; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-secondary { background: #f0edf3; color: var(--ink); border: 0; border-radius: 24px; padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-secondary:hover { background: #e5e1ea; }
+
+    .auth-wrap { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 66px); padding: 40px 16px; }
+    .auth-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px; width: 100%; max-width: 440px; box-shadow: 0 8px 28px rgba(0,0,0,0.05); }
+    .auth-card h2 { margin: 0 0 6px; font-size: 24px; }
+    .auth-card p.muted { margin: 0 0 22px; font-size: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 14px; background: white; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--p); outline-offset: 1px; border-color: transparent; }
+    .auth-switch { text-align: center; margin-top: 16px; font-size: 14px; }
+    .auth-switch a { color: var(--pd); font-weight: 600; cursor: pointer; }
+    .error-msg { color: var(--error); font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+    .dash-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 66px); position: relative; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; z-index: 40; transition: transform 0.25s ease-in-out; }
+    .sidebar .user-badge { background: var(--soft); border-radius: 8px; padding: 12px; margin-bottom: 10px; font-size: 13px; }
+    .sidebar .user-badge strong { display: block; font-size: 14px; }
+    .sidebar .user-badge span { color: var(--muted); font-size: 12px; word-break: break-all; }
+    .sidebar a, .sidebar button.nav-link { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 6px; background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background 0.1s; }
+    .sidebar a:hover, .sidebar button.nav-link:hover { background: #fff3f8; color: var(--pd); }
+    .sidebar .nav-link.active { background: #fff0f6; color: var(--pd); }
+    .sidebar .spacer { flex: 1; }
+    
+    .main-panel { padding: 28px 32px 48px; overflow-y: auto; max-height: calc(100vh - 66px); background: #fbfafc; }
+    .main-panel h1 { font-size: 26px; margin: 0 0 4px; }
+    .main-panel .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .card h2 { font-size: 20px; margin: 0 0 10px; }
+    .card h3 { font-size: 17px; margin: 18px 0 8px; }
+    .card p, .card li { color: #555; line-height: 1.75; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat-box { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .stat-box .num { font-size: 26px; font-weight: 800; color: var(--pd); }
+    .stat-box .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .catalogue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .course-tile { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .course-tile h3 { margin: 0; font-size: 17px; }
+    .course-tile .meta { font-size: 12px; color: var(--muted); }
+    .course-tile .desc { font-size: 13px; color: #666; flex: 1; }
+
+    .lesson-card { max-width: 900px; }
+    .callout { background: var(--warn); border-left: 4px solid #438bd5; padding: 14px 17px; margin: 18px 0; border-radius: 0 6px 6px 0; }
+    .compare { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .compare td, .compare th { border: 1px solid var(--line); padding: 10px; text-align: left; font-size: 14px; }
+    .compare th { background: #fff3f8; }
+
+    .q { border-top: 1px solid var(--line); padding: 14px 0; }
+    .q label { display: block; border: 1px solid var(--line); padding: 8px 12px; margin: 6px 0; border-radius: 5px; cursor: pointer; font-size: 14px; transition: background 0.1s; }
+    .q label:hover { background: #fafafa; }
+    .q label.selected { background: #fff0f6; border-color: var(--p); }
+    .feedback { font-size: 13px; margin-top: 6px; }
+    .actions { display: flex; justify-content: space-between; gap: 9px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 24px; }
+
+    .course-layout { display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start; }
+    .module-side { background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: sticky; top: 80px; }
+    .module-side .sidehead { padding: 16px; border-bottom: 1px solid var(--line); }
+    .module-side .sidehead h2 { font-size: 16px; margin: 0; }
+    .progress-bar { height: 7px; background: #f0edf3; border-radius: 9px; margin-top: 8px; overflow: hidden; }
+    .progress-bar span { display: block; height: 100%; width: 0; background: var(--p); transition: width 0.3s; }
+    .module-side .modules { padding: 8px; max-height: calc(100vh - 200px); overflow-y: auto; }
+
+    .mod-section { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+    .mod-section:last-child { border-bottom: none; }
+    .mod-header { width: 100%; text-align: left; background: white; border: 0; padding: 12px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 13px; display: flex; justify-content: space-between; align-items: center; transition: background 0.1s; }
+    .mod-header:hover { background: #fff3f8; color: var(--pd); }
+    .mod-header.locked { color: #aaa; cursor: not-allowed; }
+
+    .mod-lessons-list { padding: 4px 0 8px 10px; display: none; }
+    .mod-section.open .mod-lessons-list { display: block; }
+
+    .lesson-item-btn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: white; border: 0; border-radius: 6px; padding: 8px 10px; font-size: 12px; color: #555; cursor: pointer; transition: background 0.1s; }
+    .lesson-item-btn:hover { background: #fafafa; color: var(--pd); }
+    .lesson-item-btn.active { color: var(--pd); background: #fff0f6; font-weight: 700; }
+    .lesson-item-btn.done { color: var(--success); }
+
+    .drawer-overlay, .module-overlay { display: none; position: fixed; top: 66px; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); z-index: 35; }
+    .drawer-overlay.open, .module-overlay.open { display: block; }
+    .module-overlay { z-index: 45; }
+
+    .mobile-module-toggle { display: none; align-items: center; gap: 6px; background: white; border: 1.5px solid var(--p); color: var(--pd); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .mobile-module-toggle:hover { background: #fff0f6; }
+
+    .cert-display-area { width: 100%; display: flex; justify-content: center; overflow: hidden; padding: 10px 0; }
+    .cert-scaler { transform-origin: top center; width: 1000px; height: 707px; }
+    .cert-wrapper { background: #fafafa; width: 1000px; height: 707px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: grid; grid-template-columns: 1fr 220px; position: relative; overflow: hidden; color: var(--ink); }
+    .cert-watermark { position: absolute; top: 50%; left: 45%; transform: translate(-50%, -50%); width: 550px; opacity: 0.04; pointer-events: none; z-index: 0; }
+    .cert-main { padding: 40px 60px 30px 60px; display: flex; flex-direction: column; position: relative; z-index: 2; }
+    .cert-header { display: flex; align-items: center; gap: 15px; margin-bottom: 35px; }
+    .cert-header-logo { height: 45px; width: auto; object-fit: contain; }
+    .cert-logo-sub { font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; line-height: 1.2; font-weight: 600; }
+    .cert-date { font-size: 15px; color: var(--muted); margin-bottom: 25px; font-weight: 500; }
+    .cert-name { font-size: 36px; font-weight: 700; color: #222; margin-bottom: 12px; }
+    .cert-completion { font-size: 16px; color: #555; margin-bottom: 20px; }
+    .cert-course-title { font-size: 32px; font-weight: 800; color: #333; margin-bottom: 25px; line-height: 1.2; }
+    .cert-description { font-size: 14px; color: #666; line-height: 1.7; max-width: 560px; margin-bottom: 40px; letter-spacing: 0.2px; word-spacing: 1px; }
+    .cert-signature-area { display: flex; flex-direction: column; max-width: 300px; margin-top: auto; }
+    .cert-signature-img { height: 55px; width: auto; object-fit: contain; align-self: flex-start; margin-bottom: 15px; }
+    .cert-signer-name { font-size: 16px; font-weight: 700; color: #333; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 6px; }
+    .cert-signer-title { font-size: 12px; color: var(--muted); }
+    .cert-footer-info { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; border-top: 1px solid #e0e0e0; padding-top: 15px; font-size: 10px; color: #777; line-height: 1.5; }
+    .cert-footer-box { display: flex; align-items: center; gap: 10px; max-width: 48%; }
+    .cert-footer-logo { font-weight: 800; font-size: 16px; color: var(--p); }
+    .cert-sidebar { background-color: var(--pd); position: relative; display: flex; flex-direction: column; }
+    .cert-partner-box { background: white; padding: 25px 15px; text-align: center; font-size: 42px; font-weight: 900; color: #000; letter-spacing: 3px; border-bottom: 1px solid #eee; }
+    .cert-sidebar-pattern { flex: 1; position: relative; background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent), linear-gradient(45deg, rgba(255,255,255,0.15) 1px, transparent 1px); background-size: 20px 20px, 100% 100%; background-position: 0 0, 10px 10px; }
+    .cert-verify-area { padding: 25px 20px; text-align: center; background: white; }
+    .cert-verify-text { font-size: 9px; color: #555; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.4; }
+    .cert-qr { width: 100px; height: 100px; margin: 0 auto 15px; display: block; }
+    .cert-blockchain { font-size: 9px; color: #888; font-family: monospace; word-break: break-all; line-height: 1.4; }
+    .cert-bottom-block { height: 40px; background: #c2185b; }
+    .cert-controls { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .mobile-nav-toggle { display: inline-flex; }
+      .dash-layout { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; top: 66px; left: 0; bottom: 0; width: 260px; background: white; box-shadow: 4px 0 16px rgba(0,0,0,0.1); transform: translateX(-100%); overflow-y: auto; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar .user-badge { display: block; }
+      .main-panel { max-height: none; padding: 20px 16px 40px; }
+      .course-layout { grid-template-columns: 1fr; gap: 16px; }
+      .mobile-module-toggle { display: inline-flex; }
+      .module-side { position: fixed; top: 66px; right: 0; bottom: 0; width: 300px; max-width: 85vw; background: white; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: -4px 0 16px rgba(0,0,0,0.15); z-index: 50; transform: translateX(100%); transition: transform 0.25s ease-in-out; }
+      .module-side.open { transform: translateX(0); }
+      .module-side .modules { max-height: calc(100vh - 140px); }
+    }
+
+    @media (max-width: 500px) {
+      .auth-card { padding: 24px 18px; }
+      .main-panel h1 { font-size: 22px; }
+      .brand { font-size: 18px; }
+      .nav-actions { gap: 6px; }
+      .btn, .btn-outline, .btn-secondary { font-size: 12px; padding: 7px 12px; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: white; padding: 0; margin: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      
+      /* Added .review-card-print-hide here */
+      .top, .sidebar, .mobile-nav-toggle, .drawer-overlay, .main-panel h1, .subtitle, .cert-controls, footer, .notice, .review-card-print-hide { 
+        display: none !important; 
+      }
+      
+      .dash-layout { display: block; }
+      .main-panel { padding: 0; margin: 0; max-height: none; background: white; }
+      .cert-display-area { padding: 0; overflow: visible; }
+      .cert-scaler { transform: none !important; width: 1000px !important; height: 707px !important; margin-bottom: 0 !important; }
+      .cert-wrapper { box-shadow: none; width: 1000px !important; height: 707px !important; border: none; margin: 0 auto; background: #fafafa !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner nav">
+    <div class="brand-wrap">
+      <button class="mobile-nav-toggle" id="menuToggleBtn" onclick="App.toggleMobileMenu()">☰</button>
+      <a class="brand" href="#" onclick="App.goHome();return false;">LOGI<span>.</span></a>
+    </div>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="App.closeMobileMenu()"></div>
+<div class="module-overlay" id="moduleOverlay" onclick="App.closeModuleMenu()"></div>
+
+<div id="app"></div>
+
+<footer class="foot" style="background: #292832; color: white; text-align: center; padding: 22px; font-size: 13px;">
+  <strong style="color: #ff8cba;">Living Oracles Global Institute</strong><br>
+  Faith. Excellence. Impact.
+</footer>
+
+<script>
+/* ============================================================
+   LOGI LMS — Introduction to Biblical Studies
+   ============================================================ */
+
+const API_BASE = 'https://logi-lms-api.livingoraclesglobalinstitute.workers.dev';
+
+const COURSE = {
+  id: 'ministry-biblical-studies-101',
+  title: 'Introduction to Biblical Studies',
+  desc: 'An introduction to the Bible’s overall structure, historical setting, literary forms and central message. Learners develop foundational skills for reading Scripture carefully and responsibly.',
+  passMark: 50,
+  modules: [
+  {
+    "title": "The Bible: Structure, Canon and Translations",
+    "lessons": [
+      {
+        "title": "The Bible as a Library: Structure, Canon and Translation",
+        "duration": "40 minutes",
+        "html": "\n<p>The Bible is a collection of writings received and read by Christian communities as Scripture. It is often described as a library because it contains different books, written in different periods and literary forms, yet brought together within a larger story of God's relationship with humanity. Studying the Bible begins with learning how it is organised and how its text has been transmitted and translated.</p>\n<div class=\"callout\"><b>Key idea:</b> Read each biblical book as part of the Bible's larger collection, while also paying attention to its own setting, purpose, structure and literary character.</div>\n<h3>Learning objectives</h3><ul><li>Describe the Bible's major divisions.</li><li>Explain what is meant by the biblical canon.</li><li>Recognise differences among common Bible translations.</li><li>Use book, chapter and verse references accurately.</li></ul>\n<h3>1. The Bible's two major divisions</h3>\n<p>The Christian Bible is commonly arranged in two major divisions. The <b>Old Testament</b> contains writings that tell of creation, the ancestors of Israel, the formation and history of the people of Israel, law, worship, wisdom, prophecy and hope. The <b>New Testament</b> focuses on Jesus Christ, the beginnings of the Christian movement, the life of early churches and Christian hope.</p>\n<p>Within these divisions, books are grouped in different ways. The Old Testament includes books of the Law or Pentateuch, historical books, poetry and wisdom literature, and the Prophets. The New Testament includes the four Gospels, Acts, letters (often called epistles) and Revelation. The order and grouping of books can differ among Christian traditions.</p>\n<h3>2. What is the canon?</h3>\n<p>The word <i>canon</i> refers to the recognised collection of books received as authoritative Scripture by a religious community. The process by which communities recognised and preserved these writings took place over time and involved questions of usage, tradition, authority and reception. Different Christian traditions do not all have exactly the same Old Testament book collection. Students should therefore identify which Bible edition or tradition they are using rather than assuming every printed Bible has an identical table of contents.</p>\n<h3>3. Chapters, verses and references</h3>\n<p>Chapters and verses are navigation aids added to help readers locate passages. They are not the original structure of the ancient writings. A reference such as Mark 1:1–8 points to the Gospel according to Mark, chapter 1, verses 1 through 8. Read the complete paragraph or literary unit rather than isolating a verse from its surrounding argument.</p>\n<h3>4. Bible translations</h3>\n<p>The biblical writings were composed principally in Hebrew, Aramaic and Koine Greek. Modern readers usually encounter them through translations. Translation approaches exist along a spectrum: some aim to reflect the wording and structure of the source languages closely, while others aim to communicate the meaning in more natural contemporary language. No translation removes the need for careful reading. When a phrase is difficult or important, compare more than one reputable translation and consult notes or reference resources.</p>\n<table class=\"compare\"><tr><th>Approach</th><th>General emphasis</th><th>Reader's question</th></tr><tr><td>More formal / word-focused</td><td>Closer attention to source wording and structure</td><td>How is the source text phrased?</td></tr><tr><td>More meaning-focused</td><td>Clear communication of the sense in contemporary language</td><td>How is the meaning expressed clearly?</td></tr></table>\n<h3>5. A practical starting method</h3><ol><li>Identify the biblical book and its broad literary type.</li><li>Read the passage in its paragraph or section.</li><li>Notice repeated words, people, places and events.</li><li>Check unfamiliar terms in a reliable study resource.</li><li>Write down what the passage says before deciding how to apply it.</li></ol>\n<div class=\"callout\"><b>Study reminder:</b> A chapter number or verse number helps you find a text; it does not replace the work of understanding the whole passage.</div>\n<h3>Reflection</h3><p>Choose one Gospel and examine its table of contents and introductory notes in your Bible. Identify where it sits in the New Testament, read its opening paragraph, and note what the opening tells you about the book's subject and presentation.</p>\n",
+        "quiz": [
+          {
+            "q": "Which statement best describes the Bible?",
+            "opts": [
+              "A single book written in one setting",
+              "A collection of writings formed across different historical settings and literary forms",
+              "A modern systematic theology textbook",
+              "A collection without any recognised structure"
+            ],
+            "answer": 1,
+            "explanation": "The Bible is a library of writings produced and preserved across different settings and genres."
+          },
+          {
+            "q": "What does the term biblical canon refer to?",
+            "opts": [
+              "The chapter numbering system",
+              "A list of Bible translations",
+              "The recognised collection of books received as Scripture by a community",
+              "A method of reading poetry"
+            ],
+            "answer": 2,
+            "explanation": "Canon refers to the recognised collection of scriptural books."
+          },
+          {
+            "q": "Which statement about chapters and verses is correct?",
+            "opts": [
+              "They are navigation aids and are not the original structure of the ancient writings",
+              "They were part of every original manuscript",
+              "They determine the meaning of a passage",
+              "They replace the need to read paragraphs"
+            ],
+            "answer": 0,
+            "explanation": "Chapters and verses help readers locate passages, but context remains essential."
+          },
+          {
+            "q": "Why might a reader compare two Bible translations?",
+            "opts": [
+              "To avoid reading the original passage",
+              "Because one translation is always perfect",
+              "To change the passage's meaning",
+              "To notice how translation approaches express the source text"
+            ],
+            "answer": 3,
+            "explanation": "Comparing reputable translations can clarify wording and meaning."
+          },
+          {
+            "q": "Which group contains the four Gospels?",
+            "opts": [
+              "Genesis, Exodus, Leviticus and Numbers",
+              "Matthew, Mark, Luke and John",
+              "Acts, Romans, Hebrews and Revelation",
+              "Psalms, Proverbs, Ecclesiastes and Job"
+            ],
+            "answer": 1,
+            "explanation": "The four Gospels are Matthew, Mark, Luke and John."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Historical and Cultural Contexts",
+    "lessons": [
+      {
+        "title": "Reading Scripture in Its Historical and Cultural World",
+        "duration": "40 minutes",
+        "html": "\n<p>Biblical writings emerged in real historical settings. Their authors and first audiences lived within particular political systems, economies, family structures, religious practices, languages and social expectations. Historical and cultural study helps readers understand what a passage communicated in its original setting before drawing conclusions for the present.</p>\n<div class=\"callout\"><b>Key idea:</b> Context does not make a passage less meaningful; it helps readers avoid assigning it a meaning that its first audience could not reasonably have understood.</div>\n<h3>Learning objectives</h3><ul><li>Explain the value of historical and cultural context.</li><li>Identify contextual details that may affect interpretation.</li><li>Distinguish the original setting from a modern application.</li><li>Use background information carefully and responsibly.</li></ul>\n<h3>1. Historical setting</h3><p>Historical context includes the period, political powers, major events and circumstances associated with a text. For example, a passage referring to exile, Roman authority, a king, a temple or a particular journey may be difficult to understand without knowing something about the setting. Historical background can clarify why a writer addresses a particular problem or why an audience responds in a certain way.</p>\n<h3>2. Social and cultural setting</h3><p>Cultural context includes family relationships, hospitality, work, land, honour and shame, patronage, religious customs, festivals and community life. A modern reader may assume that a familiar word or action had the same meaning in the ancient world. That assumption can be misleading. Ask what the practice meant to the people in the text and whether the passage explains it.</p>\n<h3>3. Geography and everyday life</h3><p>Geography can shape travel, farming, trade, conflict and communication. Mountains, deserts, seas, rivers, cities and roads are not merely decorative details. They can explain the movement of people and the practical challenges they faced. Maps and Bible atlases can be useful, provided they are used to support rather than replace the text.</p>\n<h3>4. Audience, author and occasion</h3><p>Consider who is speaking, who is being addressed, what situation is being discussed and what response the writing appears to seek. In a letter, for example, a specific instruction may respond to a local question or difficulty. In a prophetic text, the historical circumstances may help explain the warning, promise or call to faithfulness. Avoid claiming certainty where the text and reliable evidence do not provide it.</p>\n<h3>5. A context checklist</h3><ul><li><b>Literary context:</b> What comes before and after the passage?</li><li><b>Historical context:</b> What period or event is relevant?</li><li><b>Cultural context:</b> What customs or social assumptions appear?</li><li><b>Geographical context:</b> Where does the event or message take place?</li><li><b>Audience context:</b> Who first heard or read the message?</li></ul>\n<h3>6. Using background resources responsibly</h3><p>Use maps, dictionaries, encyclopaedias, introductions and commentaries to investigate questions raised by the passage. Compare sources when a historical claim is important. Distinguish what the biblical text explicitly states from what a scholar or study resource proposes. Background information should illuminate the passage, not force it to say something it does not say.</p>\n<div class=\"callout\"><b>Practice:</b> Read Luke 10:25–37. Note the people in the story, the road setting, the social groups named and the actions of each character. Then distinguish details stated in the text from background information you would need to verify.</div>\n",
+        "quiz": [
+          {
+            "q": "Why is historical context important?",
+            "opts": [
+              "It replaces the biblical text",
+              "It makes every passage mean the same thing",
+              "It helps readers understand the setting and original audience",
+              "It removes the need for interpretation"
+            ],
+            "answer": 2,
+            "explanation": "Historical context helps explain the circumstances in which a passage was written or received."
+          },
+          {
+            "q": "Which of the following is an example of cultural context?",
+            "opts": [
+              "Ancient hospitality customs",
+              "The modern page number of a Bible",
+              "A reader's preferred font",
+              "The colour of a book cover"
+            ],
+            "answer": 0,
+            "explanation": "Hospitality customs are part of the social and cultural world of a text."
+          },
+          {
+            "q": "What should a reader do when a historical detail is uncertain?",
+            "opts": [
+              "Present a guess as fact",
+              "Ignore the passage",
+              "Choose the most dramatic explanation",
+              "Distinguish what the text states from what background sources suggest"
+            ],
+            "answer": 3,
+            "explanation": "Responsible study separates textual evidence from proposals or uncertain reconstructions."
+          },
+          {
+            "q": "How can geography help biblical study?",
+            "opts": [
+              "It proves every symbolic interpretation",
+              "It can clarify travel, trade, location and physical conditions",
+              "It makes literary context unnecessary",
+              "It guarantees a single interpretation"
+            ],
+            "answer": 1,
+            "explanation": "Geography can explain practical circumstances and movement within a passage."
+          },
+          {
+            "q": "When studying a letter addressed to a church, which question is useful?",
+            "opts": [
+              "What colour was the original scroll?",
+              "Which modern church is identical to it?",
+              "What issue or situation was the writer addressing?",
+              "How can the passage be separated from the letter?"
+            ],
+            "answer": 2,
+            "explanation": "Audience and occasion help readers follow the purpose and argument of a letter."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Literary Genres and How to Read Them",
+    "lessons": [
+      {
+        "title": "Recognising Biblical Genres and Reading Each Appropriately",
+        "duration": "45 minutes",
+        "html": "\n<p>The Bible contains many kinds of writing. A narrative tells a story; poetry uses imagery and parallel lines; a proverb expresses concise wisdom; a letter addresses readers and circumstances; prophecy communicates a message in a particular setting; and apocalyptic literature uses vivid symbolic imagery. Recognising genre helps readers understand how a passage communicates.</p>\n<div class=\"callout\"><b>Key idea:</b> Do not read every biblical passage as if it were written in the same literary form. Ask what kind of writing you are reading and how that form works.</div>\n<h3>Learning objectives</h3><ul><li>Recognise major biblical literary genres.</li><li>Identify features that distinguish common genres.</li><li>Explain why genre affects interpretation.</li><li>Apply basic reading questions to different kinds of passages.</li></ul>\n<h3>1. Narrative</h3><p>Narratives recount events involving characters, settings, conflict and resolution. They may show faithfulness, failure, deliverance, conflict or change through the actions of people and communities. Readers should notice the narrator's point of view, repeated details, dialogue, plot movement and the larger role of the episode in the book. A narrative reports events; it does not automatically command readers to imitate every action described.</p>\n<h3>2. Poetry and wisdom</h3><p>Biblical poetry often communicates through parallelism, imagery, metaphor, rhythm and emotional expression. Psalms include praise, lament, thanksgiving, confession and petition. Wisdom writings explore practical and moral questions about life, speech, work, relationships, justice and the fear of the Lord. Proverbs commonly express general wisdom rather than guaranteeing that every individual situation will unfold in exactly the same way.</p>\n<h3>3. Law and covenant instruction</h3><p>Legal material in the Old Testament belongs within the covenant relationship and social life of ancient Israel. Readers should consider the audience, the type of instruction, its purpose and its relationship to the wider biblical story. Avoid lifting an instruction from its setting without considering whom it addresses and how the wider canon treats it.</p>\n<h3>4. Prophecy</h3><p>Prophetic books include warning, accusation, calls to repentance, promises, visions and messages of hope. Prophets addressed real communities and historical situations. Their language may use poetry, symbolic action, metaphor and strong rhetorical imagery. Read the surrounding section and investigate the setting before deciding what a prophetic message means.</p>\n<h3>5. Gospels, Acts and letters</h3><p>The Gospels present accounts of Jesus' life, teaching, death and resurrection, each with its own arrangement and emphasis. Acts narrates the early Christian movement and its expansion. New Testament letters address communities and individuals, often responding to questions, conflicts or pastoral needs. In letters, follow the argument from paragraph to paragraph; do not treat a sentence as though it were detached from the writer's reasoning.</p>\n<h3>6. Apocalyptic literature</h3><p>Apocalyptic writing uses visions, symbols, heavenly scenes and dramatic imagery to communicate realities about conflict, judgement, hope and God's purposes. Revelation is the clearest New Testament example. Readers should pay attention to Old Testament echoes, the original audience and the symbolic nature of the genre. Avoid treating every image as a literal description or making confident predictions beyond what the text supports.</p>\n<table class=\"compare\"><tr><th>Genre</th><th>Helpful reading question</th></tr><tr><td>Narrative</td><td>What happens, and how does the story develop?</td></tr><tr><td>Poetry</td><td>What images, parallel lines and emotions shape the message?</td></tr><tr><td>Wisdom</td><td>What practical insight or moral pattern is being taught?</td></tr><tr><td>Prophecy</td><td>What message is addressed to the original audience?</td></tr><tr><td>Letter</td><td>What issue or argument is the writer addressing?</td></tr><tr><td>Apocalyptic</td><td>What do the symbols communicate to the first audience?</td></tr></table>\n<h3>Practice</h3><p>Compare Psalm 23, Mark 4:35–41 and Romans 12:1–2. Identify the genre of each passage and write one question that would help you read it appropriately.</p>\n",
+        "quiz": [
+          {
+            "q": "What is a major feature of biblical narrative?",
+            "opts": [
+              "Characters, setting and events",
+              "Only lists of definitions",
+              "A series of modern scientific formulas",
+              "A text without sequence"
+            ],
+            "answer": 0,
+            "explanation": "Narrative communicates through characters, setting, events and plot."
+          },
+          {
+            "q": "Which reading approach is especially useful for biblical poetry?",
+            "opts": [
+              "Treat every image as a literal instruction",
+              "Ignore repeated lines",
+              "Read only the final sentence",
+              "Notice imagery, parallelism and emotional expression"
+            ],
+            "answer": 3,
+            "explanation": "Poetry often uses imagery and parallel lines to communicate meaning."
+          },
+          {
+            "q": "What should readers remember about Proverbs?",
+            "opts": [
+              "Every proverb guarantees an identical outcome in every case",
+              "Proverbs commonly express general wisdom and practical patterns",
+              "Proverbs are historical travel records",
+              "Proverbs should never be applied"
+            ],
+            "answer": 1,
+            "explanation": "Proverbs offer wisdom, but they are not mechanical guarantees for every circumstance."
+          },
+          {
+            "q": "Why does genre matter?",
+            "opts": [
+              "It makes context irrelevant",
+              "It means every passage is symbolic",
+              "It helps readers recognise how a passage communicates",
+              "It removes the need to read carefully"
+            ],
+            "answer": 2,
+            "explanation": "Genre shapes the way language, structure and imagery should be understood."
+          },
+          {
+            "q": "When reading apocalyptic literature, what is a responsible approach?",
+            "opts": [
+              "Consider symbols, Old Testament echoes and the original audience",
+              "Assume every image is a literal photograph",
+              "Ignore the historical audience",
+              "Make predictions beyond the text"
+            ],
+            "answer": 0,
+            "explanation": "Apocalyptic writing uses symbolic imagery and should be read with attention to its context."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Major Biblical Themes and the Story of Redemption",
+    "lessons": [
+      {
+        "title": "Tracing Major Biblical Themes Across the Whole Bible",
+        "duration": "40 minutes",
+        "html": "\n<p>The Bible contains many individual books and passages, but readers can also trace themes that connect different parts of the collection. These themes help learners see relationships between the Bible's accounts, teachings, promises and hopes. One broad way Christians describe this larger movement is the story of redemption: God's work to address human sin and brokenness and to bring restoration.</p>\n<div class=\"callout\"><b>Key idea:</b> A biblical theme should be traced through its contexts and development. Avoid forcing every passage to make exactly the same point.</div>\n<h3>Learning objectives</h3><ul><li>Identify major themes that recur across biblical writings.</li><li>Describe the broad movement of the biblical story.</li><li>Recognise how themes develop across different books.</li><li>Use cross-references without ignoring the meaning of individual passages.</li></ul>\n<h3>1. Creation and humanity</h3><p>Genesis begins with God as Creator and presents the world as ordered and good. Human beings are portrayed as created in God's image and entrusted with responsibilities within creation. This theme raises questions about human dignity, vocation, relationships and care for the created world.</p>\n<h3>2. Sin, brokenness and covenant</h3><p>The early biblical narratives describe disobedience and its consequences, including damaged relationships and disorder. The theme of covenant then becomes important in the story of God's dealings with people. Biblical covenants involve commitments and relationships, and they appear in different forms and settings. Read each covenant passage in its own context before comparing it with others.</p>\n<h3>3. Israel, law and worship</h3><p>The Old Testament tells of Israel's formation as a people, its life under covenant instruction, its worship and its experiences of faithfulness and failure. Law, sacrifice, priesthood, temple, kingship and community life each contribute to the story. These subjects should be studied in their historical and literary settings rather than treated as disconnected religious details.</p>\n<h3>4. Justice, mercy and faithfulness</h3><p>Prophetic and wisdom writings repeatedly address justice, care for the vulnerable, integrity, worship and faithfulness. The prophets often challenge communities when religious practice is separated from justice and obedience. These themes are important for understanding both the message of the prophets and the ethical teaching of the New Testament.</p>\n<h3>5. Jesus Christ and the New Testament witness</h3><p>The New Testament presents Jesus as central to God's saving work. The Gospels recount his ministry, teaching, death and resurrection. The letters interpret the significance of Christ for faith, community, reconciliation, new life and hope. Read the different writers carefully and notice both their shared convictions and their distinct emphases.</p>\n<h3>6. Spirit, church and hope</h3><p>The New Testament describes the work of the Holy Spirit, the formation of Christian communities, worship, service, mission and perseverance. Biblical hope includes the expectation of God's final justice and restoration. The theme of redemption therefore connects the Bible's opening vision of creation with its closing visions of renewal.</p>\n<h3>7. Tracing a theme responsibly</h3><ol><li>Choose a theme clearly present in a passage.</li><li>Record what the passage actually says about it.</li><li>Use a concordance or cross-references to locate related passages.</li><li>Read each related passage in its own literary and historical context.</li><li>Describe similarities and differences without erasing them.</li><li>Summarise the theme's development and explain its significance.</li></ol>\n<div class=\"callout\"><b>Study exercise:</b> Trace the theme of covenant by reading Genesis 12:1–3, Exodus 19:3–6 and Jeremiah 31:31–34. Note the setting and emphasis of each passage before writing a short comparison.</div>\n",
+        "quiz": [
+          {
+            "q": "Which theme is introduced at the beginning of Genesis?",
+            "opts": [
+              "The Roman Empire",
+              "The Protestant Reformation",
+              "The formation of the early church",
+              "Creation and humanity"
+            ],
+            "answer": 3,
+            "explanation": "Genesis begins with creation and the place of humanity within God's created world."
+          },
+          {
+            "q": "What does covenant broadly involve in biblical study?",
+            "opts": [
+              "A modern translation method",
+              "A relationship or commitment established in a particular setting",
+              "A chapter division",
+              "A type of poetry only"
+            ],
+            "answer": 1,
+            "explanation": "Covenant language concerns relationships and commitments within the biblical story."
+          },
+          {
+            "q": "Which theme is repeatedly addressed by the prophets?",
+            "opts": [
+              "Justice, mercy and faithfulness",
+              "Modern computer technology",
+              "The invention of printing",
+              "The structure of a university"
+            ],
+            "answer": 0,
+            "explanation": "Prophetic writings frequently address justice, mercy, worship and covenant faithfulness."
+          },
+          {
+            "q": "What is a responsible way to trace a biblical theme?",
+            "opts": [
+              "Collect isolated verses without reading them",
+              "Assume every passage makes an identical point",
+              "Read related passages in their own contexts and compare them",
+              "Ignore differences between biblical books"
+            ],
+            "answer": 2,
+            "explanation": "Themes should be traced by reading each passage in its own setting and context."
+          },
+          {
+            "q": "In the New Testament, which figure is central to the presentation of God's saving work?",
+            "opts": [
+              "Cyrus",
+              "Moses only",
+              "The Roman emperor",
+              "Jesus Christ"
+            ],
+            "answer": 3,
+            "explanation": "The New Testament presents Jesus Christ as central to God's saving work."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Responsible Study, Interpretation and Application",
+    "lessons": [
+      {
+        "title": "A Responsible Process for Personal Bible Study",
+        "duration": "45 minutes",
+        "html": "\n<p>Responsible Bible study moves from careful observation to interpretation and then to thoughtful application. The goal is not to make a passage say whatever a reader wishes, but to understand its message in context and consider how its enduring significance should shape belief, character and action.</p>\n<div class=\"callout\"><b>Key idea:</b> First ask, “What does the passage communicate in context?” Then ask, “What does this mean for faithful understanding and practice today?”</div>\n<h3>Learning objectives</h3><ul><li>Use a simple and repeatable Bible-study process.</li><li>Distinguish observation, interpretation and application.</li><li>Recognise common interpretive mistakes.</li><li>Use study resources and cross-references carefully.</li><li>Explain the importance of humility, integrity and responsible application.</li></ul>\n<h3>1. Observation: What does the text say?</h3><p>Begin by reading the passage more than once. Identify the speaker, audience, setting, key actions, repeated words, contrasts, commands, questions and connecting words. Notice the paragraph's place in the chapter and the chapter's place in the book. Record observations before moving quickly to conclusions.</p>\n<h3>2. Interpretation: What does the text mean?</h3><p>Interpretation asks what the passage communicated within its literary, historical and cultural setting. Identify the genre and follow the author's argument or narrative. Consider the meaning of important words in their sentences, not only their possible meanings in a dictionary. Compare translations where useful and consult reliable resources for difficult questions.</p>\n<h3>3. Application: How should the text shape life?</h3><p>Application considers the significance of the passage for belief, worship, relationships, ethics, service and daily decisions. A responsible application grows from the passage's meaning; it does not contradict the text or ignore its original audience. Some instructions address a specific historical situation, so readers should consider the principle involved and how it relates to the wider biblical witness.</p>\n<h3>4. Common interpretive mistakes</h3><ul><li><b>Taking verses out of context:</b> ignoring the paragraph, book or argument.</li><li><b>Confusing description with instruction:</b> assuming every action narrated is approved or commanded.</li><li><b>Over-spiritualising:</b> assigning hidden meanings without textual support.</li><li><b>Proof-texting:</b> using a short quotation to support a claim while ignoring its context.</li><li><b>Presentism:</b> assuming ancient people shared modern customs and assumptions.</li><li><b>Overconfidence:</b> presenting a disputed interpretation as certain when evidence is limited.</li></ul>\n<h3>5. Using study tools</h3><p>A Bible dictionary can explain people, places and terms. A concordance can help locate occurrences of a word. A Bible atlas can clarify geography. A commentary can discuss historical, literary and theological questions. Study notes are aids, not replacements for reading the biblical text. Compare interpretations and distinguish evidence from opinion.</p>\n<h3>6. A simple study worksheet</h3><ol><li><b>Passage:</b> Write the reference and read the full unit.</li><li><b>Observation:</b> List the main people, actions, repeated words and structure.</li><li><b>Context:</b> Note the book, audience, setting and genre.</li><li><b>Meaning:</b> Summarise the central message in your own words.</li><li><b>Application:</b> Identify a thoughtful response consistent with the passage.</li><li><b>Prayer and reflection:</b> Consider how the passage invites faithful response.</li></ol>\n<h3>7. Academic integrity and respectful interpretation</h3><p>Represent biblical texts and other people's interpretations accurately. When using books, articles, lectures or online resources, acknowledge the source according to the required referencing style. Do not present another person's words or ideas as your own. Where Christians or scholars disagree, describe the disagreement fairly and explain the reasons for your conclusion.</p>\n<div class=\"callout\"><b>Final practice:</b> Study James 1:19–27. Write down observations, explain how the passage fits the letter's concerns, summarise its main teaching and identify one application that follows from the text.</div>\n",
+        "quiz": [
+          {
+            "q": "What is the first stage in the simple study process taught in this module?",
+            "opts": [
+              "Application",
+              "Observation",
+              "Speculation",
+              "Debate"
+            ],
+            "answer": 1,
+            "explanation": "Observation asks what the text says before conclusions are drawn."
+          },
+          {
+            "q": "Which question belongs mainly to interpretation?",
+            "opts": [
+              "What does this passage mean in its literary and historical setting?",
+              "What colour is my Bible?",
+              "How many pages are in the book?",
+              "Which verse do I like most?"
+            ],
+            "answer": 0,
+            "explanation": "Interpretation seeks to understand the passage's meaning in context."
+          },
+          {
+            "q": "What is proof-texting?",
+            "opts": [
+              "Reading an entire biblical book",
+              "Comparing reputable translations",
+              "Using a short quotation to support a claim while ignoring its context",
+              "Identifying the genre"
+            ],
+            "answer": 2,
+            "explanation": "Proof-texting removes a quotation from the context needed to understand it responsibly."
+          },
+          {
+            "q": "Which is an example of responsible use of study resources?",
+            "opts": [
+              "Treat every commentary as infallible",
+              "Use notes instead of reading Scripture",
+              "Hide sources used in an assignment",
+              "Use dictionaries and commentaries as aids while checking claims against the text"
+            ],
+            "answer": 3,
+            "explanation": "Study resources support investigation but do not replace careful reading of Scripture."
+          },
+          {
+            "q": "What should guide a responsible application of a passage?",
+            "opts": [
+              "A meaning invented independently of the text",
+              "The passage's meaning and its wider context",
+              "Only a reader's preference",
+              "A verse taken out of context"
+            ],
+            "answer": 1,
+            "explanation": "Application should grow from the passage's meaning and should respect its context."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Final Assessment",
+    "lessons": [
+      {
+        "title": "Final Course Assessment",
+        "duration": "30 minutes",
+        "html": "\n<p>This final assessment reviews the five learning areas covered in Introduction to Biblical Studies. Complete the five module lessons and pass their knowledge checks before attempting this assessment.</p>\n<div class=\"callout\"><b>Assessment requirements:</b> Answer all 10 questions. The pass mark is 50%. You may review the course materials and attempt the assessment again if you do not pass.</div>\n<h3>Areas assessed</h3><ul><li>Bible structure, canon and translations.</li><li>Historical and cultural contexts.</li><li>Literary genres and reading approaches.</li><li>Major biblical themes and the story of redemption.</li><li>Responsible study, interpretation and application.</li></ul>\n<p>Read each question carefully and select the best answer. Your certificate becomes available when all five module lessons are completed and all five module assessments and this final assessment are passed.</p>\n",
+        "quiz": [
+          {
+            "q": "Which statement best describes the Bible's overall form?",
+            "opts": [
+              "A single text written at one time",
+              "A collection of writings in different genres and settings",
+              "A modern history textbook",
+              "A book without internal divisions"
+            ],
+            "answer": 1,
+            "explanation": "The Bible is a collection of writings with varied settings and literary forms."
+          },
+          {
+            "q": "What is meant by the biblical canon?",
+            "opts": [
+              "The recognised collection of books received as Scripture",
+              "The system of chapter numbers",
+              "A translation philosophy",
+              "A type of biblical poetry"
+            ],
+            "answer": 0,
+            "explanation": "Canon refers to the recognised collection of scriptural books."
+          },
+          {
+            "q": "What is one reason to study the original historical setting of a passage?",
+            "opts": [
+              "To avoid reading the text",
+              "To make all passages identical",
+              "To understand the circumstances and audience",
+              "To replace interpretation with speculation"
+            ],
+            "answer": 2,
+            "explanation": "Historical context helps readers understand the first setting and audience."
+          },
+          {
+            "q": "Which feature is especially associated with poetry?",
+            "opts": [
+              "A numbered list of laws only",
+              "A chronological travel diary",
+              "A legal contract only",
+              "Imagery and parallelism"
+            ],
+            "answer": 3,
+            "explanation": "Biblical poetry often uses imagery and parallel lines."
+          },
+          {
+            "q": "How should a reader approach a proverb?",
+            "opts": [
+              "As a general expression of wisdom rather than an automatic guarantee in every case",
+              "As a modern scientific formula",
+              "As a verse that has no context",
+              "As a command to ignore wisdom"
+            ],
+            "answer": 0,
+            "explanation": "Proverbs express wisdom and general patterns, not mechanical guarantees."
+          },
+          {
+            "q": "Which question is most useful when studying a New Testament letter?",
+            "opts": [
+              "What is the paper size?",
+              "What concern or argument is the writer addressing?",
+              "Which modern organisation wrote it?",
+              "How can the paragraph be isolated?"
+            ],
+            "answer": 1,
+            "explanation": "Letters address audiences and circumstances; following the argument is essential."
+          },
+          {
+            "q": "Which set includes themes that recur across the biblical story?",
+            "opts": [
+              "Printing, industry and transport",
+              "Astronomy, computing and finance",
+              "Creation, covenant, justice, redemption and hope",
+              "Only the names of ancient kings"
+            ],
+            "answer": 2,
+            "explanation": "These themes help readers trace connections across biblical books."
+          },
+          {
+            "q": "What is the correct order of the basic study process?",
+            "opts": [
+              "Application, speculation, observation",
+              "Interpretation, application, ignoring context",
+              "Debate, conclusion, translation",
+              "Observation, interpretation, application"
+            ],
+            "answer": 3,
+            "explanation": "Begin by observing the text, interpret it in context, then consider application."
+          },
+          {
+            "q": "Which action helps avoid proof-texting?",
+            "opts": [
+              "Read the verse within its paragraph and book context",
+              "Use only a phrase that supports your view",
+              "Ignore the surrounding verses",
+              "Assume every passage addresses the same situation"
+            ],
+            "answer": 0,
+            "explanation": "Reading the larger context helps prevent misuse of isolated quotations."
+          },
+          {
+            "q": "How should a learner handle a disagreement among interpreters?",
+            "opts": [
+              "Misrepresent the other view",
+              "Describe the disagreement fairly and explain the evidence for a conclusion",
+              "Claim certainty without evidence",
+              "Avoid reading the passage"
+            ],
+            "answer": 1,
+            "explanation": "Academic integrity requires fair representation and evidence-based conclusions."
+          }
+        ]
+      }
+    ]
+  }
+]
+};
+
+let currentSessionUser = null;
+
+function getAuth() {
+  const raw = localStorage.getItem('logi_user');
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+async function currentUser() {
+  if (currentSessionUser) return currentSessionUser;
+  const user = getAuth();
+  if (user) {
+    currentSessionUser = {
+      id: user.id,
+      username: user.email,
+      email: user.email,
+      fullName: user.fullName || user.email,
+      role: 'student'
+    };
+    return currentSessionUser;
+  }
+  return null;
+}
+
+// Progress tracking helpers (stored in memory/localStorage for instant UI, synced to DB)
+const PROGRESS_KEY = 'logi_progress_cache';
+function getProgressCache() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
+}
+function setProgressCache(cache) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(cache)); }
+
+async function loadStudentData(user, force = false) {
+  if (!user?.id) return;
+  try {
+    const res = await fetch(`${API_BASE}/my-progress`, {
+      headers: { 'Authorization': `Bearer ${getAuth().token}` }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const cache = getProgressCache();
+    
+    // Reset cache for this course before loading fresh data
+    Object.keys(cache).forEach(k => {
+       if (k.startsWith(COURSE.id)) delete cache[k];
+    });
+
+    // Map DB rows into the cache format used by the UI
+    if (data.progress) {
+      data.progress.forEach(row => {
+        const key = `${COURSE.id}_${row.module_id}_${row.lesson_id}`;
+        cache[key] = { completed: row.completed, score: row.quiz_score, total: row.quiz_total };
+      });
+      setProgressCache(cache);
+    }
+  } catch (e) { console.error('Could not load progress', e); }
+}
+
+function isLessonDone(username, mi, li) {
+  const cache = getProgressCache();
+  return !!cache[`${COURSE.id}_ministry-biblical-studies-101_${mi+1}_lesson_${li+1}`]?.completed;
+}
+function getQuizResult(username, mi) {
+  const cache = getProgressCache();
+  return cache[`${COURSE.id}_ministry-biblical-studies-101_${mi+1}_quiz_1`] || null;
+}
+function isModuleLocked(username, mi) {
+  if (mi === 0) return false;
+  const prev = getQuizResult(username, mi - 1);
+  return !prev || !prev.completed;
+}
+function courseProgressPct(username) {
+  let total = 0, done = 0;
+  COURSE.modules.forEach((m, mi) => {
+    m.lessons.forEach((l, li) => {
+      total++;
+      if (isLessonDone(username, mi, li)) done++;
+    });
+  });
+  return total ? Math.round(done / total * 100) : 0;
+}
+function courseCompleted(username) {
+  for (let mi = 0; mi < COURSE.modules.length; mi++) {
+    if (!getQuizResult(username, mi)?.completed) return false;
+    for (let li = 0; li < COURSE.modules[mi].lessons.length; li++) {
+      if (!isLessonDone(username, mi, li)) return false;
+    }
+  }
+  return true;
+}
+function nextIncompleteLesson(username) {
+  for (let mi = 0; mi < COURSE.modules.length; mi++) {
+    if (isModuleLocked(username, mi)) break;
+    for (let li = 0; li < COURSE.modules[mi].lessons.length; li++) {
+      if (!isLessonDone(username, mi, li)) return { mi, li };
+    }
+    if (!getQuizResult(username, mi)?.completed) return { mi, li: 0 };
+  }
+  return { mi: 0, li: 0 };
+}
+
+const App = (() => {
+  let state = {
+    screen: 'landing',
+    user: null,
+    activeCourseModule: 0,
+    activeCourseLesson: 0,
+    activeAssessment: false
+  };
+
+  function toggleMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('drawerOverlay');
+    if (sidebar) sidebar.classList.toggle('open');
+    if (overlay) overlay.classList.toggle('open');
+  }
+
+  function closeMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('drawerOverlay');
+    if (sidebar) sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+  }
+
+  function toggleModuleMenu() {
+    const modSide = document.querySelector('.module-side');
+    const overlay = document.getElementById('moduleOverlay');
+    if (modSide) modSide.classList.toggle('open');
+    if (overlay) overlay.classList.toggle('open');
+  }
+
+  function closeModuleMenu() {
+    const modSide = document.querySelector('.module-side');
+    const overlay = document.getElementById('moduleOverlay');
+    if (modSide) modSide.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+  }
+
+  async function renderNav() {
+    const el = document.getElementById('navActions');
+    const toggleBtn = document.getElementById('menuToggleBtn');
+    const u = await currentUser();
+
+    if (u) {
+      if (toggleBtn) toggleBtn.style.display = 'inline-flex';
+      el.innerHTML = `
+        <span style="font-size:13px;color:var(--muted);margin-right:8px;" class="user-greeting">Signed in as <b style="color:var(--pd)">${esc(u.fullName)}</b></span>
+        <a href="https://www.logi.education/dashboard" class="btn-outline btn-sm">Main Portal</a>
+        <button class="btn-secondary btn-sm" onclick="App.logout()">Log out</button>
+      `;
+    } else {
+      if (toggleBtn) toggleBtn.style.display = 'none';
+      el.innerHTML = `
+        <a href="https://www.logi.education/dashboard" class="btn-outline btn-sm">Main Portal</a>
+        <button class="btn btn-sm" onclick="App.showRegister()">Register</button>
+      `;
+    }
+  }
+
+  function renderSidebarHTML(activeScreen) {
+    const u = state.user || {};
+    return `
+      <aside class="sidebar">
+        <div class="user-badge">
+          <strong>${esc(u.fullName || 'Learner')}</strong>
+          <span>@${esc(u.username || '')}</span>
+        </div>
+        <button class="nav-link ${activeScreen==='dashboard'?'active':''}" onclick="App.navigate('showDashboard')">📊 <span>My dashboard</span></button>
+        <button class="nav-link ${activeScreen==='course'?'active':''}" onclick="App.navigate('openCourse', 0, 0)">📘 <span>Current course</span></button>
+        <button class="nav-link ${activeScreen==='catalogue'?'active':''}" onclick="App.navigate('showCatalogue')">🗂️ <span>Course catalogue</span></button>
+        <button class="nav-link ${activeScreen==='certificate'?'active':''}" onclick="App.navigate('showCertificate')">🏅 <span>My certificate</span></button>
+        <button class="nav-link ${activeScreen==='discussion'?'active':''}" onclick="App.navigate('showDiscussion')">💬 <span>Discussion</span></button>
+        <button class="nav-link ${activeScreen==='announcements'?'active':''}" onclick="App.navigate('showAnnouncements')">📢 <span>Announcements</span></button>
+        <div class="spacer"></div>
+        <button class="nav-link" onclick="App.logout()" style="color:var(--muted);">↪ <span>Log out</span></button>
+      </aside>
+    `;
+  }
+
+  function navigate(action, ...args) {
+    closeMobileMenu();
+    if (typeof App[action] === 'function') {
+      App[action](...args);
+    }
+  }
+
+  async function showLanding() {
+    state.screen = 'landing';
+    closeMobileMenu();
+    const u = await currentUser();
+    if (u) { showDashboard(); return; }
+    
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <section style="padding:52px 0;background:linear-gradient(120deg,#fff2f7,#f3f0fa);">
+        <div class="inner">
+          <div class="crumb" style="color:var(--muted);font-size:13px;">Home / Short Courses / Ministry &amp; Theology</div>
+          <div class="eyebrow" style="color:var(--pd);font-weight:bold;letter-spacing:1.3px;font-size:12px;text-transform:uppercase;">Free online short course · Beginner level · Ministry & Theology</div>
+          <h1 style="font-size:clamp(30px,4vw,44px);line-height:1.15;margin:8px 0;">Introduction to <span style="color:var(--pd)">Biblical Studies</span></h1>
+          <p style="max-width:720px;color:#666;">${esc(COURSE.desc)}</p>
+          <div style="margin-top:26px;">
+            <button class="btn" onclick="App.showRegister()" style="margin-right:10px;">Get started — Register free</button>
+            <button class="btn-outline" onclick="App.showLogin()">I already have an account</button>
+          </div>
+        </div>
+      </section>
+    `;
+    renderNav();
+  }
+
+  function showLogin() {
+    state.screen = 'login';
+    closeMobileMenu();
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="auth-wrap">
+        <div class="auth-card">
+          <h2>Welcome back</h2>
+          <p class="muted">Log in to continue Introduction to Biblical Studies.</p>
+          <div class="field"><label for="loginUser">Email address</label><input id="loginUser" type="email" placeholder="Enter your email address"></div>
+          <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" placeholder="Your password"></div>
+          <div class="error-msg" id="loginError"></div>
+          <button class="btn" style="width:100%;justify-content:center;margin-top:8px;" onclick="App.doLogin()">Log in</button>
+          <div class="auth-switch">Don't have an account? <a onclick="App.showRegister()">Register free</a></div>
+        </div>
+      </div>
+    `;
+    renderNav();
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('loginUser').value.trim().toLowerCase();
+    const password = document.getElementById('loginPass').value;
+    const err = document.getElementById('loginError');
+
+    if (!email || !password) { err.textContent = 'Please enter your email and password.'; return; }
+    err.textContent = 'Signing in...';
+
+    try {
+      const res = await fetch(`${API_BASE}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      
+      localStorage.setItem('logi_user', JSON.stringify(data));
+      currentSessionUser = null; // force reload
+      await showDashboard();
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  }
+
+  function showRegister() {
+    state.screen = 'register';
+    closeMobileMenu();
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="auth-wrap">
+        <div class="auth-card">
+          <h2>Create your free account</h2>
+          <p class="muted">Register to enrol in Introduction to Biblical Studies.</p>
+          <div class="field"><label for="regName">Full name</label><input id="regName" placeholder="e.g. Jane Smith"></div>
+          <div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" placeholder="Enter your email address"></div>
+          <div class="field"><label for="regPass">Password</label><input id="regPass" type="password" placeholder="Choose a password"></div>
+          <div class="field"><label for="regPass2">Confirm password</label><input id="regPass2" type="password" placeholder="Re-enter password"></div>
+          <div class="error-msg" id="regError"></div>
+          <button class="btn" style="width:100%;justify-content:center;margin-top:8px;" onclick="App.doRegister()">Create account</button>
+          <div class="auth-switch">Already registered? <a onclick="App.showLogin()">Log in</a></div>
+        </div>
+      </div>
+    `;
+    renderNav();
+  }
+
+  async function doRegister() {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPass').value;
+    const password2 = document.getElementById('regPass2').value;
+    const err = document.getElementById('regError');
+
+    if (!name || !email || !password || !password2) { err.textContent = 'All fields are required.'; return; }
+    if (password !== password2) { err.textContent = 'Passwords do not match.'; return; }
+
+    err.textContent = 'Creating account...';
+    
+    try {
+      const res = await fetch(`${API_BASE}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullName: name, email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      localStorage.setItem('logi_user', JSON.stringify(data));
+      currentSessionUser = null;
+      await showDashboard();
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  }
+
+  async function logout() {
+    closeMobileMenu();
+    localStorage.removeItem('logi_user');
+    currentSessionUser = null;
+    showLanding();
+  }
+
+  async function showDashboard() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+
+    await loadStudentData(u);
+    state.user = u;
+    state.screen = 'dashboard';
+    const username = u.username;
+    const pct = courseProgressPct(username);
+    const next = nextIncompleteLesson(username);
+
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="dash-layout">
+        ${renderSidebarHTML('dashboard')}
+        <main class="main-panel">
+          <h1>Welcome back, ${esc((u.fullName || u.username).split(' ')[0])} 👋</h1>
+          <p class="subtitle">Here is an overview of your learning progress.</p>
+
+          <div class="stat-grid">
+            <div class="stat-box"><div class="num">${pct}%</div><div class="lbl">Course progress</div></div>
+            <div class="stat-box"><div class="num">${COURSE.modules.length - 1}</div><div class="lbl">Learning modules</div></div>
+          </div>
+
+          <div class="card">
+            <h2>Introduction to Biblical Studies</h2>
+            <div class="progress-bar" style="margin:14px 0 8px;"><span style="width:${pct}%;"></span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;">
+              <span style="font-size:13px;color:var(--muted);">${pct}% complete</span>
+              <button class="btn" onclick="App.openCourse(${next.mi},${next.li})">${pct===0?'Start course':'Continue learning'}</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    `;
+    renderNav();
+  }
+
+  async function showCatalogue() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'catalogue';
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="dash-layout">
+        ${renderSidebarHTML('catalogue')}
+        <main class="main-panel">
+          <h1>Course catalogue</h1>
+          <div class="catalogue-grid" style="margin-top:16px;">
+            <div class="course-tile">
+              <h3>${esc(COURSE.title)}</h3>
+              <p class="desc">${esc(COURSE.desc)}</p>
+              <button class="btn" onclick="App.openCourse(0,0)">Open course</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    `;
+    renderNav();
+  }
+
+  async function openCourse(mi, li) {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'course';
+    state.activeCourseModule = mi;
+    state.activeCourseLesson = li;
+    state.activeAssessment = false;
+    closeModuleMenu();
+    renderCourse();
+  }
+
+  async function renderCourse() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    
+    const username = u.username;
+    const mi = state.activeCourseModule;
+    const li = state.activeCourseLesson;
+    const mod = COURSE.modules[mi];
+    if (!mod) { showDashboard(); return; }
+    
+    if (isModuleLocked(username, mi)) {
+      alert('This module is locked. Pass the previous module assessment to unlock it.');
+      openCourse(Math.max(0, mi-1), 0);
+      return;
+    }
+    const lesson = mod.lessons[li];
+    if (state.activeAssessment) { renderAssessmentScreen(); return; }
+
+    const pct = courseProgressPct(username);
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="inner" style="padding:16px 0 48px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <button class="mobile-module-toggle" onclick="App.toggleModuleMenu()">
+            📚 Course Content (${pct}%)
+          </button>
+        </div>
+        <div class="course-layout">
+          <aside class="module-side">
+            <div class="sidehead" style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <h2>Course content</h2>
+                <div style="font-size:12px;color:var(--muted);">${pct}% completed</div>
+                <div class="progress-bar"><span style="width:${pct}%;"></span></div>
+              </div>
+              <button onclick="App.closeModuleMenu()" class="mobile-module-toggle" style="display:none;padding:2px 8px;font-size:14px;border:0;" id="closeModBtn">✕</button>
+            </div>
+            <div class="modules">
+              ${COURSE.modules.map((m, i) => {
+                const locked = isModuleLocked(username, i);
+                const isOpen = (i === mi);
+                const modPassed = getQuizResult(username, i)?.completed;
+                return `
+                  <div class="mod-section ${isOpen ? 'open' : ''}">
+                    <button class="mod-header ${locked ? 'locked' : ''}"
+                      onclick="${locked ? `App.alertLocked(${i})` : `App.toggleAccordion(${i})`}">
+                      <span>${i === COURSE.modules.length - 1 ? "Final Assessment" : `Module ${i+1}: ${esc(m.title)}`}</span>
+                      <span>${locked ? '🔒' : (isOpen ? '▲' : '▼')}</span>
+                    </button>
+                    <div class="mod-lessons-list">
+                      ${m.lessons.map((l, j) => {
+                        const done = isLessonDone(username, i, j);
+                        const isCurrent = (i === mi && j === li && !state.activeAssessment);
+                        return `
+                          <button class="lesson-item-btn ${isCurrent ? 'active' : ''} ${done ? 'done' : ''}"
+                            onclick="App.openCourse(${i}, ${j})">
+                            <span>${done ? '✓' : '📖'}</span>
+                            <span style="flex:1;">${esc(l.title)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                      <button class="lesson-item-btn ${i === mi && state.activeAssessment ? 'active' : ''}"
+                        onclick="${locked ? `App.alertLocked(${i})` : `App.openAssessment(${i})`}">
+                        <span>${modPassed ? '✅' : '📝'}</span>
+                        <span style="flex:1;">${i === COURSE.modules.length - 1 ? "Final Assessment" : `Module ${i+1} Assessment`}</span>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+          <section class="content">
+            <article class="card lesson-card">
+              <div style="font-size:12px;color:var(--muted);text-transform:uppercase;">${mi === COURSE.modules.length - 1 ? "Final Assessment" : `Module ${mi+1}`} · ${esc(lesson.duration)}</div>
+              <h1 style="font-size:24px;line-height:1.2;margin:6px 0 18px;">${esc(lesson.title)}</h1>
+              <div>${lesson.html}</div>
+              <div class="actions">
+                <button class="btn-secondary" onclick="App.prevLesson()">← Previous</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn" onclick="App.markCurrentLesson()">${isLessonDone(username, mi, li) ? 'Completed ✓' : 'Mark complete'}</button>
+                  <button class="btn-secondary" onclick="App.nextLesson()">Next →</button>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    `;
+    renderNav();
+  }
+
+  function toggleAccordion(i) {
+    if (state.activeCourseModule === i && !state.activeAssessment) {
+      const modSections = document.querySelectorAll('.mod-section');
+      if (modSections[i]) modSections[i].classList.toggle('open');
+      return;
+    }
+    state.activeCourseModule = i;
+    state.activeCourseLesson = 0;
+    state.activeAssessment = false;
+    renderCourse();
+  }
+
+  function openAssessment(i) {
+    state.activeCourseModule = i;
+    state.activeAssessment = true;
+    closeModuleMenu();
+    renderAssessmentScreen();
+  }
+
+  async function renderAssessmentScreen() {
+    const u = await currentUser();
+    if (!u) return;
+    state.user = u;
+
+    const mi = state.activeCourseModule;
+    const mod = COURSE.modules[mi];
+    const quiz = mod.lessons[0].quiz || [];
+    const username = u.username;
+    const result = getQuizResult(username, mi);
+    const passed = !!result?.completed;
+    const pct = courseProgressPct(username);
+    const isLastModule = (mi + 1 >= COURSE.modules.length);
+    const allDone = courseCompleted(username);
+
+    let nextLabel = 'Next Module →';
+    if (isLastModule) nextLabel = allDone ? 'View Certificate →' : 'Complete final assessment →';
+
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="inner" style="padding:16px 0 48px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <button class="mobile-module-toggle" onclick="App.toggleModuleMenu()">
+            📚 Course Content (${pct}%)
+          </button>
+        </div>
+        <div class="course-layout">
+          <aside class="module-side">
+            <div class="sidehead" style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <h2>Course content</h2>
+                <div class="progress-bar"><span style="width:${pct}%;"></span></div>
+              </div>
+              <button onclick="App.closeModuleMenu()" style="background:none;border:0;font-size:18px;cursor:pointer;">✕</button>
+            </div>
+            <div class="modules">
+              ${COURSE.modules.map((m,i)=>{
+                const locked=isModuleLocked(username,i);
+                const isOpen = (i === mi);
+                return `
+                  <div class="mod-section ${isOpen ? 'open' : ''}">
+                    <button class="mod-header ${locked?'locked':''}" onclick="${locked?`App.alertLocked(${i})`:`App.toggleAccordion(${i})`}">
+                      <span>${i === COURSE.modules.length - 1 ? "Final Assessment" : `Module ${i+1}: ${esc(m.title)}`}</span>
+                      <span>${locked ? '🔒' : (isOpen ? '▲' : '▼')}</span>
+                    </button>
+                    <div class="mod-lessons-list">
+                      ${m.lessons.map((l,j)=>`
+                        <button class="lesson-item-btn" onclick="App.openCourse(${i},${j})">
+                          <span>📖</span><span style="flex:1;">${esc(l.title)}</span>
+                        </button>
+                      `).join('')}
+                      <button class="lesson-item-btn active" onclick="App.openAssessment(${i})">
+                        <span>📝</span><span style="flex:1;">${i === COURSE.modules.length - 1 ? "Final Assessment" : `Module ${i+1} Assessment`}</span>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+          <section class="content">
+            <article class="card lesson-card">
+              <h2>${mi === COURSE.modules.length - 1 ? "Final Course Assessment" : `Module ${mi+1} Assessment`}</h2>
+              ${renderQuizUI(mi, quiz)}
+              <div class="actions">
+                <button class="btn-secondary" onclick="App.previousFromAssessment()">← Back to lesson</button>
+                <button id="nextBtn_${mi}" class="btn ${passed ? '' : 'btn-secondary'}"
+                  ${passed ? '' : 'disabled'} style="${passed ? '' : 'opacity:.5;'}"
+                  onclick="App.continueAfterAssessment()">${nextLabel}</button>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    `;
+    renderNav();
+  }
+
+  function renderQuizUI(mi, quiz) {
+    const u = state.user;
+    const result = u ? getQuizResult(u.username, mi) : null;
+    return `
+      <div style="margin-top:16px;">
+        ${result ? `<div class="callout">Previous attempt score: ${result.score}/${result.total}</div>` : ''}
+        ${quiz.map((q, qi) => `
+          <div class="q" data-qindex="${qi}">
+            <b>${qi+1}. ${esc(q.q)}</b>
+            ${q.opts.map((opt, oi) => `
+              <label data-opt="${oi}" onclick="App.selectOption(${qi},${oi})">
+                <input type="radio" name="q${mi}_${qi}" value="${oi}"> ${esc(opt)}
+              </label>
+            `).join('')}
+            <div class="feedback" id="fb_${mi}_${qi}"></div>
+          </div>
+        `).join('')}
+        <button class="btn" style="margin-top:14px;" onclick="App.submitQuiz(${mi})">Submit Answers</button>
+        <p id="quizResult_${mi}" style="font-weight:700;margin-top:8px;"></p>
+      </div>
+    `;
+  }
+
+  function selectOption(qi, oi) {
+    const wrap = document.querySelector(`.q[data-qindex="${qi}"]`);
+    if (!wrap) return;
+    wrap.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+    const lbl = wrap.querySelector(`label[data-opt="${oi}"]`);
+    if (lbl) {
+      lbl.classList.add('selected');
+      const radio = lbl.querySelector('input');
+      if (radio) radio.checked = true;
+    }
+  }
+
+  async function submitQuiz(mi) {
+    const u = await currentUser();
+    if (!u) return;
+    const quiz = COURSE.modules[mi].lessons[0].quiz;
+    let score = 0;
+    let answeredAll = true;
+
+    quiz.forEach((q, qi) => {
+      const sel = document.querySelector(`input[name="q${mi}_${qi}"]:checked`);
+      const fb = document.getElementById(`fb_${mi}_${qi}`);
+      if (!sel) {
+        answeredAll = false;
+        if (fb) { fb.textContent = 'Please select an answer.'; fb.style.color = 'var(--error)'; }
+        return;
+      }
+      if (parseInt(sel.value) === q.answer) {
+        score++;
+        if (fb) { fb.textContent = 'Correct!'; fb.style.color = 'var(--success)'; }
+      } else {
+        if (fb) { fb.textContent = 'Incorrect.'; fb.style.color = 'var(--error)'; }
+      }
+    });
+
+    const resultEl = document.getElementById('quizResult_' + mi);
+    if (!answeredAll) {
+      if (resultEl) {
+        resultEl.textContent = 'Please answer all questions before submitting.';
+        resultEl.style.color = 'var(--error)';
+      }
+      return;
+    }
+
+    const passed = (score / quiz.length * 100) >= COURSE.passMark;
+
+    // Save to Cloudflare D1
+    try {
+      await fetch(`${API_BASE}/progress`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getAuth().token}` },
+        body: JSON.stringify({
+          moduleId: `ministry-biblical-studies-101_${mi+1}`,
+          lessonId: `quiz_1`,
+          completed: passed ? 1 : 0,
+          quizScore: score,
+          quizTotal: quiz.length
+        })
+      });
+      await loadStudentData(u, true); // Reload cache
+    } catch (e) { console.error(e); }
+
+    if (passed) {
+      if (resultEl) {
+        resultEl.textContent = `Scored ${score}/${quiz.length}. Passed! ✅`;
+        resultEl.style.color = 'var(--success)';
+      }
+
+      const nextBtn = document.getElementById('nextBtn_' + mi);
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('btn-secondary');
+        nextBtn.classList.add('btn');
+        nextBtn.style.opacity = '1';
+        const isLast = (mi + 1 >= COURSE.modules.length);
+        nextBtn.textContent = isLast
+          ? (courseCompleted(u.username) ? 'View Certificate →' : 'Complete final assessment →')
+          : 'Next Module →';
+      }
+    } else {
+      if (resultEl) {
+        resultEl.textContent = `Scored ${score}/${quiz.length}. Try again.`;
+        resultEl.style.color = 'var(--error)';
+      }
+    }
+  }
+
+  function alertLocked(i) { alert('Module ' + (i+1) + ' is locked until you pass the previous assessment.'); }
+  function previousFromAssessment() { state.activeAssessment = false; renderCourse(); }
+
+  function continueAfterAssessment() {
+    const mi = state.activeCourseModule;
+    const username = state.user?.username;
+    if (!username) return;
+
+    if (mi + 1 < COURSE.modules.length) {
+      openCourse(mi + 1, 0);
+    } else if (courseCompleted(username)) {
+      showCertificate();
+    } else {
+      showDashboard();
+    }
+  }
+
+  async function markCurrentLesson() {
+    const u = await currentUser();
+    if (!u) return;
+    
+    try {
+      await fetch(`${API_BASE}/progress`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getAuth().token}` },
+        body: JSON.stringify({
+          moduleId: `ministry-biblical-studies-101_${state.activeCourseModule+1}`,
+          lessonId: `lesson_${state.activeCourseLesson+1}`,
+          completed: 1,
+          quizScore: 0,
+          quizTotal: 0
+        })
+      });
+      await loadStudentData(u, true);
+    } catch (e) { console.error(e); }
+    
+    renderCourse();
+  }
+
+  async function prevLesson() {
+    let mi = state.activeCourseModule, li = state.activeCourseLesson - 1;
+    if (li < 0) { mi--; li = 0; }
+    if (mi >= 0) openCourse(mi, li);
+  }
+
+  async function nextLesson() {
+    const mi = state.activeCourseModule, li = state.activeCourseLesson + 1;
+    if (li < COURSE.modules[mi].lessons.length) openCourse(mi, li);
+    else { state.activeAssessment = true; renderCourse(); }
+  }
+
+    async function showCertificate() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'certificate';
+    const completed = courseCompleted(u.username);
+
+    // Check if the review link has already been clicked
+    const reviewClicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    const showReviewCard = completed && !reviewClicked[u.username];
+
+    let cert = null;
+    if (completed) {
+      try {
+        const res = await fetch(`${API_BASE}/certificates`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getAuth().token}` },
+          body: JSON.stringify({
+            courseId: COURSE.id,
+            courseTitle: COURSE.title,
+            studentName: u.fullName || u.email
+          })
+        });
+        const data = await res.json();
+        if (data.success) cert = data.certificate;
+      } catch (e) { console.error(e); }
+    }
+
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="dash-layout">
+        ${renderSidebarHTML('certificate')}
+        <main class="main-panel" style="background: #fbfafc;">
+          <h1>My certificate</h1>
+          <p class="subtitle">Your certificate becomes available once you complete all lessons and pass all module assessments.</p>
+
+          ${cert ? `
+            <div class="cert-controls">
+              <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+              <button class="btn" onclick="App.downloadCertificateImage()">📥 Download as PNG</button>
+            </div>
+            <div class="cert-display-area">
+              <div class="cert-scaler" id="certScaler">
+                <div class="cert-wrapper" id="printableCert">
+                  <img class="cert-watermark" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/logo.png" alt="Watermark" crossorigin="anonymous">
+                  <div class="cert-main">
+                    <div class="cert-header">
+                      <img class="cert-header-logo" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/logo.png" alt="LOGI Logo" crossorigin="anonymous" onerror="this.style.display='none'">
+                      <div class="cert-logo-sub">Living Oracles<br>Global Institute</div>
+                    </div>
+                    <div class="cert-date">${fmtDate(cert.date)}</div>
+                    <div class="cert-name">${esc(cert.studentName)}</div>
+                    <div class="cert-completion">has successfully completed</div>
+                    <div class="cert-course-title">${esc(cert.courseTitle)}</div>
+                    <div class="cert-description">
+                      This course has been developed and delivered by Living Oracles Global Institute, covering the the Bible’s structure, historical and cultural contexts, literary forms, major themes, and responsible methods of biblical study.
+                    </div>
+                    <div class="cert-signature-area">
+                      <img class="cert-signature-img" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/president-signature.svg" alt="Prophet Ing Stephen Adusei Signature" crossorigin="anonymous">
+                      <div class="cert-signer-name">Prophet Ing Stephen Adusei</div>
+                      <div class="cert-signer-title">Program Director | Living Oracles Global Institute</div>
+                    </div>
+                    <div class="cert-footer-info">
+                      <div class="cert-footer-box">
+                        <div class="cert-footer-logo">LOGI</div>
+                        <div>Living Oracles Global Institute is committed to delivering excellence in education and professional development.</div>
+                      </div>
+                      <div class="cert-footer-box" style="border-left: 1px solid #ccc; padding-left: 15px;">
+                        <div>This is a digitally generated certificate. Authenticity can be verified by scanning the QR code.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cert-sidebar">
+                    <div class="cert-partner-box">LOGI</div>
+                    <div class="cert-sidebar-pattern"></div>
+                    <div class="cert-verify-area">
+                      <div class="cert-verify-text">Scan to verify<br>this certificate</div>
+                      <img class="cert-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(cert.id)}" alt="QR Code" crossorigin="anonymous">
+                      <div class="cert-blockchain">Blockchain ID:<br>${esc(cert.hash)}</div>
+                    </div>
+                    <div class="cert-bottom-block"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : `
+                        <div class="card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
+              <div style="font-size:48px;margin-bottom:12px;">🔒</div>
+              <h2>Certificate not yet available</h2>
+              <p>You need to complete all lessons and pass every module assessment to unlock your certificate.</p>
+              <button class="btn" onclick="App.openCourse(0,0)">Continue learning</button>
+            </div>
+          `}
+
+          ${showReviewCard ? `
+            <div class="card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
+              <div style="font-size:32px;margin-bottom:6px;">⭐⭐⭐⭐⭐</div>
+              <h2 style="margin:0 0 8px;">Enjoying the course?</h2>
+              <p style="margin:0 0 16px;color:#666;">Your honest review on Google helps other learners find us. It only takes 30 seconds.</p>
+              <a class="btn" href="https://g.page/r/CVymILKivi5SEAE/review"
+                 target="_blank" rel="noopener"
+                 onclick="App.markReviewClicked()">
+                ⭐ Leave a Google Review
+              </a>
+            </div>
+          ` : ''}
+        </main>
+      </div>
+    `;
+    renderNav();
+    if (cert) {
+      scaleCertificate();
+      window.addEventListener('resize', scaleCertificate);
+    }
+  }
+
+  function scaleCertificate() {
+    const scaler = document.getElementById('certScaler');
+    if (!scaler) return;
+    const container = scaler.parentElement;
+    const containerWidth = container.clientWidth;
+    const certWidth = 1000;
+    if (containerWidth < certWidth) {
+      const scale = containerWidth / certWidth;
+      scaler.style.transform = `scale(${scale})`;
+      scaler.style.marginBottom = `-${(707 * (1 - scale))}px`;
+    } else {
+      scaler.style.transform = 'none';
+      scaler.style.marginBottom = '0';
+    }
+  }
+
+  function downloadCertificateImage() {
+    const cert = document.getElementById('printableCert');
+    const scaler = document.getElementById('certScaler');
+    if (!cert || !scaler) return;
+    const btn = document.querySelector('button[onclick="App.downloadCertificateImage()"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '⏳ Generating...';
+    btn.disabled = true;
+    const originalTransform = scaler.style.transform;
+    const originalMargin = scaler.style.marginBottom;
+    scaler.style.transform = 'none';
+    scaler.style.marginBottom = '0';
+    html2canvas(cert, {
+      scale: 2, useCORS: true, backgroundColor: '#fafafa',
+      width: 1000, height: 707, windowWidth: 1000, windowHeight: 707,
+      onclone: (clonedDoc) => {
+        const desc = clonedDoc.querySelector('.cert-description');
+        if (desc) { desc.style.wordSpacing = 'normal'; desc.style.letterSpacing = 'normal'; }
+      }
+    }).then(canvas => {
+      const imgData = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = 'LOGI_Certificate_Introduction_to_Biblical_Studies.png';
+      link.href = imgData;
+      link.click();
+      scaler.style.transform = originalTransform;
+      scaler.style.marginBottom = originalMargin;
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }).catch(err => {
+      console.error('Error generating image:', err);
+      alert('Failed to generate image. Please ensure you are connected to the internet so the external signature and QR code can load.');
+      scaler.style.transform = originalTransform;
+      scaler.style.marginBottom = originalMargin;
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    });
+  }
+
+  async function showDiscussion() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'discussion';
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="dash-layout">
+        ${renderSidebarHTML('discussion')}
+        <main class="main-panel">
+          <h1>Discussion Forum</h1>
+          <p class="subtitle">Ask questions and share ideas.</p>
+        </main>
+      </div>
+    `;
+    renderNav();
+  }
+
+  async function showAnnouncements() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'announcements';
+    const el = document.getElementById('app');
+    el.innerHTML = `
+      <div class="dash-layout">
+        ${renderSidebarHTML('announcements')}
+        <main class="main-panel">
+          <h1>Announcements</h1>
+          <p class="subtitle">Important updates from your instructor.</p>
+        </main>
+      </div>
+    `;
+    renderNav();
+  }
+
+  function goHome() {
+    closeMobileMenu();
+    if (currentSessionUser) showDashboard();
+    else showLanding();
+  }
+
+  async function init() {
+    const u = await currentUser();
+    if (u) {
+      await loadStudentData(u, true);
+      await showDashboard();
+    } else {
+      showLanding();
+    }
+  }
+
+  return {
+    init, showLanding, showLogin, showRegister, doLogin, doRegister, logout,
+    showDashboard, showCatalogue, showCertificate, showDiscussion, showAnnouncements,
+    openCourse, prevLesson, nextLesson, markCurrentLesson, submitQuiz, selectOption,
+    alertLocked, previousFromAssessment, continueAfterAssessment, goHome,
+    toggleAccordion, openAssessment, toggleMobileMenu, closeMobileMenu,
+    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage
+  };
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
+});
+</script>
+</body>
+</html>
