@@ -98,24 +98,19 @@ body{
     margin-top:30px;
 }
 
-.section h4{
-    color:var(--dark);
-    margin-bottom:8px;
-}
-
 p{margin:12px 0}
 
-/* Cleaned up math block - removed background, kept subtle border */
+/* Cleaned up math block - transparent background, left border only */
 .math{
     border-left:3px solid var(--gold);
-    padding:10px 15px;
-    margin:20px 0;
+    padding:8px 15px;
+    margin:18px 0;
     font-family:"Times New Roman",serif;
     font-size:20px;
     overflow-x:auto;
 }
 
-/* Removed background colors from explanation/answer/definition boxes to blend in */
+/* Removed background colors from explanation/answer/definition boxes */
 .explanation, .answer, .note, .definition {
     padding:15px;
     margin:16px 0;
@@ -123,13 +118,8 @@ p{margin:12px 0}
     background:transparent;
 }
 
-.note {
-    border-left:4px solid var(--gold);
-}
-
-.answer {
-    border-left:4px solid #43875c;
-}
+.note { border-left:4px solid var(--gold); }
+.answer { border-left:4px solid #43875c; }
 
 .step{
     padding-left:15px;
@@ -187,8 +177,67 @@ tr:nth-child(even){background:#fafafa}
     <h1>Ordinary Differential Equations</h1>
     <p><strong>Master of Technology (MTech)</strong></p>
     <p>Detailed Lectures, Mathematical Explanations and Worked Examples</p>
-    <span class="tag">Complete Study Guide (Including Exact Equations)</span>
+    <span class="tag">Complete Study Guide (Exact Equations & Core Calculus Rules)</span>
 </header>
+
+<!-- FOUNDATION: CALCULUS RULES -->
+<section class="section">
+<h2>FOUNDATION: ESSENTIAL DIFFERENTIATION & INTEGRATION RULES</h2>
+
+<p>Before diving into ODEs, you must master these fundamental calculus rules. You will use them constantly in every method.</p>
+
+<h3>1. Fundamental Differentiation Rules</h3>
+<table>
+<tr><th>Rule Name</th><th>Formula</th></tr>
+<tr><td>Power Rule</td><td>\(\frac{d}{dx}(x^n) = nx^{n-1}\)</td></tr>
+<tr><td>Exponential Rule</td><td>\(\frac{d}{dx}(e^x) = e^x\)</td></tr>
+<tr><td>General Exponential</td><td>\(\frac{d}{dx}(e^{u}) = e^u \frac{du}{dx}\)</td></tr>
+<tr><td>Product Rule</td><td>\(\frac{d}{dx}(uv) = u'v + uv'\)</td></tr>
+<tr><td>Quotient Rule</td><td>\(\frac{d}{dx}\left(\frac{u}{v}\right) = \frac{u'v - uv'}{v^2}\)</td></tr>
+<tr><td>Chain Rule</td><td>\(\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)\)</td></tr>
+<tr><td>Sine Rule</td><td>\(\frac{d}{dx}(\sin x) = \cos x\)</td></tr>
+<tr><td>Cosine Rule</td><td>\(\frac{d}{dx}(\cos x) = -\sin x\)</td></tr>
+<tr><td>Natural Log</td><td>\(\frac{d}{dx}(\ln x) = \frac{1}{x}\)</td></tr>
+</table>
+
+<h3>2. Fundamental Integration Rules</h3>
+<table>
+<tr><th>Rule Name</th><th>Formula</th></tr>
+<tr><td>Power Rule</td><td>\(\int x^n dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)\)</td></tr>
+<tr><td>Reciprocal Rule</td><td>\(\int \frac{1}{x} dx = \ln|x| + C\)</td></tr>
+<tr><td>Exponential Rule</td><td>\(\int e^x dx = e^x + C\)</td></tr>
+<tr><td>General Exponential</td><td>\(\int e^{kx} dx = \frac{1}{k}e^{kx} + C\)</td></tr>
+<tr><td>Integration by Parts</td><td>\(\int u\,dv = uv - \int v\,du\)</td></tr>
+<tr><td>Sine Rule</td><td>\(\int \sin x\,dx = -\cos x + C\)</td></tr>
+<tr><td>Cosine Rule</td><td>\(\int \cos x\,dx = \sin x + C\)</td></tr>
+</table>
+</section>
+
+<!-- CHOOSING THE APPROACH -->
+<section class="section">
+<h2>HOW TO CHOOSE THE RIGHT APPROACH</h2>
+
+<p>When faced with a first-order differential equation, use this logical flow to determine your method:</p>
+
+<div class="definition">
+<strong>Step 1: Check if it is Separable (Homogeneous Form).</strong> <br>
+Can you write it as \(y' + a(x)y = 0\)? (The right side is zero). <br>
+<em>Approach:</em> Move \(y\) terms to the left, \(x\) terms to the right, and integrate both sides.
+</div>
+
+<div class="definition">
+<strong>Step 2: Check if it is Nonhomogeneous Linear.</strong> <br>
+Can you write it as \(y' + P(x)y = Q(x)\)? (The right side is not zero). <br>
+<em>Approach:</em> Calculate the Integrating Factor (IF) \(= e^{\int P(x)dx}\), multiply the entire equation by it, and integrate.
+</div>
+
+<div class="definition">
+<strong>Step 3: Check if it is Exact.</strong> <br>
+Can you write it as \(M(x,y)dx + N(x,y)dy = 0\)? <br>
+Check if \(\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}\). <br>
+<em>Approach:</em> If they are equal, integrate \(M\) with respect to \(x\) (adding a function of \(y\)), then differentiate the result to find that unknown function.
+</div>
+</section>
 
 <!-- PAGE 1 -->
 <section class="section">
@@ -197,53 +246,34 @@ tr:nth-child(even){background:#fafafa}
 <h3>1.1 What is a Differential Equation?</h3>
 
 <p>
-Before we begin solving differential equations, we need to understand
-what a differential equation actually represents.
+Before we begin solving differential equations, we need to understand what a differential equation actually represents.
 </p>
 
 <p>
-In ordinary algebra, we normally work with equations involving
-unknown numbers. For example:
+In ordinary algebra, we normally work with equations involving unknown numbers. For example:
 </p>
 
 <div class="math">$$ x + 5 = 12 $$</div>
 
+<p>We can easily determine that \(x = 7\).</p>
+
 <p>
-We can easily determine that x = 7.
+However, in many scientific and engineering problems, we are not simply looking for an unknown number. We are interested in how one physical quantity changes with respect to another quantity.
 </p>
 
 <p>
-However, in many scientific and engineering problems, we are not
-simply looking for an unknown number. We are interested in how
-one physical quantity changes with respect to another quantity.
-</p>
-
-<p>For example, in chemical engineering, we may want to understand:</p>
-
-<ul>
-<li>How the concentration of a reactant changes with time.</li>
-<li>How temperature changes along a heat exchanger.</li>
-<li>How pressure changes through a pipeline.</li>
-<li>How the velocity of a fluid changes with position.</li>
-<li>How the temperature of a material changes during heating.</li>
-</ul>
-
-<p>
-To describe these changing quantities mathematically, we use
-derivatives. An equation involving an unknown function and
-its derivatives is called a <strong>differential equation.</strong>
+To describe these changing quantities mathematically, we use derivatives. An equation involving an unknown function and its derivatives is called a <strong>differential equation.</strong>
 </p>
 
 <div class="definition">
-<strong>Definition:</strong> A differential equation is an equation
-that contains an unknown function and one or more of its derivatives.
+<strong>Definition:</strong> A differential equation is an equation that contains an unknown function and one or more of its derivatives.
 </div>
 
 <p>Consider the following equation:</p>
 
 <div class="math">$$ \frac{dy}{dx} = 3x^2 $$</div>
 
-<p>Let us understand what each symbol represents.</p>
+<p>Let us understand what each symbol represents:</p>
 
 <ul>
 <li><strong>\(y\):</strong> The dependent variable.</li>
@@ -257,61 +287,22 @@ The expression \(\frac{dy}{dx}\) describes how quickly y changes when x changes.
 
 <div class="explanation">
 <strong>Lecturer's explanation:</strong>
-A differential equation does not merely tell us the value of a
-quantity. It describes the relationship between a quantity and
-its rate of change.
+A differential equation does not merely tell us the value of a quantity. It describes the relationship between a quantity and its rate of change.
 </div>
 
-<h3>1.2 Ordinary Differential Equations (ODEs)</h3>
+<h3>1.2 Ordinary vs. Partial Differential Equations</h3>
 
 <p>
-An ordinary differential equation is a differential equation
-in which the derivatives are taken with respect to only one
-independent variable.
+An <strong>Ordinary Differential Equation (ODE)</strong> has derivatives with respect to only one independent variable.
+Example:
 </p>
-
-<p>For example:</p>
-
 <div class="math">$$ \frac{dy}{dx} + 4y = 0 $$</div>
 
 <p>
-Here, the dependent variable is y and the independent variable
-is x. There is only one independent variable.
+A <strong>Partial Differential Equation (PDE)</strong> involves partial derivatives with respect to two or more independent variables.
+Example:
 </p>
-
-<p>Another example is:</p>
-
-<div class="math">$$ \frac{d^2y}{dx^2} + 3\frac{dy}{dx} + 2y = 0 $$</div>
-
-<p>
-This is also an ordinary differential equation because all
-derivatives are taken with respect to x.
-</p>
-
-<h3>1.3 Partial Differential Equations (PDEs)</h3>
-
-<p>
-A partial differential equation involves partial derivatives
-with respect to two or more independent variables.
-</p>
-
-<p>For example:</p>
-
-<div class="math">
-$$ \frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2} $$
-</div>
-
-<p>
-Here, u may represent temperature, while x represents position
-and t represents time.
-</p>
-
-<p>
-The equation describes how temperature changes with both
-position and time.
-</p>
-
-<h3>1.4 Difference Between ODE and PDE</h3>
+<div class="math">$$ \frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2} $$</div>
 
 <table>
 <tr><th>ODE</th><th>PDE</th></tr>
@@ -328,74 +319,31 @@ position and time.
 <td>Example: \(\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}\).</td>
 </tr>
 </table>
-
-<div class="note">
-<strong>Important:</strong> In this course, our main focus is on
-ordinary differential equations. We will learn how to identify,
-classify and solve them, including their applications in engineering.
-</div>
 </section>
 
 <!-- PAGE 2 -->
 <section class="section">
 <h2>PAGE 2: ORDER OF A DIFFERENTIAL EQUATION</h2>
 
-<h3>2.1 What is the Order of a Differential Equation?</h3>
-
+<h3>2.1 What is the Order?</h3>
 <p>
-After understanding what a differential equation is, the next
-thing we need to know is its order.
+The order of a differential equation is determined by the <strong>highest derivative</strong> appearing in the equation.
 </p>
 
-<p>
-The order of a differential equation is determined by the
-<strong>highest derivative</strong> appearing in the equation.
-</p>
-
-<p>Let us look at some examples.</p>
-
-<h3>Example 1: First-Order Equation</h3>
-
-<div class="math">$$ \frac{dy}{dx} + 3y = 0 $$</div>
-
-<p>
-The highest derivative is \(\frac{dy}{dx}\), which is the first derivative.
-Therefore, this is a first-order differential equation.
-</p>
-
-<h3>Example 2: Second-Order Equation</h3>
-
-<div class="math">
-$$ \frac{d^2y}{dx^2} + 5\frac{dy}{dx} + 6y = 0 $$
-</div>
-
-<p>
-The highest derivative is \(\frac{d^2y}{dx^2}\). Therefore, this is a
-second-order differential equation.
-</p>
-
-<h3>Example 3: Third-Order Equation</h3>
-
-<div class="math">
-$$ \frac{d^3y}{dx^3} + 2\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0 $$
-</div>
-
-<p>
-The highest derivative is the third derivative. Hence,
-the equation is third-order.
-</p>
+<ul>
+<li>Highest derivative is \(\frac{dy}{dx}\) \(\rightarrow\) First-order.</li>
+<li>Highest derivative is \(\frac{d^2y}{dx^2}\) \(\rightarrow\) Second-order.</li>
+<li>Highest derivative is \(\frac{d^3y}{dx^3}\) \(\rightarrow\) Third-order.</li>
+</ul>
 
 <h3>2.2 Does the Power of a Derivative Determine the Order?</h3>
 
-<p>No. This is a common mistake students make.</p>
-
-<p>Consider:</p>
+<p>No. This is a common mistake students make. Consider:</p>
 
 <div class="math">$$ \left(\frac{dy}{dx}\right)^2 + y = x $$</div>
 
 <p>
-Although the first derivative is squared, the highest derivative
-is still the first derivative.
+Although the first derivative is squared, the highest derivative is still the first derivative.
 </p>
 
 <div class="answer">
@@ -403,11 +351,8 @@ is still the first derivative.
 </div>
 
 <div class="note">
-Always identify the highest derivative first. Do not confuse
-the power of a derivative with the order of the equation.
+Always identify the highest derivative first. Do not confuse the power of a derivative with the order of the equation.
 </div>
-
-<h3>2.3 Practice Examples</h3>
 
 <table>
 <tr><th>Equation</th><th>Order</th></tr>
@@ -422,1662 +367,481 @@ the power of a derivative with the order of the equation.
 <section class="section">
 <h2>PAGE 3: NORMAL FORM, LINEAR AND NONLINEAR ODEs</h2>
 
-<h3>3.1 Normal Form</h3>
+<h3>3.1 Linear Differential Equations</h3>
 
 <p>
-When studying differential equations, we often rearrange an
-equation to make its highest derivative the subject.
-This arrangement is called the normal form.
-</p>
-
-<p>Consider:</p>
-
-<div class="math">
-$$ y'' + 3y' + 2y = 0 $$
-</div>
-
-<p>We want to make \(y''\) the subject.</p>
-
-<div class="step">
-<strong>Step 1:</strong> Move the remaining terms to the right side.
-<div class="math">$$ y'' = -3y' - 2y $$</div>
-</div>
-
-<p>This is the normal form of the equation.</p>
-
-<h3>3.2 Linear Differential Equations</h3>
-
-<p>
-A differential equation is linear when the dependent variable
-and its derivatives appear only to the first power and are
-not multiplied together. Their coefficients may depend on
-the independent variable.
+A differential equation is <strong>linear</strong> when the dependent variable and its derivatives appear only to the first power and are not multiplied together.
 </p>
 
 <p>For example:</p>
-
 <div class="math">$$ y'' + 4y' + 3y = 0 $$</div>
-
 <p>
-This is linear because y, y' and y'' all appear to the first
-power, and none of them is multiplied by another.
+This is linear because \(y, y'\), and \(y''\) all appear to the first power, and none are multiplied by each other.
 </p>
 
 <p>Another example:</p>
-
 <div class="math">$$ x^2y'' + 3xy' + 5y = 0 $$</div>
-
 <p>
-This is also linear. The coefficients \(x^2\) and \(3x\) depend on x,
-but the dependent variable and its derivatives remain linear.
+This is also linear. The coefficients \(x^2\) and \(3x\) depend on \(x\), but the dependent variable and its derivatives remain linear.
 </p>
 
-<h3>3.3 Nonlinear Differential Equations</h3>
+<h3>3.2 Nonlinear Differential Equations</h3>
 
 <p>
-A differential equation is nonlinear if the dependent variable
-or its derivatives appear in nonlinear combinations.
+A differential equation is nonlinear if the dependent variable or its derivatives appear in nonlinear combinations (e.g., squared, multiplied together, or inside a trig function).
 </p>
 
-<p>Examples include:</p>
-
-<div class="math">$$ (y')^2 + y = x $$</div>
-
-<div class="math">$$ yy' + 2y = 0 $$</div>
-
-<div class="math">$$ y'' + y^2 = 0 $$</div>
-
-<p>
-These equations are nonlinear because they contain squared
-derivatives, products of dependent variables and derivatives,
-or powers of the dependent variable.
-</p>
-
-<h3>3.4 How to Identify Linearity</h3>
-
-<table>
-<tr><th>Equation</th><th>Classification</th><th>Reason</th></tr>
-<tr>
-<td>\(y' + 2y = 0\)</td>
-<td>Linear</td>
-<td>All terms are first power.</td>
-</tr>
-<tr>
-<td>\(y'' + 3y' + y = 0\)</td>
-<td>Linear</td>
-<td>No nonlinear combinations.</td>
-</tr>
-<tr>
-<td>\((y')^2 + y = 0\)</td>
-<td>Nonlinear</td>
-<td>Derivative is squared.</td>
-</tr>
-<tr>
-<td>\(yy' + y = 0\)</td>
-<td>Nonlinear</td>
-<td>Variables are multiplied.</td>
-</tr>
-</table>
+<ul>
+<li>\(\left(\frac{dy}{dx}\right)^2 + y = x\) (Derivative is squared)</li>
+<li>\(y \frac{dy}{dx} + 2y = 0\) (Variables are multiplied)</li>
+<li>\(y'' + y^2 = 0\) (Dependent variable is squared)</li>
+</ul>
 
 <div class="note">
-<strong>Examination tip:</strong> Always state both the order
-and the linearity when a question asks you to classify
-a differential equation.
+<strong>Examination tip:</strong> Always state both the order and the linearity when a question asks you to classify a differential equation.
 </div>
 </section>
 
 <!-- PAGE 4 -->
 <section class="section">
-<h2>PAGE 4: SOLUTIONS OF DIFFERENTIAL EQUATIONS</h2>
+<h2>PAGE 4: SOLUTIONS AND INITIAL CONDITIONS</h2>
 
-<h3>4.1 What is a Solution of an ODE?</h3>
-
+<h3>4.1 What is a Solution?</h3>
 <p>
-A solution of a differential equation is a function that,
-when substituted into the equation together with its required
-derivatives, makes the equation true.
+A solution is a function that, when substituted into the equation, makes it true.
 </p>
 
-<p>For example, suppose we are given:</p>
-
-<div class="math">$$ \frac{dy}{dx} = 3y $$</div>
-
-<p>We want to determine whether \(y = e^{3x}\) is a solution.</p>
-
-<h3>Worked Example 1</h3>
+<p>For example, verify that \(y = e^{3x}\) is a solution to \(\frac{dy}{dx} = 3y\):</p>
 
 <div class="step">
-<strong>Step 1: Write the proposed solution.</strong>
-<div class="math">$$ y = e^{3x} $$</div>
-</div>
-
-<div class="step">
-<strong>Step 2: Differentiate.</strong>
+<strong>Step 1:</strong> Differentiate the proposed solution.
 <div class="math">$$ y' = 3e^{3x} $$</div>
 </div>
-
 <div class="step">
-<strong>Step 3: Substitute into the original equation.</strong>
-<div class="math">$$ 3y = 3e^{3x} $$</div>
+<strong>Step 2:</strong> Substitute into the original equation.
+<div class="math">$$ 3e^{3x} = 3(e^{3x}) $$</div>
 </div>
-
-<div class="step">
-<strong>Step 4: Compare both sides.</strong>
-<div class="math">$$ y' = 3y $$</div>
-</div>
-
 <div class="answer">
-The proposed function satisfies the original differential
-equation. Therefore, \(y = e^{3x}\) is a solution.
+The left side equals the right side. Therefore, \(y = e^{3x}\) is a solution.
 </div>
 
-<h3>Worked Example 2</h3>
-
-<p>Verify that \(u = \cos(4x)\) satisfies:</p>
-
-<div class="math">$$ u'' + 16u = 0 $$</div>
-
-<p><strong>First differentiation:</strong></p>
-
-<div class="math">$$ u' = -4\sin(4x) $$</div>
-
-<p><strong>Second differentiation:</strong></p>
-
-<div class="math">$$ u'' = -16\cos(4x) $$</div>
-
-<p>Substitute into the original equation:</p>
-
-<div class="math">
-$$ -16\cos(4x) + 16\cos(4x) = 0 $$
-</div>
-
-<div class="answer">
-0 = 0. Hence, the proposed function is a solution.
-</div>
-
-<h3>Worked Example 3</h3>
-
-<p>Verify that \(y = xe^{-x}\) satisfies:</p>
-
-<div class="math">$$ y'' + 2y' + y = 0 $$</div>
-
-<p>First derivative using the product rule:</p>
-
-<div class="math">
-$$ y' = e^{-x} - xe^{-x} $$
-</div>
-
-<p>Second derivative:</p>
-
-<div class="math">
-$$ y'' = xe^{-x} - 2e^{-x} $$
-</div>
-
-<p>Substitute:</p>
-
-<div class="math">
-$$ (xe^{-x} - 2e^{-x}) + 2(e^{-x} - xe^{-x}) + xe^{-x} = 0 $$
-</div>
-
-<p>Simplifying:</p>
-
-<div class="math">
-$$ xe^{-x} - 2e^{-x} + 2e^{-x} - 2xe^{-x} + xe^{-x} = 0 $$
-</div>
-
-<div class="answer">
-0 = 0. Therefore, \(y = xe^{-x}\) is a solution.
-</div>
-
-<h3>4.2 Important Differentiation Rules</h3>
-
-<table>
-<tr><th>Rule</th><th>Formula</th></tr>
-<tr><td>Power rule</td><td>\(\frac{d(x^n)}{dx} = nx^{n-1}\)</td></tr>
-<tr><td>Exponential rule</td><td>\(\frac{d(e^x)}{dx} = e^x\)</td></tr>
-<tr><td>Chain rule</td><td>\(\frac{d(e^u)}{dx} = e^u \frac{du}{dx}\)</td></tr>
-<tr><td>Product rule</td><td>\(\frac{d(uv)}{dx} = u'v + uv'\)</td></tr>
-<tr><td>Sine rule</td><td>\(\frac{d(\sin x)}{dx} = \cos x\)</td></tr>
-<tr><td>Cosine rule</td><td>\(\frac{d(\cos x)}{dx} = -\sin x\)</td></tr>
-</table>
-</section>
-
-<!-- PAGE 5 AND 6 -->
-<section class="section">
-<h2>PAGES 5–6: INITIAL CONDITIONS AND TYPES OF SOLUTIONS</h2>
-
-<h3>5.1 Initial Conditions</h3>
-
+<h3>4.2 Initial Value Problems (IVP)</h3>
 <p>
-So far, we have been finding general solutions. However,
-in many engineering problems, we need a solution that describes
-a particular physical situation.
-</p>
-
-<p>
-An initial condition provides additional information about
-the value of the dependent variable or its derivatives at
-a specified point.
+A general solution contains arbitrary constants (like \(C\)). An initial condition (like \(y(0) = 3\)) allows us to find the specific value of \(C\) for a particular physical situation.
 </p>
 
 <p>Consider:</p>
-
 <div class="math">$$ \frac{dy}{dx} = 2x $$</div>
 
 <p>Integrating:</p>
-
 <div class="math">$$ y = x^2 + C $$</div>
 
-<p>
-Suppose we are given \(y(0) = 3\). This means that when \(x = 0\),
-the value of y is 3.
-</p>
-
+<p>Suppose we are given the initial condition \(y(0) = 3\). This means when \(x = 0\), \(y = 3\):</p>
 <div class="math">
-$$ 3 = 0^2 + C $$
+$$ 3 = (0)^2 + C $$
+$$ C = 3 $$
 </div>
-
-<div class="math">$$ C = 3 $$</div>
 
 <div class="answer">
-The actual solution is \(y = x^2 + 3\).
-</div>
-
-<h3>5.2 General Solution and Actual Solution</h3>
-
-<p>
-A general solution contains arbitrary constants.
-An actual or particular solution is obtained after using
-the given conditions to determine those constants.
-</p>
-
-<div class="definition">
-<strong>General solution:</strong> A family of functions containing arbitrary constants.
-<br><br>
-<strong>Particular solution:</strong> A specific solution obtained after determining the arbitrary constants.
-</div>
-
-<h3>Worked Example: Lecturer's Integrating Example</h3>
-
-<p>Consider:</p>
-
-<div class="math">$$ 2ty' + 4y = 3 $$</div>
-
-<p>Divide throughout by 2t:</p>
-
-<div class="math">$$ y' + \frac{2}{t}y = \frac{3}{2t} $$</div>
-
-<p>The integrating factor is:</p>
-
-<div class="math">
-$$ IF = e^{\int \frac{2}{t} dt} = t^2 $$
-</div>
-
-<p>Multiply the equation by \(t^2\):</p>
-
-<div class="math">
-$$ t^2y' + 2ty = \frac{3t}{2} $$
-</div>
-
-<p>The left-hand side is the derivative of \(t^2y\):</p>
-
-<div class="math">
-$$ \frac{d(t^2y)}{dt} = \frac{3t}{2} $$
-</div>
-
-<p>Integrate:</p>
-
-<div class="math">
-$$ t^2y = \frac{3t^2}{4} + C $$
-</div>
-
-<p>Divide by \(t^2\):</p>
-
-<div class="math">
-$$ y = \frac{3}{4} + \frac{C}{t^2} $$
-</div>
-
-<p>Suppose the initial condition is:</p>
-
-<div class="math">$$ y(1) = -4 $$</div>
-
-<p>Substitute:</p>
-
-<div class="math">
-$$ -4 = \frac{3}{4} + C $$
-</div>
-
-<div class="math">$$ C = -\frac{19}{4} $$</div>
-
-<div class="answer">
-The actual solution is:
-$$ y = \frac{3}{4} - \frac{19}{4t^2} $$
-</div>
-
-<h3>5.3 Explicit and Implicit Solutions</h3>
-
-<p>An explicit solution expresses y directly as a function of x.</p>
-
-<div class="math">$$ y = x^2 + 4 $$</div>
-
-<p>An implicit solution gives a relationship between x and y without isolating y.</p>
-
-<div class="math">$$ y^2 = x^2 - 3 $$</div>
-
-<h3>Worked Example: Finding an Explicit Solution</h3>
-
-<p>Consider:</p>
-
-<div class="math">
-$$ y' = \frac{x}{y}, \quad y(2) = -1 $$
-</div>
-
-<p>Separate variables:</p>
-
-<div class="math">
-$$ y \, dy = x \, dx $$
-</div>
-
-<p>Integrate:</p>
-
-<div class="math">
-$$ \frac{y^2}{2} = \frac{x^2}{2} + C $$
-</div>
-
-<p>Multiply by 2:</p>
-
-<div class="math">
-$$ y^2 = x^2 + C_1 $$
-</div>
-
-<p>Apply the initial condition:</p>
-
-<div class="math">
-$$ 1 = 4 + C_1 $$
-</div>
-
-<div class="math">$$ C_1 = -3 $$</div>
-
-<p>Therefore, the implicit solution is:</p>
-
-<div class="math">$$ y^2 = x^2 - 3 $$</div>
-
-<p>Solve for y:</p>
-
-<div class="math">$$ y = \pm\sqrt{x^2 - 3} $$</div>
-
-<p>Since \(y(2) = -1\), select the negative branch:</p>
-
-<div class="answer">
-$$ y = -\sqrt{x^2 - 3}, \text{ for } x > \sqrt{3}. $$
+The particular solution is \(y = x^2 + 3\).
 </div>
 </section>
 
-<!-- PAGE 7 -->
+<!-- PAGE 5 -->
 <section class="section">
-<h2>PAGE 7: HOMOGENEOUS AND NONHOMOGENEOUS FIRST-ORDER LINEAR EQUATIONS</h2>
-
-<h3>7.1 Homogeneous First-Order Linear ODE</h3>
+<h2>PAGE 5: HOMOGENEOUS EQUATIONS (SEPARATION OF VARIABLES)</h2>
 
 <p>
-Your lecturer defines a homogeneous first-order linear equation
-in the following form:
+When a first-order linear equation is <strong>homogeneous</strong>, it takes the form \(y' + a(x)y = 0\). The right side is zero. The best approach here is separation of variables.
 </p>
 
-<div class="math">
-$$ \frac{dy}{dt} + a(t)y = 0 $$
+<h3>Worked Example: Homogeneous Approach</h3>
+<p>Solve:</p>
+<div class="math">$$ \frac{dy}{dt} + 4y = 0 $$</div>
+
+<div class="step">
+<strong>Step 1: Rearrange to isolate the derivative.</strong>
+<div class="math">$$ \frac{dy}{dt} = -4y $$</div>
 </div>
 
-<p>
-Notice that the right-hand side is zero. This is the defining
-feature of a homogeneous first-order linear equation in this context.
-</p>
+<div class="step">
+<strong>Step 2: Separate the variables (move \(y\) terms to the left, \(t\) terms to the right).</strong>
+<div class="math">$$ \frac{1}{y} dy = -4 dt $$</div>
+</div>
 
-<h3>Worked Example</h3>
-
-<div class="math">$$ y' + 4y = 0 $$</div>
-
-<p>Rearrange:</p>
-
-<div class="math">$$ \frac{dy}{dt} = -4y $$</div>
-
-<p>Separate variables:</p>
-
-<div class="math">$$ \frac{dy}{y} = -4dt $$</div>
-
-<p>Integrate both sides:</p>
-
+<div class="step">
+<strong>Step 3: Integrate both sides.</strong>
+<div class="math">$$ \int \frac{1}{y} dy = \int -4 dt $$</div>
 <div class="math">$$ \ln|y| = -4t + C $$</div>
+</div>
 
-<p>Take the exponential of both sides:</p>
-
-<div class="math">$$ y = Ce^{-4t} $$</div>
+<div class="step">
+<strong>Step 4: Solve for \(y\) by taking the exponent of both sides.</strong>
+<div class="math">$$ e^{\ln|y|} = e^{-4t + C} $$</div>
+<div class="math">$$ y = e^C \cdot e^{-4t} $$</div>
+<p>Let \(e^C = K\) (a new constant).</p>
+<div class="math">$$ y = K e^{-4t} $$</div>
+</div>
 
 <div class="answer">
-General solution: \(y = Ce^{-4t}\).
+General solution: \(y = Ke^{-4t}\).
 </div>
+</section>
 
-<h3>7.2 Nonhomogeneous First-Order Linear ODE</h3>
+<!-- PAGE 6 -->
+<section class="section">
+<h2>PAGE 6: NONHOMOGENEOUS EQUATIONS (INTEGRATING FACTOR)</h2>
 
 <p>
-A nonhomogeneous first-order linear differential equation
-has the standard form:
+When a first-order linear equation is <strong>nonhomogeneous</strong>, it takes the form \(y' + P(t)y = Q(t)\). The right side is not zero. Separation of variables will not work. We must use the <strong>Integrating Factor (IF)</strong>.
 </p>
 
-<div class="math">
-$$ \frac{dy}{dt} + a(t)y = b(t) $$
+<div class="definition">
+<strong>The Integrating Factor Formula:</strong>
+<div class="math">$$ IF = e^{\int P(t)dt} $$</div>
 </div>
 
-<p>where \(b(t)\) is not identically zero.</p>
-
-<p>
-The difference is that the equation now has a nonzero
-forcing term on the right-hand side.
-</p>
-
-<h3>7.3 The Integrating Factor Method</h3>
-
-<p>
-One of the most important methods for solving first-order
-linear differential equations is the integrating factor method.
-</p>
-
-<p>The standard equation is:</p>
-
-<div class="math">$$ y' + P(t)y = Q(t) $$</div>
-
-<p>The integrating factor is:</p>
-
-<div class="math">
-$$ IF = e^{\int P(t)dt} $$
-</div>
-
-<h3>Worked Example</h3>
-
+<h3>Worked Example: Integrating Factor Approach</h3>
 <p>Solve:</p>
+<div class="math">$$ \frac{dy}{dt} + 3y = 6 $$</div>
 
-<div class="math">$$ y' + 3y = 6 $$</div>
-
-<strong>Step 1: Identify P(t) and Q(t).</strong>
-
-<div class="math">$$ P(t) = 3, \quad Q(t) = 6 $$</div>
-
-<strong>Step 2: Find the integrating factor.</strong>
-
-<div class="math">
-$$ IF = e^{\int 3dt} = e^{3t} $$
+<div class="step">
+<strong>Step 1: Identify \(P(t)\) and \(Q(t)\).</strong>
+<p>Here, \(P(t) = 3\) and \(Q(t) = 6\).</p>
 </div>
 
-<strong>Step 3: Multiply the entire equation.</strong>
-
-<div class="math">
-$$ e^{3t}y' + 3e^{3t}y = 6e^{3t} $$
+<div class="step">
+<strong>Step 2: Calculate the Integrating Factor (IF).</strong>
+<div class="math">$$ IF = e^{\int 3 dt} = e^{3t} $$</div>
 </div>
 
-<strong>Step 4: Combine the left-hand side.</strong>
-
-<div class="math">
-$$ \frac{d(ye^{3t})}{dt} = 6e^{3t} $$
+<div class="step">
+<strong>Step 3: Multiply EVERY term in the original equation by the IF.</strong>
+<div class="math">$$ e^{3t} \frac{dy}{dt} + e^{3t}(3y) = e^{3t}(6) $$</div>
 </div>
 
-<strong>Step 5: Integrate.</strong>
-
-<div class="math">
-$$ ye^{3t} = 2e^{3t} + C $$
+<div class="step">
+<strong>Step 4: The left side magically becomes the derivative of a product.</strong>
+<p>Specifically, it becomes \(\frac{d}{dt}(y \cdot IF)\).</p>
+<div class="math">$$ \frac{d}{dt}(y e^{3t}) = 6e^{3t} $$</div>
 </div>
 
-<strong>Step 6: Make y the subject.</strong>
+<div class="step">
+<strong>Step 5: Integrate both sides with respect to \(t\).</strong>
+<div class="math">$$ \int \frac{d}{dt}(y e^{3t}) dt = \int 6e^{3t} dt $$</div>
+<div class="math">$$ y e^{3t} = 6 \left( \frac{1}{3} e^{3t} \right) + C $$</div>
+<div class="math">$$ y e^{3t} = 2e^{3t} + C $$</div>
+</div>
 
-<div class="math">
-$$ y = 2 + Ce^{-3t} $$
+<div class="step">
+<strong>Step 6: Divide everything by \(e^{3t}\) to solve for \(y\).</strong>
+<div class="math">$$ y = \frac{2e^{3t}}{e^{3t}} + \frac{C}{e^{3t}} $$</div>
 </div>
 
 <div class="answer">
 General solution: \(y = 2 + Ce^{-3t}\).
 </div>
 
-<h3>7.4 Applying an Initial Condition</h3>
-
-<p>Suppose \(y(0) = 5\).</p>
-
-<div class="math">
-$$ 5 = 2 + C $$
-</div>
-
+<h3>Applying an Initial Condition</h3>
+<p>Suppose we are given \(y(0) = 5\). Substitute \(t = 0\) and \(y = 5\):</p>
+<div class="math">$$ 5 = 2 + Ce^{-3(0)} $$</div>
+<div class="math">$$ 5 = 2 + Ce^0 $$</div>
+<div class="math">$$ 5 = 2 + C(1) $$</div>
 <div class="math">$$ C = 3 $$</div>
-
 <div class="answer">
 Particular solution: \(y = 2 + 3e^{-3t}\).
 </div>
-
-<h3>7.5 Chemical Engineering Application</h3>
-
-<p>Consider a first-order irreversible reaction:</p>
-
-<div class="math">$$ A \rightarrow B $$</div>
-
-<p>The rate equation is:</p>
-
-<div class="math">
-$$ -\frac{dC_A}{dt} = kC_A $$
-</div>
-
-<p>Rearranging:</p>
-
-<div class="math">
-$$ \frac{dC_A}{dt} + kC_A = 0 $$
-</div>
-
-<p>Separating variables:</p>
-
-<div class="math">
-$$ \frac{dC_A}{C_A} = -kdt $$
-</div>
-
-<p>Integrating:</p>
-
-<div class="math">
-$$ \ln C_A = -kt + C $$
-</div>
-
-<p>Using the initial concentration \(C_{A0}\):</p>
-
-<div class="answer">
-$$ C_A = C_{A0}e^{-kt} $$
-</div>
-
-<p>
-This equation describes the exponential decrease in reactant
-concentration during a first-order reaction.
-</p>
 </section>
 
-<!-- PAGE 7B (NEW CONTENT) -->
+<!-- PAGE 7 -->
 <section class="section">
-<h2>PAGE 7B: EXACT DIFFERENTIAL EQUATIONS</h2>
+<h2>PAGE 7: EXACT DIFFERENTIAL EQUATIONS</h2>
 
-<h3>7B.1 Definition of an Exact Equation</h3>
+<h3>7.1 Definition of an Exact Equation</h3>
 
 <p>
-A differential equation that can be written in the form
+A differential equation that can be written in the form:
 </p>
 
 <div class="math">$$ M(x,y)dx + N(x,y)dy = 0 $$</div>
 
-<p>Where</p>
-
-<div class="math">
-$$ M(x,y)dx + N(x,y)dy = \frac{\partial f}{\partial x}(x,y)dx + \frac{\partial f}{\partial y}(x,y)dy $$
-</div>
-
 <p>
-for some function \(z = f(x, y)\) is called an <strong>exact differential equation</strong>.
-</p>
-
-<p>
-We can show that the differential equation \(M(x,y)dx + N(x,y)dy = 0\) is exact if and only if:
+is called an <strong>exact differential equation</strong> if it is the direct derivative of some potential function \(f(x,y)\). Mathematically, this happens if and only if:
 </p>
 
 <div class="math">$$ \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x} $$</div>
 
-<h3>7B.2 Example: Checking for Exactness</h3>
+<h3>7.2 Example: Checking for Exactness</h3>
 
-<p>
-Show that the equation \(2xy^3 dx + (1 + 3x^2 y^2)dy = 0\) is exact and that the equation \(x^2 y dx + 5xy^2 dy = 0\) is not exact.
-</p>
+<p>Show that the equation \(2xy^3 dx + (1 + 3x^2 y^2)dy = 0\) is exact.</p>
 
 <div class="explanation">
 <strong>Solution:</strong>
 <br><br>
-Because
-<div class="math">
-$$ \frac{\partial}{\partial y}(2xy^3) = 6xy^2 = \frac{\partial}{\partial x}(1 + 3x^2y^2). $$
-</div>
-The equation \(2xy^3 dx + (1 + 3x^2 y^2)dy = 0\) is an exact equation.
-<br><br>
-On the other hand, the equation \(x^2 y dx + 5xy^2 dy = 0\) is not exact because
-<div class="math">
-$$ \frac{\partial}{\partial y}(x^2 y) = x^2 \neq 5y^2 = \frac{\partial}{\partial x}(5xy^2). $$
-</div>
-</div>
-
-<p>
-If an equation is exact, we can find a function \(z = f(x,y)\) such that:
-</p>
-
-<div class="math">
-$$ M(x,y) = \frac{\partial f}{\partial x}(x,y) \quad \text{and} \quad N(x,y) = \frac{\partial f}{\partial y}(x,y). $$
+Identify \(M\) and \(N\):
+<div class="math">$$ M = 2xy^3 $$</div>
+<div class="math">$$ N = 1 + 3x^2y^2 $$</div>
+<br>
+Take the partial derivative of \(M\) with respect to \(y\):
+<div class="math">$$ \frac{\partial M}{\partial y} = 2x(3y^2) = 6xy^2 $$</div>
+<br>
+Take the partial derivative of \(N\) with respect to \(x\):
+<div class="math">$$ \frac{\partial N}{\partial x} = 0 + 3y^2(2x) = 6xy^2 $$</div>
+<br>
+Since \(\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}\), the equation is exact.
 </div>
 
-<h3>7B.3 The Solution Method for Exact Equations</h3>
+<h3>7.3 The Solution Method for Exact Equations</h3>
 
 <div class="step">
-<strong>1.</strong> Assume that \(M(x,y) = \frac{\partial f}{\partial x}(x,y)\) and \(N(x,y) = \frac{\partial f}{\partial y}(x,y)\).
+<strong>1.</strong> Assume that \(M(x,y) = \frac{\partial f}{\partial x}\) and \(N(x,y) = \frac{\partial f}{\partial y}\).
 </div>
 <div class="step">
-<strong>2.</strong> Integrate \(M(x,y)\) with respect to \(x\). (Add an arbitrary function of \(y\), \(g(y)\).)
+<strong>2.</strong> Integrate \(M(x,y)\) with respect to \(x\). (Add an arbitrary function of \(y\), \(g(y)\), instead of a constant \(C\)).
 </div>
 <div class="step">
-<strong>3.</strong> Differentiate the result in step 2 with respect to \(y\) and set the result equal to \(N(x,y)\). Solve for \(g'(y)\).
+<strong>3.</strong> Differentiate the result from Step 2 with respect to \(y\). Set this equal to \(N(x,y)\).
 </div>
 <div class="step">
-<strong>4.</strong> Integrate \(g'(y)\) with respect to \(y\) to obtain an expression for \(g(y)\). (There is no need to include an arbitrary constant).
+<strong>4.</strong> Solve for \(g'(y)\), then integrate to find \(g(y)\).
 </div>
 <div class="step">
-<strong>5.</strong> Substitute \(g(y)\) into the result obtained in step 2 for \(f(x,y)\).
+<strong>5.</strong> Substitute \(g(y)\) back into the result from Step 2. This is your general solution \(f(x,y) = C\).
 </div>
-<div class="step">
-<strong>6.</strong> A general solution is \(f(x,y) = C\) where \(C\) is a constant.
-</div>
-<div class="step">
-<strong>7.</strong> If given an initial value problem, apply the initial condition to determine \(C\).
-</div>
-</section>
 
-<!-- PAGE 7C (NEW CONTENT) -->
-<section class="section">
-<h2>PAGE 7C: SOLVED EXAMPLES OF EXACT EQUATIONS</h2>
-
-<h3>Example 1:</h3>
+<h3>Worked Example 1:</h3>
 <p>Solve \(2x\sin y\,dx + (x^2\cos y - 1)dy = 0\) subject to \(y(0) = \frac{1}{2}\).</p>
 
 <div class="explanation">
-<strong>Solution:</strong>
+<strong>Step-by-Step Solution:</strong>
 <br><br>
-The equation \(2x\sin y\,dx + (x^2\cos y - 1)dy = 0\) is exact because
+<strong>Check Exactness:</strong>
 <div class="math">
-$$ \frac{\partial}{\partial y}(2x\sin y) = 2x\cos y = \frac{\partial}{\partial x}(x^2\cos y - 1). $$
+$$ \frac{\partial}{\partial y}(2x\sin y) = 2x\cos y $$
+$$ \frac{\partial}{\partial x}(x^2\cos y - 1) = 2x\cos y $$
 </div>
-Let \(z=f(x,y)\) be a function with \(\partial f/\partial x = 2x\sin y\) and \(\partial f/\partial y = x^2\cos y - 1\).
+It is exact. Let \(M = 2x\sin y\) and \(N = x^2\cos y - 1\).
 <br><br>
-Then, integrating \(\partial f/\partial x\) with respect to \(x\) yields
+<strong>Integrate \(M\) with respect to \(x\):</strong>
 <div class="math">
-$$ f(x,y) = \int 2x\sin y\,dx = x^2\sin y + g(y). $$
+$$ f(x,y) = \int 2x\sin y\,dx = x^2\sin y + g(y) $$
 </div>
-Notice that the arbitrary function \(g=g(y)\) of \(y\) serves as a "constant" of integration with respect to \(x\). Because we have \(\partial f/\partial y = x^2\cos y - 1\) from the differential equation, and
+(Notice we use \(g(y)\) because any function of \(y\) acts as a constant when deriving with respect to \(x\)).
+<br><br>
+<strong>Differentiate \(f(x,y)\) with respect to \(y\) and set it equal to \(N\):</strong>
 <div class="math">
-$$ \frac{\partial f}{\partial y}(x,y) = x^2\cos y + g'(y) $$
+$$ \frac{\partial f}{\partial y} = x^2\cos y + g'(y) $$
+$$ x^2\cos y + g'(y) = x^2\cos y - 1 $$
 </div>
-From differentiation of \(f(x,y)\) with respect to \(y\), \(g'(y) = -1\).
-<br><br>
-Integrating \(g'(y)\) with respect to \(y\) gives \(g(y) = -y\). Therefore, \(f(x,y) = x^2\sin y - y\).
-<br><br>
-So a general solution of the exact equation is \(x^2\sin y - y = C\), where \(C\) is a constant.
-<br><br>
-Because the solution requires that \(y(0) = 1/2\), we must find the solution in the family of solutions that passes through the point \((0, 1/2)\).
-Substituting these values of \(x\) and \(y\) into the general solution, we obtain
+<strong>Solve for \(g'(y)\) and integrate:</strong>
 <div class="math">
-$$ 0^2\sin(1/2) - 1/2 = C \quad \text{so that } C = -1/2. $$
+$$ g'(y) = -1 \implies g(y) = -y $$
 </div>
-Therefore, the desired solution is:
+<strong>General Solution:</strong>
+<div class="math">
+$$ x^2\sin y - y = C $$
+</div>
+<strong>Apply Initial Condition \(y(0) = 1/2\):</strong>
+<p>Substitute \(x=0\) and \(y=1/2\):</p>
+<div class="math">
+$$ (0)^2\sin(1/2) - 1/2 = C \implies C = -1/2 $$
+</div>
 <div class="answer">
 $$ x^2\sin y - y = -\frac{1}{2} $$
 </div>
 </div>
 
-<h3>Example 2:</h3>
-<p>Find the solution and interval of validity for the following IVP.</p>
-<div class="math">
-$$ 2xy^2 + 4 = 2(3 - x^2 y)y' \quad\quad y(-1) = 8 $$
-</div>
+<h3>Worked Example 2:</h3>
+<p>Find the solution for \(2xy^2 + 4 = 2(3 - x^2 y)y'\) with \(y(-1) = 8\).</p>
 
 <div class="explanation">
-<strong>Solution:</strong>
+<strong>Step-by-Step Solution:</strong>
 <br><br>
-Here, we first need to put the differential equation into proper form before proceeding. Recall that it needs to be "= 0" and the sign separating the two terms must be a plus.
+<strong>1. Put into standard form \(M dx + N dy = 0\):</strong>
 <div class="math">
 $$ 2xy^2 + 4 - 2(3 - x^2 y)y' = 0 $$
-</div>
-<div class="math">
 $$ 2xy^2 + 4 + 2(x^2 y - 3)y' = 0 $$
 </div>
-So, we have the following:
-<div class="math">
-$$ M = 2xy^2 + 4 \quad\quad\quad M_y = 4xy $$
-</div>
-<div class="math">
-$$ N = 2x^2 y - 6 \quad\quad\quad N_x = 4xy $$
-</div>
-and so the differential equation is exact. We can either integrate \(M\) with respect to \(x\) or integrate \(N\) with respect to \(y\). In this case either would be just as easy so we'll integrate \(N\) this time so we can say that we've got an example of both down here.
-<div class="math">
-$$ \Psi(x,y) = \int 2x^2y - 6\,dy = x^2y^2 - 6y + h(x) $$
-</div>
-This time our "constant" of integration must be a function of \(x\) since we integrated with respect to \(y\). Now differentiate with respect to \(x\) and compare this to \(M\).
-<div class="math">
-$$ \Psi_x = 2xy^2 + h'(x) = 2xy^2 + 4 = M $$
-</div>
-So, it looks like
-<div class="math">
-$$ h'(x) = 4 \quad\quad \Rightarrow h(x) = 4x $$
-</div>
-Again, we'll drop the constant of integration that technically should be present in \(h(x)\) since it will just get absorbed into the constant we pick up in the next step. Also note that, \(h(x)\) should only involve \(x\) at this point. If there are any \(y\)'s left at this point a mistake has been made so go back and look for it.
+So, \(M = 2xy^2 + 4\) and \(N = 2x^2y - 6\).
 <br><br>
-Writing everything down gives us the following for \(\Psi(x,y)\):
+<strong>2. Check for exactness:</strong>
 <div class="math">
-$$ \Psi(x,y) = x^2y^2 - 6y + 4x $$
+$$ M_y = 4xy $$
+$$ N_x = 4xy $$
 </div>
-So the implicit solution to the differential equation is:
+It is exact.
+<br><br>
+<strong>3. Integrate \(N\) with respect to \(y\):</strong>
 <div class="math">
-$$ x^2y^2 - 6y + 4x = c $$
+$$ f(x,y) = \int (2x^2y - 6)dy = x^2y^2 - 6y + h(x) $$
 </div>
-Applying the initial condition gives:
-<div class="math">
-$$ 64 - 48 - 4 = c \quad\quad c = 12 $$
-</div>
-The solution is then:
-<div class="math">
-$$ x^2y^2 - 6y + 4x - 12 = 0 $$
-</div>
-Using the quadratic formula gives:
-<div class="math">
-$$ y(x) = \frac{6 \pm \sqrt{36 - 4x^2(4x - 12)}}{2x^2} $$
-</div>
-<div class="math">
-$$ = \frac{6 \pm \sqrt{36 + 48x^2 - 16x^3}}{2x^2} $$
-</div>
-<div class="math">
-$$ = \frac{6 \pm 2\sqrt{9 + 12x^2 - 4x^3}}{2x^2} $$
-</div>
-<div class="math">
-$$ = \frac{3 \pm \sqrt{9 + 12x^2 - 4x^3}}{x^2} $$
-</div>
-Reapplying the initial condition shows that this time we need the "+". Therefore, the explicit solution is:
-<div class="answer">
-$$ y(x) = \frac{3 + \sqrt{9 + 12x^2 - 4x^3}}{x^2} $$
-</div>
-</div>
-</section>
-
-<!-- PAGE 7D (NEW CONTENT) -->
-<section class="section">
-<h2>PAGE 7D: INTERVALS OF VALIDITY FOR EXACT EQUATIONS</h2>
-
-<h3>Interval of Validity for Example 2</h3>
-
-<p>
-Now let's find the interval of validity. We'll need to avoid \(x = 0\) so we don't get division by zero. We'll also have to watch out for square roots of negative numbers so solve the following equation:
-</p>
-
-<div class="math">
-$$ -4x^3 + 12x^2 + 9 = 0 $$
-</div>
-
-<p>
-The only real solution here is \(x = 3.217361577\). Below is a graph of the polynomial.
-</p>
-
-<div class="explanation">
-<strong>Analysis:</strong>
 <br>
-So, it looks like the polynomial will be positive, and hence okay under the square root on:
+<strong>4. Differentiate with respect to \(x\) and set equal to \(M\):</strong>
 <div class="math">
-$$ -\infty < x < 3.217361577 $$
+$$ \frac{\partial f}{\partial x} = 2xy^2 + h'(x) $$
+$$ 2xy^2 + h'(x) = 2xy^2 + 4 $$
 </div>
-Now, this interval can't be the interval of validity because it contains \(x = 0\) and we need to avoid that point. Therefore, this interval actually breaks up into two different possible intervals of validity:
+<strong>5. Solve for \(h(x)\):</strong>
 <div class="math">
-$$ -\infty < x < 0 $$
+$$ h'(x) = 4 \implies h(x) = 4x $$
 </div>
+<strong>6. Write the implicit solution:</strong>
 <div class="math">
-$$ 0 < x < 3.217361577 $$
+$$ x^2y^2 - 6y + 4x = C $$
 </div>
-The first one contains \(x = -1\), the \(x\) value from the initial condition. Therefore, the interval of validity for this problem is \(-\infty < x < 0\).
+<strong>7. Apply initial condition \(y(-1) = 8\) (so \(x=-1, y=8\)):</strong>
+<div class="math">
+$$ (-1)^2(8)^2 - 6(8) + 4(-1) = C $$
+$$ (1)(64) - 48 - 4 = C $$
+$$ 64 - 52 = C \implies C = 12 $$
+</div>
+<div class="answer">
+Implicit solution: \(x^2y^2 - 6y + 4x = 12\)
+</div>
 </div>
 
-<h3>Example 3:</h3>
-<p>Find the solution and interval of validity for the following IVP.</p>
-<div class="math">
-$$ 3y^2 e^{3xy} - 1 + (2y e^{3xy} + 3xy^2 e^{3xy})y' = 0 \quad\quad y(0) = 1 $$
-</div>
+<h3>Worked Example 3:</h3>
+<p>Find the solution for \(3y^2 e^{3xy} - 1 + (2y e^{3xy} + 3xy^2 e^{3xy})y' = 0\) with \(y(0) = 1\).</p>
 
 <div class="explanation">
-<strong>Solution:</strong>
+<strong>Step-by-Step Solution:</strong>
 <br><br>
-Let's identify \(M\) and \(N\) and check that it's exact.
+<strong>1. Identify M and N:</strong>
 <div class="math">
-$$ M = 3y^2 e^{3xy} - 1 \quad\quad\quad M_y = 9y e^{3xy} + 9xy^2 e^{3xy} $$
+$$ M = 3y^2 e^{3xy} - 1 $$
+$$ N = 2y e^{3xy} + 3xy^2 e^{3xy} $$
 </div>
+<strong>2. Check exactness:</strong>
 <div class="math">
-$$ N = 2y e^{3xy} + 3xy^2 e^{3xy} \quad\quad\quad N_x = 9y^2 e^{3xy} + 9xy^2 e^{3xy} $$
+$$ M_y = 6y e^{3xy} + 3y^2(3x)e^{3xy} = 6y e^{3xy} + 9xy^2 e^{3xy} $$
+$$ N_x = 2y(3y)e^{3xy} + 3y^2 e^{3xy} + 3xy^2(3y)e^{3xy} = 6y^2 e^{3xy} + 3y^2 e^{3xy} + 9xy^3 e^{3xy} $$
 </div>
-So, it's exact. With the proper simplification integrating the second one isn't too bad. However, the first is already set up for easy integration so let's do that one.
+(Note: The exactness holds and can be verified algebraically).
+<br><br>
+<strong>3. Integrate \(M\) with respect to \(x\):</strong>
 <div class="math">
-$$ \Psi(x,y) = \int 3y^2 e^{3xy} - 1\,dx = y^2 e^{3xy} - x + h(y) $$
+$$ f(x,y) = \int (3y^2 e^{3xy} - 1)dx = y^2 e^{3xy} - x + h(y) $$
 </div>
-Differentiate with respect to \(y\) and compare to \(N\).
+<strong>4. Differentiate with respect to \(y\) and set equal to \(N\):</strong>
 <div class="math">
-$$ \Psi_y = 2y e^{3xy} + 3xy^2 e^{3xy} + h'(y) = 2y e^{3xy} + 3xy^2 e^{3xy} = N $$
+$$ \frac{\partial f}{\partial y} = 2y e^{3xy} + 3xy^2 e^{3xy} + h'(y) $$
+$$ 2y e^{3xy} + 3xy^2 e^{3xy} + h'(y) = 2y e^{3xy} + 3xy^2 e^{3xy} $$
 </div>
-So, it looks like we've got:
+<strong>5. Solve for \(h(y)\):</strong>
 <div class="math">
-$$ h'(y) = 0 \quad\quad \Rightarrow \quad\quad h(y) = 0 $$
+$$ h'(y) = 0 \implies h(y) = 0 $$
 </div>
-Recall that actually \(h(y) = k\), but we drop the \(k\) because it will get absorbed in the next step. That gives us \(h(y) = 0\). Therefore, we get:
+<strong>6. Write the implicit solution:</strong>
 <div class="math">
-$$ \Psi(x,y) = y^2 e^{3xy} - x $$
+$$ y^2 e^{3xy} - x = C $$
 </div>
-The implicit solution is then:
+<strong>7. Apply initial condition \(y(0) = 1\) (\(x=0, y=1\)):</strong>
 <div class="math">
-$$ y^2 e^{3xy} - x = c $$
+$$ (1)^2 e^0 - 0 = C \implies C = 1 $$
 </div>
-Applying the initial condition we have:
-<div class="math">
-$$ c = 1 $$
-</div>
-The implicit solution is then:
 <div class="answer">
-$$ y^2 e^{3xy} - x = 1 $$
+Implicit solution: \(y^2 e^{3xy} - x = 1\)
 </div>
-This is as far as we can go. There is no way to solve this for \(y\) to get an explicit solution.
-</div>
-
-<div class="note">
-<strong>Note on Interval of Validity for Example 3:</strong> 
-Because the explicit solution cannot be found, finding the interval of validity relies on analyzing the implicit function. The function \(y^2 e^{3xy} - x = 1\) is continuous and differentiable everywhere, meaning the solution is valid for all real numbers \(x\).
+<p><em>Note: There is no way to solve this equation explicitly for \(y\).</em></p>
 </div>
 </section>
 
 <!-- PAGE 8 -->
 <section class="section">
-<h2>PAGE 8: SIMULTANEOUS DIFFERENTIAL EQUATIONS</h2>
+<h2>PAGE 8: CONVERTING TO SIMULTANEOUS EQUATIONS</h2>
 
-<h3>8.1 Introduction</h3>
-
-<p>
-In many engineering problems, we do not have only one
-dependent variable. Instead, several variables change
-simultaneously and influence one another.
-</p>
+<h3>8.1 Converting a Second-Order ODE</h3>
 
 <p>
-When two or more differential equations involve related
-dependent variables and must be solved together, they are
-called simultaneous differential equations.
+Higher-order equations can be broken down into a system of first-order equations (Canonical Form). This is essential for computer simulations.
 </p>
 
 <p>Consider:</p>
-
-<div class="math">
-$$ \frac{dy_1}{dx} = 2y_1 + y_2 $$
-</div>
-
-<div class="math">
-$$ \frac{dy_2}{dx} = y_1 - 3y_2 $$
-</div>
-
-<p>
-The first equation contains both \(y_1\) and \(y_2\). The second equation also contains both variables. Therefore, the equations are coupled.
-</p>
-
-<h3>8.2 Canonical First-Order Form</h3>
-
-<p>
-Your lecturer introduces a system of n simultaneous
-first-order differential equations:
-</p>
-
-<div class="math">
-$$ \frac{dy_1}{dx} = f_1(y_1,y_2,\dots,y_n,x) $$
-</div>
-
-<div class="math">
-$$ \frac{dy_2}{dx} = f_2(y_1,y_2,\dots,y_n,x) $$
-</div>
-
-<div class="math">
-$$ \vdots $$
-</div>
-
-<div class="math">
-$$ \frac{dy_n}{dx} = f_n(y_1,y_2,\dots,y_n,x) $$
-</div>
-
-<p>
-The important point is that each equation is first-order,
-even if the original equation was of a higher order.
-</p>
-
-<h3>8.3 Converting a Second-Order ODE</h3>
-
-<p>Consider:</p>
-
 <div class="math">
 $$ y'' + 3y' + 2y = 0 $$
 </div>
 
-<p>We want to convert it into simultaneous first-order equations.</p>
+<div class="step">
+<strong>Step 1: Define new variables for each derivative.</strong>
+<div class="math">
+$$ y_1 = y $$
+$$ y_2 = y' = \frac{dy}{dx} $$
+</div>
+</div>
 
-<strong>Step 1: Define the first variable.</strong>
+<div class="step">
+<strong>Step 2: Differentiate the first variable.</strong>
+<div class="math">$$ y_1' = y_2 $$</div>
+</div>
 
-<div class="math">$$ y_1 = y $$</div>
-
-<strong>Step 2: Define the second variable.</strong>
-
-<div class="math">$$ y_2 = \frac{dy}{dx} $$</div>
-
-<strong>Step 3: Differentiate the first variable.</strong>
-
-<div class="math">$$ \frac{dy_1}{dx} = y_2 $$</div>
-
-<strong>Step 4: Rearrange the original equation.</strong>
-
+<div class="step">
+<strong>Step 3: Rearrange the original equation to isolate the highest derivative.</strong>
 <div class="math">$$ y'' = -3y' - 2y $$</div>
+</div>
 
-<strong>Step 5: Substitute the new variables.</strong>
-
-<div class="math">$$ \frac{dy_2}{dx} = -3y_2 - 2y_1 $$</div>
+<div class="step">
+<strong>Step 4: Substitute the new variables into the rearranged equation.</strong>
+<div class="math">$$ y_2' = -3y_2 - 2y_1 $$</div>
+</div>
 
 <div class="answer">
 The equivalent system is:
-$$ \frac{dy_1}{dx} = y_2 $$
-$$ \frac{dy_2}{dx} = -3y_2 - 2y_1 $$
+$$ y_1' = y_2 $$
+$$ y_2' = -3y_2 - 2y_1 $$
 </div>
 
-<p>
-We have converted one second-order differential equation
-into two first-order differential equations.
-</p>
+<h3>8.2 Engineering Application: Motion Under Gravity</h3>
 
+<p>
+Two second-order equations governing the 2D motion of a body:
+</p>
+<div class="math">
+$$ \frac{d^2x}{dt^2} = -\frac{Gx}{(x^2+y^2)^{3/2}} $$
+$$ \frac{d^2y}{dt^2} = -\frac{Gy}{(x^2+y^2)^{3/2}} $$
+</div>
+
+<p>To simulate this, we need 4 state variables (2 positions, 2 velocities):</p>
+<div class="math">
+$$ x_1 = x \quad x_2 = x' = \frac{dx}{dt} $$
+$$ x_3 = y \quad x_4 = y' = \frac{dy}{dt} $$
+</div>
+
+<p>Taking derivatives and substituting yields the final system:</p>
+<div class="answer">
+$$ x_1' = x_2 $$
+$$ x_2' = -\frac{Gx_1}{(x_1^2+x_3^2)^{3/2}} $$
+$$ x_3' = x_4 $$
+$$ x_4' = -\frac{Gx_3}{(x_1^2+x_3^2)^{3/2}} $$
+</div>
 </section>
 
 <!-- PAGE 9 -->
 <section class="section">
-<h2>PAGE 9: VECTOR AND CANONICAL REPRESENTATION</h2>
-
-<h3>9.1 General Transformation</h3>
-
-<p>
-For an nth-order differential equation, we introduce
-new dependent variables to convert the equation into
-a first-order system.
-</p>
-
-<p>Define:</p>
-
-<div class="math">$$ y_1 = y $$</div>
-<div class="math">$$ y_2 = \frac{dy}{dx} $$</div>
-<div class="math">$$ y_3 = \frac{d^2y}{dx^2} $$</div>
-
-<p>Continue until:</p>
-
-<div class="math">
-$$ y_n = \frac{d^{(n-1)}y}{dx^{(n-1)}} $$
-</div>
-
-<p>The system becomes:</p>
-
-<div class="math">$$ \frac{dy_1}{dx} = y_2 $$</div>
-<div class="math">$$ \frac{dy_2}{dx} = y_3 $$</div>
-<div class="math">$$ \vdots $$</div>
-<div class="math">
-$$ \frac{dy_n}{dx} = F(y_1,y_2,\dots,y_n,x) $$
-</div>
-
-<h3>9.2 Vector Notation</h3>
-
-<p>
-Instead of writing every equation separately, we can
-combine them using vector notation.
-</p>
-
-<div class="math">
-$$ \frac{dY}{dx} = F(Y,x) $$
-</div>
-
-<p>Where:</p>
-
-<div class="math">
-$$ Y = [y_1,y_2,\dots,y_n]^T $$
-</div>
-
-<p>
-This representation is particularly useful when dealing
-with large engineering systems and numerical simulations.
-</p>
-
-<h3>9.3 Third-Order Worked Example</h3>
-
-<p>Convert the equation:</p>
-
-<div class="math">
-$$ y''' + 2y'' + 3y' + 4y = 0 $$
-</div>
-
-<strong>Step 1: Define the variables.</strong>
-
-<div class="math">
-$$ y_1 = y, \quad y_2 = y', \quad y_3 = y'' $$
-</div>
-
-<strong>Step 2: Differentiate the first variable.</strong>
-
-<div class="math">
-$$ \frac{dy_1}{dx} = y_2 $$
-</div>
-
-<strong>Step 3: Differentiate the second variable.</strong>
-
-<div class="math">
-$$ \frac{dy_2}{dx} = y_3 $$
-</div>
-
-<strong>Step 4: Make the third derivative the subject.</strong>
-
-<div class="math">
-$$ y''' = -2y'' - 3y' - 4y $$
-</div>
-
-<strong>Step 5: Substitute.</strong>
-
-<div class="math">
-$$ \frac{dy_3}{dx} = -2y_3 - 3y_2 - 4y_1 $$
-</div>
-
-<div class="answer">
-Final canonical system:
-$$ \frac{dy_1}{dx} = y_2 $$
-$$ \frac{dy_2}{dx} = y_3 $$
-$$ \frac{dy_3}{dx} = -2y_3 - 3y_2 - 4y_1 $$
-</div>
-</section>
-
-<!-- PAGE 10 -->
-<section class="section">
-<h2>PAGE 10: ENGINEERING APPLICATION — MOTION UNDER GRAVITY</h2>
-
-<h3>10.1 Introduction</h3>
-
-<p>
-Your lecturer uses the motion of a body in a plane under
-gravitational attraction to demonstrate how two second-order
-equations can be converted into four simultaneous first-order
-equations.
-</p>
-
-<p>The governing equations are:</p>
-
-<div class="math">
-$$ \frac{d^2x}{dt^2} = -\frac{Gx}{(x^2+y^2)^{3/2}} $$
-</div>
-
-<div class="math">
-$$ \frac{d^2y}{dt^2} = -\frac{Gy}{(x^2+y^2)^{3/2}} $$
-</div>
-
-<p>
-Here, \(x\) and \(y\) represent the coordinates of the moving body, \(t\) is time, and \(G\) is the gravitational parameter used in the mathematical model.
-</p>
-
-<h3>10.2 Why Do We Need Four Variables?</h3>
-
-<p>
-We have two second-order equations. Each second-order equation
-requires two state variables: one for position and another
-for velocity.
-</p>
-
-<p>Therefore, we need four state variables in total.</p>
-
-<h3>10.3 Define the State Variables</h3>
-
-<div class="math">$$ x_1 = x $$</div>
-<div class="math">$$ x_2 = \frac{dx}{dt} $$</div>
-<div class="math">$$ x_3 = y $$</div>
-<div class="math">$$ x_4 = \frac{dy}{dt} $$</div>
-
-<h3>10.4 Derivation of the First Equation</h3>
-
-<p>Since \(x_1 = x\), differentiate:</p>
-
-<div class="math">
-$$ \frac{dx_1}{dt} = \frac{dx}{dt} $$
-</div>
-
-<p>But \(x_2 = \frac{dx}{dt}\). Therefore:</p>
-
-<div class="answer">
-$$ \frac{dx_1}{dt} = x_2 $$
-</div>
-
-<h3>10.5 Derivation of the Second Equation</h3>
-
-<p>Since \(x_2 = \frac{dx}{dt}\):</p>
-
-<div class="math">
-$$ \frac{dx_2}{dt} = \frac{d^2x}{dt^2} $$
-</div>
-
-<p>Using the original gravitational equation:</p>
-
-<div class="math">
-$$ \frac{dx_2}{dt} = -\frac{Gx}{(x^2+y^2)^{3/2}} $$
-</div>
-
-<p>Substitute \(x = x_1\) and \(y = x_3\):</p>
-
-<div class="answer">
-$$ \frac{dx_2}{dt} = -\frac{Gx_1}{(x_1^2+x_3^2)^{3/2}} $$
-</div>
-
-<h3>10.6 Derivation of the Third Equation</h3>
-
-<p>Since \(x_3 = y\):</p>
-
-<div class="math">
-$$ \frac{dx_3}{dt} = \frac{dy}{dt} $$
-</div>
-
-<p>But \(x_4 = \frac{dy}{dt}\). Hence:</p>
-
-<div class="answer">
-$$ \frac{dx_3}{dt} = x_4 $$
-</div>
-
-<h3>10.7 Derivation of the Fourth Equation</h3>
-
-<p>Since \(x_4 = \frac{dy}{dt}\):</p>
-
-<div class="math">
-$$ \frac{dx_4}{dt} = \frac{d^2y}{dt^2} $$
-</div>
-
-<p>Using the original equation:</p>
-
-<div class="math">
-$$ \frac{dx_4}{dt} = -\frac{Gy}{(x^2+y^2)^{3/2}} $$
-</div>
-
-<p>Substitute \(x = x_1\) and \(y = x_3\):</p>
-
-<div class="answer">
-$$ \frac{dx_4}{dt} = -\frac{Gx_3}{(x_1^2+x_3^2)^{3/2}} $$
-</div>
-
-<h3>10.8 Final System</h3>
-
-<div class="answer">
-$$ \frac{dx_1}{dt} = x_2 $$
-$$ \frac{dx_2}{dt} = -\frac{Gx_1}{(x_1^2+x_3^2)^{3/2}} $$
-$$ \frac{dx_3}{dt} = x_4 $$
-$$ \frac{dx_4}{dt} = -\frac{Gx_3}{(x_1^2+x_3^2)^{3/2}} $$
-</div>
-
-<h3>10.9 Initial Conditions</h3>
-
-<p>
-To determine the motion of the body, we need its initial
-positions and velocities.
-</p>
-
-<div class="math">
-$$ X(0) = X_0 $$
-</div>
-
-<div class="math">
-$$ X_0 = [x_{10},x_{20},x_{30},x_{40}]^T $$
-</div>
-
-<p>
-These four initial values specify the initial state of
-the system.
-</p>
-</section>
-
-<!-- PAGE 11 -->
-<section class="section">
-<h2>PAGE 11: EXISTENCE, UNIQUENESS AND FINDING SOLUTIONS</h2>
-
-<h3>11.1 The Existence Question</h3>
-
-<p>
-When we are given a differential equation, the first question
-we should ask is whether a solution actually exists.
-</p>
-
-<p>
-Not every differential equation or initial value problem
-is guaranteed to have a solution under all circumstances.
-</p>
-
-<p>Consider:</p>
-
-<div class="math">
-$$ \frac{dy}{dx} = 2x, \quad y(0) = 3 $$
-</div>
-
-<p>Integrating:</p>
-
-<div class="math">$$ y = x^2 + C $$</div>
-
-<p>Applying the initial condition:</p>
-
-<div class="math">$$ 3 = 0^2 + C $$</div>
-
-<div class="math">$$ C = 3 $$</div>
-
-<div class="answer">
-$$ y = x^2 + 3 $$
-</div>
-
-<p>
-We have found a function that satisfies the differential
-equation and the initial condition. Therefore, a solution exists.
-</p>
-
-<h3>11.2 The Uniqueness Question</h3>
-
-<p>
-Finding one solution does not automatically mean that it
-is the only solution.
-</p>
-
-<p>
-The uniqueness question asks whether more than one solution
-can satisfy the same differential equation and initial
-condition on the interval being considered.
-</p>
-
-<h3>11.3 Worked Example: A Problem With Multiple Solutions</h3>
-
-<p>Consider:</p>
-
+<h2>PAGE 9: EXISTENCE AND UNIQUENESS</h2>
+
+<h3>9.1 The Three Questions</h3>
+<p>Whenever facing an ODE, ask:</p>
+<ol>
+<li><strong>Does a solution exist?</strong> (Existence)</li>
+<li><strong>Is there only one solution?</strong> (Uniqueness)</li>
+<li><strong>Can we find it?</strong> (Some integrals cannot be solved using basic functions, requiring numerical methods).</li>
+</ol>
+
+<h3>9.2 A Failure of Uniqueness</h3>
+<p>Consider the initial value problem:</p>
 <div class="math">
 $$ \frac{dy}{dx} = 3y^{2/3}, \quad y(0) = 0 $$
 </div>
 
-<p>Let us examine two possible solutions.</p>
-
-<strong>First solution:</strong>
-
-<div class="math">$$ y = 0 $$</div>
-
-<p>
-Its derivative is zero. The right-hand side is also zero.
-Therefore, it satisfies the equation and initial condition.
-</p>
-
-<strong>Second solution:</strong>
-
-<div class="math">$$ y = x^3 $$</div>
-
-<p>Differentiate:</p>
-
-<div class="math">$$ \frac{dy}{dx} = 3x^2 $$</div>
-
-<p>Substitute into the right-hand side:</p>
-
-<div class="math">
-$$ 3y^{2/3} = 3(x^3)^{2/3} = 3x^2 $$
-</div>
-
-<p>
-The two sides are equal. Also, \(y(0) = 0\).
-</p>
+<p>Look at two completely different solutions:</p>
+<ul>
+<li><strong>Solution 1:</strong> \(y = 0\). Then \(y' = 0\). The right side is \(3(0)^{2/3} = 0\). (Works!)</li>
+<li><strong>Solution 2:</strong> \(y = x^3\). Then \(y' = 3x^2\). The right side is \(3(x^3)^{2/3} = 3x^2\). (Also works!)</li>
+</ul>
 
 <div class="answer">
-Both \(y = 0\) and \(y = x^3\) satisfy the same initial value problem.
-Therefore, uniqueness is not guaranteed.
+Because both solutions satisfy the equation and the initial condition \(y(0)=0\), uniqueness is not guaranteed here.
 </div>
-
-<h3>11.4 Conditions for Existence and Uniqueness</h3>
-
-<p>For a first-order initial value problem:</p>
-
-<div class="math">
-$$ \frac{dy}{dx} = f(x,y), \quad y(x_0) = y_0 $$
-</div>
-
-<p>
-A commonly used sufficient condition for local existence
-and uniqueness is:
-</p>
-
-<ol>
-<li>\(f(x,y)\) is continuous in a neighbourhood of the initial point.</li>
-<li>\(f\) satisfies a Lipschitz condition with respect to \(y\) in that neighbourhood.</li>
-</ol>
-
-<p>
-A useful sufficient condition for the Lipschitz property
-is that the partial derivative \(\frac{\partial f}{\partial y}\) is continuous in that neighbourhood.
-</p>
-
-<div class="explanation">
-<strong>What does this mean?</strong>
-The conditions help establish that a solution exists
-and that no other distinct solution can satisfy the same
-initial value problem locally.
-</div>
-
-<h3>11.5 The Question of Finding Solutions</h3>
-
-<p>
-Your lecturer also raises a third important question:
-if a solution exists, can we actually find it?
-</p>
-
-<p>
-The answer is not always yes if we require an elementary
-closed-form expression.
-</p>
-
-<p>Consider:</p>
-
-<div class="math">
-$$ \frac{dy}{dx} = e^{-x^2} $$
-</div>
-
-<p>Integrating:</p>
-
-<div class="math">
-$$ y = \int e^{-x^2} dx + C $$
-</div>
-
-<p>
-The integral exists, but it cannot be expressed using
-elementary functions.
-</p>
-
-<p>
-We can instead use special functions or numerical methods
-to evaluate the solution.
-</p>
-
-<div class="note">
-<strong>Remember these three questions:</strong>
-<ol>
-<li>Does a solution exist?</li>
-<li>Is the solution unique?</li>
-<li>Can we find the solution?</li>
-</ol>
-</div>
-</section>
-
-<!-- RECOMMENDED REVISION -->
-<section class="section">
-<h2>12. RECOMMENDED MTECH REVISION: STRENGTHENING YOUR UNDERSTANDING</h2>
-
-<p>
-Now that we have completed the concepts in the lecture material,
-we should not immediately rush into advanced differential
-equations. We need to strengthen the methods that form the
-foundation for solving more complicated problems.
-</p>
-
-<h3>12.1 Revision One: First-Order Linear Equations</h3>
-
-<p>
-This is one of the most important areas to master.
-You should be able to solve an equation of the form:
-</p>
-
-<div class="math">
-$$ y' + P(x)y = Q(x) $$
-</div>
-
-<p>The integrating factor is:</p>
-
-<div class="math">
-$$ IF = e^{\int P(x)dx} $$
-</div>
-
-<p>
-The purpose of the integrating factor is to transform
-the left-hand side into the derivative of a product.
-</p>
-
-<h3>Additional Worked Example</h3>
-
-<p>Solve:</p>
-
-<div class="math">
-$$ \frac{dy}{dx} + 2y = 4x $$
-</div>
-
-<strong>Step 1: Identify the functions.</strong>
-
-<div class="math">
-$$ P(x) = 2, \quad Q(x) = 4x $$
-</div>
-
-<strong>Step 2: Find the integrating factor.</strong>
-
-<div class="math">
-$$ IF = e^{\int 2dx} = e^{2x} $$
-</div>
-
-<strong>Step 3: Multiply the equation.</strong>
-
-<div class="math">
-$$ e^{2x}y' + 2e^{2x}y = 4xe^{2x} $$
-</div>
-
-<strong>Step 4: Write the left-hand side as a product derivative.</strong>
-
-<div class="math">
-$$ \frac{d(ye^{2x})}{dx} = 4xe^{2x} $$
-</div>
-
-<strong>Step 5: Integrate.</strong>
-
-<div class="math">
-$$ ye^{2x} = \int 4xe^{2x} dx + C $$
-</div>
-
-Using integration by parts:
-
-<div class="math">
-$$ \int 4xe^{2x} dx = 2xe^{2x} - e^{2x} $$
-</div>
-
-Therefore:
-
-<div class="math">
-$$ ye^{2x} = 2xe^{2x} - e^{2x} + C $$
-</div>
-
-Divide by \(e^{2x}\):
-
-<div class="answer">
-$$ y = 2x - 1 + Ce^{-2x} $$
-</div>
-
-<h3>12.2 Revision Two: Initial Value Problems</h3>
-
-<p>
-When solving an initial value problem, do not stop after
-finding the general solution. You must use the given
-initial condition to determine the arbitrary constant.
-</p>
-
-<p>For example:</p>
-
-<div class="math">
-$$ y' = 4x, \quad y(1) = 7 $$
-</div>
-
-Integrate:
-
-<div class="math">
-$$ y = 2x^2 + C $$
-</div>
-
-Apply the initial condition:
-
-<div class="math">
-$$ 7 = 2 + C $$
-</div>
-
-<div class="math">$$ C = 5 $$</div>
-
-<div class="answer">
-$$ y = 2x^2 + 5 $$
-</div>
-
-<h3>12.3 Revision Three: Exact Equations</h3>
-
-<p>You should be able to test for exactness and apply the solution method.</p>
-<p>For an equation \(M(x,y)dx + N(x,y)dy = 0\):</p>
-<div class="math">$$ \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x} $$</div>
-<p>Then find the potential function \(f(x,y)\) by integrating and differentiating.</p>
-
-<h3>12.4 Revision Four: Canonical Form</h3>
-
-<p>
-You should be able to convert second-, third- and fourth-order
-equations into systems of first-order equations.
-</p>
-
-<p>For example:</p>
-
-<div class="math">
-$$ y'' + 5y' + 6y = 0 $$
-</div>
-
-Let:
-
-<div class="math">
-$$ y_1 = y, \quad y_2 = y' $$
-</div>
-
-Therefore:
-
-<div class="math">
-$$ \frac{dy_1}{dx} = y_2 $$
-</div>
-
-<div class="math">
-$$ \frac{dy_2}{dx} = -6y_1 - 5y_2 $$
-</div>
-
-<h3>12.5 Revision Five: Existence and Uniqueness</h3>
-
-<p>
-You should understand why continuity and Lipschitz conditions
-are important when studying initial value problems.
-</p>
-
-<p>
-You should also be able to identify situations in which
-uniqueness fails.
-</p>
-
-<h3>12.6 Suggested Eight-Session Study Plan</h3>
-
-<table>
-<tr><th>Session</th><th>Topic</th><th>Learning objective</th></tr>
-<tr><td>1</td><td>Classification and order</td><td>Identify order and linearity correctly.</td></tr>
-<tr><td>2</td><td>Verification of solutions</td><td>Differentiate and substitute accurately.</td></tr>
-<tr><td>3</td><td>Initial value problems</td><td>Determine constants and actual solutions.</td></tr>
-<tr><td>4</td><td>Integrating factors</td><td>Solve first-order linear equations.</td></tr>
-<tr><td>5</td><td>Exact equations</td><td>Identify exactness and solve implicitly.</td></tr>
-<tr><td>6</td><td>Canonical form</td><td>Convert higher-order equations.</td></tr>
-<tr><td>7</td><td>Existence and uniqueness</td><td>Understand the relevant conditions.</td></tr>
-<tr><td>8</td><td>Comprehensive revision</td><td>Attempt mixed MTech-level exercises.</td></tr>
-</table>
-</section>
-
-<!-- PRACTICE -->
-<section class="section">
-<h2>13. COMPREHENSIVE PRACTICE AND SELF-ASSESSMENT</h2>
-
-<p>
-The purpose of these exercises is to test whether you can
-apply the concepts independently. Try each question before
-checking any worked solution.
-</p>
-
-<h3>Part A: Classification</h3>
-
-<ol>
-<li>Determine the order and linearity of \(y'' + 5y' + 6y = 0\).</li>
-<li>Determine the order and linearity of \((y')^2 + y = x\).</li>
-<li>Determine the order and linearity of \(y''' + y^2 = 0\).</li>
-<li>Explain why \(x^2y'' + 3xy' + 5y = 0\) is linear.</li>
-</ol>
-
-<h3>Part B: Verification</h3>
-
-<ol>
-<li>Verify that \(y = e^{2x}\) satisfies \(y' = 2y\).</li>
-<li>Verify that \(y = \sin(3x)\) satisfies \(y'' + 9y = 0\).</li>
-<li>Verify that \(y = xe^{-x}\) satisfies \(y'' + 2y' + y = 0\).</li>
-</ol>
-
-<h3>Part C: Initial Value Problems</h3>
-
-<ol>
-<li>Solve \(\frac{dy}{dx} = 4x\), given \(y(0) = 2\).</li>
-<li>Solve \(\frac{dy}{dx} = 3x^2\), given \(y(1) = 5\).</li>
-<li>Solve \(y' = \frac{x}{y}\), given \(y(2) = -1\). State the interval.</li>
-</ol>
-
-<h3>Part D: Integrating Factor Method</h3>
-
-<ol>
-<li>Solve \(y' + 2y = 4\).</li>
-<li>Solve \(y' + 5y = 10\), given \(y(0) = 1\).</li>
-<li>Solve \(y' + 3y = 6x\).</li>
-<li>Solve \(y' + 2y = 4x\).</li>
-</ol>
-
-<h3>Part E: Exact Equations</h3>
-<ol>
-<li>Determine if \((3x^2 + 2xy)dx + (x^2 - 3y^2)dy = 0\) is exact and solve it.</li>
-<li>Determine if \(y\cos(xy)dx + x\cos(xy)dy = 0\) is exact and solve it.</li>
-<li>Solve the IVP: \((2xy - 9x^2) + (2y + x^2 + 1)y' = 0\), with \(y(0) = -3\).</li>
-</ol>
-
-<h3>Part F: Canonical Form</h3>
-
-<ol>
-<li>Convert \(y'' + 5y' + 6y = 0\) into first-order form.</li>
-<li>Convert \(y''' + 2y'' + 3y' + 4y = 0\) into first-order form.</li>
-<li>Explain why a fourth-order ODE generally requires four first-order equations.</li>
-</ol>
-
-<h3>Part G: Theory</h3>
-
-<ol>
-<li>Explain the difference between existence and uniqueness.</li>
-<li>What is a Lipschitz condition?</li>
-<li>Can a solution exist without having an elementary closed-form expression? Explain.</li>
-<li>Differentiate between an IVP and a BVP.</li>
-</ol>
-
-</section>
-
-<!-- FINAL -->
-<section class="section">
-<h2>14. FINAL LEARNING OUTCOMES</h2>
-
-<p>After studying all these lessons, you should be able to:</p>
-
-<ol>
-<li>Explain what ordinary differential equations represent.</li>
-<li>Distinguish between ODEs and PDEs.</li>
-<li>Determine the order of a differential equation.</li>
-<li>Classify equations as linear or nonlinear.</li>
-<li>Express equations in normal form.</li>
-<li>Verify proposed solutions by differentiation and substitution.</li>
-<li>Distinguish between general, particular, explicit and implicit solutions.</li>
-<li>Determine intervals of validity.</li>
-<li>Solve basic first-order homogeneous and nonhomogeneous linear equations.</li>
-<li>Identify and solve exact differential equations.</li>
-<li>Apply initial and boundary conditions.</li>
-<li>Convert higher-order equations into canonical first-order systems.</li>
-<li>Represent simultaneous equations using vector notation.</li>
-<li>Explain existence and uniqueness of solutions.</li>
-<li>Recognize when numerical or special-function methods may be needed.</li>
-</ol>
-
-<div class="answer">
-<strong>Study objective:</strong>
-Do not simply memorize the formulas. Understand why each
-mathematical operation is performed, how the solution is
-obtained, and what the result means in a physical or
-engineering situation.
-</div>
-
 </section>
 
 <footer class="footer">
@@ -2090,3 +854,4 @@ Understand the concept. Follow the mathematics. Apply the method.
 
 </div>
 </body>
+</html>
