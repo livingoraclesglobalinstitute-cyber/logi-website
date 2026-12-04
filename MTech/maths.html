@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,7 +221,7 @@ summary{
     <h1>Ordinary Differential Equations</h1>
     <p><strong>Master of Technology (MTech)</strong></p>
     <p>Detailed Lectures, Mathematical Explanations and Worked Examples</p>
-    <span class="tag">Complete Lecture 1–11 Study Guide</span>
+    <span class="tag">Complete Study Guide (Including Exact Equations)</span>
 </header>
 
 <!-- PAGE 1 -->
@@ -1060,6 +1059,292 @@ concentration during a first-order reaction.
 </p>
 </section>
 
+<!-- PAGE 7B (NEW CONTENT) -->
+<section class="section">
+<h2>PAGE 7B: EXACT DIFFERENTIAL EQUATIONS</h2>
+
+<h3>7B.1 Definition of an Exact Equation</h3>
+
+<p>
+A differential equation that can be written in the form
+</p>
+
+<div class="math">M(x,y)dx + N(x,y)dy = 0</div>
+
+<p>
+Where
+</p>
+
+<div class="math">
+M(x,y)dx + N(x,y)dy = \frac{\partial f}{\partial x}(x,y)dx + \frac{\partial f}{\partial y}(x,y)dy
+</div>
+
+<p>
+for some function z = f(x, y) is called an <strong>exact differential equation</strong>.
+</p>
+
+<p>
+We can show that the differential equation \(M(x,y)dx + N(x,y)dy = 0\) is exact if and only if:
+</p>
+
+<div class="math">\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}</div>
+
+<h3>7B.2 Example: Checking for Exactness</h3>
+
+<p>
+Show that the equation \(2xy^3 dx + (1 + 3x^2 y^2)dy = 0\) is exact and that the equation \(x^2 y dx + 5xy^2 dy = 0\) is not exact.
+</p>
+
+<div class="explanation">
+<strong>Solution:</strong>
+<br><br>
+Because
+<div class="math">
+\frac{\partial}{\partial y}(2xy^3) = 6xy^2 = \frac{\partial}{\partial x}(1 + 3x^2y^2).
+</div>
+The equation \(2xy^3 dx + (1 + 3x^2 y^2)dy = 0\) is an exact equation.
+<br><br>
+On the other hand, the equation \(x^2 y dx + 5xy^2 dy = 0\) is not exact because
+<div class="math">
+\frac{\partial}{\partial y}(x^2 y) = x^2 \neq 5y^2 = \frac{\partial}{\partial x}(5xy^2).
+</div>
+</div>
+
+<p>
+If an equation is exact, we can find a function \(z = f(x,y)\) such that:
+</p>
+
+<div class="math">
+M(x,y) = \frac{\partial f}{\partial x}(x,y) \quad \text{and} \quad N(x,y) = \frac{\partial f}{\partial y}(x,y).
+</div>
+
+<h3>7B.3 The Solution Method for Exact Equations</h3>
+
+<div class="step">
+<strong>1.</strong> Assume that \(M(x,y) = \frac{\partial f}{\partial x}(x,y)\) and \(N(x,y) = \frac{\partial f}{\partial y}(x,y)\).
+</div>
+<div class="step">
+<strong>2.</strong> Integrate \(M(x,y)\) with respect to \(x\). (Add an arbitrary function of \(y\), \(g(y)\).)
+</div>
+<div class="step">
+<strong>3.</strong> Differentiate the result in step 2 with respect to \(y\) and set the result equal to \(N(x,y)\). Solve for \(g'(y)\).
+</div>
+<div class="step">
+<strong>4.</strong> Integrate \(g'(y)\) with respect to \(y\) to obtain an expression for \(g(y)\). (There is no need to include an arbitrary constant).
+</div>
+<div class="step">
+<strong>5.</strong> Substitute \(g(y)\) into the result obtained in step 2 for \(f(x,y)\).
+</div>
+<div class="step">
+<strong>6.</strong> A general solution is \(f(x,y) = C\) where \(C\) is a constant.
+</div>
+<div class="step">
+<strong>7.</strong> If given an initial value problem, apply the initial condition to determine \(C\).
+</div>
+</section>
+
+<!-- PAGE 7C (NEW CONTENT) -->
+<section class="section">
+<h2>PAGE 7C: SOLVED EXAMPLES OF EXACT EQUATIONS</h2>
+
+<h3>Example 1:</h3>
+<p>Solve \(2x\sin y\,dx + (x^2\cos y - 1)dy = 0\) subject to \(y(0) = \frac{1}{2}\).</p>
+
+<div class="explanation">
+<strong>Solution:</strong>
+<br><br>
+The equation \(2x\sin y\,dx + (x^2\cos y - 1)dy = 0\) is exact because
+<div class="math">
+\frac{\partial}{\partial y}(2x\sin y) = 2x\cos y = \frac{\partial}{\partial x}(x^2\cos y - 1).
+</div>
+Let \(z=f(x,y)\) be a function with \(\partial f/\partial x = 2x\sin y\) and \(\partial f/\partial y = x^2\cos y - 1\).
+<br><br>
+Then, integrating \(\partial f/\partial x\) with respect to \(x\) yields
+<div class="math">
+f(x,y) = \int 2x\sin y\,dx = x^2\sin y + g(y).
+</div>
+Notice that the arbitrary function \(g=g(y)\) of \(y\) serves as a "constant" of integration with respect to \(x\). Because we have \(\partial f/\partial y = x^2\cos y - 1\) from the differential equation, and
+<div class="math">
+\frac{\partial f}{\partial y}(x,y) = x^2\cos y + g'(y)
+</div>
+From differentiation of \(f(x,y)\) with respect to \(y\), \(g'(y) = -1\).
+<br><br>
+Integrating \(g'(y)\) with respect to \(y\) gives \(g(y) = -y\). Therefore, \(f(x,y) = x^2\sin y - y\).
+<br><br>
+So a general solution of the exact equation is \(x^2\sin y - y = C\), where \(C\) is a constant.
+<br><br>
+Because the solution requires that \(y(0) = 1/2\), we must find the solution in the family of solutions that passes through the point \((0, 1/2)\).
+Substituting these values of \(x\) and \(y\) into the general solution, we obtain
+<div class="math">
+0^2\sin(1/2) - 1/2 = C \quad \text{so that } C = -1/2.
+</div>
+Therefore, the desired solution is:
+<div class="answer">
+x^2\sin y - y = -\frac{1}{2}
+</div>
+</div>
+
+<h3>Example 2:</h3>
+<p>Find the solution and interval of validity for the following IVP.</p>
+<div class="math">
+2xy^2 + 4 = 2(3 - x^2 y)y' \quad\quad y(-1) = 8
+</div>
+
+<div class="explanation">
+<strong>Solution:</strong>
+<br><br>
+Here, we first need to put the differential equation into proper form before proceeding. Recall that it needs to be "= 0" and the sign separating the two terms must be a plus.
+<div class="math">
+2xy^2 + 4 - 2(3 - x^2 y)y' = 0
+</div>
+<div class="math">
+2xy^2 + 4 + 2(x^2 y - 3)y' = 0
+</div>
+So, we have the following:
+<div class="math">
+M = 2xy^2 + 4 \quad\quad\quad M_y = 4xy
+</div>
+<div class="math">
+N = 2x^2 y - 6 \quad\quad\quad N_x = 4xy
+</div>
+and so the differential equation is exact. We can either integrate \(M\) with respect to \(x\) or integrate \(N\) with respect to \(y\). In this case either would be just as easy so we'll integrate \(N\) this time so we can say that we've got an example of both down here.
+<div class="math">
+\Psi(x,y) = \int 2x^2y - 6\,dy = x^2y^2 - 6y + h(x)
+</div>
+This time our "constant" of integration must be a function of \(x\) since we integrated with respect to \(y\). Now differentiate with respect to \(x\) and compare this to \(M\).
+<div class="math">
+\Psi_x = 2xy^2 + h'(x) = 2xy^2 + 4 = M
+</div>
+So, it looks like
+<div class="math">
+h'(x) = 4 \quad\quad \Rightarrow h(x) = 4x
+</div>
+Again, we'll drop the constant of integration that technically should be present in \(h(x)\) since it will just get absorbed into the constant we pick up in the next step. Also note that, \(h(x)\) should only involve \(x\) at this point. If there are any \(y\)'s left at this point a mistake has been made so go back and look for it.
+<br><br>
+Writing everything down gives us the following for \(\Psi(x,y)\):
+<div class="math">
+\Psi(x,y) = x^2y^2 - 6y + 4x
+</div>
+So the implicit solution to the differential equation is:
+<div class="math">
+x^2y^2 - 6y + 4x = c
+</div>
+Applying the initial condition gives:
+<div class="math">
+64 - 48 - 4 = c \quad\quad c = 12
+</div>
+The solution is then:
+<div class="math">
+x^2y^2 - 6y + 4x - 12 = 0
+</div>
+Using the quadratic formula gives:
+<div class="math">
+y(x) = \frac{6 \pm \sqrt{36 - 4x^2(4x - 12)}}{2x^2}
+</div>
+<div class="math">
+= \frac{6 \pm \sqrt{36 + 48x^2 - 16x^3}}{2x^2}
+</div>
+<div class="math">
+= \frac{6 \pm 2\sqrt{9 + 12x^2 - 4x^3}}{2x^2}
+</div>
+<div class="math">
+= \frac{3 \pm \sqrt{9 + 12x^2 - 4x^3}}{x^2}
+</div>
+Reapplying the initial condition shows that this time we need the "+". Therefore, the explicit solution is:
+<div class="answer">
+y(x) = \frac{3 + \sqrt{9 + 12x^2 - 4x^3}}{x^2}
+</div>
+</div>
+</section>
+
+<!-- PAGE 7D (NEW CONTENT) -->
+<section class="section">
+<h2>PAGE 7D: INTERVALS OF VALIDITY FOR EXACT EQUATIONS</h2>
+
+<h3>Interval of Validity for Example 2</h3>
+
+<p>
+Now let's find the interval of validity. We'll need to avoid \(x = 0\) so we don't get division by zero. We'll also have to watch out for square roots of negative numbers so solve the following equation:
+</p>
+
+<div class="math">
+-4x^3 + 12x^2 + 9 = 0
+</div>
+
+<p>
+The only real solution here is \(x = 3.217361577\). Below is a graph of the polynomial.
+</p>
+
+<div class="explanation">
+<strong>Analysis:</strong>
+<br>
+So, it looks like the polynomial will be positive, and hence okay under the square root on:
+<div class="math">
+-\infty < x < 3.217361577
+</div>
+Now, this interval can't be the interval of validity because it contains \(x = 0\) and we need to avoid that point. Therefore, this interval actually breaks up into two different possible intervals of validity:
+<div class="math">
+-\infty < x < 0
+</div>
+<div class="math">
+0 < x < 3.217361577
+</div>
+The first one contains \(x = -1\), the \(x\) value from the initial condition. Therefore, the interval of validity for this problem is \(-\infty < x < 0\).
+</div>
+
+<h3>Example 3:</h3>
+<p>Find the solution and interval of validity for the following IVP.</p>
+<div class="math">
+3y^2 e^{3xy} - 1 + (2y e^{3xy} + 3xy^2 e^{3xy})y' = 0 \quad\quad y(0) = 1
+</div>
+
+<div class="explanation">
+<strong>Solution:</strong>
+<br><br>
+Let's identify \(M\) and \(N\) and check that it's exact.
+<div class="math">
+M = 3y^2 e^{3xy} - 1 \quad\quad\quad M_y = 9y e^{3xy} + 9xy^2 e^{3xy}
+</div>
+<div class="math">
+N = 2y e^{3xy} + 3xy^2 e^{3xy} \quad\quad\quad N_x = 9y^2 e^{3xy} + 9xy^2 e^{3xy}
+</div>
+So, it's exact. With the proper simplification integrating the second one isn't too bad. However, the first is already set up for easy integration so let's do that one.
+<div class="math">
+\Psi(x,y) = \int 3y^2 e^{3xy} - 1\,dx = y^2 e^{3xy} - x + h(y)
+</div>
+Differentiate with respect to \(y\) and compare to \(N\).
+<div class="math">
+\Psi_y = 2y e^{3xy} + 3xy^2 e^{3xy} + h'(y) = 2y e^{3xy} + 3xy^2 e^{3xy} = N
+</div>
+So, it looks like we've got:
+<div class="math">
+h'(y) = 0 \quad\quad \Rightarrow \quad\quad h(y) = 0
+</div>
+Recall that actually \(h(y) = k\), but we drop the \(k\) because it will get absorbed in the next step. That gives us \(h(y) = 0\). Therefore, we get:
+<div class="math">
+\Psi(x,y) = y^2 e^{3xy} - x
+</div>
+The implicit solution is then:
+<div class="math">
+y^2 e^{3xy} - x = c
+</div>
+Applying the initial condition we have:
+<div class="math">
+c = 1
+</div>
+The implicit solution is then:
+<div class="answer">
+y^2 e^{3xy} - x = 1
+</div>
+This is as far as we can go. There is no way to solve this for \(y\) to get an explicit solution.
+</div>
+
+<div class="note">
+<strong>Note on Interval of Validity for Example 3:</strong> 
+Because the explicit solution cannot be found, finding the interval of validity relies on analyzing the implicit function. The function \(y^2 e^{3xy} - x = 1\) is continuous and differentiable everywhere, meaning the solution is valid for all real numbers \(x\).
+</div>
+</section>
+
 <!-- PAGE 8 -->
 <section class="section">
 <h2>PAGE 8: SIMULTANEOUS DIFFERENTIAL EQUATIONS</h2>
@@ -1719,7 +2004,16 @@ Apply the initial condition:
 y = 2x² + 5
 </div>
 
-<h3>12.3 Revision Three: Canonical Form</h3>
+<h3>12.3 Revision Three: Exact Equations</h3>
+
+<p>
+You should be able to test for exactness and apply the solution method.
+</p>
+<p>For an equation \(M(x,y)dx + N(x,y)dy = 0\):</p>
+<div class="math">\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}</div>
+<p>Then find the potential function \(f(x,y)\) by integrating and differentiating.</p>
+
+<h3>12.4 Revision Four: Canonical Form</h3>
 
 <p>
 You should be able to convert second-, third- and fourth-order
@@ -1748,7 +2042,7 @@ dy₁/dx = y₂
 dy₂/dx = -6y₁ - 5y₂
 </div>
 
-<h3>12.4 Revision Four: Existence and Uniqueness</h3>
+<h3>12.5 Revision Five: Existence and Uniqueness</h3>
 
 <p>
 You should understand why continuity and Lipschitz conditions
@@ -1760,7 +2054,7 @@ You should also be able to identify situations in which
 uniqueness fails.
 </p>
 
-<h3>12.5 Suggested Eight-Session Study Plan</h3>
+<h3>12.6 Suggested Eight-Session Study Plan</h3>
 
 <table>
 <tr><th>Session</th><th>Topic</th><th>Learning objective</th></tr>
@@ -1768,7 +2062,7 @@ uniqueness fails.
 <tr><td>2</td><td>Verification of solutions</td><td>Differentiate and substitute accurately.</td></tr>
 <tr><td>3</td><td>Initial value problems</td><td>Determine constants and actual solutions.</td></tr>
 <tr><td>4</td><td>Integrating factors</td><td>Solve first-order linear equations.</td></tr>
-<tr><td>5</td><td>IVP and BVP</td><td>Understand and solve boundary conditions.</td></tr>
+<tr><td>5</td><td>Exact equations</td><td>Identify exactness and solve implicitly.</td></tr>
 <tr><td>6</td><td>Canonical form</td><td>Convert higher-order equations.</td></tr>
 <tr><td>7</td><td>Existence and uniqueness</td><td>Understand the relevant conditions.</td></tr>
 <tr><td>8</td><td>Comprehensive revision</td><td>Attempt mixed MTech-level exercises.</td></tr>
@@ -1819,7 +2113,14 @@ checking any worked solution.
 <li>Solve y' + 2y = 4x.</li>
 </ol>
 
-<h3>Part E: Canonical Form</h3>
+<h3>Part E: Exact Equations</h3>
+<ol>
+<li>Determine if \(3x^2 + 2xy\,dx + (x^2 - 3y^2)\,dy = 0\) is exact and solve it.</li>
+<li>Determine if \(y\cos(xy)dx + x\cos(xy)dy = 0\) is exact and solve it.</li>
+<li>Solve the IVP: \(2xy - 9x^2 + (2y + x^2 + 1)y' = 0\), with \(y(0) = -3\).</li>
+</ol>
+
+<h3>Part F: Canonical Form</h3>
 
 <ol>
 <li>Convert y'' + 5y' + 6y = 0 into first-order form.</li>
@@ -1827,7 +2128,7 @@ checking any worked solution.
 <li>Explain why a fourth-order ODE generally requires four first-order equations.</li>
 </ol>
 
-<h3>Part F: Theory</h3>
+<h3>Part G: Theory</h3>
 
 <ol>
 <li>Explain the difference between existence and uniqueness.</li>
@@ -1854,6 +2155,7 @@ checking any worked solution.
 <li>Distinguish between general, particular, explicit and implicit solutions.</li>
 <li>Determine intervals of validity.</li>
 <li>Solve basic first-order homogeneous and nonhomogeneous linear equations.</li>
+<li>Identify and solve exact differential equations.</li>
 <li>Apply initial and boundary conditions.</li>
 <li>Convert higher-order equations into canonical first-order systems.</li>
 <li>Represent simultaneous equations using vector notation.</li>
