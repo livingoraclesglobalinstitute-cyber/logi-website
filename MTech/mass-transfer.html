@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCHE 551 - Transport Phenomena: Assignment & Tutorials</title>
+
+    <!-- ============================================================ -->
+    <!-- MATHJAX CONFIGURATION -->
+    <!-- ============================================================ -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                tags: 'none'
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                ignoreHtmlClass: 'no-mathjax'
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            padding: 40px 20px;
+            line-height: 1.8;
+            color: #1e2b3c;
+        }
+
+        .solution-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 10px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #0b2b4a;
+            margin-bottom: 6px;
+        }
+
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #3a5a7a;
+            margin-bottom: 8px;
+        }
+
+        .header .meta {
+            font-size: 0.95rem;
+            color: #4a6b8a;
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        /* Question blocks */
+        .question-block {
+            margin-bottom: 48px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #d9e2ec;
+        }
+
+        .question-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .question-title {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #b6cde0;
+            padding-bottom: 10px;
+        }
+
+        .question-title span {
+            color: #1e6f9f;
+            font-size: 1.1rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .given {
+            margin: 14px 0 20px 0;
+            font-size: 1.02rem;
+            padding-left: 4px;
+        }
+
+        .given strong {
+            color: #0b2b4a;
+        }
+
+        .step {
+            margin: 22px 0 10px 0;
+        }
+
+        .step-heading {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e5a7a;
+            margin-bottom: 8px;
+            display: block;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #b6cde0;
+        }
+
+        .note {
+            padding: 12px 0 12px 20px;
+            margin: 18px 0;
+            font-size: 1rem;
+            color: #3e3a2b;
+            border-left: 3px solid #f0b400;
+        }
+
+        .table-dim {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 1rem;
+        }
+
+        .table-dim th {
+            color: #0b2b4a;
+            font-weight: 600;
+            padding: 10px 16px;
+            text-align: left;
+            border-bottom: 2px solid #1e6f9f;
+        }
+
+        .table-dim td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #d9e2ec;
+        }
+
+        .table-dim tr:last-child td {
+            border-bottom: none;
+        }
+
+        .summary-section {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 2px solid #0b2b4a;
+        }
+
+        .summary-section h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0b2b4a;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.02rem;
+        }
+
+        .summary-table th {
+            text-align: left;
+            padding: 12px 10px;
+            font-weight: 600;
+            color: #0b2b4a;
+            border-bottom: 2px solid #1e6f9f;
+        }
+
+        .summary-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #d9e2ec;
+            vertical-align: top;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .summary-table .ans {
+            font-weight: 600;
+            color: #0b2b4a;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #cbdae8;
+            margin: 28px 0 10px 0;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        mjx-container[display="true"] {
+            margin: 1em 0 !important;
+        }
+
+        /* Section Breaks for Tutorials */
+        .section-break {
+            margin: 60px 0 40px 0;
+            text-align: center;
+            border-top: 3px double #0b2b4a;
+            border-bottom: 3px double #0b2b4a;
+            padding: 16px 0;
+            background-color: #f8fbff;
+        }
+        
+        .section-break h2 {
+            font-size: 1.8rem;
+            color: #0b2b4a;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 700px) {
+            .solution-container {
+                padding: 10px 0;
+            }
+            .question-block {
+                padding-bottom: 20px;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="solution-container">
+
+    <!-- ============================================================ -->
+    <!-- ORIGINAL ASSIGNMENT 1 -->
+    <!-- ============================================================ -->
+    
+    <div class="header">
+        <h1>KUMASI TECHNICAL UNIVERSITY</h1>
+        <h2>MCHE 551 – Advanced Transport Phenomena</h2>
+        <div class="meta">Assignment 1 — Full Solutions (Questions 1 – 7)</div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q1</span> Dimensional Homogeneity of the Heat Transfer Equation
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong> The rate of heat transfer to water flowing in a pipe is
+            $Q = \dot{m}\, c_p\, (T_{\text{out}} - T_{\text{in}})$,
+            where $Q$ is the total rate of heat transfer, $\dot{m}$ is the mass flow rate,
+            $c_p$ is the specific heat, and $T_{\text{out}}, T_{\text{in}}$ are the outlet and inlet temperatures.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Primary dimensions of the left-hand side ($Q$)</div>
+            <p>Heat is a form of energy. The dimension of energy is:</p>
+            $$[\text{Energy}] = \text{force} \times \text{distance} = (MLT^{-2})(L) = ML^2T^{-2}$$
+            <p>Since $Q$ is a <em>rate</em> (energy per unit time):</p>
+            $$[Q] = \frac{ML^2T^{-2}}{T} = \boxed{ML^2T^{-3}}$$
+            <p>This is the dimension of <strong>power</strong> (1 W = 1 J/s = 1 kg·m²/s³).</p>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Primary dimensions of the right-hand side</div>
+            <p>Break down each factor:</p>
+            $$[\dot{m}] = MT^{-1} \qquad \text{(mass flow rate)}$$
+            $$[c_p] = \frac{\text{J}}{\text{kg·K}} = \frac{ML^2T^{-2}}{M\Theta} = L^2T^{-2}\Theta^{-1}$$
+            $$[T_{\text{out}} - T_{\text{in}}] = \Theta \qquad \text{(temperature difference)}$$
+            <p>Multiply the three contributions:</p>
+            $$[\dot{m}\,c_p\,(T_{\text{out}} - T_{\text{in}})] = (MT^{-1})(L^2T^{-2}\Theta^{-1})(\Theta) = \boxed{ML^2T^{-3}}$$
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 3 — Dimensional homogeneity check</div>
+            <table class="table-dim">
+                <tr>
+                    <th>Term</th>
+                    <th>Primary dimensions</th>
+                    <th>SI units</th>
+                </tr>
+                <tr>
+                    <td>$Q$</td>
+                    <td>$ML^2T^{-3}$</td>
+                    <td>W = J/s</td>
+                </tr>
+                <tr>
+                    <td>$\dot{m}\,c_p\,(T_{\text{out}} - T_{\text{in}})$</td>
+                    <td>$ML^2T^{-3}$</td>
+                    <td>W = J/s</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="note">
+            <strong>Conclusion:</strong> Since both sides have identical dimensions $ML^2T^{-3}$,
+            the equation is <strong>dimensionally homogeneous</strong>. ✅
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q2</span> Glass Manometer Connected to an Air Duct
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong> A glass manometer with oil as the working fluid is connected to an air duct.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Apply Bernoulli's equation along the duct</div>
+            <p>For steady, incompressible, frictionless flow along a streamline:</p>
+            $$P_1 + \frac{1}{2}\rho_{\text{air}}V_1^2 = P_2 + \frac{1}{2}\rho_{\text{air}}V_2^2$$
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Relate velocities using continuity</div>
+            <p>For incompressible flow, $A_1V_1 = A_2V_2$. Since the duct narrows ($A_2 < A_1$), the velocity increases ($V_2 > V_1$):</p>
+            $$P_1 - P_2 = \frac{1}{2}\rho_{\text{air}}(V_2^2 - V_1^2) > 0 \implies P_1 > P_2$$
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 3 — Manometer reading</div>
+            <p>Since $P_1 > P_2$, the higher pressure pushes the oil down on the left side. This corresponds to configuration <strong>(a)</strong>. Reversing the flow direction does not change the pressure distribution, so the levels remain as in (a).</p>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q3</span> Determination of Constants $a$, $b$, and $c$ for Methanol Viscosity
+        </div>
+
+        <div class="given">
+            <strong>Given:</strong> $\mu = a \cdot 10^{\,b/(T-c)}$.
+            Data for methanol: 
+            $T_1 = 293.15\,K, \mu_1 = 5.857\times10^{-4}$; 
+            $T_2 = 313.15\,K, \mu_2 = 4.460\times10^{-4}$; 
+            $T_3 = 333.15\,K, \mu_3 = 3.510\times10^{-4}$.
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 1 — Linearize the equation</div>
+            $$\log_{10}\mu = \log_{10}a + \frac{b}{T-c} \implies y = A + \frac{b}{T-c}$$
+            <p>Calculated $y$ values: $y_1 = -3.2323$, $y_2 = -3.3506$, $y_3 = -3.4547$.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-heading">Step 2 — Solve numerically</div>
+            <p>Using the differences between data points, we found $c \approx -0.18\ \text{K}$, which is essentially $0\ \text{K}$ for this empirical fit.</p>
+            <p>Using $c=0$, we can solve for $b$:</p>
+            $$b = \frac{y_2 - y_1}{1/T_2 - 1/T_1} = \frac{-0.1183}{1/313.15 - 1/293.15} \approx 543\ \text{K}$$
+            <p>Then solving for $a$:</p>
+            $$A = y_1 - \frac{b}{T_1} = -3.2323 - \frac{543}{293.15} = -5.085$$
+            $$a = 10^{-5.085} \approx 8.22 \times 10^{-6}$$
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q4</span> Mass Flow Rate and Exit Area of a Nozzle
+        </div>
+        <div class="given">
+            Inlet: $\rho_1 = 2.21\ \text{kg/m}^3$, $V_1 = 20\ \text{m/s}$, $A_1 = 60\ \text{cm}^2 = 6.0 \times 10^{-3}\ \text{m}^2$.<br>
+            Exit: $\rho_2 = 0.762\ \text{kg/m}^3$, $V_2 = 150\ \text{m/s}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Part (a) — Mass flow rate</div>
+            $$\dot{m} = \rho_1 A_1 V_1 = (2.21)(6.0 \times 10^{-3})(20) = \boxed{0.265\ \text{kg/s}}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Part (b) — Exit area</div>
+            $$\dot{m} = \rho_2 A_2 V_2 \implies A_2 = \frac{0.2652}{(0.762)(150)} = 2.32 \times 10^{-3}\ \text{m}^2 = \boxed{23.2\ \text{cm}^2}$$
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q5</span> Absolute Pressure in a Tank from a Vacuum Gage
+        </div>
+        <div class="given">
+            $P_{\text{vac}} = 45\ \text{kPa}$, $P_{\text{baro}} = 755\ \text{mmHg}$.
+        </div>
+        <div class="step">
+            $$P_{\text{atm}} = \rho g h = (13590)(9.81)(0.755) = 100.66\ \text{kPa}$$
+            $$P_{\text{abs}} = P_{\text{atm}} - P_{\text{vac}} = 100.66 - 45 = \boxed{55.66\ \text{kPa}}$$
+        </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q6</span> Specific Gravity of the Second Fluid in a Double-Fluid Manometer
+        </div>
+        <div class="step">
+            <p>Balance equation:</p>
+            $$P_{\text{air}} + \rho_1 g h_1 - \rho_2 g h_2 = P_{\text{atm}}$$
+            $$76,000 + (13.55 \times 1000)(9.81)(0.22) - \rho_2(9.81)(0.33) = 100,000$$
+            $$-24,000 + 29,243 = \rho_2(3.2373) \implies \rho_2 = 1619.6\ \text{kg/m}^3$$
+            $$SG_2 = \frac{1619.6}{1000} = \boxed{1.62}$$
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>Q7</span> Time to Drain a Cylindrical Tank
+        </div>
+        <div class="step">
+            <p>From unsteady mass balance:</p>
+            $$A_{\text{tank}} \frac{dh}{dt} = -A_{\text{jet}} \sqrt{2gh} \implies t_f = \frac{2 A_{\text{tank}} (\sqrt{H_0} - \sqrt{h_2})}{A_{\text{jet}} \sqrt{2g}}$$
+            <p>Areas: $A_{\text{tank}} = \pi(1.5)^2 = 7.0686\ \text{ft}^2$, $A_{\text{jet}} = \pi(0.5/24)^2 = 0.001363\ \text{ft}^2$.</p>
+            $$t_f = \frac{2(7.0686)(\sqrt{4} - \sqrt{2})}{0.001363 \sqrt{64.4}} = \frac{8.281}{0.01094} \approx 757\ \text{s} = \boxed{12.6\ \text{min}}$$
+        </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- TUTORIAL SET 1 -->
+    <!-- ============================================================ -->
+    
+    <div class="section-break">
+        <h2>Tutorial Set 1</h2>
+    </div>
+
+    <!-- T1-Q1 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q1</span> Heating a Copper Ball
+        </div>
+        <div class="given">
+            <strong>Given:</strong> $D = 10\ \text{cm} = 0.1\ \text{m}$, $T_1 = 90^\circ\text{C}$, $T_2 = 180^\circ\text{C}$, $\Delta t = 45\ \text{min} = 2700\ \text{s}$. 
+            $\rho = 8950\ \text{kg/m}^3$, $c_p = 0.395\ \text{kJ/(kg}\cdot^\circ\text{C)} = 395\ \text{J/(kg}\cdot^\circ\text{C)}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 1 — Calculate mass</div>
+            $$V = \frac{\pi D^3}{6} = \frac{\pi (0.1)^3}{6} = 5.236 \times 10^{-4}\ \text{m}^3$$
+            $$m = \rho V = (8950)(5.236 \times 10^{-4}) = 4.686\ \text{kg}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 2 — Calculate total heat transfer (a)</div>
+            $$Q = m c_p (T_2 - T_1) = (4.686)(0.395)(180 - 90) = \boxed{166.6\ \text{kJ}}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 3 — Average rate of heat transfer (b)</div>
+            $$\dot{Q} = \frac{Q}{\Delta t} = \frac{166.6\ \text{kJ}}{2700\ \text{s}} = \boxed{0.0617\ \text{kW}} = 61.7\ \text{W}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 4 — Average heat flux (c)</div>
+            $$A_s = \pi D^2 = \pi (0.1)^2 = 0.0314\ \text{m}^2$$
+            $$q'' = \frac{\dot{Q}}{A_s} = \frac{61.7\ \text{W}}{0.0314\ \text{m}^2} = \boxed{1964\ \text{W/m}^2}$$
+        </div>
+    </div>
+
+    <!-- T1-Q2 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q2</span> Heating Liquid Water in a Pot
+        </div>
+        <div class="given">
+            $m_{\text{water}} = 2\ \text{kg}$, $T_1 = 15^\circ\text{C}$, $T_2 = 95^\circ\text{C}$, $\dot{W}_e = 1200\ \text{W}$. 
+            $m_{\text{pot}} = 1.0\ \text{kg}$, $c_{p,\text{pot}} = 0.7\ \text{kJ/(kg}\cdot^\circ\text{C)}$, $c_{p,\text{water}} = 4.18\ \text{kJ/(kg}\cdot^\circ\text{C)}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 1 — Total energy required</div>
+            $$Q_{\text{total}} = [m_{\text{water}} c_{p,\text{water}} + m_{\text{pot}} c_{p,\text{pot}}](T_2 - T_1)$$
+            $$Q_{\text{total}} = [(2)(4.18) + (1)(0.7)](95 - 15) = (8.36 + 0.7)(80) = 724.8\ \text{kJ}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 2 — Time required</div>
+            $$\Delta t = \frac{Q_{\text{total}}}{\dot{W}_e} = \frac{724.8\ \text{kJ}}{1.2\ \text{kW}} = \boxed{604\ \text{s}} \approx 10.1\ \text{min}$$
+        </div>
+    </div>
+
+    <!-- T1-Q3 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q3</span> Heat Transfer vs. Other Forms of Energy Transfer
+        </div>
+        <div class="step">
+            <p>Heat is defined as the form of energy that is transferred between two systems (or a system and its surroundings) by virtue of a temperature difference. It is distinguished from work, which is an energy transfer associated with a force acting through a distance. Heat transfer occurs solely due to a temperature gradient and always flows from a higher temperature to a lower temperature.</p>
+        </div>
+    </div>
+
+    <!-- T1-Q4 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q4</span> Heating an Ideal Gas at Constant Volume vs. Constant Pressure
+        </div>
+        <div class="step">
+            <p>For an ideal gas heated from $50^\circ\text{C}$ to $80^\circ\text{C}$, the energy required is:</p>
+            <ul>
+                <li><strong>At constant volume:</strong> $Q_v = \Delta U = m c_v \Delta T$</li>
+                <li><strong>At constant pressure:</strong> $Q_p = \Delta H = m c_p \Delta T$</li>
+            </ul>
+            <p>Since $c_p = c_v + R$, we always have $c_p > c_v$ for an ideal gas. Therefore, <strong>$Q_p > Q_v$</strong>.</p>
+            <p><em>Reason:</em> In the constant pressure process, the gas expands and does boundary work ($W = P\Delta V = R\Delta T$) on its surroundings as it is heated. Thus, more energy must be supplied to achieve the same temperature rise compared to the constant volume process where no boundary work is done.</p>
+        </div>
+    </div>
+
+    <!-- T1-Q5 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q5</span> Increase in Thermal Energy of the Human Body
+        </div>
+        <div class="given">
+            $m = 70\ \text{kg}$, $c_p = 3.6\ \text{kJ/(kg}\cdot^\circ\text{C)}$, $\Delta T = 39 - 37 = 2^\circ\text{C}$.
+        </div>
+        <div class="step">
+            $$\Delta U = m c_p \Delta T = (70\ \text{kg})(3.6\ \text{kJ/(kg}\cdot^\circ\text{C)})(2^\circ\text{C}) = \boxed{504\ \text{kJ}}$$
+        </div>
+    </div>
+
+    <!-- T1-Q6 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q6</span> Energy of the Sun Reaching Earth
+        </div>
+        <div class="step">
+            <p>Does any of the energy of the sun reach the earth by conduction or convection?</p>
+            <p><strong>No.</strong> Both conduction and convection require a material medium (solid, liquid, or gas) to transfer heat. The vast space between the sun and the earth is a vacuum. Therefore, solar energy reaches the earth solely by <strong>radiation</strong> (specifically, electromagnetic waves).</p>
+        </div>
+    </div>
+
+    <!-- T1-Q7 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q7</span> Rate of Heat Transfer Through a Brick Wall
+        </div>
+        <div class="given">
+            $A = 5\ \text{m} \times 6\ \text{m} = 30\ \text{m}^2$, $L = 30\ \text{cm} = 0.3\ \text{m}$, $k = 0.69\ \text{W/(m}\cdot^\circ\text{C)}$, $T_1 = 20^\circ\text{C}$, $T_2 = 5^\circ\text{C}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Using Fourier's Law</div>
+            $$\dot{Q} = k A \frac{T_1 - T_2}{L} = (0.69)(30) \frac{20 - 5}{0.3}$$
+            $$\dot{Q} = (20.7) \frac{15}{0.3} = (20.7)(50) = \boxed{1035\ \text{W}}$$
+        </div>
+    </div>
+
+    <!-- T1-Q8 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q8</span> Cooling of Hot Coffee in a Closed Container
+        </div>
+        <div class="step">
+            <p>Heat transfer processes that contribute to cooling the coffee:</p>
+            <ul>
+                <li><strong>Convection</strong> from the coffee to the inner surface of the container.</li>
+                <li><strong>Conduction</strong> through the walls of the container.</li>
+                <li><strong>Convection</strong> from the outer surface of the container to the surrounding air.</li>
+                <li><strong>Radiation</strong> from the outer surface of the container to the walls of the room.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- T1-Q10 (From Image 2) -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q10</span> Steady 1D Heat Conduction in a Plane Wall
+        </div>
+        <div class="step">
+            <p>For a large plane wall of thickness $L$, constant $k$, and no heat generation, the 1D heat equation is $\frac{d^2T}{dx^2} = 0$. Integrating gives $T(x) = C_1 x + C_2$. Applying the boundary conditions yields the specific solutions:</p>
+            <p><strong>(a) Specified temperatures at both surfaces:</strong> $T(0) = T_0$, $T(L) = T_L$.<br>
+            $$T(x) = T_0 + \frac{T_L - T_0}{L}x$$
+            </p>
+            <p><strong>(b) Specified heat flux at one surface, specified temperature at the other:</strong> $-k \frac{dT(0)}{dx} = \dot{q}_0$, $T(L) = T_L$.<br>
+            Since $\frac{dT}{dx} = C_1 = -\frac{\dot{q}_0}{k}$:
+            $$T(x) = T_L + \frac{\dot{q}_0}{k}(L - x)$$
+            </p>
+            <p><strong>(c) Convection at both surfaces:</strong> $-k\frac{dT(0)}{dx} = h_1[T_{\infty 1} - T(0)]$ and $-k\frac{dT(L)}{dx} = h_2[T(L) - T_{\infty 2}]$.<br>
+            Solving for the constants gives:
+            $$T(x) = T_{\infty 1} - \frac{\dot{q}}{h_1} - \frac{\dot{q}}{k}x \quad \text{where} \quad \dot{q} = \frac{T_{\infty 1} - T_{\infty 2}}{\frac{1}{h_1} + \frac{L}{k} + \frac{1}{h_2}}$$
+            </p>
+        </div>
+    </div>
+
+    <!-- T1-Q11 (From Image 2) -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T1-Q11</span> Heat Loss from a Steam Pipe
+        </div>
+        <div class="given">
+            $L = 20\ \text{m}$, $r_1 = 6\ \text{cm} = 0.06\ \text{m}$, $r_2 = 8\ \text{cm} = 0.08\ \text{m}$, $k = 20\ \text{W/(m}\cdot^\circ\text{C)}$, $T_1 = 150^\circ\text{C}$, $T_2 = 60^\circ\text{C}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 1 — General relation for temperature distribution</div>
+            <p>For 1D steady radial conduction in a cylinder, $\frac{d}{dr}(r\frac{dT}{dr}) = 0$.</p>
+            $$T(r) = C_1 \ln r + C_2$$
+            <p>Applying $T(r_1) = T_1$ and $T(r_2) = T_2$:</p>
+            $$T(r) = T_1 - \frac{T_1 - T_2}{\ln(r_2/r_1)} \ln\left(\frac{r}{r_1}\right)$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Step 2 — Rate of heat loss</div>
+            $$\dot{Q} = \frac{2\pi k L (T_1 - T_2)}{\ln(r_2/r_1)}$$
+            $$\dot{Q} = \frac{2\pi (20)(20)(150 - 60)}{\ln(0.08/0.06)} = \frac{226194.7}{0.2877} = \boxed{786,200\ \text{W}} = 786\ \text{kW}$$
+        </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- TUTORIAL SET 2 -->
+    <!-- ============================================================ -->
+    
+    <div class="section-break">
+        <h2>Tutorial Set 2</h2>
+    </div>
+
+    <!-- T2-Q1 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q1</span> Heat Transfer: Scalar or Vector?
+        </div>
+        <div class="step">
+            <p><strong>Answer:</strong> Heat transfer is a <strong>scalar</strong> quantity. It represents the amount of energy transferred and has magnitude but no direction in space. However, the <em>rate</em> of heat transfer (heat flux, $\vec{q}''$) is a <strong>vector</strong> quantity, as it has both magnitude and direction (indicated by Fourier's Law, $\vec{q}'' = -k \nabla T$). The total heat transfer $Q$ is simply the integral of the heat flux over an area, yielding a scalar.</p>
+        </div>
+    </div>
+
+    <!-- T2-Q2 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q2</span> Cooking a Guinea Fowl
+        </div>
+        <div class="step">
+            <p><strong>Steady or transient?</strong> This is a <strong>transient</strong> (unsteady) heat transfer problem because the temperature of the fowl changes over time as it cooks.</p>
+            <p><strong>Dimensionality:</strong> Assuming the fowl is roughly spherical and the heat from the oven is uniform, the temperature will vary primarily with radial distance from the center. Thus, it is a <strong>one-dimensional</strong> problem. If the shape is irregular (e.g., a whole bird with legs), it would be three-dimensional. For a simplified analysis, 1D spherical is a standard assumption.</p>
+        </div>
+    </div>
+
+    <!-- T2-Q3 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q3</span> Resistance Wire of a Hair Dryer
+        </div>
+        <div class="given">
+            $\dot{Q} = 1200\ \text{W}$, $L = 80\ \text{cm} = 0.8\ \text{m}$, $D = 0.3\ \text{cm} = 0.003\ \text{m}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Rate of heat generation per unit volume</div>
+            $$V_{\text{wire}} = \frac{\pi D^2}{4} L = \frac{\pi (0.003)^2}{4} (0.8) = 5.655 \times 10^{-6}\ \text{m}^3$$
+            $$\dot{q} = \frac{\dot{Q}}{V_{\text{wire}}} = \frac{1200}{5.655 \times 10^{-6}} = \boxed{2.12 \times 10^8\ \text{W/m}^3}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">Heat flux on the outer surface</div>
+            $$A_s = \pi D L = \pi (0.003)(0.8) = 0.00754\ \text{m}^2$$
+            $$q'' = \frac{\dot{Q}}{A_s} = \frac{1200}{0.00754} = \boxed{159,200\ \text{W/m}^2}$$
+        </div>
+    </div>
+
+    <!-- T2-Q4 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q4</span> Steel Pan on Electric Range (Differential Equation)
+        </div>
+        <div class="given">
+            $L = 0.4\ \text{cm} = 0.004\ \text{m}$, $D = 18\ \text{cm} = 0.18\ \text{m}$, $\dot{Q}_{\text{total}} = 800\ \text{W}$, $\eta = 0.80$ (80% transferred).
+        </div>
+        <div class="step">
+            <div class="step-heading">Governing differential equation</div>
+            <p>For steady 1D conduction with constant $k$ in a plane wall, the heat equation is:</p>
+            $$\frac{d^2T}{dx^2} + \frac{\dot{q}}{k} = 0$$
+            <p>The heat absorbed by the pan is $\dot{Q}_{\text{in}} = 0.80 \times 800 = 640\ \text{W}$.</p>
+            <p>The volumetric heat generation is:</p>
+            $$\dot{q} = \frac{\dot{Q}_{\text{in}}}{V_{\text{pan}}} = \frac{640}{(\pi D^2/4)L} = \frac{640}{(\pi(0.18)^2/4)(0.004)} = 6.286 \times 10^6\ \text{W/m}^3$$
+            <p>Thus, the differential equation is:</p>
+            $$\frac{d^2T}{dx^2} + \frac{6.286 \times 10^6}{k} = 0$$
+        </div>
+    </div>
+
+    <!-- T2-Q5 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q5</span> Resistance Heater Wire in Water
+        </div>
+        <div class="given">
+            $\dot{Q} = 2\ \text{kW}$, $k = 15\ \text{W/(m}\cdot^\circ\text{C)}$, $D = 0.4\ \text{cm} = 0.004\ \text{m}$, $L = 50\ \text{cm} = 0.5\ \text{m}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">Governing differential equation</div>
+            <p>For 1D steady radial conduction in a cylinder with uniform heat generation $\dot{q}$:</p>
+            $$\frac{1}{r}\frac{d}{dr}\left(r\frac{dT}{dr}\right) + \frac{\dot{q}}{k} = 0$$
+            <p>Calculate $\dot{q}$:</p>
+            $$V = \frac{\pi D^2}{4}L = \frac{\pi (0.004)^2}{4}(0.5) = 6.283 \times 10^{-6}\ \text{m}^3$$
+            $$\dot{q} = \frac{2000}{6.283 \times 10^{-6}} = 3.183 \times 10^8\ \text{W/m}^3$$
+            <p>The equation is:</p>
+            $$\frac{1}{r}\frac{d}{dr}\left(r\frac{dT}{dr}\right) + \frac{3.183 \times 10^8}{15} = 0$$
+        </div>
+    </div>
+
+    <!-- T2-Q6 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q6</span> Spherical Metal Ball Cooling
+        </div>
+        <div class="step">
+            <div class="step-heading">Governing differential equation</div>
+            <p>For a sphere with temperature varying only radially, the transient heat equation with no internal heat generation is:</p>
+            $$\frac{1}{r^2}\frac{\partial}{\partial r}\left(k r^2 \frac{\partial T}{\partial r}\right) = \rho c_p \frac{\partial T}{\partial t}$$
+            <p>Since $k$ varies linearly with $T$, we can write $k(T)$ inside the derivative. The equation is:</p>
+            $$\frac{1}{r^2}\frac{\partial}{\partial r}\left(k(T) r^2 \frac{\partial T}{\partial r}\right) = \rho c_p \frac{\partial T}{\partial t}$$
+        </div>
+    </div>
+
+    <!-- T2-Q7 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q7</span> Aluminum Pan Boundary Conditions
+        </div>
+        <div class="step">
+            <div class="step-heading">Boundary conditions</div>
+            <p>Let $x=0$ be the bottom surface of the pan (in contact with the heating element) and $x=L$ be the inner surface (in contact with the stew).</p>
+            <ul>
+                <li><strong>At the bottom ($x=0$):</strong> Heat flux is specified due to the electric range. The heat transferred is 90% of 800 W.
+                $$-k \frac{\partial T(0,t)}{\partial x} = \frac{0.90 \times 800}{A_{\text{bottom}}}$$
+                where $A_{\text{bottom}} = \pi D^2/4 = \pi(0.2)^2/4 = 0.0314\ \text{m}^2$.
+                $$-k \frac{\partial T(0,t)}{\partial x} = \frac{720}{0.0314} = 22,930\ \text{W/m}^2$$
+                </li>
+                <li><strong>At the inner surface ($x=L$):</strong> The temperature is specified (measured).
+                $$T(L,t) = 110^\circ\text{C}$$
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- T2-Q8 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q8</span> Steam Pipe Boundary Conditions
+        </div>
+        <div class="step">
+            <div class="step-heading">Boundary conditions</div>
+            <ul>
+                <li><strong>Inner surface ($r=r_1$):</strong> Convection from the steam.
+                $$-k \frac{\partial T(r_1, t)}{\partial r} = h [T_{\infty} - T(r_1, t)]$$
+                where $h = 65\ \text{W/m}^2\cdot^\circ\text{C}$ and $T_{\infty} = 200^\circ\text{C}$.
+                </li>
+                <li><strong>Outer surface ($r=r_2$):</strong> The pipe is heavily insulated, meaning it acts as a perfect insulator (adiabatic boundary).
+                $$\frac{\partial T(r_2, t)}{\partial r} = 0$$
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- T2-Q9 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q9</span> Large Plane Wall Steady Conduction
+        </div>
+        <div class="given">
+            $L = 0.2\ \text{m}$, $k = 1.2\ \text{W/(m}\cdot^\circ\text{C)}$, $A = 15\ \text{m}^2$, $T_1 = 120^\circ\text{C}$, $T_2 = 50^\circ\text{C}$.
+        </div>
+        <div class="step">
+            <div class="step-heading">(a) Variation of temperature and $T$ at $x=0.1\ \text{m}$</div>
+            <p>For a plane wall with constant $k$ and no generation, $T(x)$ is linear:</p>
+            $$T(x) = T_1 + \frac{T_2 - T_1}{L}x = 120 + \frac{50 - 120}{0.2}x = 120 - 350x$$
+            <p>At $x = 0.1\ \text{m}$:</p>
+            $$T(0.1) = 120 - 350(0.1) = 120 - 35 = \boxed{85^\circ\text{C}}$$
+        </div>
+        <div class="step">
+            <div class="step-heading">(b) Rate of heat conduction</div>
+            $$\dot{Q} = k A \frac{T_1 - T_2}{L} = (1.2)(15)\frac{120 - 50}{0.2}$$
+            $$\dot{Q} = 18 \times 350 = \boxed{6300\ \text{W}} = 6.3\ \text{kW}$$
+        </div>
+    </div>
+
+    <!-- T2-Q10 -->
+    <div class="question-block">
+        <div class="question-title">
+            <span>T2-Q10</span> Plane Wall with Different Boundary Conditions
+        </div>
+        <div class="step">
+            <p>Since $k$ is constant and there is no heat generation, the governing equation is $\frac{d^2T}{dx^2} = 0$, which gives a linear temperature profile $T(x) = C_1 x + C_2$. The boundary conditions determine the constants:</p>
+            <ul>
+                <li><strong>Case (a):</strong> $-k\frac{dT(0)}{dx} = \dot{q}_0 = 40\ \text{W/cm}^2$ and $T(0) = T_0 = 15^\circ\text{C}$.<br>
+                Since $\frac{dT}{dx} = C_1$, we have $-k C_1 = \dot{q}_0 \implies C_1 = -\dot{q}_0/k$. Applying $T(0)=15$ gives $C_2 = 15$.
+                </li>
+                <li><strong>Case (b):</strong> $-k\frac{dT(0)}{dx} = 40$ and $-k\frac{dT(L)}{dx} = -25$.<br>
+                This is physically impossible for steady state with constant $k$ and no generation, as the heat flux must be constant. (A linear profile cannot satisfy both if the heat fluxes are different). This scenario would require internal heat generation or a transient state.
+                </li>
+                <li><strong>Case (c):</strong> $-k\frac{dT(0)}{dx} = 40$ and $-k\frac{dT(L)}{dx} = 40$.<br>
+                Both boundaries have the same heat flux. This is consistent with steady-state 1D conduction, implying a linear temperature profile where the heat flux is constant throughout. $T(x) = 15 - \frac{40}{k}x$.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
