@@ -4,263 +4,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MTech Ordinary Differential Equations - Study Notes</title>
+<title>MTech Ordinary Differential Equations | Detailed Lessons</title>
 
 <style>
 :root {
-    --primary: #8B5353;
-    --primary-dark: #603838;
-    --gold: #C49A45;
-    --background: #f4f5f7;
-    --surface: #ffffff;
-    --text: #263238;
-    --muted: #64748b;
-    --border: #e2e5e9;
-    --success: #e9f5ee;
-    --warning: #fff5df;
+    --primary:#8B5353;
+    --dark:#603838;
+    --gold:#C49A45;
+    --bg:#f4f5f7;
+    --text:#29343b;
+    --muted:#65727e;
+    --border:#e2e5e9;
+    --soft:#f8f3f1;
+    --green:#edf6ef;
+    --yellow:#fff7e5;
 }
 
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    font-size:16px;
 }
 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.75;
-    font-size: 16px;
+.container{
+    max-width:1150px;
+    width:100%;
+    margin:auto;
+    padding:18px;
 }
 
-.container {
-    width: 100%;
-    max-width: 1150px;
-    margin: auto;
-    padding: 20px;
+.hero{
+    background:linear-gradient(135deg,var(--dark),var(--primary));
+    color:white;
+    padding:38px 25px;
+    border-radius:12px;
+    border-bottom:5px solid var(--gold);
+    margin-bottom:24px;
 }
 
-.hero {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    color: white;
-    padding: 35px 25px;
-    border-radius: 12px;
-    border-bottom: 5px solid var(--gold);
-    margin-bottom: 25px;
+.hero h1{
+    font-size:30px;
+    line-height:1.3;
+    margin:0 0 12px;
 }
 
-.hero h1 {
-    margin: 0 0 10px;
-    font-size: 30px;
-    line-height: 1.3;
+.hero p{color:#f2e7e7;margin:5px 0}
+
+.tag{
+    display:inline-block;
+    padding:5px 13px;
+    background:#ffffff22;
+    border-radius:20px;
+    font-size:13px;
+    margin-top:12px;
 }
 
-.hero p {
-    margin: 5px 0;
-    color: #f4e9e9;
+.section{
+    background:white;
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:22px;
 }
 
-.hero .tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.14);
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    margin-top: 12px;
+.section h2{
+    color:var(--dark);
+    font-size:24px;
+    border-bottom:2px solid var(--gold);
+    padding-bottom:10px;
+    margin-top:0;
 }
 
-.section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px;
-    margin-bottom: 22px;
+.section h3{
+    color:var(--primary);
+    font-size:20px;
+    margin-top:30px;
 }
 
-.section h2 {
-    color: var(--primary-dark);
-    font-size: 23px;
-    margin-top: 0;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--gold);
+.section h4{
+    color:var(--dark);
+    margin-bottom:8px;
 }
 
-.section h3 {
-    color: var(--primary);
-    font-size: 19px;
-    margin-top: 25px;
+p{margin:12px 0}
+
+.math{
+    background:#f8f6f2;
+    border-left:4px solid var(--gold);
+    padding:15px;
+    margin:15px 0;
+    border-radius:5px;
+    font-family:"Times New Roman",serif;
+    font-size:20px;
+    overflow-x:auto;
 }
 
-.section h4 {
-    color: var(--primary-dark);
-    margin-bottom: 8px;
+.definition{
+    background:var(--soft);
+    border-left:4px solid var(--primary);
+    padding:15px;
+    margin:16px 0;
+    border-radius:5px;
 }
 
-p {
-    margin: 10px 0;
+.explanation{
+    background:#f4f6f8;
+    border-left:4px solid #7d8790;
+    padding:14px;
+    margin:15px 0;
+    border-radius:5px;
 }
 
-ul, ol {
-    padding-left: 25px;
+.answer{
+    background:var(--green);
+    border-left:4px solid #43875c;
+    padding:15px;
+    margin:16px 0;
+    border-radius:5px;
 }
 
-li {
-    margin-bottom: 7px;
+.note{
+    background:var(--yellow);
+    border-left:4px solid var(--gold);
+    padding:15px;
+    margin:16px 0;
+    border-radius:5px;
 }
 
-.math {
-    background: #f8f6f2;
-    border-left: 4px solid var(--gold);
-    padding: 14px 17px;
-    margin: 15px 0;
-    border-radius: 5px;
-    overflow-x: auto;
-    font-family: "Times New Roman", serif;
-    font-size: 19px;
+.step{
+    padding-left:15px;
+    border-left:3px solid var(--gold);
+    margin:18px 0;
 }
 
-.answer {
-    background: var(--success);
-    border-left: 4px solid #43875c;
-    padding: 14px;
-    margin: 15px 0;
-    border-radius: 5px;
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:16px 0;
 }
 
-.note {
-    background: var(--warning);
-    border-left: 4px solid var(--gold);
-    padding: 14px;
-    margin: 15px 0;
-    border-radius: 5px;
+th,td{
+    border:1px solid var(--border);
+    padding:12px;
+    text-align:left;
+    vertical-align:top;
 }
 
-.definition {
-    background: #f5eeee;
-    border-left: 4px solid var(--primary);
-    padding: 14px;
-    margin: 15px 0;
-    border-radius: 5px;
+th{
+    background:var(--primary);
+    color:white;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 15px 0;
+tr:nth-child(even){background:#fafafa}
+
+details{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    margin:14px 0;
 }
 
-th, td {
-    padding: 12px;
-    border: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
+summary{
+    cursor:pointer;
+    padding:14px;
+    font-weight:bold;
+    color:var(--dark);
 }
 
-th {
-    background: var(--primary);
-    color: white;
+.detail-content{padding:0 17px 17px}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
 }
 
-tr:nth-child(even) {
-    background: #fafafa;
+.card{
+    background:#faf8f6;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px;
 }
 
-details {
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    margin: 12px 0;
-    background: white;
+.footer{
+    background:var(--dark);
+    color:white;
+    padding:25px;
+    text-align:center;
+    border-radius:10px;
 }
 
-summary {
-    padding: 13px 16px;
-    cursor: pointer;
-    color: var(--primary-dark);
-    font-weight: bold;
-}
+.small{font-size:14px;color:var(--muted)}
 
-details .detail-content {
-    padding: 0 17px 17px;
-}
-
-.step {
-    margin: 14px 0;
-    padding-left: 15px;
-    border-left: 3px solid var(--gold);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.card {
-    background: #faf9f7;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-.card h4 {
-    margin-top: 0;
-}
-
-.footer {
-    background: var(--primary-dark);
-    color: white;
-    text-align: center;
-    padding: 22px;
-    border-radius: 10px;
-    margin-top: 25px;
-}
-
-.footer p {
-    margin: 5px;
-}
-
-.small {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-@media(max-width: 700px) {
-    .container {
-        padding: 10px;
-    }
-
-    .hero {
-        padding: 25px 18px;
-    }
-
-    .hero h1 {
-        font-size: 24px;
-    }
-
-    .section {
-        padding: 17px;
-    }
-
-    .section h2 {
-        font-size: 20px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    table {
-        font-size: 14px;
-    }
-
-    th, td {
-        padding: 8px;
-    }
-
-    .math {
-        font-size: 17px;
-    }
+@media(max-width:700px){
+    .container{padding:10px}
+    .section{padding:17px}
+    .hero{padding:25px 18px}
+    .hero h1{font-size:24px}
+    .section h2{font-size:21px}
+    .grid{grid-template-columns:1fr}
+    .math{font-size:18px}
+    table{font-size:14px}
+    th,td{padding:8px}
 }
 </style>
 </head>
@@ -268,74 +218,147 @@ details .detail-content {
 <body>
 <div class="container">
 
-<!-- HEADER -->
 <header class="hero">
     <h1>Ordinary Differential Equations</h1>
-    <p><strong>Master of Technology (MTech) Study Notes</strong></p>
-    <p>Comprehensive lecture revision, worked examples and practice exercises</p>
-    <span class="tag">MTech Academic Learning Resource</span>
+    <p><strong>Master of Technology (MTech)</strong></p>
+    <p>Detailed Lectures, Mathematical Explanations and Worked Examples</p>
+    <span class="tag">Complete Lecture 1–11 Study Guide</span>
 </header>
 
-<!-- INTRODUCTION -->
+<!-- PAGE 1 -->
 <section class="section">
-<h2>1. Introduction to Differential Equations</h2>
+<h2>PAGE 1: INTRODUCTION TO ORDINARY DIFFERENTIAL EQUATIONS</h2>
+
+<h3>1.1 What is a Differential Equation?</h3>
+
+<p>
+Before we begin solving differential equations, we need to understand
+what a differential equation actually represents.
+</p>
+
+<p>
+In ordinary algebra, we normally work with equations involving
+unknown numbers. For example:
+</p>
+
+<div class="math">x + 5 = 12</div>
+
+<p>
+We can easily determine that x = 7.
+</p>
+
+<p>
+However, in many scientific and engineering problems, we are not
+simply looking for an unknown number. We are interested in how
+one physical quantity changes with respect to another quantity.
+</p>
+
+<p>
+For example, in chemical engineering, we may want to understand:
+</p>
+
+<ul>
+<li>How the concentration of a reactant changes with time.</li>
+<li>How temperature changes along a heat exchanger.</li>
+<li>How pressure changes through a pipeline.</li>
+<li>How the velocity of a fluid changes with position.</li>
+<li>How the temperature of a material changes during heating.</li>
+</ul>
+
+<p>
+To describe these changing quantities mathematically, we use
+derivatives. An equation involving an unknown function and
+its derivatives is called a <strong>differential equation.</strong>
+</p>
 
 <div class="definition">
 <strong>Definition:</strong> A differential equation is an equation
-that involves an unknown function and one or more of its derivatives.
+that contains an unknown function and one or more of its derivatives.
 </div>
 
-For example:
+<p>Consider the following equation:</p>
 
-<div class="math">
-dy/dx = 3x²
-</div>
+<div class="math">dy/dx = 3x²</div>
 
-In this equation:
+<p>Let us understand what each symbol represents.</p>
+
 <ul>
-    <li><strong>y:</strong> Dependent variable.</li>
-    <li><strong>x:</strong> Independent variable.</li>
-    <li><strong>dy/dx:</strong> First derivative of y with respect to x.</li>
+<li><strong>y:</strong> The dependent variable.</li>
+<li><strong>x:</strong> The independent variable.</li>
+<li><strong>dy/dx:</strong> The derivative of y with respect to x.</li>
 </ul>
 
-<h3>1.1 Ordinary Differential Equations (ODEs)</h3>
+<p>
+The expression dy/dx describes how quickly y changes when x changes.
+</p>
 
-An ordinary differential equation contains derivatives with respect
-to only one independent variable.
-
-Example:
-
-<div class="math">
-d²y/dx² + 4(dy/dx) + 3y = 0
+<div class="explanation">
+<strong>Lecturer's explanation:</strong>
+A differential equation does not merely tell us the value of a
+quantity. It describes the relationship between a quantity and
+its rate of change.
 </div>
 
-<h3>1.2 Partial Differential Equations (PDEs)</h3>
+<h3>1.2 Ordinary Differential Equations (ODEs)</h3>
 
+<p>
+An ordinary differential equation is a differential equation
+in which the derivatives are taken with respect to only one
+independent variable.
+</p>
+
+<p>For example:</p>
+
+<div class="math">dy/dx + 4y = 0</div>
+
+<p>
+Here, the dependent variable is y and the independent variable
+is x. There is only one independent variable.
+</p>
+
+<p>Another example is:</p>
+
+<div class="math">d²y/dx² + 3dy/dx + 2y = 0</div>
+
+<p>
+This is also an ordinary differential equation because all
+derivatives are taken with respect to x.
+</p>
+
+<h3>1.3 Partial Differential Equations (PDEs)</h3>
+
+<p>
 A partial differential equation involves partial derivatives
 with respect to two or more independent variables.
+</p>
 
-Example:
+<p>For example:</p>
 
 <div class="math">
-∂u/∂t = α(∂²u/∂x²)
+∂u/∂t = α∂²u/∂x²
 </div>
 
-This type of equation can describe heat transfer.
+<p>
+Here, u may represent temperature, while x represents position
+and t represents time.
+</p>
 
-<h3>1.3 Difference Between ODE and PDE</h3>
+<p>
+The equation describes how temperature changes with both
+position and time.
+</p>
+
+<h3>1.4 Difference Between ODE and PDE</h3>
 
 <table>
+<tr><th>ODE</th><th>PDE</th></tr>
 <tr>
-<th>ODE</th>
-<th>PDE</th>
+<td>Uses ordinary derivatives.</td>
+<td>Uses partial derivatives.</td>
 </tr>
 <tr>
-<td>Contains ordinary derivatives.</td>
-<td>Contains partial derivatives.</td>
-</tr>
-<tr>
-<td>Usually involves one independent variable.</td>
-<td>Involves two or more independent variables.</td>
+<td>One independent variable.</td>
+<td>Two or more independent variables.</td>
 </tr>
 <tr>
 <td>Example: dy/dx = 2x.</td>
@@ -343,717 +366,719 @@ This type of equation can describe heat transfer.
 </tr>
 </table>
 
+<div class="note">
+<strong>Important:</strong> In this course, our main focus is on
+ordinary differential equations. We will learn how to identify,
+classify and solve them, including their applications in engineering.
+</div>
 </section>
 
-<!-- ORDER AND CLASSIFICATION -->
+<!-- PAGE 2 -->
 <section class="section">
-<h2>2. Order, Normal Form and Classification</h2>
+<h2>PAGE 2: ORDER OF A DIFFERENTIAL EQUATION</h2>
 
-<h3>2.1 Order of a Differential Equation</h3>
+<h3>2.1 What is the Order of a Differential Equation?</h3>
 
-The order of a differential equation is determined by the highest
-derivative appearing in the equation.
+<p>
+After understanding what a differential equation is, the next
+thing we need to know is its order.
+</p>
 
-Examples:
+<p>
+The order of a differential equation is determined by the
+<strong>highest derivative</strong> appearing in the equation.
+</p>
 
-<div class="math">
-dy/dx + 3y = 0
-</div>
-<strong>First order</strong>
+<p>
+Let us look at some examples.
+</p>
+
+<h3>Example 1: First-Order Equation</h3>
+
+<div class="math">dy/dx + 3y = 0</div>
+
+<p>
+The highest derivative is dy/dx, which is the first derivative.
+Therefore, this is a first-order differential equation.
+</p>
+
+<h3>Example 2: Second-Order Equation</h3>
 
 <div class="math">
 d²y/dx² + 5dy/dx + 6y = 0
 </div>
-<strong>Second order</strong>
+
+<p>
+The highest derivative is d²y/dx². Therefore, this is a
+second-order differential equation.
+</p>
+
+<h3>Example 3: Third-Order Equation</h3>
 
 <div class="math">
 d³y/dx³ + 2d²y/dx² + dy/dx + y = 0
 </div>
-<strong>Third order</strong>
+
+<p>
+The highest derivative is the third derivative. Hence,
+the equation is third-order.
+</p>
+
+<h3>2.2 Does the Power of a Derivative Determine the Order?</h3>
+
+<p>
+No. This is a common mistake students make.
+</p>
+
+<p>Consider:</p>
+
+<div class="math">(dy/dx)² + y = x</div>
+
+<p>
+Although the first derivative is squared, the highest derivative
+is still the first derivative.
+</p>
+
+<div class="answer">
+<strong>Therefore, the equation is first-order.</strong>
+</div>
 
 <div class="note">
-<strong>Remember:</strong> The order is determined by the highest
-derivative, not by the power of a derivative.
+Always identify the highest derivative first. Do not confuse
+the power of a derivative with the order of the equation.
 </div>
 
-<h3>2.2 Normal Form</h3>
-
-The normal form expresses the highest derivative as the subject
-of the equation.
-
-For example:
-
-<div class="math">
-d²y/dx² + 3dy/dx + 2y = 0
-</div>
-
-Rearranging:
-
-<div class="math">
-d²y/dx² = -3dy/dx - 2y
-</div>
-
-<h3>2.3 Linear Differential Equations</h3>
-
-A differential equation is linear if the dependent variable
-and its derivatives appear only to the first power, are not
-multiplied together, and have coefficients that depend only
-on the independent variable.
-
-General nth-order linear form:
-
-<div class="math">
-aₙ(x)y⁽ⁿ⁾ + aₙ₋₁(x)y⁽ⁿ⁻¹⁾ + ... +
-a₁(x)y' + a₀(x)y = g(x)
-</div>
-
-Example:
-
-<div class="math">
-y'' + 4y' + 3y = 0
-</div>
-
-This is linear.
-
-<h3>2.4 Nonlinear Differential Equations</h3>
-
-A differential equation is nonlinear if the dependent variable
-or its derivatives occur in nonlinear combinations.
-
-Examples:
-
-<div class="math">
-(dy/dx)² + y = x
-</div>
-
-<div class="math">
-y(dy/dx) + 2y = 0
-</div>
-
-<div class="math">
-d²y/dx² + y² = 0
-</div>
-
-<h3>Classification Summary</h3>
+<h3>2.3 Practice Examples</h3>
 
 <table>
-<tr>
-<th>Equation</th>
-<th>Order</th>
-<th>Classification</th>
-</tr>
-<tr>
-<td>y' + 2y = 0</td>
-<td>First</td>
-<td>Linear</td>
-</tr>
-<tr>
-<td>y'' + 3y' + y = 0</td>
-<td>Second</td>
-<td>Linear</td>
-</tr>
-<tr>
-<td>(y')² + y = 0</td>
-<td>First</td>
-<td>Nonlinear</td>
-</tr>
-<tr>
-<td>y''' + y² = 0</td>
-<td>Third</td>
-<td>Nonlinear</td>
-</tr>
+<tr><th>Equation</th><th>Order</th></tr>
+<tr><td>y' + 2y = 0</td><td>First order</td></tr>
+<tr><td>y'' + 4y = 0</td><td>Second order</td></tr>
+<tr><td>y''' + 3y' = 0</td><td>Third order</td></tr>
+<tr><td>(y')⁴ + y = 0</td><td>First order</td></tr>
 </table>
 </section>
 
-<!-- VERIFYING SOLUTIONS -->
+<!-- PAGE 3 -->
 <section class="section">
-<h2>3. Verifying Solutions of Differential Equations</h2>
+<h2>PAGE 3: NORMAL FORM, LINEAR AND NONLINEAR ODEs</h2>
 
-A proposed solution must satisfy the original differential equation
-when substituted into it.
+<h3>3.1 Normal Form</h3>
 
-The procedure is:
+<p>
+When studying differential equations, we often rearrange an
+equation to make its highest derivative the subject.
+This arrangement is called the normal form.
+</p>
 
-<ol>
-    <li>Differentiate the proposed solution as required.</li>
-    <li>Substitute the derivatives into the equation.</li>
-    <li>Simplify the expression.</li>
-    <li>Confirm whether the equation is satisfied.</li>
-</ol>
-
-<h3>Example 1</h3>
-
-Verify that:
+<p>Consider:</p>
 
 <div class="math">
-y = e³ˣ
+y'' + 3y' + 2y = 0
 </div>
 
-is a solution of:
+<p>We want to make y'' the subject.</p>
 
-<div class="math">
-y' = 3y
+<div class="step">
+<strong>Step 1:</strong> Move the remaining terms to the right side.
+<div class="math">y'' = -3y' - 2y</div>
 </div>
 
-<strong>Step 1: Differentiate.</strong>
+<p>
+This is the normal form of the equation.
+</p>
 
-<div class="math">
-y' = 3e³ˣ
+<h3>3.2 Linear Differential Equations</h3>
+
+<p>
+A differential equation is linear when the dependent variable
+and its derivatives appear only to the first power and are
+not multiplied together. Their coefficients may depend on
+the independent variable.
+</p>
+
+<p>For example:</p>
+
+<div class="math">y'' + 4y' + 3y = 0</div>
+
+<p>
+This is linear because y, y' and y'' all appear to the first
+power, and none of them is multiplied by another.
+</p>
+
+<p>Another example:</p>
+
+<div class="math">x²y'' + 3xy' + 5y = 0</div>
+
+<p>
+This is also linear. The coefficients x² and 3x depend on x,
+but the dependent variable and its derivatives remain linear.
+</p>
+
+<h3>3.3 Nonlinear Differential Equations</h3>
+
+<p>
+A differential equation is nonlinear if the dependent variable
+or its derivatives appear in nonlinear combinations.
+</p>
+
+<p>Examples include:</p>
+
+<div class="math">(y')² + y = x</div>
+
+<div class="math">yy' + 2y = 0</div>
+
+<div class="math">y'' + y² = 0</div>
+
+<p>
+These equations are nonlinear because they contain squared
+derivatives, products of dependent variables and derivatives,
+or powers of the dependent variable.
+</p>
+
+<h3>3.4 How to Identify Linearity</h3>
+
+<table>
+<tr><th>Equation</th><th>Classification</th><th>Reason</th></tr>
+<tr>
+<td>y' + 2y = 0</td>
+<td>Linear</td>
+<td>All terms are first power.</td>
+</tr>
+<tr>
+<td>y'' + 3y' + y = 0</td>
+<td>Linear</td>
+<td>No nonlinear combinations.</td>
+</tr>
+<tr>
+<td>(y')² + y = 0</td>
+<td>Nonlinear</td>
+<td>Derivative is squared.</td>
+</tr>
+<tr>
+<td>yy' + y = 0</td>
+<td>Nonlinear</td>
+<td>Variables are multiplied.</td>
+</tr>
+</table>
+
+<div class="note">
+<strong>Examination tip:</strong> Always state both the order
+and the linearity when a question asks you to classify
+a differential equation.
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="section">
+<h2>PAGE 4: SOLUTIONS OF DIFFERENTIAL EQUATIONS</h2>
+
+<h3>4.1 What is a Solution of an ODE?</h3>
+
+<p>
+A solution of a differential equation is a function that,
+when substituted into the equation together with its required
+derivatives, makes the equation true.
+</p>
+
+<p>
+For example, suppose we are given:
+</p>
+
+<div class="math">dy/dx = 3y</div>
+
+<p>
+We want to determine whether y = e³ˣ is a solution.
+</p>
+
+<h3>Worked Example 1</h3>
+
+<div class="step">
+<strong>Step 1: Write the proposed solution.</strong>
+<div class="math">y = e³ˣ</div>
 </div>
 
-<strong>Step 2: Substitute.</strong>
-
-<div class="math">
-3y = 3e³ˣ
+<div class="step">
+<strong>Step 2: Differentiate.</strong>
+<div class="math">y' = 3e³ˣ</div>
 </div>
 
-Therefore:
+<div class="step">
+<strong>Step 3: Substitute into the original equation.</strong>
+<div class="math">3y = 3e³ˣ</div>
+</div>
+
+<div class="step">
+<strong>Step 4: Compare both sides.</strong>
+<div class="math">y' = 3y</div>
+</div>
 
 <div class="answer">
-y' = 3y. The proposed function satisfies the differential equation.
+The proposed function satisfies the original differential
+equation. Therefore, y = e³ˣ is a solution.
 </div>
 
-<h3>Example 2</h3>
+<h3>Worked Example 2</h3>
 
-Verify that:
+<p>
+Verify that u = cos(4x) satisfies:
+</p>
 
-<div class="math">
-u = cos(4x)
-</div>
+<div class="math">u'' + 16u = 0</div>
 
-satisfies:
+<p><strong>First differentiation:</strong></p>
 
-<div class="math">
-u'' + 16u = 0
-</div>
+<div class="math">u' = -4sin(4x)</div>
 
-Differentiate:
+<p><strong>Second differentiation:</strong></p>
 
-<div class="math">
-u' = -4sin(4x)
-</div>
+<div class="math">u'' = -16cos(4x)</div>
 
-<div class="math">
-u'' = -16cos(4x)
-</div>
-
-Substitute:
+<p>Substitute into the original equation:</p>
 
 <div class="math">
 -16cos(4x) + 16cos(4x) = 0
-</div>
-
-Therefore, the equation is satisfied.
-
-<h3>Example 3</h3>
-
-Verify that:
-
-<div class="math">
-y = xe⁻ˣ
-</div>
-
-satisfies:
-
-<div class="math">
-y'' + 2y' + y = 0
-</div>
-
-First derivative:
-
-<div class="math">
-y' = e⁻ˣ - xe⁻ˣ
-</div>
-
-Second derivative:
-
-<div class="math">
-y'' = xe⁻ˣ - 2e⁻ˣ
-</div>
-
-Substitute:
-
-<div class="math">
-(xe⁻ˣ - 2e⁻ˣ)
-+ 2(e⁻ˣ - xe⁻ˣ) + xe⁻ˣ = 0
-</div>
-
-Simplifying:
-
-<div class="math">
-xe⁻ˣ - 2e⁻ˣ + 2e⁻ˣ - 2xe⁻ˣ + xe⁻ˣ = 0
 </div>
 
 <div class="answer">
 0 = 0. Hence, the proposed function is a solution.
 </div>
 
-</section>
+<h3>Worked Example 3</h3>
 
-<!-- INITIAL CONDITIONS -->
-<section class="section">
-<h2>4. Initial Conditions, General Solutions and Intervals</h2>
+<p>
+Verify that y = xe⁻ˣ satisfies:
+</p>
 
-<h3>4.1 Initial Conditions</h3>
+<div class="math">y'' + 2y' + y = 0</div>
 
-An initial condition specifies the value of the dependent variable
-or its derivatives at a particular point.
-
-Example:
+<p>First derivative using the product rule:</p>
 
 <div class="math">
-y' = 2x, &nbsp; y(0) = 3
+y' = e⁻ˣ - xe⁻ˣ
 </div>
 
-The condition y(0) = 3 means that when x = 0, y = 3.
-
-<h3>4.2 General Solution</h3>
-
-A general solution contains arbitrary constants.
-
-Example:
+<p>Second derivative:</p>
 
 <div class="math">
-dy/dx = 2x
+y'' = xe⁻ˣ - 2e⁻ˣ
 </div>
 
-Integrating:
+<p>Substitute:</p>
 
 <div class="math">
-y = x² + C
+(xe⁻ˣ - 2e⁻ˣ)
++ 2(e⁻ˣ - xe⁻ˣ) + xe⁻ˣ = 0
 </div>
 
-This is the general solution.
-
-<h3>4.3 Particular Solution</h3>
-
-A particular solution is obtained by determining the arbitrary
-constant using a given condition.
-
-Suppose:
+<p>Simplifying:</p>
 
 <div class="math">
-y = x² + C, &nbsp; y(1) = 5
-</div>
-
-Substitute:
-
-<div class="math">
-5 = 1² + C
-</div>
-
-<div class="math">
-C = 4
+xe⁻ˣ - 2e⁻ˣ + 2e⁻ˣ - 2xe⁻ˣ + xe⁻ˣ = 0
 </div>
 
 <div class="answer">
-Particular solution: y = x² + 4
+0 = 0. Therefore, y = xe⁻ˣ is a solution.
 </div>
 
-<h3>4.4 Interval of Validity</h3>
+<h3>4.2 Important Differentiation Rules</h3>
 
-The interval of validity is the interval over which a solution
-satisfies the differential equation and the relevant initial
-condition.
+<table>
+<tr><th>Rule</th><th>Formula</th></tr>
+<tr><td>Power rule</td><td>d(xⁿ)/dx = nxⁿ⁻¹</td></tr>
+<tr><td>Exponential rule</td><td>d(eˣ)/dx = eˣ</td></tr>
+<tr><td>Chain rule</td><td>d(eᵘ)/dx = eᵘ(du/dx)</td></tr>
+<tr><td>Product rule</td><td>d(uv)/dx = u'v + uv'</td></tr>
+<tr><td>Sine rule</td><td>d(sin x)/dx = cos x</td></tr>
+<tr><td>Cosine rule</td><td>d(cos x)/dx = -sin x</td></tr>
+</table>
+</section>
 
-Example:
+<!-- PAGE 5 AND 6 -->
+<section class="section">
+<h2>PAGES 5–6: INITIAL CONDITIONS AND TYPES OF SOLUTIONS</h2>
+
+<h3>5.1 Initial Conditions</h3>
+
+<p>
+So far, we have been finding general solutions. However,
+in many engineering problems, we need a solution that describes
+a particular physical situation.
+</p>
+
+<p>
+An initial condition provides additional information about
+the value of the dependent variable or its derivatives at
+a specified point.
+</p>
+
+<p>Consider:</p>
+
+<div class="math">dy/dx = 2x</div>
+
+<p>Integrating:</p>
+
+<div class="math">y = x² + C</div>
+
+<p>
+Suppose we are given y(0) = 3. This means that when x = 0,
+the value of y is 3.
+</p>
 
 <div class="math">
-y' = 1/y, &nbsp; y(2) = 1
+3 = 0² + C
 </div>
 
-Separating variables:
+<div class="math">C = 3</div>
+
+<div class="answer">
+The actual solution is y = x² + 3.
+</div>
+
+<h3>5.2 General Solution and Actual Solution</h3>
+
+<p>
+A general solution contains arbitrary constants.
+An actual or particular solution is obtained after using
+the given conditions to determine those constants.
+</p>
+
+<div class="definition">
+<strong>General solution:</strong> A family of functions containing
+arbitrary constants.
+
+<br><br>
+
+<strong>Particular solution:</strong> A specific solution obtained
+after determining the arbitrary constants.
+</div>
+
+<h3>Worked Example: Lecturer's Integrating Example</h3>
+
+<p>Consider:</p>
+
+<div class="math">2ty' + 4y = 3</div>
+
+<p>Divide throughout by 2t:</p>
+
+<div class="math">y' + (2/t)y = 3/(2t)</div>
+
+<p>The integrating factor is:</p>
 
 <div class="math">
-y dy = dx
+IF = e∫(2/t)dt = t²
 </div>
 
-Integrating:
+<p>Multiply the equation by t²:</p>
 
 <div class="math">
-y²/2 = x + C
+t²y' + 2ty = 3t/2
 </div>
+
+<p>The left-hand side is the derivative of t²y:</p>
 
 <div class="math">
-y² = 2x + C₁
+d(t²y)/dt = 3t/2
 </div>
 
-Applying y(2) = 1:
+<p>Integrate:</p>
+
+<div class="math">
+t²y = 3t²/4 + C
+</div>
+
+<p>Divide by t²:</p>
+
+<div class="math">
+y = 3/4 + C/t²
+</div>
+
+<p>Suppose the initial condition is:</p>
+
+<div class="math">y(1) = -4</div>
+
+<p>Substitute:</p>
+
+<div class="math">
+-4 = 3/4 + C
+</div>
+
+<div class="math">C = -19/4</div>
+
+<div class="answer">
+The actual solution is:
+
+y = 3/4 - 19/(4t²)
+</div>
+
+<h3>5.3 Explicit and Implicit Solutions</h3>
+
+<p>
+An explicit solution expresses y directly as a function of x.
+</p>
+
+<div class="math">y = x² + 4</div>
+
+<p>
+An implicit solution gives a relationship between x and y
+without isolating y.
+</p>
+
+<div class="math">y² = x² - 3</div>
+
+<h3>Worked Example: Finding an Explicit Solution</h3>
+
+<p>Consider:</p>
+
+<div class="math">
+y' = x/y, &nbsp; y(2) = -1
+</div>
+
+Separate variables:</p>
+
+<div class="math">
+y dy = x dx
+</div>
+
+Integrate:</p>
+
+<div class="math">
+y²/2 = x²/2 + C
+</div>
+
+Multiply by 2:</p>
+
+<div class="math">
+y² = x² + C₁
+</div>
+
+Apply the initial condition:</p>
 
 <div class="math">
 1 = 4 + C₁
 </div>
 
-<div class="math">
-C₁ = -3
-</div>
+<div class="math">C₁ = -3</div>
 
-Therefore:
+Therefore, the implicit solution is:</p>
 
-<div class="math">
-y = √(2x - 3)
-</div>
+<div class="math">y² = x² - 3</div>
 
-The positive branch is selected because y(2) = 1.
-Its interval containing x = 2 is:
+Solve for y:</p>
+
+<div class="math">y = ±√(x² - 3)</div>
+
+Since y(2) = -1, select the negative branch:</p>
 
 <div class="answer">
-x &gt; 3/2
+y = -√(x² - 3), for x &gt; √3.
 </div>
-
-<h3>4.5 Explicit and Implicit Solutions</h3>
-
-An explicit solution expresses the dependent variable directly
-as a function of the independent variable.
-
-Example:
-
-<div class="math">
-y = x² + 4
-</div>
-
-An implicit solution relates the variables without isolating
-the dependent variable.
-
-Example:
-
-<div class="math">
-y² = x² - 3
-</div>
-
-Solving for y gives:
-
-<div class="math">
-y = ±√(x² - 3)
-</div>
-
-A given initial condition may determine which branch is valid.
 
 </section>
 
-<!-- FIRST ORDER LINEAR -->
+<!-- PAGE 7 -->
 <section class="section">
-<h2>5. First-Order Linear Differential Equations</h2>
+<h2>PAGE 7: HOMOGENEOUS AND NONHOMOGENEOUS FIRST-ORDER LINEAR EQUATIONS</h2>
 
-<h3>5.1 Homogeneous First-Order Linear Equation</h3>
+<h3>7.1 Homogeneous First-Order Linear ODE</h3>
 
-The standard form is:
+<p>
+Your lecturer defines a homogeneous first-order linear equation
+in the following form:
+</p>
 
 <div class="math">
 dy/dt + a(t)y = 0
 </div>
 
-Example:
+<p>
+Notice that the right-hand side is zero. This is the defining
+feature of a homogeneous first-order linear equation in this
+context.
+</p>
 
-<div class="math">
-y' + 4y = 0
-</div>
+<h3>Worked Example</h3>
 
-Rearrange:
+<div class="math">y' + 4y = 0</div>
 
-<div class="math">
-dy/dt = -4y
-</div>
+<p>Rearrange:</p>
 
-Separate variables:
+<div class="math">dy/dt = -4y</div>
 
-<div class="math">
-dy/y = -4dt
-</div>
+<p>Separate variables:</p>
 
-Integrate:
+<div class="math">dy/y = -4dt</div>
 
-<div class="math">
-ln|y| = -4t + C
-</div>
+<p>Integrate both sides:</p>
 
-Therefore:
+<div class="math">ln|y| = -4t + C</div>
+
+<p>Take the exponential of both sides:</p>
+
+<div class="math">y = Ce⁻⁴ᵗ</div>
 
 <div class="answer">
-y = Ce⁻⁴ᵗ
+General solution: y = Ce⁻⁴ᵗ.
 </div>
 
-<h3>5.2 Nonhomogeneous First-Order Linear Equation</h3>
+<h3>7.2 Nonhomogeneous First-Order Linear ODE</h3>
 
-The standard form is:
+<p>
+A nonhomogeneous first-order linear differential equation
+has the standard form:
+</p>
 
 <div class="math">
 dy/dt + a(t)y = b(t)
 </div>
 
+<p>
 where b(t) is not identically zero.
+</p>
 
-Example:
+<p>
+The difference is that the equation now has a nonzero
+forcing term on the right-hand side.
+</p>
+
+<h3>7.3 The Integrating Factor Method</h3>
+
+<p>
+One of the most important methods for solving first-order
+linear differential equations is the integrating factor method.
+</p>
+
+<p>The standard equation is:</p>
+
+<div class="math">y' + P(t)y = Q(t)</div>
+
+<p>The integrating factor is:</p>
 
 <div class="math">
-y' + 3y = 6
+IF = e∫P(t)dt
 </div>
 
-<h4>Integrating Factor Method</h4>
+<h3>Worked Example</h3>
 
-The integrating factor is:
+<p>Solve:</p>
 
-<div class="math">
-IF = e∫a(t)dt
-</div>
+<div class="math">y' + 3y = 6</div>
 
-For this example:
+<strong>Step 1: Identify P(t) and Q(t).</strong>
+
+<div class="math">P(t) = 3, &nbsp; Q(t) = 6</div>
+
+<strong>Step 2: Find the integrating factor.</strong>
 
 <div class="math">
 IF = e∫3dt = e³ᵗ
 </div>
 
-Multiply the entire equation by e³ᵗ:
+<strong>Step 3: Multiply the entire equation.</strong>
 
 <div class="math">
 e³ᵗy' + 3e³ᵗy = 6e³ᵗ
 </div>
 
-The left-hand side becomes:
+<strong>Step 4: Combine the left-hand side.</strong>
 
 <div class="math">
-d/dt(ye³ᵗ) = 6e³ᵗ
+d(ye³ᵗ)/dt = 6e³ᵗ
 </div>
 
-Integrate:
+<strong>Step 5: Integrate.</strong>
 
 <div class="math">
 ye³ᵗ = 2e³ᵗ + C
 </div>
 
-Divide by e³ᵗ:
+<strong>Step 6: Make y the subject.</strong>
+
+<div class="math">
+y = 2 + Ce⁻³ᵗ
+</div>
 
 <div class="answer">
-y = 2 + Ce⁻³ᵗ
+General solution: y = 2 + Ce⁻³ᵗ.
 </div>
 
-<h3>5.3 Applying an Initial Condition</h3>
+<h3>7.4 Applying an Initial Condition</h3>
 
-Suppose:
-
-<div class="math">
-y(0) = 5
-</div>
-
-From:
-
-<div class="math">
-y = 2 + Ce⁻³ᵗ
-</div>
-
-Substitute:
+<p>Suppose y(0) = 5.</p>
 
 <div class="math">
 5 = 2 + C
 </div>
 
-<div class="math">
-C = 3
-</div>
+<div class="math">C = 3</div>
 
 <div class="answer">
-Actual solution: y = 2 + 3e⁻³ᵗ
+Particular solution: y = 2 + 3e⁻³ᵗ.
 </div>
 
-</section>
+<h3>7.5 Chemical Engineering Application</h3>
 
-<!-- ENGINEERING APPLICATION -->
-<section class="section">
-<h2>6. Chemical Engineering Application: First-Order Reaction</h2>
-
+<p>
 Consider a first-order irreversible reaction:
+</p>
 
-<div class="math">
-A → B
-</div>
+<div class="math">A → B</div>
 
-The rate equation is:
+<p>The rate equation is:</p>
 
 <div class="math">
 -dCₐ/dt = kCₐ
 </div>
 
-Rearrange:
+<p>Rearranging:</p>
 
 <div class="math">
 dCₐ/dt + kCₐ = 0
 </div>
 
-Separate variables:
+<p>Separating variables:</p>
 
 <div class="math">
 dCₐ/Cₐ = -kdt
 </div>
 
-Integrate:
+<p>Integrating:</p>
 
 <div class="math">
 ln Cₐ = -kt + C
 </div>
 
-Applying the initial concentration Cₐ₀ at t = 0:
+<p>Using the initial concentration Cₐ₀:</p>
 
 <div class="answer">
 Cₐ = Cₐ₀e⁻ᵏᵗ
 </div>
 
-Where:
-
-<ul>
-    <li>Cₐ = concentration of reactant A at time t.</li>
-    <li>Cₐ₀ = initial concentration.</li>
-    <li>k = first-order reaction rate constant.</li>
-    <li>t = reaction time.</li>
-</ul>
-
-<strong>Engineering interpretation:</strong>
-
-The concentration of reactant A decreases exponentially with time
-for a first-order reaction under the stated model assumptions.
-
+<p>
+This equation describes the exponential decrease in reactant
+concentration during a first-order reaction.
+</p>
 </section>
 
-<!-- PARAMETER FAMILIES AND BVP -->
+<!-- PAGE 8 -->
 <section class="section">
-<h2>7. Parameter Families, IVPs and BVPs</h2>
+<h2>PAGE 8: SIMULTANEOUS DIFFERENTIAL EQUATIONS</h2>
 
-<h3>7.1 One-Parameter Family</h3>
+<h3>8.1 Introduction</h3>
 
-A first-order ODE generally produces a general solution
-containing one arbitrary constant.
+<p>
+In many engineering problems, we do not have only one
+dependent variable. Instead, several variables change
+simultaneously and influence one another.
+</p>
 
-Example:
+<p>
+When two or more differential equations involve related
+dependent variables and must be solved together, they are
+called simultaneous differential equations.
+</p>
 
-<div class="math">
-y = x² + C
-</div>
-
-Different values of C give different solution curves.
-
-<h3>7.2 n-Parameter Family</h3>
-
-For an nth-order ODE, the general solution generally contains
-n arbitrary constants:
-
-<div class="math">
-G(x,y,C₁,C₂,...,Cₙ) = 0
-</div>
-
-<h3>7.3 Initial Value Problem (IVP)</h3>
-
-An IVP specifies the required conditions at one initial point.
-
-Example:
-
-<div class="math">
-y' = 2x, &nbsp; y(1) = 5
-</div>
-
-Solution:
-
-<div class="math">
-y = x² + C
-</div>
-
-<div class="math">
-5 = 1 + C
-</div>
-
-<div class="answer">
-y = x² + 4
-</div>
-
-<h3>7.4 Final Value Problem</h3>
-
-A final value problem specifies a condition at a final point
-of the interval.
-
-Example:
-
-<div class="math">
-y' = 2x, &nbsp; y(3) = 13
-</div>
-
-<div class="math">
-y = x² + C
-</div>
-
-<div class="math">
-13 = 9 + C
-</div>
-
-<div class="answer">
-y = x² + 4
-</div>
-
-<h3>7.5 Boundary Value Problem (BVP)</h3>
-
-A BVP specifies conditions at the boundaries of a domain.
-
-Example:
-
-<div class="math">
-y'' = 2
-</div>
-
-Subject to:
-
-<div class="math">
-y(0) = 1, &nbsp; y(2) = 5
-</div>
-
-Integrate once:
-
-<div class="math">
-y' = 2x + C₁
-</div>
-
-Integrate again:
-
-<div class="math">
-y = x² + C₁x + C₂
-</div>
-
-Apply y(0) = 1:
-
-<div class="math">
-C₂ = 1
-</div>
-
-Apply y(2) = 5:
-
-<div class="math">
-5 = 4 + 2C₁ + 1
-</div>
-
-<div class="math">
-C₁ = 0
-</div>
-
-<div class="answer">
-Solution: y = x² + 1
-</div>
-
-<h3>7.6 Two-Point Boundary Value Problem</h3>
-
-A two-point BVP specifies boundary conditions at two different
-points, for example:
-
-<div class="math">
-y(0) = 1, &nbsp; y(2) = 5
-</div>
-
-</section>
-
-<!-- SIMULTANEOUS ODE -->
-<section class="section">
-<h2>8. Simultaneous Differential Equations</h2>
-
-Simultaneous differential equations are two or more related
-differential equations involving dependent variables that
-must be solved together.
-
-Example:
+<p>Consider:</p>
 
 <div class="math">
 dy₁/dx = 2y₁ + y₂
@@ -1063,10 +1088,18 @@ dy₁/dx = 2y₁ + y₂
 dy₂/dx = y₁ - 3y₂
 </div>
 
-The equations are coupled because each equation involves
-both dependent variables.
+<p>
+The first equation contains both y₁ and y₂. The second
+equation also contains both variables. Therefore, the equations
+are coupled.
+</p>
 
-<h3>8.1 General Canonical Form</h3>
+<h3>8.2 Canonical First-Order Form</h3>
+
+<p>
+Your lecturer introduces a system of n simultaneous
+first-order differential equations:
+</p>
 
 <div class="math">
 dy₁/dx = f₁(y₁,y₂,...,yₙ,x)
@@ -1084,628 +1117,767 @@ dy₂/dx = f₂(y₁,y₂,...,yₙ,x)
 dyₙ/dx = fₙ(y₁,y₂,...,yₙ,x)
 </div>
 
-<h3>8.2 Converting a Second-Order ODE</h3>
+<p>
+The important point is that each equation is first-order,
+even if the original equation was of a higher order.
+</p>
 
-Consider:
+<h3>8.3 Converting a Second-Order ODE</h3>
+
+<p>Consider:</p>
 
 <div class="math">
 y'' + 3y' + 2y = 0
 </div>
 
-Define:
+<p>We want to convert it into simultaneous first-order equations.</p>
 
-<div class="math">
-y₁ = y
-</div>
+<strong>Step 1: Define the first variable.</strong>
 
-<div class="math">
-y₂ = dy/dx
-</div>
+<div class="math">y₁ = y</div>
 
-Differentiate y₁:
+<strong>Step 2: Define the second variable.</strong>
 
-<div class="math">
-dy₁/dx = y₂
-</div>
+<div class="math">y₂ = dy/dx</div>
 
-Rearrange the original equation:
+<strong>Step 3: Differentiate the first variable.</strong>
 
-<div class="math">
-y'' = -3y' - 2y
-</div>
+<div class="math">dy₁/dx = y₂</div>
 
-Substitute:
+<strong>Step 4: Rearrange the original equation.</strong>
 
-<div class="math">
-dy₂/dx = -3y₂ - 2y₁
-</div>
+<div class="math">y'' = -3y' - 2y</div>
+
+<strong>Step 5: Substitute the new variables.</strong>
+
+<div class="math">dy₂/dx = -3y₂ - 2y₁</div>
 
 <div class="answer">
-The equivalent first-order system is:
+The equivalent system is:
 
 dy₁/dx = y₂
 
 dy₂/dx = -3y₂ - 2y₁
 </div>
+
+<p>
+We have converted one second-order differential equation
+into two first-order differential equations.
+</p>
 
 </section>
 
-<!-- CANONICAL FORM -->
+<!-- PAGE 9 -->
 <section class="section">
-<h2>9. Canonical First-Order Form</h2>
+<h2>PAGE 9: VECTOR AND CANONICAL REPRESENTATION</h2>
 
-For an nth-order differential equation, define:
+<h3>9.1 General Transformation</h3>
 
-<div class="math">
-y₁ = y
-</div>
+<p>
+For an nth-order differential equation, we introduce
+new dependent variables to convert the equation into
+a first-order system.
+</p>
 
-<div class="math">
-y₂ = dy/dx
-</div>
+<p>Define:</p>
 
-<div class="math">
-y₃ = d²y/dx²
-</div>
+<div class="math">y₁ = y</div>
+<div class="math">y₂ = dy/dx</div>
+<div class="math">y₃ = d²y/dx²</div>
 
-Continue until:
+<p>Continue until:</p>
 
 <div class="math">
 yₙ = d⁽ⁿ⁻¹⁾y/dx⁽ⁿ⁻¹⁾
 </div>
 
-The resulting equations are:
+<p>The system becomes:</p>
 
-<div class="math">
-dy₁/dx = y₂
-</div>
-
-<div class="math">
-dy₂/dx = y₃
-</div>
-
-<div class="math">
-...
-</div>
-
+<div class="math">dy₁/dx = y₂</div>
+<div class="math">dy₂/dx = y₃</div>
+<div class="math">...</div>
 <div class="math">
 dyₙ/dx = F(y₁,y₂,...,yₙ,x)
 </div>
 
-<h3>9.1 Vector Representation</h3>
+<h3>9.2 Vector Notation</h3>
 
-The system can be expressed compactly as:
+<p>
+Instead of writing every equation separately, we can
+combine them using vector notation.
+</p>
 
 <div class="math">
 dY/dx = F(Y,x)
 </div>
 
-Where:
+<p>Where:</p>
 
 <div class="math">
-Y = [y₁, y₂, ..., yₙ]ᵀ
+Y = [y₁,y₂,...,yₙ]ᵀ
 </div>
 
-This representation is useful in numerical methods,
-computer simulations and engineering modelling.
+<p>
+This representation is particularly useful when dealing
+with large engineering systems and numerical simulations.
+</p>
 
-<h3>9.2 Third-Order Worked Example</h3>
+<h3>9.3 Third-Order Worked Example</h3>
 
-Convert:
+<p>Convert the equation:</p>
 
 <div class="math">
 y''' + 2y'' + 3y' + 4y = 0
 </div>
 
-Define:
+<strong>Step 1: Define the variables.</strong>
 
 <div class="math">
 y₁ = y, &nbsp; y₂ = y', &nbsp; y₃ = y''
 </div>
 
-Therefore:
+<strong>Step 2: Differentiate the first variable.</strong>
 
 <div class="math">
 dy₁/dx = y₂
 </div>
 
+<strong>Step 3: Differentiate the second variable.</strong>
+
 <div class="math">
 dy₂/dx = y₃
 </div>
 
-Rearrange:
+<strong>Step 4: Make the third derivative the subject.</strong>
 
 <div class="math">
 y''' = -2y'' - 3y' - 4y
 </div>
 
-Substitute:
+<strong>Step 5: Substitute.</strong>
 
-<div class="answer">
+<div class="math">
 dy₃/dx = -2y₃ - 3y₂ - 4y₁
 </div>
 
-The final canonical system is:
+<div class="answer">
+Final canonical system:
 
-<div class="math">
 dy₁/dx = y₂
 
 dy₂/dx = y₃
 
-dy₃/dx = -4y₁ - 3y₂ - 2y₃
+dy₃/dx = -2y₃ - 3y₂ - 4y₁
 </div>
-
 </section>
 
-<!-- GRAVITY EXAMPLE -->
+<!-- PAGE 10 -->
 <section class="section">
-<h2>10. Engineering Application: Motion Under Gravity</h2>
+<h2>PAGE 10: ENGINEERING APPLICATION — MOTION UNDER GRAVITY</h2>
 
-The motion of a body in a plane under a central gravitational
-field can be represented by:
+<h3>10.1 Introduction</h3>
+
+<p>
+Your lecturer uses the motion of a body in a plane under
+gravitational attraction to demonstrate how two second-order
+equations can be converted into four simultaneous first-order
+equations.
+</p>
+
+<p>The governing equations are:</p>
 
 <div class="math">
-d²x/dt² = -Gx/(x² + y²)³ᐟ²
+d²x/dt² = -Gx/(x²+y²)³ᐟ²
 </div>
 
 <div class="math">
-d²y/dt² = -Gy/(x² + y²)³ᐟ²
+d²y/dt² = -Gy/(x²+y²)³ᐟ²
 </div>
 
-Where G is the gravitational parameter.
+<p>
+Here, x and y represent the coordinates of the moving body,
+t is time, and G is the gravitational parameter used in
+the mathematical model.
+</p>
 
-<h3>10.1 Define the State Variables</h3>
+<h3>10.2 Why Do We Need Four Variables?</h3>
+
+<p>
+We have two second-order equations. Each second-order equation
+requires two state variables: one for position and another
+for velocity.
+</p>
+
+<p>
+Therefore, we need four state variables in total.
+</p>
+
+<h3>10.3 Define the State Variables</h3>
+
+<div class="math">x₁ = x</div>
+<div class="math">x₂ = dx/dt</div>
+<div class="math">x₃ = y</div>
+<div class="math">x₄ = dy/dt</div>
+
+<h3>10.4 Derivation of the First Equation</h3>
+
+<p>Since x₁ = x, differentiate:</p>
 
 <div class="math">
-x₁ = x
+dx₁/dt = dx/dt
 </div>
 
-<div class="math">
-x₂ = dx/dt
-</div>
-
-<div class="math">
-x₃ = y
-</div>
-
-<div class="math">
-x₄ = dy/dt
-</div>
-
-<h3>10.2 Derive the First-Order Equations</h3>
-
-From x₁ = x:
-
-<div class="math">
-dx₁/dt = x₂
-</div>
-
-From x₂ = dx/dt:
-
-<div class="math">
-dx₂/dt = -Gx₁/(x₁² + x₃²)³ᐟ²
-</div>
-
-From x₃ = y:
-
-<div class="math">
-dx₃/dt = x₄
-</div>
-
-From x₄ = dy/dt:
-
-<div class="math">
-dx₄/dt = -Gx₃/(x₁² + x₃²)³ᐟ²
-</div>
+<p>But x₂ = dx/dt. Therefore:</p>
 
 <div class="answer">
-<strong>Final four-equation system:</strong>
+dx₁/dt = x₂
+</div>
 
+<h3>10.5 Derivation of the Second Equation</h3>
+
+<p>Since x₂ = dx/dt:</p>
+
+<div class="math">
+dx₂/dt = d²x/dt²
+</div>
+
+<p>Using the original gravitational equation:</p>
+
+<div class="math">
+dx₂/dt = -Gx/(x²+y²)³ᐟ²
+</div>
+
+<p>Substitute x = x₁ and y = x₃:</p>
+
+<div class="answer">
+dx₂/dt = -Gx₁/(x₁²+x₃²)³ᐟ²
+</div>
+
+<h3>10.6 Derivation of the Third Equation</h3>
+
+<p>Since x₃ = y:</p>
+
+<div class="math">
+dx₃/dt = dy/dt
+</div>
+
+<p>But x₄ = dy/dt. Hence:</p>
+
+<div class="answer">
+dx₃/dt = x₄
+</div>
+
+<h3>10.7 Derivation of the Fourth Equation</h3>
+
+<p>Since x₄ = dy/dt:</p>
+
+<div class="math">
+dx₄/dt = d²y/dt²
+</div>
+
+<p>Using the original equation:</p>
+
+<div class="math">
+dx₄/dt = -Gy/(x²+y²)³ᐟ²
+</div>
+
+<p>Substitute x = x₁ and y = x₃:</p>
+
+<div class="answer">
+dx₄/dt = -Gx₃/(x₁²+x₃²)³ᐟ²
+</div>
+
+<h3>10.8 Final System</h3>
+
+<div class="answer">
 dx₁/dt = x₂
 
-dx₂/dt = -Gx₁/(x₁² + x₃²)³ᐟ²
+dx₂/dt = -Gx₁/(x₁²+x₃²)³ᐟ²
 
 dx₃/dt = x₄
 
-dx₄/dt = -Gx₃/(x₁² + x₃²)³ᐟ²
+dx₄/dt = -Gx₃/(x₁²+x₃²)³ᐟ²
 </div>
 
-<h3>10.3 Initial Conditions</h3>
+<h3>10.9 Initial Conditions</h3>
 
-The initial state is:
+<p>
+To determine the motion of the body, we need its initial
+positions and velocities.
+</p>
 
 <div class="math">
 X(0) = X₀
 </div>
 
 <div class="math">
-X₀ = [x₁₀, x₂₀, x₃₀, x₄₀]ᵀ
+X₀ = [x₁₀,x₂₀,x₃₀,x₄₀]ᵀ
 </div>
 
-These represent the initial positions and velocities.
-
+<p>
+These four initial values specify the initial state of
+the system.
+</p>
 </section>
 
-<!-- EXISTENCE AND UNIQUENESS -->
+<!-- PAGE 11 -->
 <section class="section">
-<h2>11. Existence, Uniqueness and Finding Solutions</h2>
+<h2>PAGE 11: EXISTENCE, UNIQUENESS AND FINDING SOLUTIONS</h2>
 
-<h3>11.1 Existence</h3>
+<h3>11.1 The Existence Question</h3>
 
-The existence question asks:
+<p>
+When we are given a differential equation, the first question
+we should ask is whether a solution actually exists.
+</p>
 
-<strong>Does a solution to the differential equation exist?</strong>
+<p>
+Not every differential equation or initial value problem
+is guaranteed to have a solution under all circumstances.
+</p>
 
-Example:
+<p>Consider:</p>
 
 <div class="math">
 dy/dx = 2x, &nbsp; y(0) = 3
 </div>
 
-Integrating:
+<p>Integrating:</p>
 
-<div class="math">
-y = x² + C
-</div>
+<div class="math">y = x² + C</div>
 
-Applying the initial condition:
+<p>Applying the initial condition:</p>
 
-<div class="math">
-3 = 0 + C
-</div>
+<div class="math">3 = 0² + C</div>
+
+<div class="math">C = 3</div>
 
 <div class="answer">
 y = x² + 3
 </div>
 
-A solution exists.
+<p>
+We have found a function that satisfies the differential
+equation and the initial condition. Therefore, a solution exists.
+</p>
 
-<h3>11.2 Uniqueness</h3>
+<h3>11.2 The Uniqueness Question</h3>
 
-The uniqueness question asks whether only one solution satisfies
-the given differential equation and initial condition
-on the interval being considered.
+<p>
+Finding one solution does not automatically mean that it
+is the only solution.
+</p>
 
-For example:
+<p>
+The uniqueness question asks whether more than one solution
+can satisfy the same differential equation and initial
+condition on the interval being considered.
+</p>
 
-<div class="math">
-dy/dx = 2x, &nbsp; y(0) = 3
-</div>
+<h3>11.3 Worked Example: A Problem With Multiple Solutions</h3>
 
-The initial condition determines C = 3 uniquely.
-
-Therefore:
-
-<div class="math">
-y = x² + 3
-</div>
-
-<h3>11.3 Example of Non-Uniqueness</h3>
-
-Consider:
+<p>Consider:</p>
 
 <div class="math">
 dy/dx = 3y²ᐟ³, &nbsp; y(0) = 0
 </div>
 
-One solution is:
+<p>
+Let us examine two possible solutions.
+</p>
 
-<div class="math">
-y = 0
-</div>
+<strong>First solution:</strong>
 
-Another solution is:
+<div class="math">y = 0</div>
 
-<div class="math">
-y = x³
-</div>
+<p>
+Its derivative is zero. The right-hand side is also zero.
+Therefore, it satisfies the equation and initial condition.
+</p>
 
-For y = x³:
+<strong>Second solution:</strong>
 
-<div class="math">
-dy/dx = 3x²
-</div>
+<div class="math">y = x³</div>
 
-And:
+<p>Differentiate:</p>
+
+<div class="math">dy/dx = 3x²</div>
+
+<p>Substitute into the right-hand side:</p>
 
 <div class="math">
 3y²ᐟ³ = 3(x³)²ᐟ³ = 3x²
 </div>
 
-Both functions satisfy the differential equation and initial
-condition. Hence, uniqueness is not guaranteed.
+<p>
+The two sides are equal. Also, y(0) = 0.
+</p>
 
-<h3>11.4 Conditions for Local Existence and Uniqueness</h3>
+<div class="answer">
+Both y = 0 and y = x³ satisfy the same initial value problem.
+Therefore, uniqueness is not guaranteed.
+</div>
 
-For the initial value problem:
+<h3>11.4 Conditions for Existence and Uniqueness</h3>
+
+<p>
+For a first-order initial value problem:
+</p>
 
 <div class="math">
 dy/dx = f(x,y), &nbsp; y(x₀) = y₀
 </div>
 
-A commonly used sufficient condition is:
+<p>
+A commonly used sufficient condition for local existence
+and uniqueness is:
+</p>
 
-<ul>
-    <li>f(x,y) is continuous in a neighbourhood of the initial point.</li>
-    <li>f satisfies a Lipschitz condition with respect to y in that neighbourhood.</li>
-</ul>
+<ol>
+<li>f(x,y) is continuous in a neighbourhood of the initial point.</li>
+<li>f satisfies a Lipschitz condition with respect to y in that neighbourhood.</li>
+</ol>
 
-A useful sufficient condition for the Lipschitz property is
-that the partial derivative ∂f/∂y is continuous there.
+<p>
+A useful sufficient condition for the Lipschitz property
+is that the partial derivative ∂f/∂y is continuous
+in that neighbourhood.
+</p>
 
-<h3>11.5 Finding Solutions</h3>
+<div class="explanation">
+<strong>What does this mean?</strong>
 
-A differential equation may have a solution even when its
-solution cannot be expressed using elementary functions.
+The conditions help establish that a solution exists
+and that no other distinct solution can satisfy the same
+initial value problem locally.
+</div>
 
-Example:
+<h3>11.5 The Question of Finding Solutions</h3>
+
+<p>
+Your lecturer also raises a third important question:
+if a solution exists, can we actually find it?
+</p>
+
+<p>
+The answer is not always yes if we require an elementary
+closed-form expression.
+</p>
+
+<p>Consider:</p>
 
 <div class="math">
 dy/dx = e⁻ˣ²
 </div>
 
-Integrating:
+<p>Integrating:</p>
 
 <div class="math">
 y = ∫e⁻ˣ² dx + C
 </div>
 
-This integral has no elementary antiderivative.
+<p>
+The integral exists, but it cannot be expressed using
+elementary functions.
+</p>
 
-However, it can be represented using a special function
-or evaluated numerically.
+<p>
+We can instead use special functions or numerical methods
+to evaluate the solution.
+</p>
 
 <div class="note">
-<strong>Important distinction:</strong> Existence, uniqueness
-and the ability to obtain an elementary analytical solution
-are three different questions.
+<strong>Remember these three questions:</strong>
+<ol>
+<li>Does a solution exist?</li>
+<li>Is the solution unique?</li>
+<li>Can we find the solution?</li>
+</ol>
 </div>
-
 </section>
 
 <!-- RECOMMENDED REVISION -->
 <section class="section">
-<h2>12. Recommended MTech Revision and Strengthening</h2>
+<h2>12. RECOMMENDED MTECH REVISION: STRENGTHENING YOUR UNDERSTANDING</h2>
 
-The following revision plan is recommended before proceeding
-to more advanced ODE techniques.
+<p>
+Now that we have completed the concepts in the lecture material,
+we should not immediately rush into advanced differential
+equations. We need to strengthen the methods that form the
+foundation for solving more complicated problems.
+</p>
 
-<h3>12.1 Priority One: First-Order Linear Equations</h3>
+<h3>12.1 Revision One: First-Order Linear Equations</h3>
 
-Practise the integrating factor method until you can solve
-these problems independently.
-
-General equation:
+<p>
+This is one of the most important areas to master.
+You should be able to solve an equation of the form:
+</p>
 
 <div class="math">
 y' + P(x)y = Q(x)
 </div>
 
-Integrating factor:
+<p>
+The integrating factor is:
+</p>
 
 <div class="math">
 IF = e∫P(x)dx
 </div>
 
-Solution procedure:
+<p>
+The purpose of the integrating factor is to transform
+the left-hand side into the derivative of a product.
+</p>
 
-<ol>
-    <li>Identify P(x) and Q(x).</li>
-    <li>Calculate the integrating factor.</li>
-    <li>Multiply the entire equation by the integrating factor.</li>
-    <li>Express the left-hand side as a product derivative.</li>
-    <li>Integrate both sides.</li>
-    <li>Apply the initial condition if provided.</li>
-</ol>
+<h3>Additional Worked Example</h3>
 
-<h3>12.2 Priority Two: Initial Value Problems</h3>
+<p>Solve:</p>
 
-Practise:
-<ul>
-    <li>Finding general solutions.</li>
-    <li>Applying initial conditions.</li>
-    <li>Determining arbitrary constants.</li>
-    <li>Identifying the correct solution branch.</li>
-    <li>Determining the interval of validity.</li>
-</ul>
+<div class="math">
+dy/dx + 2y = 4x
+</div>
 
-<h3>12.3 Priority Three: Canonical Form</h3>
+<strong>Step 1: Identify the functions.</strong>
 
-Practise converting:
-<ul>
-    <li>Second-order ODEs into two first-order equations.</li>
-    <li>Third-order ODEs into three first-order equations.</li>
-    <li>Fourth-order ODEs into four first-order equations.</li>
-    <li>Coupled engineering equations into state-space form.</li>
-</ul>
+<div class="math">
+P(x) = 2, &nbsp; Q(x) = 4x
+</div>
 
-<h3>12.4 Priority Four: Existence and Uniqueness</h3>
+<strong>Step 2: Find the integrating factor.</strong>
 
-Understand:
-<ul>
-    <li>Continuity of the differential equation function.</li>
-    <li>Lipschitz conditions.</li>
-    <li>Difference between existence and uniqueness.</li>
-    <li>Why some initial value problems have multiple solutions.</li>
-</ul>
+<div class="math">
+IF = e∫2dx = e²ˣ
+</div>
 
-<h3>12.5 Suggested Revision Schedule</h3>
+<strong>Step 3: Multiply the equation.</strong>
+
+<div class="math">
+e²ˣy' + 2e²ˣy = 4xe²ˣ
+</div>
+
+<strong>Step 4: Write the left-hand side as a product derivative.</strong>
+
+<div class="math">
+d(ye²ˣ)/dx = 4xe²ˣ
+</div>
+
+<strong>Step 5: Integrate.</strong>
+
+<div class="math">
+ye²ˣ = ∫4xe²ˣ dx + C
+</div>
+
+Using integration by parts:
+
+<div class="math">
+∫4xe²ˣ dx = 2xe²ˣ - e²ˣ
+</div>
+
+Therefore:
+
+<div class="math">
+ye²ˣ = 2xe²ˣ - e²ˣ + C
+</div>
+
+Divide by e²ˣ:
+
+<div class="answer">
+y = 2x - 1 + Ce⁻²ˣ
+</div>
+
+<h3>12.2 Revision Two: Initial Value Problems</h3>
+
+<p>
+When solving an initial value problem, do not stop after
+finding the general solution. You must use the given
+initial condition to determine the arbitrary constant.
+</p>
+
+<p>For example:</p>
+
+<div class="math">
+y' = 4x, &nbsp; y(1) = 7
+</div>
+
+Integrate:
+
+<div class="math">
+y = 2x² + C
+</div>
+
+Apply the initial condition:
+
+<div class="math">
+7 = 2 + C
+</div>
+
+<div class="math">C = 5</div>
+
+<div class="answer">
+y = 2x² + 5
+</div>
+
+<h3>12.3 Revision Three: Canonical Form</h3>
+
+<p>
+You should be able to convert second-, third- and fourth-order
+equations into systems of first-order equations.
+</p>
+
+<p>For example:</p>
+
+<div class="math">
+y'' + 5y' + 6y = 0
+</div>
+
+Let:
+
+<div class="math">
+y₁ = y, &nbsp; y₂ = y'
+</div>
+
+Therefore:
+
+<div class="math">
+dy₁/dx = y₂
+</div>
+
+<div class="math">
+dy₂/dx = -6y₁ - 5y₂
+</div>
+
+<h3>12.4 Revision Four: Existence and Uniqueness</h3>
+
+<p>
+You should understand why continuity and Lipschitz conditions
+are important when studying initial value problems.
+</p>
+
+<p>
+You should also be able to identify situations in which
+uniqueness fails.
+</p>
+
+<h3>12.5 Suggested Eight-Session Study Plan</h3>
 
 <table>
-<tr>
-<th>Study Session</th>
-<th>Topic</th>
-<th>Target</th>
-</tr>
-<tr>
-<td>1</td>
-<td>Classification and order</td>
-<td>Classify 10 ODEs correctly.</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Verifying solutions</td>
-<td>Solve 5 verification exercises.</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Initial value problems</td>
-<td>Solve 5 IVPs.</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Integrating factors</td>
-<td>Solve 5 first-order linear equations.</td>
-</tr>
-<tr>
-<td>5</td>
-<td>IVP and BVP</td>
-<td>Distinguish and solve examples.</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Canonical form</td>
-<td>Convert second-, third- and fourth-order ODEs.</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Existence and uniqueness</td>
-<td>Explain the theorem and solve conceptual exercises.</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Comprehensive revision</td>
-<td>Complete a mixed problem set.</td>
-</tr>
+<tr><th>Session</th><th>Topic</th><th>Learning objective</th></tr>
+<tr><td>1</td><td>Classification and order</td><td>Identify order and linearity correctly.</td></tr>
+<tr><td>2</td><td>Verification of solutions</td><td>Differentiate and substitute accurately.</td></tr>
+<tr><td>3</td><td>Initial value problems</td><td>Determine constants and actual solutions.</td></tr>
+<tr><td>4</td><td>Integrating factors</td><td>Solve first-order linear equations.</td></tr>
+<tr><td>5</td><td>IVP and BVP</td><td>Understand and solve boundary conditions.</td></tr>
+<tr><td>6</td><td>Canonical form</td><td>Convert higher-order equations.</td></tr>
+<tr><td>7</td><td>Existence and uniqueness</td><td>Understand the relevant conditions.</td></tr>
+<tr><td>8</td><td>Comprehensive revision</td><td>Attempt mixed MTech-level exercises.</td></tr>
 </table>
-
 </section>
 
-<!-- ADDITIONAL PRACTICE -->
+<!-- PRACTICE -->
 <section class="section">
-<h2>13. Comprehensive Practice Exercises</h2>
+<h2>13. COMPREHENSIVE PRACTICE AND SELF-ASSESSMENT</h2>
 
-<strong>Instruction:</strong> Attempt the following exercises
-without looking at the solutions first. Show all mathematical
-steps in your working.
+<p>
+The purpose of these exercises is to test whether you can
+apply the concepts independently. Try each question before
+checking any worked solution.
+</p>
 
 <h3>Part A: Classification</h3>
 
 <ol>
-    <li>Determine the order and linearity of y'' + 5y' + 6y = 0.</li>
-    <li>Determine the order and linearity of (y')² + y = x.</li>
-    <li>Determine the order and linearity of y''' + 2y = 0.</li>
+<li>Determine the order and linearity of y'' + 5y' + 6y = 0.</li>
+<li>Determine the order and linearity of (y')² + y = x.</li>
+<li>Determine the order and linearity of y''' + y² = 0.</li>
+<li>Explain why x²y'' + 3xy' + 5y = 0 is linear.</li>
 </ol>
 
 <h3>Part B: Verification</h3>
 
 <ol>
-    <li>Verify that y = e²ˣ satisfies y' = 2y.</li>
-    <li>Verify that y = sin(3x) satisfies y'' + 9y = 0.</li>
+<li>Verify that y = e²ˣ satisfies y' = 2y.</li>
+<li>Verify that y = sin(3x) satisfies y'' + 9y = 0.</li>
+<li>Verify that y = xe⁻ˣ satisfies y'' + 2y' + y = 0.</li>
 </ol>
 
 <h3>Part C: Initial Value Problems</h3>
 
 <ol>
-    <li>Solve dy/dx = 4x, given y(0) = 2.</li>
-    <li>Solve dy/dx = 3x², given y(1) = 5.</li>
-    <li>Solve y' = t/y, given y(2) = -1. State the explicit solution and its interval.</li>
+<li>Solve dy/dx = 4x, given y(0) = 2.</li>
+<li>Solve dy/dx = 3x², given y(1) = 5.</li>
+<li>Solve y' = x/y, given y(2) = -1. State the interval.</li>
 </ol>
 
-<h3>Part D: Integrating Factor</h3>
+<h3>Part D: Integrating Factor Method</h3>
 
 <ol>
-    <li>Solve y' + 2y = 4.</li>
-    <li>Solve y' + 5y = 10, given y(0) = 1.</li>
-    <li>Solve y' + 3y = 6x.</li>
+<li>Solve y' + 2y = 4.</li>
+<li>Solve y' + 5y = 10, given y(0) = 1.</li>
+<li>Solve y' + 3y = 6x.</li>
+<li>Solve y' + 2y = 4x.</li>
 </ol>
 
 <h3>Part E: Canonical Form</h3>
 
 <ol>
-    <li>Convert y'' + 5y' + 6y = 0 into first-order form.</li>
-    <li>Convert y''' + 2y'' + 3y' + 4y = 0 into first-order form.</li>
-    <li>Explain why a fourth-order ODE generally requires four first-order equations.</li>
+<li>Convert y'' + 5y' + 6y = 0 into first-order form.</li>
+<li>Convert y''' + 2y'' + 3y' + 4y = 0 into first-order form.</li>
+<li>Explain why a fourth-order ODE generally requires four first-order equations.</li>
 </ol>
 
 <h3>Part F: Theory</h3>
 
 <ol>
-    <li>Explain the difference between existence and uniqueness.</li>
-    <li>What is a Lipschitz condition?</li>
-    <li>Can a solution exist without having an elementary closed-form expression? Explain.</li>
-    <li>Differentiate between an IVP and a BVP.</li>
+<li>Explain the difference between existence and uniqueness.</li>
+<li>What is a Lipschitz condition?</li>
+<li>Can a solution exist without having an elementary closed-form expression? Explain.</li>
+<li>Differentiate between an IVP and a BVP.</li>
 </ol>
 
 </section>
 
-<!-- FINAL SUMMARY -->
+<!-- FINAL -->
 <section class="section">
-<h2>14. Final Revision Summary</h2>
+<h2>14. FINAL LEARNING OUTCOMES</h2>
 
-<div class="grid">
+<p>After studying all these lessons, you should be able to:</p>
 
-<div class="card">
-<h4>ODE</h4>
-An equation involving ordinary derivatives with respect
-to one independent variable.
-</div>
-
-<div class="card">
-<h4>Order</h4>
-Determined by the highest derivative in the equation.
-</div>
-
-<div class="card">
-<h4>General Solution</h4>
-Contains arbitrary constants.
-</div>
-
-<div class="card">
-<h4>Particular Solution</h4>
-Obtained by determining the arbitrary constants.
-</div>
-
-<div class="card">
-<h4>IVP</h4>
-Conditions are specified at an initial point.
-</div>
-
-<div class="card">
-<h4>BVP</h4>
-Conditions are specified at boundary points.
-</div>
-
-<div class="card">
-<h4>Canonical Form</h4>
-Represents a higher-order ODE as simultaneous first-order equations.
-</div>
-
-<div class="card">
-<h4>Existence and Uniqueness</h4>
-Determines whether solutions exist and whether they are unique.
-</div>
-
-</div>
+<ol>
+<li>Explain what ordinary differential equations represent.</li>
+<li>Distinguish between ODEs and PDEs.</li>
+<li>Determine the order of a differential equation.</li>
+<li>Classify equations as linear or nonlinear.</li>
+<li>Express equations in normal form.</li>
+<li>Verify proposed solutions by differentiation and substitution.</li>
+<li>Distinguish between general, particular, explicit and implicit solutions.</li>
+<li>Determine intervals of validity.</li>
+<li>Solve basic first-order homogeneous and nonhomogeneous linear equations.</li>
+<li>Apply initial and boundary conditions.</li>
+<li>Convert higher-order equations into canonical first-order systems.</li>
+<li>Represent simultaneous equations using vector notation.</li>
+<li>Explain existence and uniqueness of solutions.</li>
+<li>Recognize when numerical or special-function methods may be needed.</li>
+</ol>
 
 <div class="answer">
-<strong>Final learning objective:</strong>
+<strong>Study objective:</strong>
 
-You should be able to classify differential equations,
-verify solutions, solve basic first-order linear equations,
-apply initial conditions, convert higher-order ODEs into
-canonical form, and explain the existence and uniqueness
-of solutions.
+Do not simply memorize the formulas. Understand why each
+mathematical operation is performed, how the solution is
+obtained, and what the result means in a physical or
+engineering situation.
 </div>
 
 </section>
 
 <footer class="footer">
-    <p><strong>MTech Ordinary Differential Equations</strong></p>
-    <p>Lecture Revision and Worked Examples</p>
-    <p class="small" style="color:#eadada;">
-        Study carefully. Practise independently. Understand the mathematics.
-    </p>
+<h3>Ordinary Differential Equations</h3>
+<p>MTech Detailed Lecture and Revision Material</p>
+<p class="small" style="color:#eadada">
+Understand the concept. Follow the mathematics. Apply the method.
+</p>
 </footer>
 
 </div>
