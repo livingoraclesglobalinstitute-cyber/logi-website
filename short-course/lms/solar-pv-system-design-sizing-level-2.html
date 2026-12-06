@@ -1657,7 +1657,6 @@ const App = (() => {
   async function markCurrentLesson() {
     const u = await currentUser();
     if (!u) return;
-
     try {
       await fetch(`${API_BASE}/progress`, {
         method: 'POST',
@@ -1672,7 +1671,6 @@ const App = (() => {
       });
       await loadStudentData(u, true);
     } catch (e) { console.error(e); }
-
     renderCourse();
   }
 
@@ -1712,6 +1710,10 @@ const App = (() => {
       } catch (e) { console.error(e); }
     }
 
+    // Check if the review link has already been clicked (gated on cert existing)
+    const reviewClicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    const showReviewCard = !!cert && !reviewClicked[u.username];
+
     const el = document.getElementById('app');
     el.innerHTML = `
       <div class="dash-layout">
@@ -1739,7 +1741,7 @@ const App = (() => {
                     <div class="cert-completion">has successfully completed</div>
                     <div class="cert-course-title">${esc(cert.courseTitle)}</div>
                     <div class="cert-description">
-                      This course has been developed and delivered by Living Oracles Global Institute, covering solar PV topologies, load analysis, site and resource assessment, array sizing, string design with temperature corrections, battery and inverter selection, cable and protection design, and lifecycle economics.
+                      This professional-level course has been developed and delivered by Living Oracles Global Institute, covering PV system topologies and design workflow, load analysis, site assessment, array sizing, string design with temperature corrections, battery and inverter selection, cable and protection sizing, single-line diagrams and lifecycle economics.
                     </div>
                     <div class="cert-signature-area">
                       <img class="cert-signature-img" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/president-signature.svg" alt="Prophet Ing Stephen Adusei Signature" crossorigin="anonymous">
@@ -1777,6 +1779,19 @@ const App = (() => {
               <button class="btn" onclick="App.openCourse(0,0)">Continue learning</button>
             </div>
           `}
+
+          ${showReviewCard ? `
+            <div class="card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
+              <div style="font-size:32px;margin-bottom:6px;">⭐⭐⭐⭐⭐</div>
+              <h2 style="margin:0 0 8px;">Enjoying the course?</h2>
+              <p style="margin:0 0 16px;color:#666;">Your honest review on Google helps other learners find us. It only takes 30 seconds.</p>
+              <a class="btn" href="https://g.page/r/CVymILKivi5SEAE/review"
+                 target="_blank" rel="noopener"
+                 onclick="App.markReviewClicked()">
+                ⭐ Leave a Google Review
+              </a>
+            </div>
+          ` : ''}
         </main>
       </div>
     `;
@@ -1785,6 +1800,14 @@ const App = (() => {
       scaleCertificate();
       window.addEventListener('resize', scaleCertificate);
     }
+  }
+
+  function markReviewClicked() {
+    const u = state.user;
+    if (!u) return;
+    const clicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    clicked[u.username] = true;
+    localStorage.setItem('logi_review_clicked', JSON.stringify(clicked));
   }
 
   function scaleCertificate() {
@@ -1900,7 +1923,8 @@ const App = (() => {
     openCourse, prevLesson, nextLesson, markCurrentLesson, submitQuiz, selectOption,
     alertLocked, previousFromAssessment, continueAfterAssessment, goHome,
     toggleAccordion, openAssessment, toggleMobileMenu, closeMobileMenu,
-    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage
+    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage,
+    markReviewClicked
   };
 })();
 
