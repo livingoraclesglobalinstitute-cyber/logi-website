@@ -821,14 +821,7 @@ const COURSE = {
         <text x="510" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">M</text>
         <text x="510" y="200" text-anchor="middle" font-size="11" fill="#333">Measure</text>
 
-        <circle cx="430" cy="200" r="0" fill="none"/>
-        <circle cx="433" cy="182" r="0" fill="none"/>
-        <circle cx="433" cy="183" r="0" fill="none"/>
-
         <circle cx="434" cy="196" r="0" fill="none"/>
-        <circle cx="434" cy="196" r="0" fill="none"/>
-
-        <circle cx="436" cy="196" r="0" fill="none"/>
 
         <circle cx="187" cy="150" r="30" fill="#ff4b93"/>
         <text x="187" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">A</text>
@@ -1866,6 +1859,10 @@ const App = (() => {
       } catch (e) { console.error(e); }
     }
 
+    // Check if the review link has already been clicked (gated on cert existing)
+    const reviewClicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    const showReviewCard = !!cert && !reviewClicked[u.username];
+
     const el = document.getElementById('app');
     el.innerHTML = `
       <div class="dash-layout">
@@ -1931,6 +1928,19 @@ const App = (() => {
               <button class="btn" onclick="App.openCourse(0,0)">Continue learning</button>
             </div>
           `}
+
+          ${showReviewCard ? `
+            <div class="card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
+              <div style="font-size:32px;margin-bottom:6px;">⭐⭐⭐⭐⭐</div>
+              <h2 style="margin:0 0 8px;">Enjoying the course?</h2>
+              <p style="margin:0 0 16px;color:#666;">Your honest review on Google helps other learners find us. It only takes 30 seconds.</p>
+              <a class="btn" href="https://g.page/r/CVymILKivi5SEAE/review"
+                 target="_blank" rel="noopener"
+                 onclick="App.markReviewClicked()">
+                ⭐ Leave a Google Review
+              </a>
+            </div>
+          ` : ''}
         </main>
       </div>
     `;
@@ -1939,6 +1949,14 @@ const App = (() => {
       scaleCertificate();
       window.addEventListener('resize', scaleCertificate);
     }
+  }
+
+  function markReviewClicked() {
+    const u = state.user;
+    if (!u) return;
+    const clicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    clicked[u.username] = true;
+    localStorage.setItem('logi_review_clicked', JSON.stringify(clicked));
   }
 
   function scaleCertificate() {
@@ -2054,7 +2072,8 @@ const App = (() => {
     openCourse, prevLesson, nextLesson, markCurrentLesson, submitQuiz, selectOption,
     alertLocked, previousFromAssessment, continueAfterAssessment, goHome,
     toggleAccordion, openAssessment, toggleMobileMenu, closeMobileMenu,
-    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage
+    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage,
+    markReviewClicked
   };
 })();
 
