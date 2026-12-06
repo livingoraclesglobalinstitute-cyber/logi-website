@@ -150,14 +150,14 @@
         /* Graph Containers */
         .graph-container {
             width: 100%;
-            max-width: 800px;
+            max-width: 950px; /* Increased width to fit 0-14 with 0.5 steps cleanly */
             margin: 20px auto;
             padding: 15px;
             border: 1px solid #e1e8ed;
             border-radius: 8px;
             background: #fff;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            height: 400px;
+            height: 420px;
         }
 
         mjx-container[display="true"] {
@@ -273,7 +273,7 @@
                 <canvas id="graphEt"></canvas>
             </div>
 
-            <!-- Step 3: Mean Residence Time (Moved here) -->
+            <!-- Step 3: Mean Residence Time -->
             <p><strong>Step 3: Calculate the mean residence time \(\tau\)</strong></p>
             <p>The mean residence time is the first moment of the RTD:</p>
             $$\tau = \frac{\int_0^\infty t C(t) dt}{\int_0^\infty C(t) dt}$$
@@ -458,6 +458,12 @@
 
     const E_theta = E_t.map(e => e * tau);
 
+    // Prepare data for Cartesian (X, Y) plotting to force linear axis
+    const dataCt = time.map((t, i) => ({ x: t, y: C[i] }));
+    const dataEt = time.map((t, i) => ({ x: t, y: E_t[i] }));
+    const dataEtheta = time.map((t, i) => ({ x: t, y: E_theta[i] }));
+    const dataFt = time.map((t, i) => ({ x: t, y: F_t[i] }));
+
     // Chart Options Template
     const commonOptions = {
         responsive: true,
@@ -466,10 +472,17 @@
         plugins: { legend: { display: false } },
         scales: {
             x: { 
+                type: 'linear',
+                position: 'bottom',
                 title: { display: true, text: 'Time (min)', font: { size: 14 } },
+                min: 0,
+                max: 14, // End axis at 14
                 ticks: { 
-                    stepSize: 0.5, // 1cm = 0.5 unit (Approx 20px per 0.5)
+                    stepSize: 0.5, // 1cm = 0.5 units (Labels: 0, 0.5, 1, 1.5... 14)
                     font: { size: 12 } 
+                },
+                grid: {
+                    color: '#e1e8ed'
                 }
             }
         }
@@ -479,10 +492,9 @@
     new Chart(document.getElementById('graphCt'), {
         type: 'line',
         data: {
-            labels: time,
             datasets: [{
                 label: 'C(t)',
-                data: C,
+                data: dataCt,
                 borderColor: '#1e6f9f',
                 backgroundColor: 'rgba(30, 111, 159, 0.1)',
                 borderWidth: 2,
@@ -501,8 +513,11 @@
                     min: 0,
                     max: 12,
                     ticks: { 
-                        stepSize: 1, // 2cm = 1 unit (Approx 40px per 1)
+                        stepSize: 1, // 2cm = 1 unit
                         font: { size: 12 } 
+                    },
+                    grid: {
+                        color: '#e1e8ed'
                     }
                 }
             }
@@ -513,10 +528,9 @@
     new Chart(document.getElementById('graphEt'), {
         type: 'line',
         data: {
-            labels: time,
             datasets: [{
                 label: 'E(t)',
-                data: E_t,
+                data: dataEt,
                 borderColor: '#2e8b57',
                 backgroundColor: 'rgba(46, 139, 87, 0.1)',
                 borderWidth: 2,
@@ -535,8 +549,11 @@
                     min: 0,
                     max: 0.24,
                     ticks: { 
-                        stepSize: 0.02, // 2cm = 0.02 unit (Approx 40px per 0.02)
+                        stepSize: 0.02, // 2cm = 0.02 unit
                         font: { size: 12 } 
+                    },
+                    grid: {
+                        color: '#e1e8ed'
                     }
                 }
             }
@@ -547,10 +564,9 @@
     new Chart(document.getElementById('graphEtheta'), {
         type: 'line',
         data: {
-            labels: time,
             datasets: [{
                 label: 'E_θ(t)',
-                data: E_theta,
+                data: dataEtheta,
                 borderColor: '#d2691e',
                 backgroundColor: 'rgba(210, 105, 30, 0.1)',
                 borderWidth: 2,
@@ -569,8 +585,11 @@
                     min: 0,
                     max: 1.2,
                     ticks: { 
-                        stepSize: 0.1, // 2cm = 0.1 unit (Approx 40px per 0.1)
+                        stepSize: 0.1, // 2cm = 0.1 unit
                         font: { size: 12 } 
+                    },
+                    grid: {
+                        color: '#e1e8ed'
                     }
                 }
             }
@@ -581,10 +600,9 @@
     new Chart(document.getElementById('graphFt'), {
         type: 'line',
         data: {
-            labels: time,
             datasets: [{
                 label: 'F(t)',
-                data: F_t,
+                data: dataFt,
                 borderColor: '#8a2be2',
                 backgroundColor: 'rgba(138, 43, 226, 0.1)',
                 borderWidth: 2,
@@ -603,8 +621,11 @@
                     min: 0,
                     max: 1.1,
                     ticks: { 
-                        stepSize: 0.1, // 2cm = 0.1 unit (Approx 40px per 0.1)
+                        stepSize: 0.1, // 2cm = 0.1 unit
                         font: { size: 12 } 
+                    },
+                    grid: {
+                        color: '#e1e8ed'
                     }
                 }
             }
