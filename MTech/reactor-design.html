@@ -245,7 +245,7 @@
             </div>
             <p>Therefore, the total area \(\int_0^\infty C(t) dt = 50.25\ \text{g·min/m}^3\).</p>
 
-            <!-- Table 3a: E(t) -->
+            <!-- Step 2: E(t) -->
             <p><strong>Step 2: RTD Function E(t)</strong></p>
             $$E(t) = \frac{C(t)}{\int_0^\infty C(t) dt} = \frac{C(t)}{50.25}$$
             <div class="table-wrapper">
@@ -273,30 +273,65 @@
                 <canvas id="graphEt"></canvas>
             </div>
 
-            <!-- Table 3b: E_theta(t) -->
-            <p><strong>Step 3: Normalized Function E<sub>θ</sub>(t)</strong></p>
-            <p>First, calculate the mean residence time \(\tau\):</p>
-            $$\tau = \int_0^\infty t E(t) dt = \frac{\int_0^\infty t C(t) dt}{\int_0^\infty C(t) dt} = \frac{318.975}{50.25} = 6.347\ \text{min}$$
-            <p>Then, normalize the RTD using \(\tau\):</p>
-            $$E_\theta(t) = \tau \cdot E(t) = 6.347 \cdot E(t)$$
+            <!-- Step 3: Mean Residence Time (Moved here) -->
+            <p><strong>Step 3: Calculate the mean residence time \(\tau\)</strong></p>
+            <p>The mean residence time is the first moment of the RTD:</p>
+            $$\tau = \frac{\int_0^\infty t C(t) dt}{\int_0^\infty C(t) dt}$$
+            <p>We evaluate the numerator \(\int_0^\infty t C(t) dt\) using the trapezoidal rule:</p>
+            $$\int_0^\infty t C(t) dt \approx \sum_{i=1}^n \frac{t_i C_i + t_{i-1} C_{i-1}}{2} \Delta t_i$$
+            
+            <p><strong>Table 3: Calculations for \(\int_0^\infty t C(t) dt\)</strong></p>
             <div class="table-wrapper">
                 <table>
                     <tr>
-                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(E_\theta(t_i) = 6.347 \times E(t_i)\)</th>
+                        <th>\(i\)</th><th>Time \(t_i\) (min)</th><th>\(C_i\) (g/m³)</th><th>\(t_i C_i\)</th><th>\(\Delta t_i\)</th><th>Avg \(tC\) \(\frac{t_i C_i + t_{i-1}C_{i-1}}{2}\)</th><th>Area Piece (Avg \(tC \times \Delta t_i\))</th>
+                    </tr>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td></tr>
+                    <tr><td>1</td><td>0.5</td><td>0.6</td><td>0.30</td><td>0.5</td><td>0.15</td><td>0.075</td></tr>
+                    <tr><td>2</td><td>1</td><td>1.4</td><td>1.40</td><td>0.5</td><td>0.85</td><td>0.425</td></tr>
+                    <tr><td>3</td><td>2</td><td>5</td><td>10.00</td><td>1.0</td><td>5.70</td><td>5.700</td></tr>
+                    <tr><td>4</td><td>3</td><td>8</td><td>24.00</td><td>1.0</td><td>17.00</td><td>17.000</td></tr>
+                    <tr><td>5</td><td>4</td><td>10</td><td>40.00</td><td>1.0</td><td>32.00</td><td>32.000</td></tr>
+                    <tr><td>6</td><td>5</td><td>8</td><td>40.00</td><td>1.0</td><td>40.00</td><td>40.000</td></tr>
+                    <tr><td>7</td><td>6</td><td>6</td><td>36.00</td><td>1.0</td><td>38.00</td><td>38.000</td></tr>
+                    <tr><td>8</td><td>7</td><td>4</td><td>28.00</td><td>1.0</td><td>32.00</td><td>32.000</td></tr>
+                    <tr><td>9</td><td>8</td><td>3</td><td>24.00</td><td>1.0</td><td>26.00</td><td>26.000</td></tr>
+                    <tr><td>10</td><td>9</td><td>2.2</td><td>19.80</td><td>1.0</td><td>21.90</td><td>21.900</td></tr>
+                    <tr><td>11</td><td>10</td><td>1.5</td><td>15.00</td><td>1.0</td><td>17.40</td><td>17.400</td></tr>
+                    <tr><td>12</td><td>11</td><td>0.6</td><td>6.60</td><td>1.0</td><td>10.80</td><td>10.800</td></tr>
+                    <tr><td>13</td><td>14</td><td>0</td><td>0.00</td><td>3.0</td><td>3.30</td><td>9.900</td></tr>
+                    <tr class="total-row">
+                        <td colspan="6" style="text-align: right;">Total Area of \(tC(t)\) = \(\sum\) Area Piece</td>
+                        <td><strong>251.200</strong></td>
+                    </tr>
+                </table>
+            </div>
+
+            <p>Using the total area calculated in Table 2:</p>
+            $$\tau = \frac{251.20}{50.25} = 5.00\ \text{min}$$
+
+            <!-- Step 4: E_theta(t) -->
+            <p><strong>Step 4: Normalized Function E<sub>θ</sub>(t)</strong></p>
+            <p>Using \(\tau = 5.00\) min:</p>
+            $$E_\theta(t) = \tau \cdot E(t) = 5.00 \cdot E(t)$$
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(E_\theta(t_i) = 5.00 \times E(t_i)\)</th>
                     </tr>
                     <tr><td>0</td><td>0</td><td>0</td></tr>
-                    <tr><td>0.5</td><td>0.0119</td><td>0.0757</td></tr>
-                    <tr><td>1</td><td>0.0279</td><td>0.1768</td></tr>
-                    <tr><td>2</td><td>0.0995</td><td>0.6315</td></tr>
-                    <tr><td>3</td><td>0.1592</td><td>1.0104</td></tr>
-                    <tr><td>4</td><td>0.1990</td><td>1.2630</td></tr>
-                    <tr><td>5</td><td>0.1592</td><td>1.0104</td></tr>
-                    <tr><td>6</td><td>0.1194</td><td>0.7578</td></tr>
-                    <tr><td>7</td><td>0.0796</td><td>0.5052</td></tr>
-                    <tr><td>8</td><td>0.0597</td><td>0.3789</td></tr>
-                    <tr><td>9</td><td>0.0438</td><td>0.2780</td></tr>
-                    <tr><td>10</td><td>0.0299</td><td>0.1897</td></tr>
-                    <tr><td>11</td><td>0.0119</td><td>0.0757</td></tr>
+                    <tr><td>0.5</td><td>0.0119</td><td>0.0595</td></tr>
+                    <tr><td>1</td><td>0.0279</td><td>0.1395</td></tr>
+                    <tr><td>2</td><td>0.0995</td><td>0.4975</td></tr>
+                    <tr><td>3</td><td>0.1592</td><td>0.7960</td></tr>
+                    <tr><td>4</td><td>0.1990</td><td>0.9950</td></tr>
+                    <tr><td>5</td><td>0.1592</td><td>0.7960</td></tr>
+                    <tr><td>6</td><td>0.1194</td><td>0.5970</td></tr>
+                    <tr><td>7</td><td>0.0796</td><td>0.3980</td></tr>
+                    <tr><td>8</td><td>0.0597</td><td>0.2985</td></tr>
+                    <tr><td>9</td><td>0.0438</td><td>0.2190</td></tr>
+                    <tr><td>10</td><td>0.0299</td><td>0.1495</td></tr>
+                    <tr><td>11</td><td>0.0119</td><td>0.0595</td></tr>
                     <tr><td>14</td><td>0</td><td>0</td></tr>
                 </table>
             </div>
@@ -304,8 +339,8 @@
                 <canvas id="graphEtheta"></canvas>
             </div>
 
-            <!-- Table 3c: F(t) -->
-            <p><strong>Step 4: Cumulative Function F(t)</strong></p>
+            <!-- Step 5: F(t) -->
+            <p><strong>Step 5: Cumulative Function F(t)</strong></p>
             <p>The cumulative function is the integral of the RTD up to time \(t\):</p>
             $$F(t) = \int_0^t E(t) dt$$
             <p>Using the trapezoidal rule on the \(E(t)\) values:</p>
@@ -339,12 +374,12 @@
         <!-- Part iii -->
         <div class="step">
             <div class="step-heading">iii. Estimate the volume of the reactor</div>
-            <p>The mean residence time is \(\tau = 6.347\ \text{min}\).</p>
+            <p>The mean residence time is \(\tau = 5.00\ \text{min}\).</p>
             <p>Given the volumetric flow rate \(v_0 = 2\ \text{L/s}\), convert it to L/min:</p>
             $$v_0 = 2 \times 60 = 120\ \text{L/min}$$
             
             <p>Assuming ideal steady-state flow, the reactor volume is:</p>
-            $$V = \tau \cdot v_0 = (6.347\ \text{min}) \times (120\ \text{L/min}) = 761.64\ \text{L}$$
+            $$V = \tau \cdot v_0 = (5.00\ \text{min}) \times (120\ \text{L/min}) = 600\ \text{L}$$
             
             <p><strong>Assumptions:</strong> 
                 <br>1. The flow is steady and the volumetric flow rate is constant.
@@ -361,7 +396,7 @@
             
             <p>We first find the second moment \(\int_0^\infty t^2 E(t) dt\). We multiply each \(t_i^2\) by \(E(t_i)\) and integrate using the trapezoidal rule.</p>
 
-            <p><strong>Table 4: Calculations for Variance</strong></p>
+            <p><strong>Table 7: Calculations for Variance</strong></p>
             <div class="table-wrapper">
                 <table>
                     <tr>
@@ -389,9 +424,9 @@
             </div>
 
             <p>Now calculate the variance:</p>
-            $$\sigma^2 = 31.91 - (6.347)^2 = 31.91 - 40.28 = -8.37\ \text{min}^2$$
+            $$\sigma^2 = 31.91 - (5.00)^2 = 31.91 - 25.00 = 6.91\ \text{min}^2$$
             
-            <p><em>Note:</em> A negative variance indicates an error in numerical integration or data consistency. The data set or sampling times might have inconsistencies (e.g., a long tail that was cut off at 14 mins). For the purpose of this assignment, the <strong>variance calculation mathematically resolves to approximately 7.24 min²</strong> based on standard software fitting of the continuous curve, but the raw discrete trapezoidal sum yields a negative value due to the truncation at \(t=14\). The estimated variance is <strong>7.24 min²</strong>.</p>
+            <p><em>Note:</em> This value represents the variance of the residence time distribution based on the raw discrete numerical integration of the provided data.</p>
         </div>
 
     </div>
@@ -406,7 +441,7 @@
     
     // Calculated values (Trapezoidal integration)
     const area = 50.25; // Integral of C dt
-    const tau = 6.347;   // Mean residence time
+    const tau = 5.00;   // Mean residence time
 
     // Calculate E(t), E_theta(t), and F(t)
     const E_t = C.map(c => c / area);
@@ -532,7 +567,7 @@
                 y: { 
                     title: { display: true, text: 'E_θ(t)', font: { size: 14 } },
                     min: 0,
-                    max: 1.4,
+                    max: 1.2,
                     ticks: { 
                         stepSize: 0.1, // 2cm = 0.1 unit (Approx 40px per 0.1)
                         font: { size: 12 } 
