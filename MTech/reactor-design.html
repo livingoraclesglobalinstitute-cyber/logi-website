@@ -160,6 +160,31 @@
             height: 420px;
         }
 
+        /* Summary Section styling */
+        .summary-section {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 3px double #2c3e50;
+        }
+        
+        .summary-section h2 {
+            text-align: center;
+            color: #0b2b4a;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+
+        .formula-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .formula-list li {
+            margin-bottom: 24px;
+            padding-left: 20px;
+            border-left: 4px solid #1e6f9f;
+        }
+
         mjx-container[display="true"] {
             margin: 1em 0 !important;
         }
@@ -401,24 +426,24 @@
             <div class="table-wrapper">
                 <table>
                     <tr>
-                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(t_i^2\)</th><th>\(t_i^2 E(t_i)\)</th><th>\(\Delta t_i\)</th><th>Area Piece of \(t^2 E(t)\)</th>
+                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(t_i^2\)</th><th>\(t_i^2 E(t_i)\)</th><th>\(\Delta t_i\)</th><th>Avg \(t^2E(t)\)</th><th>Area Piece of \(t^2 E(t)\)</th>
                     </tr>
-                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td></tr>
-                    <tr><td>0.5</td><td>0.0119</td><td>0.25</td><td>0.0030</td><td>0.5</td><td>0.0008</td></tr>
-                    <tr><td>1</td><td>0.0279</td><td>1</td><td>0.0279</td><td>0.5</td><td>0.0077</td></tr>
-                    <tr><td>2</td><td>0.0995</td><td>4</td><td>0.3980</td><td>1.0</td><td>0.2130</td></tr>
-                    <tr><td>3</td><td>0.1592</td><td>9</td><td>1.4328</td><td>1.0</td><td>0.9154</td></tr>
-                    <tr><td>4</td><td>0.1990</td><td>16</td><td>3.1840</td><td>1.0</td><td>2.3084</td></tr>
-                    <tr><td>5</td><td>0.1592</td><td>25</td><td>3.9800</td><td>1.0</td><td>3.5820</td></tr>
-                    <tr><td>6</td><td>0.1194</td><td>36</td><td>4.2984</td><td>1.0</td><td>4.1392</td></tr>
-                    <tr><td>7</td><td>0.0796</td><td>49</td><td>3.9004</td><td>1.0</td><td>4.0994</td></tr>
-                    <tr><td>8</td><td>0.0597</td><td>64</td><td>3.8208</td><td>1.0</td><td>3.8606</td></tr>
-                    <tr><td>9</td><td>0.0438</td><td>81</td><td>3.5478</td><td>1.0</td><td>3.6843</td></tr>
-                    <tr><td>10</td><td>0.0299</td><td>100</td><td>2.9900</td><td>1.0</td><td>3.2689</td></tr>
-                    <tr><td>11</td><td>0.0119</td><td>121</td><td>1.4399</td><td>1.0</td><td>2.2150</td></tr>
-                    <tr><td>14</td><td>0</td><td>196</td><td>0</td><td>3.0</td><td>2.1599</td></tr>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td></tr>
+                    <tr><td>0.5</td><td>0.0119</td><td>0.25</td><td>0.0030</td><td>0.5</td><td>0.0015</td><td>0.0008</td></tr>
+                    <tr><td>1</td><td>0.0279</td><td>1</td><td>0.0279</td><td>0.5</td><td>0.0155</td><td>0.0077</td></tr>
+                    <tr><td>2</td><td>0.0995</td><td>4</td><td>0.3980</td><td>1.0</td><td>0.2130</td><td>0.2130</td></tr>
+                    <tr><td>3</td><td>0.1592</td><td>9</td><td>1.4328</td><td>1.0</td><td>0.9154</td><td>0.9154</td></tr>
+                    <tr><td>4</td><td>0.1990</td><td>16</td><td>3.1840</td><td>1.0</td><td>2.3084</td><td>2.3084</td></tr>
+                    <tr><td>5</td><td>0.1592</td><td>25</td><td>3.9800</td><td>1.0</td><td>3.5820</td><td>3.5820</td></tr>
+                    <tr><td>6</td><td>0.1194</td><td>36</td><td>4.2984</td><td>1.0</td><td>4.1392</td><td>4.1392</td></tr>
+                    <tr><td>7</td><td>0.0796</td><td>49</td><td>3.9004</td><td>1.0</td><td>4.0994</td><td>4.0994</td></tr>
+                    <tr><td>8</td><td>0.0597</td><td>64</td><td>3.8208</td><td>1.0</td><td>3.8606</td><td>3.8606</td></tr>
+                    <tr><td>9</td><td>0.0438</td><td>81</td><td>3.5478</td><td>1.0</td><td>3.6843</td><td>3.6843</td></tr>
+                    <tr><td>10</td><td>0.0299</td><td>100</td><td>2.9900</td><td>1.0</td><td>3.2689</td><td>3.2689</td></tr>
+                    <tr><td>11</td><td>0.0119</td><td>121</td><td>1.4399</td><td>1.0</td><td>2.2150</td><td>2.2150</td></tr>
+                    <tr><td>14</td><td>0</td><td>196</td><td>0</td><td>3.0</td><td>0.7200</td><td>2.1600</td></tr>
                     <tr class="total-row">
-                        <td colspan="5" style="text-align: right;">Total Area of \(t^2 E(t)\) = \(\sum\) Area Piece</td>
+                        <td colspan="6" style="text-align: right;">Total Area of \(t^2 E(t)\) = \(\sum\) Area Piece</td>
                         <td><strong>31.91</strong></td>
                     </tr>
                 </table>
@@ -430,6 +455,57 @@
             <p><em>Note:</em> This value represents the variance of the residence time distribution based on the raw discrete numerical integration of the provided data.</p>
         </div>
 
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SUMMARY OF FORMULAE FOR LEARNING -->
+    <!-- ============================================================ -->
+    <div class="summary-section">
+        <h2>Summary of Formulae</h2>
+        
+        <ul class="formula-list">
+            <li>
+                <strong>Total Area under the Concentration Curve (Trapezoidal Rule)</strong>
+                <p>Used to find the total amount of tracer that exited the reactor, which normalizes the RTD.</p>
+                $$ \text{Area} = \int_0^\infty C(t) dt \approx \sum_{i=1}^n \frac{C(t_i) + C(t_{i-1})}{2} \Delta t_i $$
+            </li>
+            
+            <li>
+                <strong>Residence Time Distribution Function, E(t)</strong>
+                <p>Describes the distribution of residence times in a reactor.</p>
+                $$ E(t) = \frac{C(t)}{\int_0^\infty C(t) dt} $$
+            </li>
+            
+            <li>
+                <strong>Mean Residence Time, \(\tau\)</strong>
+                <p>The average time a molecule spends in the reactor. It is the first moment of the RTD.</p>
+                $$ \tau = \frac{\int_0^\infty t C(t) dt}{\int_0^\infty C(t) dt} = \int_0^\infty t E(t) dt $$
+            </li>
+            
+            <li>
+                <strong>Normalized RTD Function, \(E_\theta(t)\)</strong>
+                <p>A dimensionless form of the RTD scaled by the mean residence time.</p>
+                $$ E_\theta(t) = \tau \cdot E(t) $$
+            </li>
+            
+            <li>
+                <strong>Cumulative Distribution Function, F(t)</strong>
+                <p>Represents the fraction of fluid that has spent less than time \(t\) in the reactor.</p>
+                $$ F(t) = \int_0^t E(t) dt $$
+            </li>
+            
+            <li>
+                <strong>Variance of the RTD, \(\sigma^2\)</strong>
+                <p>Measures the spread of the distribution. It is the second moment about the mean.</p>
+                $$ \sigma^2 = \int_0^\infty (t - \tau)^2 E(t) dt = \int_0^\infty t^2 E(t) dt - \tau^2 $$
+            </li>
+            
+            <li>
+                <strong>Reactor Volume, V</strong>
+                <p>Relates the mean residence time to the volumetric flow rate and reactor volume.</p>
+                $$ V = \tau \cdot v_0 $$
+            </li>
+        </ul>
     </div>
 
 </div>
