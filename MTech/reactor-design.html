@@ -344,6 +344,7 @@
             <p>The cumulative function is the integral of the RTD up to time \(t\):</p>
             $$F(t) = \int_0^t E(t) dt$$
             <p>Using the trapezoidal rule on the \(E(t)\) values:</p>
+            $$F(t) \approx \sum_{i=1}^n \frac{E(t_i) + E(t_{i-1})}{2} \Delta t_i$$
             <div class="table-wrapper">
                 <table>
                     <tr>
@@ -400,24 +401,24 @@
             <div class="table-wrapper">
                 <table>
                     <tr>
-                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(t_i^2\)</th><th>\(t_i^2 E(t_i)\)</th><th>Area Piece of \(t^2 E(t)\)</th>
+                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(t_i^2\)</th><th>\(t_i^2 E(t_i)\)</th><th>\(\Delta t_i\)</th><th>Area Piece of \(t^2 E(t)\)</th>
                     </tr>
-                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
-                    <tr><td>0.5</td><td>0.0119</td><td>0.25</td><td>0.0030</td><td>0.0008</td></tr>
-                    <tr><td>1</td><td>0.0279</td><td>1</td><td>0.0279</td><td>0.0077</td></tr>
-                    <tr><td>2</td><td>0.0995</td><td>4</td><td>0.3980</td><td>0.2130</td></tr>
-                    <tr><td>3</td><td>0.1592</td><td>9</td><td>1.4328</td><td>0.9154</td></tr>
-                    <tr><td>4</td><td>0.1990</td><td>16</td><td>3.1840</td><td>2.3084</td></tr>
-                    <tr><td>5</td><td>0.1592</td><td>25</td><td>3.9800</td><td>3.5820</td></tr>
-                    <tr><td>6</td><td>0.1194</td><td>36</td><td>4.2984</td><td>4.1392</td></tr>
-                    <tr><td>7</td><td>0.0796</td><td>49</td><td>3.9004</td><td>4.0994</td></tr>
-                    <tr><td>8</td><td>0.0597</td><td>64</td><td>3.8208</td><td>3.8606</td></tr>
-                    <tr><td>9</td><td>0.0438</td><td>81</td><td>3.5478</td><td>3.6843</td></tr>
-                    <tr><td>10</td><td>0.0299</td><td>100</td><td>2.9900</td><td>3.2689</td></tr>
-                    <tr><td>11</td><td>0.0119</td><td>121</td><td>1.4399</td><td>2.2150</td></tr>
-                    <tr><td>14</td><td>0</td><td>196</td><td>0</td><td>2.1599</td></tr>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td></tr>
+                    <tr><td>0.5</td><td>0.0119</td><td>0.25</td><td>0.0030</td><td>0.5</td><td>0.0008</td></tr>
+                    <tr><td>1</td><td>0.0279</td><td>1</td><td>0.0279</td><td>0.5</td><td>0.0077</td></tr>
+                    <tr><td>2</td><td>0.0995</td><td>4</td><td>0.3980</td><td>1.0</td><td>0.2130</td></tr>
+                    <tr><td>3</td><td>0.1592</td><td>9</td><td>1.4328</td><td>1.0</td><td>0.9154</td></tr>
+                    <tr><td>4</td><td>0.1990</td><td>16</td><td>3.1840</td><td>1.0</td><td>2.3084</td></tr>
+                    <tr><td>5</td><td>0.1592</td><td>25</td><td>3.9800</td><td>1.0</td><td>3.5820</td></tr>
+                    <tr><td>6</td><td>0.1194</td><td>36</td><td>4.2984</td><td>1.0</td><td>4.1392</td></tr>
+                    <tr><td>7</td><td>0.0796</td><td>49</td><td>3.9004</td><td>1.0</td><td>4.0994</td></tr>
+                    <tr><td>8</td><td>0.0597</td><td>64</td><td>3.8208</td><td>1.0</td><td>3.8606</td></tr>
+                    <tr><td>9</td><td>0.0438</td><td>81</td><td>3.5478</td><td>1.0</td><td>3.6843</td></tr>
+                    <tr><td>10</td><td>0.0299</td><td>100</td><td>2.9900</td><td>1.0</td><td>3.2689</td></tr>
+                    <tr><td>11</td><td>0.0119</td><td>121</td><td>1.4399</td><td>1.0</td><td>2.2150</td></tr>
+                    <tr><td>14</td><td>0</td><td>196</td><td>0</td><td>3.0</td><td>2.1599</td></tr>
                     <tr class="total-row">
-                        <td colspan="4" style="text-align: right;">Total Area of \(t^2 E(t)\) = \(\sum\) Area Piece</td>
+                        <td colspan="5" style="text-align: right;">Total Area of \(t^2 E(t)\) = \(\sum\) Area Piece</td>
                         <td><strong>31.91</strong></td>
                     </tr>
                 </table>
