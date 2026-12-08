@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Control - Assignment 1</title>
+
+    <!-- MATHJAX CONFIGURATION -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                tags: 'none'
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                ignoreHtmlClass: 'no-mathjax'
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            padding: 40px 20px;
+            line-height: 1.8;
+            color: #1e2b3c;
+        }
+
+        .solution-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 10px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            margin-bottom: 6px;
+        }
+
+        /* Question blocks */
+        .question-block {
+            margin-bottom: 48px;
+            padding-bottom: 28px;
+            border-bottom: 1px dashed #b6cde0;
+        }
+
+        .question-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .step-heading {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1e5a7a;
+            margin-bottom: 12px;
+            display: block;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .given {
+            background: #f8fbff;
+            padding: 15px 20px;
+            border-left: 4px solid #1e6f9f;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        mjx-container[display="true"] {
+            margin: 1em 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="solution-container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Process Control: Example Problem</h1>
+    </div>
+
+    <!-- GIVEN SECTION -->
+    <div class="question-block">
+        <div class="step-heading">Given Information</div>
+        <div class="given">
+            <p>The ODE of a process with an arbitrary forcing function \(u(t)\) is given as:</p>
+            $$ \frac{d^2 y}{dt^2} - 5\frac{dy}{dt} + 6y = u(t) $$
+            <p>With initial conditions:</p>
+            $$ y(0) = 0, \quad \left(\frac{dy}{dt}\right)_{t=0} = 0 $$
+        </div>
+    </div>
+
+    <!-- QUESTION 1: TRANSFER FUNCTION -->
+    <div class="question-block">
+        <div class="step-heading">1. Find the transfer function.</div>
+        
+        <p>To find the transfer function, we take the Laplace transform of the given ODE. The general formula for the Laplace transform of a derivative is:</p>
+        $$ \mathcal{L}\left\{\frac{dy}{dt}\right\} = sY(s) - y(0) $$
+        $$ \mathcal{L}\left\{\frac{d^2y}{dt^2}\right\} = s^2Y(s) - sy(0) - \left(\frac{dy}{dt}\right)_{t=0} $$
+        
+        <p>Applying the Laplace transform to the entire equation:</p>
+        $$ \left[s^2Y(s) - sy(0) - \left(\frac{dy}{dt}\right)_{t=0}\right] - 5[sY(s) - y(0)] + 6Y(s) = U(s) $$
+        
+        <p>Substitute the given initial conditions \(y(0) = 0\) and \(y'(0) = 0\):</p>
+        $$ s^2Y(s) - 5sY(s) + 6Y(s) = U(s) $$
+        
+        <p>Factor out \(Y(s)\):</p>
+        $$ (s^2 - 5s + 6)Y(s) = U(s) $$
+        
+        <p>The transfer function \(G(s)\) is defined as the ratio of the output \(Y(s)\) to the input \(U(s)\) under zero initial conditions:</p>
+        $$ G(s) = \frac{Y(s)}{U(s)} = \frac{1}{s^2 - 5s + 6} $$
+        
+        <p>We can factor the denominator to find the poles:</p>
+        $$ s^2 - 5s + 6 = (s - 2)(s - 3) $$
+        
+        <p>So the final transfer function is:</p>
+        $$ G(s) = \frac{1}{(s - 2)(s - 3)} $$
+        
+        <p><em>Note: The system has poles at \(s=2\) and \(s=3\), both in the right half-plane, indicating an unstable system.</em></p>
+    </div>
+
+    <!-- QUESTION 2: RAMP RESPONSE -->
+    <div class="question-block">
+        <div class="step-heading">2. If \(u(t)\) is a ramp function of unit 1, find \(y(t)\)</div>
+        
+        <p>A unit ramp function is defined as \(u(t) = t\) for \(t \ge 0\). The Laplace transform of a unit ramp is:</p>
+        $$ U(s) = \frac{1}{s^2} $$
+        
+        <p>The system output in the Laplace domain is:</p>
+        $$ Y(s) = G(s) \cdot U(s) = \frac{1}{(s - 2)(s - 3)} \cdot \frac{1}{s^2} $$
+        
+        <p>To find \(y(t)\), we perform partial fraction decomposition on \(Y(s)\):</p>
+        $$ Y(s) = \frac{1}{s^2(s - 2)(s - 3)} = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s - 2} + \frac{D}{s - 3} $$
+        
+        <p>Multiply both sides by \(s^2(s-2)(s-3)\):</p>
+        $$ 1 = A s(s-2)(s-3) + B(s-2)(s-3) + C s^2(s-3) + D s^2(s-2) $$
+        
+        <p>We solve for the constants by substituting convenient values for \(s\):</p>
+        <ul>
+            <li><strong>Set \(s = 0\):</strong>
+                $$ 1 = A(0) + B(-2)(-3) + C(0) + D(0) $$
+                $$ 1 = 6B \implies B = \frac{1}{6} $$
+            </li>
+            <li><strong>Set \(s = 2\):</strong>
+                $$ 1 = A(0) + B(0) + C(4)(2-3) + D(0) $$
+                $$ 1 = -4C \implies C = -\frac{1}{4} $$
+            </li>
+            <li><strong>Set \(s = 3\):</strong>
+                $$ 1 = A(0) + B(0) + C(0) + D(9)(3-2) $$
+                $$ 1 = 9D \implies D = \frac{1}{9} $$
+            </li>
+            <li><strong>To find \(A\), compare the coefficients of \(s^3\):</strong>
+                <p>The left side has no \(s^3\) term (coefficient is 0). On the right side, the \(s^3\) terms come from \(A s(s-2)(s-3)\) and \(C s^2(s-3)\) and \(D s^2(s-2)\) (which gives no \(s^3\) term? Wait, let's expand):</p>
+                $$ A s(s^2 - 5s + 6) + C s^2(s-3) + D s^2(s-2) $$
+                $$ = A s^3 - 5A s^2 + 6A s + C s^3 - 3C s^2 + D s^3 - 2D s^2 $$
+                <p>So \(s^3\) coefficient: \(A + C + D = 0\).</p>
+                $$ A - \frac{1}{4} + \frac{1}{9} = 0 \implies A = \frac{1}{4} - \frac{1}{9} = \frac{9 - 4}{36} = \frac{5}{36} $$
+            </li>
+        </ul>
+        
+        <p>So the partial fraction expansion is:</p>
+        $$ Y(s) = \frac{5/36}{s} + \frac{1/6}{s^2} - \frac{1/4}{s - 2} + \frac{1/9}{s - 3} $$
+        
+        <p>Take the inverse Laplace transform of each term:</p>
+        <ul>
+            <li>\(\mathcal{L}^{-1}\left\{\frac{1}{s}\right\} = 1\)</li>
+            <li>\(\mathcal{L}^{-1}\left\{\frac{1}{s^2}\right\} = t\)</li>
+            <li>\(\mathcal{L}^{-1}\left\{\frac{1}{s - a}\right\} = e^{at}\)</li>
+        </ul>
+        
+        <p>Therefore, the time-domain response is:</p>
+        $$ y(t) = \frac{5}{36} + \frac{1}{6}t - \frac{1}{4}e^{2t} + \frac{1}{9}e^{3t} $$
+        
+        <p>This is the final solution for the output \(y(t)\) when the input is a unit ramp.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
