@@ -336,28 +336,29 @@
             $$\tau = \frac{251.20}{50.25} = 5.00\ \text{min}$$
 
             <!-- Step 4: E_theta(t) -->
-            <p><strong>Step 4: Normalized Function E<sub>θ</sub>(t)</strong></p>
-            <p>Using \(\tau = 5.00\) min:</p>
-            $$E_\theta(t) = \tau \cdot E(t) = 5.00 \cdot E(t)$$
+            <p><strong>Step 4: Normalized Function \(E_\theta(\theta)\)</strong></p>
+            <p>The normalized time is defined as \(\theta = t/\tau\).</p>
+            <p>Using \(\tau = 5.00\) min, the normalized function is:</p>
+            $$E_\theta(\theta) = \tau \cdot E(t) = 5.00 \cdot E(t)$$
             <div class="table-wrapper">
                 <table>
                     <tr>
-                        <th>Time \(t_i\) (min)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(E_\theta(t_i) = 5.00 \times E(t_i)\)</th>
+                        <th>Time \(t_i\) (min)</th><th>Normalized Time \(\theta = t_i/5.00\)</th><th>\(E(t_i)\) (min⁻¹)</th><th>\(E_\theta(\theta) = 5.00 \times E(t_i)\)</th>
                     </tr>
-                    <tr><td>0</td><td>0</td><td>0</td></tr>
-                    <tr><td>0.5</td><td>0.0119</td><td>0.0595</td></tr>
-                    <tr><td>1</td><td>0.0279</td><td>0.1395</td></tr>
-                    <tr><td>2</td><td>0.0995</td><td>0.4975</td></tr>
-                    <tr><td>3</td><td>0.1592</td><td>0.7960</td></tr>
-                    <tr><td>4</td><td>0.1990</td><td>0.9950</td></tr>
-                    <tr><td>5</td><td>0.1592</td><td>0.7960</td></tr>
-                    <tr><td>6</td><td>0.1194</td><td>0.5970</td></tr>
-                    <tr><td>7</td><td>0.0796</td><td>0.3980</td></tr>
-                    <tr><td>8</td><td>0.0597</td><td>0.2985</td></tr>
-                    <tr><td>9</td><td>0.0438</td><td>0.2190</td></tr>
-                    <tr><td>10</td><td>0.0299</td><td>0.1495</td></tr>
-                    <tr><td>11</td><td>0.0119</td><td>0.0595</td></tr>
-                    <tr><td>14</td><td>0</td><td>0</td></tr>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>0.5</td><td>0.1</td><td>0.0119</td><td>0.0595</td></tr>
+                    <tr><td>1</td><td>0.2</td><td>0.0279</td><td>0.1395</td></tr>
+                    <tr><td>2</td><td>0.4</td><td>0.0995</td><td>0.4975</td></tr>
+                    <tr><td>3</td><td>0.6</td><td>0.1592</td><td>0.7960</td></tr>
+                    <tr><td>4</td><td>0.8</td><td>0.1990</td><td>0.9950</td></tr>
+                    <tr><td>5</td><td>1.0</td><td>0.1592</td><td>0.7960</td></tr>
+                    <tr><td>6</td><td>1.2</td><td>0.1194</td><td>0.5970</td></tr>
+                    <tr><td>7</td><td>1.4</td><td>0.0796</td><td>0.3980</td></tr>
+                    <tr><td>8</td><td>1.6</td><td>0.0597</td><td>0.2985</td></tr>
+                    <tr><td>9</td><td>1.8</td><td>0.0438</td><td>0.2190</td></tr>
+                    <tr><td>10</td><td>2.0</td><td>0.0299</td><td>0.1495</td></tr>
+                    <tr><td>11</td><td>2.2</td><td>0.0119</td><td>0.0595</td></tr>
+                    <tr><td>14</td><td>2.8</td><td>0</td><td>0</td></tr>
                 </table>
             </div>
             <div class="graph-container">
@@ -483,9 +484,15 @@
             </li>
             
             <li>
-                <strong>Normalized RTD Function, \(E_\theta(t)\)</strong>
-                <p>A dimensionless form of the RTD scaled by the mean residence time.</p>
-                $$ E_\theta(t) = \tau \cdot E(t) $$
+                <strong>Dimensionless Time, \(\theta\)</strong>
+                <p>The normalized time scale, scaled by the mean residence time.</p>
+                $$ \theta = \frac{t}{\tau} $$
+            </li>
+
+            <li>
+                <strong>Normalized RTD Function, \(E_\theta(\theta)\)</strong>
+                <p>A dimensionless form of the RTD scaled by the mean residence time. It is plotted against dimensionless time \(\theta\).</p>
+                $$ E_\theta(\theta) = \tau \cdot E(t) $$
             </li>
             
             <li>
@@ -534,11 +541,14 @@
     }
 
     const E_theta = E_t.map(e => e * tau);
+    
+    // Create normalized time array for plotting E_theta
+    const theta = time.map(t => t / tau);
 
     // Prepare data for Cartesian (X, Y) plotting to force linear axis
     const dataCt = time.map((t, i) => ({ x: t, y: C[i] }));
     const dataEt = time.map((t, i) => ({ x: t, y: E_t[i] }));
-    const dataEtheta = time.map((t, i) => ({ x: t, y: E_theta[i] }));
+    const dataEtheta = theta.map((th, i) => ({ x: th, y: E_theta[i] }));
     const dataFt = time.map((t, i) => ({ x: t, y: F_t[i] }));
 
     // Chart Options Template
@@ -637,12 +647,12 @@
         }
     });
 
-    // 3. Graph E_theta(t)
+    // 3. Graph E_theta (Plotted against theta)
     new Chart(document.getElementById('graphEtheta'), {
         type: 'line',
         data: {
             datasets: [{
-                label: 'E_θ(t)',
+                label: 'E_θ(θ)',
                 data: dataEtheta,
                 borderColor: '#d2691e',
                 backgroundColor: 'rgba(210, 105, 30, 0.1)',
@@ -654,11 +664,27 @@
             }]
         },
         options: {
-            ...commonOptions,
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 800 },
+            plugins: { legend: { display: false } },
             scales: {
-                ...commonOptions.scales,
+                x: { 
+                    type: 'linear',
+                    position: 'bottom',
+                    title: { display: true, text: 'Dimensionless Time (θ)', font: { size: 14 } },
+                    min: 0,
+                    max: 3.0, // End axis at 3 (theta for t=14 is 2.8)
+                    ticks: { 
+                        stepSize: 0.5, // Labels: 0, 0.5, 1.0, 1.5, 2.0...
+                        font: { size: 12 } 
+                    },
+                    grid: {
+                        color: '#e1e8ed'
+                    }
+                },
                 y: { 
-                    title: { display: true, text: 'E_θ(t)', font: { size: 14 } },
+                    title: { display: true, text: 'E_θ(θ)', font: { size: 14 } },
                     min: 0,
                     max: 1.2,
                     ticks: { 
