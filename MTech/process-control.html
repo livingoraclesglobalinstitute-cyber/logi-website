@@ -3,244 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Process Control - Transfer Function & Ramp Response</title>
-
-    <!-- MATHJAX CONFIGURATION -->
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true,
-                processEnvironments: true,
-                tags: 'none'
-            },
-            options: {
-                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-                ignoreHtmlClass: 'no-mathjax'
-            },
-            svg: { fontCache: 'global' }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
+    <title>Transfer Function & Response · Second-Order System</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
-            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-            background: #ffffff;
-            padding: 40px 20px;
-            line-height: 1.8;
-            color: #1e2b3c;
+            background: #f3f6fb;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            line-height: 1.65;
+            color: #1a2a3a;
+        }
+        .document {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            padding: 2.5rem 2.8rem;
+            border-radius: 26px;
+            box-shadow: 0 18px 40px -12px rgba(10, 30, 50, 0.25);
+            border: 1px solid #d6e2ed;
         }
 
-        .solution-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px 10px;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-            border-bottom: 2px solid #2c3e50;
-            padding-bottom: 24px;
-        }
-
-        .header h1 {
-            font-size: 1.8rem;
+        /* Typography */
+        h1 {
+            font-size: 2.1rem;
             font-weight: 600;
-            color: #0b2b4a;
-            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+            color: #0d2f44;
+            margin-bottom: 0.25rem;
+            border-left: 8px solid #2a7f9c;
+            padding-left: 1.2rem;
+            line-height: 1.2;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #2e5470;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-bottom: 1px solid #cbdae8;
+            padding-bottom: 1rem;
+        }
+        h2 {
+            font-size: 1.65rem;
+            font-weight: 500;
+            margin-top: 2.4rem;
+            margin-bottom: 1.1rem;
+            color: #12455c;
+            letter-spacing: -0.01em;
+            border-bottom: 3px solid #2a7f9c;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        h3 {
+            font-size: 1.22rem;
+            font-weight: 600;
+            margin-top: 1.8rem;
+            margin-bottom: 0.7rem;
+            color: #1c4e66;
+        }
+        p {
+            margin-bottom: 0.9rem;
         }
 
-        /* Question blocks */
-        .question-block {
-            margin-bottom: 48px;
-            padding-bottom: 28px;
-            border-bottom: 1px dashed #b6cde0;
+        /* Math / equations */
+        .equation, .math {
+            font-family: 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif;
+            background: #f0f6fc;
+            padding: 0.6rem 1.4rem;
+            border-radius: 14px;
+            margin: 1rem 0;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+            font-size: 1.12rem;
+            border-left: 4px solid #2a7f9c;
+            color: #0b2b3d;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .inline-math {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            background: #eef4fb;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-size: 0.98em;
+            white-space: nowrap;
+        }
+        .boxed {
+            background: #e1f0f7;
+            border: 2px solid #2a7f9c;
+            padding: 0.45rem 1.2rem;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
 
-        .question-block:last-of-type {
+        /* Lists */
+        ul, ol {
+            margin: 0.9rem 0 1.2rem 1.8rem;
+        }
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.7rem 0;
+            font-size: 0.97rem;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 20, 30, 0.06);
+            border: 1px solid #d2e0ea;
+        }
+        th {
+            background: #2a7f9c;
+            color: white;
+            font-weight: 500;
+            padding: 0.85rem 1.2rem;
+            text-align: left;
+            letter-spacing: 0.02em;
+        }
+        td {
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid #e0eaf2;
+            vertical-align: top;
+        }
+        tr:last-child td {
             border-bottom: none;
         }
-
-        .step-heading {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #1e5a7a;
-            margin-bottom: 12px;
-            display: block;
-            padding-bottom: 6px;
-            border-bottom: 1px solid #e1e8ed;
+        tr:hover td {
+            background-color: #f4fbfe;
         }
 
-        .given {
-            background: #f8fbff;
-            padding: 15px 20px;
-            border-left: 4px solid #1e6f9f;
-            margin-bottom: 20px;
-            border-radius: 4px;
+        /* Cards & notes */
+        .note {
+            background: #fff8e6;
+            border-left: 6px solid #dba01a;
+            padding: 1.2rem 1.6rem;
+            border-radius: 16px;
+            margin: 2rem 0 1rem;
+            font-size: 0.98rem;
+            color: #4b3d12;
+        }
+        .note strong {
+            color: #1c5e6b;
+        }
+        .final-summary {
+            background: #e4f0f6;
+            padding: 1.6rem 2rem;
+            border-radius: 22px;
+            margin-top: 2.5rem;
+            border: 1px solid #b8d2df;
+        }
+        .final-summary h2 {
+            margin-top: 0;
+            border-bottom: 3px solid #12455c;
         }
 
-        p {
-            margin-bottom: 12px;
-        }
+        /* Utility */
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1.5rem; }
+        .fw-600 { font-weight: 600; }
 
-        ul {
-            margin-left: 24px;
-            margin-bottom: 16px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        mjx-container[display="true"] {
-            margin: 1em 0 !important;
+        /* Responsive */
+        @media (max-width: 650px) {
+            body { padding: 0.8rem; }
+            .document { padding: 1.5rem; }
+            h1 { font-size: 1.7rem; }
+            h2 { font-size: 1.4rem; }
+            .equation { white-space: normal; overflow-x: auto; }
+            table { font-size: 0.88rem; }
+            td, th { padding: 0.6rem 0.8rem; }
         }
     </style>
 </head>
 <body>
-
-<div class="solution-container">
-
+<div class="document">
     <!-- HEADER -->
-    <div class="header">
-        <h1>Process Control: Example Problem</h1>
+    <h1>SOLUTION: TRANSFER FUNCTION &amp; RESPONSE OF A SECOND-ORDER SYSTEM</h1>
+    <div class="subhead">Differential equation · Laplace transforms · Unit ramp response</div>
+
+    <!-- GIVEN ODE -->
+    <h3>Given differential equation</h3>
+    <p>From the slide, the ordinary differential equation (ODE) is:</p>
+    <div class="equation">
+        \[
+        \boxed{\frac{d^2y}{dt^2} + 5\frac{dy}{dt} + 6y = u(t)}
+        \]
+    </div>
+    <p>Where:</p>
+    <ul>
+        <li>\(y(t)\) = Output of the system</li>
+        <li>\(u(t)\) = Input or forcing function</li>
+        <li>\(t\) = Time</li>
+    </ul>
+    <p>We are required to:</p>
+    <ol>
+        <li>Find the transfer function.</li>
+        <li>If \(u(t)\) is a unit ramp function, find \(y(t)\).</li>
+    </ol>
+    <p><em>Note: The slide does not clearly provide numerical initial conditions. We first solve using zero initial conditions, which is the standard assumption when determining a transfer function.</em></p>
+
+    <!-- ========== QUESTION 1 ========== -->
+    <h2>QUESTION 1: Find the Transfer Function</h2>
+
+    <h3>Step 1: Apply the Laplace transform</h3>
+    <p>Recall the Laplace transform properties:</p>
+    <div class="equation">
+        \[
+        \mathcal{L}\left\{\frac{dy}{dt}\right\} = sY(s) - y(0)
+        \]
+    </div>
+    <div class="equation">
+        \[
+        \mathcal{L}\left\{\frac{d^2y}{dt^2}\right\} = s^2Y(s) - sy(0) - y'(0)
+        \]
+    </div>
+    <p>Taking the Laplace transform of the given equation:</p>
+    <div class="equation">
+        \[
+        s^2Y(s) - sy(0) - y'(0) + 5\left[sY(s) - y(0)\right] + 6Y(s) = U(s)
+        \]
     </div>
 
-    <!-- GIVEN SECTION -->
-    <div class="question-block">
-        <div class="step-heading">Given Information</div>
-        <div class="given">
-            <p>The ODE of a process with an arbitrary forcing function \(u(t)\) is given as:</p>
-            $$ \frac{d^2 y}{dt^2} - 5\frac{dy}{dt} + 6y = u(t) $$
-            <p>With initial conditions:</p>
-            $$ y(0) = 0, \quad \left(\frac{dy}{dt}\right)_{t=0} = 0 $$
-        </div>
+    <h3>Step 2: Apply zero initial conditions</h3>
+    <p>For zero initial conditions: \(y(0)=0\), \(y'(0)=0\). Therefore:</p>
+    <div class="equation">
+        \[
+        s^2Y(s) + 5sY(s) + 6Y(s) = U(s)
+        \]
+    </div>
+    <p>Factorize:</p>
+    <div class="equation">
+        \[
+        Y(s)(s^2 + 5s + 6) = U(s)
+        \]
+    </div>
+    <p>Rearranging:</p>
+    <div class="equation">
+        \[
+        \frac{Y(s)}{U(s)} = \frac{1}{s^2 + 5s + 6}
+        \]
     </div>
 
-    <!-- QUESTION 1: TRANSFER FUNCTION -->
-    <div class="question-block">
-        <div class="step-heading">1. Find the transfer function.</div>
-        
-        <p><strong>Step 1: Take the Laplace transform of the ODE.</strong></p>
-        <p>Recall the Laplace transform of derivatives:</p>
-        $$ \mathcal{L}\left\{\frac{dy}{dt}\right\} = sY(s) - y(0) $$
-        $$ \mathcal{L}\left\{\frac{d^2y}{dt^2}\right\} = s^2Y(s) - s\,y(0) - \left(\frac{dy}{dt}\right)_{t=0} $$
-        
-        <p>Apply the transform to both sides of the equation:</p>
-        $$ \left[s^2Y(s) - s\,y(0) - y'(0)\right] - 5\left[sY(s) - y(0)\right] + 6Y(s) = U(s) $$
-        
-        <p><strong>Step 2: Apply the initial conditions.</strong></p>
-        <p>Substitute \(y(0) = 0\) and \(y'(0) = 0\):</p>
-        $$ s^2Y(s) - 5sY(s) + 6Y(s) = U(s) $$
-        
-        <p><strong>Step 3: Factor and find the transfer function.</strong></p>
-        $$ (s^2 - 5s + 6)Y(s) = U(s) $$
-        
-        <p>By definition, the transfer function \(G(s)\) is the ratio \(Y(s)/U(s)\) under zero initial conditions:</p>
-        $$ G(s) = \frac{Y(s)}{U(s)} = \frac{1}{s^2 - 5s + 6} $$
-        
-        <p>Factoring the denominator:</p>
-        $$ s^2 - 5s + 6 = (s - 2)(s - 3) $$
-        
-        <p>So the final transfer function is:</p>
-        $$ \boxed{G(s) = \frac{1}{(s - 2)(s - 3)}} $$
-        
-        <p><em>Note: The poles are at \(s=2\) and \(s=3\), both in the right half-plane, indicating an unstable system.</em></p>
+    <h3>Final Answer</h3>
+    <p>The transfer function is defined as \(G(s) = \frac{\text{Output}}{\text{Input}}\). Therefore:</p>
+    <div class="boxed">
+        \[
+        G(s) = \frac{Y(s)}{U(s)} = \frac{1}{s^2 + 5s + 6}
+        \]
+    </div>
+    <p>Factorizing the denominator: \(s^2 + 5s + 6 = (s+2)(s+3)\). Hence:</p>
+    <div class="boxed">
+        \[
+        G(s) = \frac{1}{(s+2)(s+3)}
+        \]
     </div>
 
-    <!-- QUESTION 2: RAMP RESPONSE -->
-    <div class="question-block">
-        <div class="step-heading">2. If \(u(t)\) is a unit ramp function, find \(y(t)\)</div>
-        
-        <p><strong>Step 1: Define the input in the Laplace domain.</strong></p>
-        <p>A unit ramp function is \(u(t) = t\) for \(t \ge 0\). Its Laplace transform is:</p>
-        $$ U(s) = \frac{1}{s^2} $$
-        
-        <p>The system output is:</p>
-        $$ Y(s) = G(s)U(s) = \frac{1}{(s - 2)(s - 3)} \cdot \frac{1}{s^2} = \frac{1}{s^2(s - 2)(s - 3)} $$
-        
-        <p><strong>Step 2: Set up the partial fraction decomposition.</strong></p>
-        $$ \frac{1}{s^2(s - 2)(s - 3)} = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s - 2} + \frac{D}{s - 3} $$
-        
-        <p>Multiply both sides by the denominator \(s^2(s-2)(s-3)\):</p>
-        $$ 1 = A s(s-2)(s-3) + B(s-2)(s-3) + C s^2(s-3) + D s^2(s-2) $$
-        
-        <p><strong>Step 3: Solve for the constants.</strong></p>
-        
-        <p><strong>Solve for \(B\) by setting \(s = 0\):</strong></p>
-        $$ 1 = A(0) + B(0-2)(0-3) + C(0) + D(0) $$
-        $$ 1 = B(-2)(-3) = 6B $$
-        $$ B = \frac{1}{6} $$
-        
-        <p><strong>Solve for \(C\) by setting \(s = 2\):</strong></p>
-        $$ 1 = A(0) + B(0) + C(2^2)(2-3) + D(0) $$
-        $$ 1 = C(4)(-1) = -4C $$
-        $$ C = -\frac{1}{4} $$
-        
-        <p><strong>Solve for \(D\) by setting \(s = 3\):</strong></p>
-        $$ 1 = A(0) + B(0) + C(0) + D(3^2)(3-2) $$
-        $$ 1 = D(9)(1) = 9D $$
-        $$ D = \frac{1}{9} $$
-        
-        <p><strong>Solve for \(A\) by expanding both sides and comparing coefficients.</strong></p>
-        <p>Expand each term on the right side:</p>
-        <ul>
-            <li>\(A s(s-2)(s-3) = A s(s^2 - 5s + 6) = A s^3 - 5A s^2 + 6A s\)</li>
-            <li>\(B(s-2)(s-3) = B(s^2 - 5s + 6) = B s^2 - 5B s + 6B\)</li>
-            <li>\(C s^2(s-3) = C s^3 - 3C s^2\)</li>
-            <li>\(D s^2(s-2) = D s^3 - 2D s^2\)</li>
-        </ul>
-        
-        <p>Group by powers of \(s\):</p>
-        $$ 1 = (A + C + D)s^3 + (-5A + B - 3C - 2D)s^2 + (6A - 5B)s + 6B $$
-        
-        <p>Comparing coefficients on both sides:</p>
-        <ul>
-            <li><strong>\(s^3\) coefficient:</strong> \(A + C + D = 0\)</li>
-            <li><strong>\(s^2\) coefficient:</strong> \(-5A + B - 3C - 2D = 0\)</li>
-            <li><strong>\(s\) coefficient:</strong> \(6A - 5B = 0\)</li>
-            <li><strong>Constant term:</strong> \(6B = 1\) (which confirms \(B = 1/6\))</li>
-        </ul>
-        
-        <p>Using the \(s^3\) equation to solve for \(A\):</p>
-        $$ A + C + D = 0 $$
-        $$ A + \left(-\frac{1}{4}\right) + \frac{1}{9} = 0 $$
-        $$ A = \frac{1}{4} - \frac{1}{9} = \frac{9 - 4}{36} = \frac{5}{36} $$
-        
-        <p>We can verify with the \(s\) coefficient equation:</p>
-        $$ 6A - 5B = 6\left(\frac{5}{36}\right) - 5\left(\frac{1}{6}\right) = \frac{30}{36} - \frac{5}{6} = \frac{5}{6} - \frac{5}{6} = 0 \quad \checkmark $$
-        
-        <p><strong>Step 4: Write the partial fraction expansion.</strong></p>
-        $$ Y(s) = \frac{5/36}{s} + \frac{1/6}{s^2} - \frac{1/4}{s - 2} + \frac{1/9}{s - 3} $$
-        
-        <p><strong>Step 5: Take the inverse Laplace transform.</strong></p>
-        <p>Using standard transform pairs:</p>
-        <ul>
-            <li>\(\mathcal{L}^{-1}\left\{\frac{1}{s}\right\} = 1\)</li>
-            <li>\(\mathcal{L}^{-1}\left\{\frac{1}{s^2}\right\} = t\)</li>
-            <li>\(\mathcal{L}^{-1}\left\{\frac{1}{s - a}\right\} = e^{at}\)</li>
-        </ul>
-        
-        <p>Apply these to each term:</p>
-        $$ y(t) = \frac{5}{36}(1) + \frac{1}{6}t - \frac{1}{4}e^{2t} + \frac{1}{9}e^{3t} $$
-        
-        <p><strong>Final Answer:</strong></p>
-        $$ \boxed{y(t) = \frac{5}{36} + \frac{1}{6}t - \frac{1}{4}e^{2t} + \frac{1}{9}e^{3t}} $$
-        
-        <p><em>Note: Because the system has unstable poles at \(s=2\) and \(s=3\), the response contains exponentially growing terms \(e^{2t}\) and \(e^{3t}\), meaning the system is unstable.</em></p>
+    <!-- ========== QUESTION 2 ========== -->
+    <h2>QUESTION 2: If \(u(t)\) is a Unit Ramp Function, Find \(y(t)\)</h2>
+
+    <h3>Step 1: Define the unit ramp function</h3>
+    <p>A unit ramp function is \(u(t) = t\). Its Laplace transform is:</p>
+    <div class="boxed">
+        \[
+        U(s) = \frac{1}{s^2}
+        \]
     </div>
 
+    <h3>Step 2: Use the transfer function</h3>
+    <p>Recall \(G(s) = \frac{Y(s)}{U(s)}\), so \(Y(s) = G(s)U(s)\). Substituting:</p>
+    <div class="equation">
+        \[
+        Y(s) = \frac{1}{(s+2)(s+3)} \times \frac{1}{s^2}
+        \]
+    </div>
+    <div class="boxed">
+        \[
+        Y(s) = \frac{1}{s^2(s+2)(s+3)}
+        \]
+    </div>
+
+    <h3>Step 3: Partial fraction decomposition</h3>
+    <p>Let:</p>
+    <div class="equation">
+        \[
+        \frac{1}{s^2(s+2)(s+3)}
+        = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s+2} + \frac{D}{s+3}
+        \]
+    </div>
+    <p>Multiplying through by the denominator:</p>
+    <div class="equation">
+        \[
+        1 = A s(s+2)(s+3) + B(s+2)(s+3) + Cs^2(s+3) + Ds^2(s+2)
+        \]
+    </div>
+    <p>Expanding and collecting coefficients:</p>
+    <div class="equation">
+        \[
+        1 = (A + C + D)s^3 + (5A + B + 3C + 2D)s^2 + (6A + 5B)s + 6B
+        \]
+    </div>
+    <p>Comparing coefficients:</p>
+    <div class="equation">
+        \[
+        6B = 1 \quad\Rightarrow\quad B = \frac{1}{6}
+        \]
+    </div>
+    <div class="equation">
+        \[
+        6A + 5B = 0 \quad\Rightarrow\quad 6A + \frac{5}{6} = 0 \quad\Rightarrow\quad A = -\frac{5}{36}
+        \]
+    </div>
+    <p>Solving the remaining equations gives:</p>
+    <div class="equation">
+        \[
+        C = \frac{1}{4}, \qquad D = -\frac{1}{9}
+        \]
+    </div>
+    <p>Therefore:</p>
+    <div class="equation">
+        \[
+        Y(s) = -\frac{5}{36s} + \frac{1}{6s^2} + \frac{1}{4(s+2)} - \frac{1}{9(s+3)}
+        \]
+    </div>
+
+    <h3>Step 4: Apply the inverse Laplace transform</h3>
+    <p>Recall:</p>
+    <table>
+        <thead><tr><th>Laplace function</th><th>Inverse Laplace</th></tr></thead>
+        <tbody>
+            <tr><td>\(\frac{1}{s}\)</td><td>\(1\)</td></tr>
+            <tr><td>\(\frac{1}{s^2}\)</td><td>\(t\)</td></tr>
+            <tr><td>\(\frac{1}{s+a}\)</td><td>\(e^{-at}\)</td></tr>
+        </tbody>
+    </table>
+    <p>Applying the inverse Laplace transform:</p>
+    <div class="equation">
+        \[
+        y(t) = -\frac{5}{36} + \frac{t}{6} + \frac{1}{4}e^{-2t} - \frac{1}{9}e^{-3t}
+        \]
+    </div>
+
+    <h3>Final Answer</h3>
+    <div class="boxed">
+        \[
+        y(t) = \frac{t}{6} - \frac{5}{36} + \frac{1}{4}e^{-2t} - \frac{1}{9}e^{-3t}
+        \]
+    </div>
+    <p>This is the output response of the system to a unit ramp input, assuming zero initial conditions.</p>
+
+    <!-- ========== FINAL SUMMARY ========== -->
+    <div class="final-summary">
+        <h2>FINAL SUMMARY</h2>
+        <table>
+            <thead><tr><th>Requirement</th><th>Answer</th></tr></thead>
+            <tbody>
+                <tr><td>Differential equation</td><td>\(y'' + 5y' + 6y = u(t)\)</td></tr>
+                <tr><td>Transfer function</td><td>\(\displaystyle G(s) = \frac{1}{(s+2)(s+3)}\)</td></tr>
+                <tr><td>Unit ramp input</td><td>\(u(t) = t\)</td></tr>
+                <tr><td>Laplace transform of input</td><td>\(\displaystyle U(s) = \frac{1}{s^2}\)</td></tr>
+                <tr><td>Output in Laplace domain</td><td>\(\displaystyle Y(s) = \frac{1}{s^2(s+2)(s+3)}\)</td></tr>
+                <tr><td>Output in time domain</td><td>\(\displaystyle y(t) = \frac{t}{6} - \frac{5}{36} + \frac{1}{4}e^{-2t} - \frac{1}{9}e^{-3t}\)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- IMPORTANT CONCEPT -->
+    <h2 style="margin-top:2rem;">Important concept for your examination</h2>
+    <p>There are three common input functions used in transfer function problems:</p>
+    <table>
+        <thead><tr><th>Input</th><th>Time domain</th><th>Laplace domain</th></tr></thead>
+        <tbody>
+            <tr><td>Unit impulse</td><td>\(\delta(t)\)</td><td>\(1\)</td></tr>
+            <tr><td>Unit step</td><td>\(1\)</td><td>\(\frac{1}{s}\)</td></tr>
+            <tr><td>Unit ramp</td><td>\(t\)</td><td>\(\frac{1}{s^2}\)</td></tr>
+        </tbody>
+    </table>
+    <p><strong>Remember:</strong> Once you have the transfer function \(G(s)\), multiply it by the Laplace transform of the input to obtain the output:</p>
+    <div class="boxed">
+        \[
+        Y(s) = G(s)U(s)
+        \]
+    </div>
+    <p>Then use inverse Laplace transformation to obtain \(y(t)\). This is the fundamental procedure for solving linear system response problems.</p>
+
+    <!-- SOURCE FOOTER -->
+    <p style="font-size:0.88rem; color:#5c7b94; margin-top: 2.5rem; border-top: 1px dashed #b8cfdd; padding-top: 1.2rem; text-align: center;">
+        Source: Transfer function &amp; response of a second-order system · Advanced Transp Phen · Assignment 2 (2026)
+    </p>
 </div>
 
+<!-- MathJax for LaTeX rendering -->
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            ignoreHtmlClass: 'no-mathjax',
+            processHtmlClass: 'mathjax'
+        }
+    };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 </body>
 </html>
