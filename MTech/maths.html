@@ -162,6 +162,16 @@ tr:nth-child(even){background:#fafafa}
 
 .small{font-size:14px;color:var(--muted)}
 
+/* Style for the added images */
+.supp-img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 15px 0;
+    display: block;
+}
+
 @media(max-width:700px){
     .container{padding:10px}
     .section{padding:17px}
@@ -1314,6 +1324,165 @@ This is as far as we can go. There is no way to solve this for \(y\) to get an e
 <strong>Note on Interval of Validity for Example 3:</strong> 
 Because the explicit solution cannot be found, finding the interval of validity relies on analyzing the implicit function. The function \(y^2 e^{3xy} - x = 1\) is continuous and differentiable everywhere, meaning the solution is valid for all real numbers \(x\).
 </div>
+</section>
+
+<!-- SUPPLEMENTARY PDF: EXACT ODES -->
+<section class="section" id="exact-odes-pdf">
+<h2>SUPPLEMENTARY READING: EXACT DIFFERENTIAL EQUATIONS</h2>
+<p>
+The following supplementary document extends the lesson on exact differential equations.
+It covers identifying exact ODEs, solving them by integration, and using an integrating
+factor to transform a non-exact equation into an exact equation.
+</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">
+  <a href="EXACT%20ODES%202.pdf" target="_blank" rel="noopener"
+     style="display:inline-block;background:var(--primary);color:white;padding:10px 16px;border-radius:6px;text-decoration:none">
+     Open PDF in a new tab
+  </a>
+  <a href="EXACT%20ODES%202.pdf" download
+     style="display:inline-block;border:1px solid var(--primary);color:var(--dark);padding:10px 16px;border-radius:6px;text-decoration:none">
+     Download PDF
+  </a>
+</div>
+<div style="width:100%;height: min(80vh, 900px);min-height:520px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#f7f7f7">
+  <iframe src="EXACT%20ODES%202.pdf#view=FitH" title="Supplementary Exact ODEs PDF"
+          style="width:100%;height:100%;border:0" loading="lazy">
+    Your browser cannot display embedded PDFs.
+    <a href="EXACT%20ODES%202.pdf">Open the supplementary PDF</a>.
+  </iframe>
+</div>
+<p class="small">Note: The HTML file and the PDF must be kept in the same folder for the embedded viewer and links to work.</p>
+</section>
+
+<!-- NEW SECTION: INTEGRATING FACTORS FOR NON-EXACT EQUATIONS -->
+<section class="section" id="integrating-factors-non-exact">
+<h2>SUPPLEMENTARY NOTES: INTEGRATING FACTORS FOR NON-EXACT EQUATIONS</h2>
+
+<p>If a differential equation of the form</p>
+<div class="math">$$ M(x,y)dx + N(x,y)dy = 0 \quad (*) $$</div>
+<p>is not exact as written, then there exists a function \(\mu(x,y)\) such that the equivalent equation obtained by multiplying both sides of (*) by \(\mu\),</p>
+<div class="math">$$ (\mu M)dx + (\mu N)dy = 0 $$</div>
+<p>is exact. Such a function \(\mu\) is called an <strong>integrating factor</strong> of the original equation and is guaranteed to exist if the given differential equation actually has a solution. <em>Integrating factors turn nonexact equations into exact ones.</em> The question is, how do you find an integrating factor? Two special cases will be considered.</p>
+
+<h3>Case 1:</h3>
+<p>Consider the differential equation \(Mdx + Ndy = 0\). If this equation is not exact, then \(M_y\) will not equal \(N_x\); that is, \(M_y - N_x \neq 0\). However, if</p>
+<div class="math">$$ \frac{M_y - N_x}{N} $$</div>
+<p>is a function of \(x\) only, let it be denoted by \(\xi(x)\). Then</p>
+<div class="math">$$ \mu(x) = e^{\int \xi(x) dx} $$</div>
+<p>will be an integrating factor of the given differential equation.</p>
+
+<h3>Case 2:</h3>
+<p>Consider the differential equation \(Mdx + Ndy = 0\). If this equation is not exact, then \(M_y\) will not equal \(N_x\); that is, \(M_y - N_x \neq 0\). However, if</p>
+<div class="math">$$ \frac{M_y - N_x}{-M} $$</div>
+<p>is a function of \(y\) only, let it be denoted by \(\psi(y)\). Then</p>
+<div class="math">$$ \mu(y) = e^{\int \psi(y) dy} $$</div>
+<p>will be an integrating factor of the given differential equation.</p>
+
+<!-- Placeholder for Image 1 -->
+<img src="image1.jpg" alt="Integrating Factors Definition and Case 1 & 2" class="supp-img">
+
+<h3>Example 1:</h3>
+<p>The equation</p>
+<div class="math">$$ (3xy - y^2)dx + x(x - y)dy = 0 $$</div>
+<p>is not exact, since</p>
+<div class="math">$$ M_y = \frac{\partial}{\partial y}(3xy - y^2) = 3x - 2y \quad \text{but} \quad N_x = \frac{\partial}{\partial x}(x^2 - xy) = 2x - y $$</div>
+<p>However, note that</p>
+<div class="math">$$ \frac{M_y - N_x}{N} = \frac{(3x - 2y) - (2x - y)}{x(x - y)} = \frac{x - y}{x(x - y)} = \frac{1}{x} $$</div>
+<p>is a function of \(x\) alone. Therefore, by Case 1,</p>
+<div class="math">$$ e^{\int (1/x) dx} = e^{\ln x} = x $$</div>
+<p>will be an integrating factor of the differential equation. Multiplying both sides of the given equation by \(\mu = x\) yields</p>
+<div class="math">$$ \underbrace{(3x^2y - xy^2)}_{\mu M = \overline{M}}dx + \underbrace{(x^3 - x^2y)}_{\mu N = \overline{N}}dy = 0 $$</div>
+<p>which is exact because</p>
+<div class="math">$$ \overline{M}_y = 3x^2 - 2xy = \overline{N}_x $$</div>
+
+<!-- Placeholder for Image 2 -->
+<img src="image2.jpg" alt="Example 1 continued and Example 2 start" class="supp-img">
+
+<p>Solving this equivalent exact equation by the method described in the previous section, \(\overline{M}\) is integrated with respect to \(x\),</p>
+<div class="math">$$ \int \overline{M} dx = \int (3x^2y - xy^2)dx = x^3y - \frac{1}{2}x^2y^2 $$</div>
+<p>and \(\overline{N}\) integrated with respect to \(y\):</p>
+<div class="math">$$ \int \overline{N} dy = \int (x^3 - x^2y)dy = x^3y - \frac{1}{2}x^2y^2 $$</div>
+<p>(with each "constant" of integration ignored, as usual). These calculations clearly give</p>
+<div class="math">$$ x^3y - \frac{1}{2}x^2y^2 = c $$</div>
+<p>as the general solution of the differential equation.</p>
+
+<h3>Example 2:</h3>
+<p>The equation</p>
+<div class="math">$$ (x + y)\sin y\,dx + (x\sin y + \cos y)dy = 0 $$</div>
+<p>is not exact, since</p>
+<div class="math">$$ M_y = (x + y)\cos y + \sin y \quad \text{but} \quad N_x = \sin y $$</div>
+<p>However, note that</p>
+<div class="math">$$ \frac{M_y - N_x}{-M} = \frac{(x + y)\cos y + \sin y - \sin y}{-(x + y)\sin y} = -\frac{\cos y}{\sin y} $$</div>
+<p>is a function of \(y\) alone (Case 2). Denote this function by \(\psi(y)\); since</p>
+<div class="math">$$ \int \psi(y) dy = -\int \frac{\cos y}{\sin y} dy = -\ln(\sin y) $$</div>
+<p>the given differential equation will have</p>
+<div class="math">$$ e^{\int \psi(y) dy} = e^{-\ln(\sin y)} = e^{\ln(\sin y)^{-1}} = (\sin y)^{-1} $$</div>
+<p>as an integrating factor. Multiplying the differential equation through by \(\mu = (\sin y)^{-1}\) yields</p>
+<div class="math">$$ \underbrace{(x + y)dx}_{\mu M = \overline{M}} + \underbrace{\left(x + \frac{\cos y}{\sin y}\right)dy}_{\mu N = \overline{N}} = 0 $$</div>
+<p>which is exact because</p>
+<div class="math">$$ \overline{M}_y = 1 = \overline{N}_x $$</div>
+
+<!-- Placeholder for Image 3 -->
+<img src="image3.jpg" alt="Example 2 continued and Example 3 start" class="supp-img">
+
+<p>To solve this exact equation, integrate \(\overline{M}\) with respect to \(x\) and integrate \(\overline{N}\) with respect to \(y\), ignoring the "constant" of integration in each case:</p>
+<div class="math">$$ \int \overline{M} dx = \int (x + y)dx = \frac{1}{2}x^2 + xy $$</div>
+<div class="math">$$ \int \overline{N} dy = \int \left(x + \frac{\cos y}{\sin y}\right)dy = xy + \ln|\sin y| $$</div>
+<p>These integrations imply that</p>
+<div class="math">$$ \frac{1}{2}x^2 + xy + \ln|\sin y| = c $$</div>
+<p>is the general solution of the differential equation.</p>
+
+<h3>Example 3:</h3>
+<p>Solve the IVP</p>
+<div class="math">$$ (3e^xy + x)dx + e^x dy = 0 $$</div>
+<div class="math">$$ y(0) = 1 $$</div>
+<p>The given differential equation is not exact, since</p>
+<div class="math">$$ M_y = \frac{\partial}{\partial y}(3e^xy + x) = 3e^x \quad \text{but} \quad N_x = \frac{\partial}{\partial x}(e^x) = e^x $$</div>
+<p>However, note that</p>
+<div class="math">$$ \frac{M_y - N_x}{N} = \frac{3e^x - e^x}{e^x} = 2 $$</div>
+<p>which can be interpreted to be, say, a function of \(x\) only; that is, this last equation can be written as \(\xi(x) = 2\). Case 1 then says that</p>
+<div class="math">$$ e^{\int \xi(x)dx} = e^{\int 2dx} = e^{2x} $$</div>
+<p>will be an integrating factor. Multiplying both sides of the differential equation by \(\mu(x) = e^{2x}\) yields</p>
+<div class="math">$$ \underbrace{(3e^{3x}y + xe^{2x})dx}_{\mu M = \overline{M}} + \underbrace{(e^{3x})dy}_{\mu N = \overline{N}} = 0 $$</div>
+<p>which is exact because</p>
+<div class="math">$$ \overline{M}_y = 3e^{3x} = \overline{N}_x $$</div>
+<p>Now, since</p>
+<div class="math">$$ \int \overline{M} dx = \int (3e^{3x}y + xe^{2x})dx = e^{3x}y + \frac{1}{2}xe^{2x} - \frac{1}{4}e^{2x} $$</div>
+<p>and</p>
+<div class="math">$$ \int \overline{N} dy = \int e^{3x}dy = e^{3x}y $$</div>
+<p>(with the "constant" of integration suppressed in each calculation), the general solution of the differential equation is</p>
+<div class="math">$$ e^{3x}y + \frac{1}{2}xe^{2x} - \frac{1}{4}e^{2x} = c $$</div>
+
+<!-- Placeholder for Image 4 -->
+<img src="image4.jpg" alt="Example 3 continued and Example 4" class="supp-img">
+
+<p>The value of the constant \(c\) is now determined by applying the initial condition \(y(0) = 1\):</p>
+<div class="math">$$ \left[ e^{3x}y + \frac{1}{2}xe^{2x} - \frac{1}{4}e^{2x} \right]_{x=0, y=1} = c \Rightarrow \frac{3}{4} = c $$</div>
+<p>Thus, the particular solution is</p>
+<div class="math">$$ e^{3x}y + \frac{1}{2}xe^{2x} - \frac{1}{4}e^{2x} = \frac{3}{4} $$</div>
+<p>which can be expressed explicitly as</p>
+<div class="math">$$ y = \frac{3e^{-3x} + e^{-x}(1 - 2x)}{4} $$</div>
+
+<h3>Example 4:</h3>
+<p>Given that the nonexact differential equation</p>
+<div class="math">$$ (5xy^3 - 2y)dx + (3x^2y^2 - x)dy = 0 $$</div>
+<p>has an integrating factor of the form \(\mu(x,y) = x^a y^b\) for some positive integers \(a\) and \(b\), find the general solution of the equation.</p>
+<p>Since there exist positive integers \(a\) and \(b\) such that \(x^a y^b\) is an integrating factor, multiplying the differential equation through by this expression must yield an exact equation. That is,</p>
+<div class="math">$$ \underbrace{(5x^{a+1}y^{b+3} - 2x^a y^{b+1})dx}_{\mu M = \overline{M}} + \underbrace{(3x^{a+2}y^{b+2} - x^{a+1}y^b)dy}_{\mu N = \overline{N}} = 0 \quad (*) $$</div>
+<p>is exact for some \(a\) and \(b\). Exactness of this equation means</p>
+<div class="math">$$ \overline{M}_y = \overline{N}_x $$</div>
+<div class="math">$$ 5(b+3)x^{a+1}y^{b+2} - 2(b+1)x^a y^b = 3(a+2)x^{a+1}y^{b+1} - (a+1)x^a y^b $$</div>
+<p>By equating like terms in this last equation, it must be the case that</p>
+<div class="math">$$ 5(b+3) = 3(a+2) \quad \text{and} \quad 2(b+1) = a+1 $$</div>
+<p>The simultaneous solution of these equations is \(a = 3\) and \(b = 1\).</p>
+<p>Thus the integrating factor \(x^a y^b\) is \(x^3 y\), and the exact equation \(\overline{M}dx + \overline{N}dy = 0\) reads</p>
+<div class="math">$$ (5x^4y^4 - 2x^3y^2)dx + (3x^5y^3 - x^4y)dy = 0 $$</div>
+<p>Now, since</p>
+<div class="math">$$ \int \overline{M} dx = \int (5x^4y^4 - 2x^3y^2)dx = x^5y^4 - \frac{1}{2}x^4y^2 $$</div>
+<p>and</p>
+<div class="math">$$ \int \overline{N} dy = \int (3x^5y^3 - x^4y)dy = x^5y^4 - \frac{1}{2}x^4y^2 $$</div>
+<p>(ignoring the "constant" of integration in each case), the general solution of the differential equation (*)—and hence the original differential equation—is clearly</p>
+<div class="math">$$ x^5y^4 - \frac{1}{2}x^4y^2 = c $$</div>
 </section>
 
 <!-- PAGE 8 -->
