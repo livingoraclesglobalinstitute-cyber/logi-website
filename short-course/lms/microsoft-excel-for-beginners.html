@@ -46,6 +46,10 @@
     .btn-sm { padding: 6px 12px; font-size: 12px; }
     .btn-secondary { background: #f0edf3; color: var(--ink); border: 0; border-radius: 24px; padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 14px; }
     .btn-secondary:hover { background: #e5e1ea; }
+    .btn-social { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 24px; font-weight: bold; font-size: 14px; color: white; border: 0; cursor: pointer; transition: opacity 0.15s; }
+    .btn-social:hover { opacity: 0.88; }
+    .btn-li { background: #0a66c2; }
+    .btn-fb { background: #1877f2; }
 
     .auth-wrap { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 66px); padding: 40px 16px; }
     .auth-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px; width: 100%; max-width: 440px; box-shadow: 0 8px 28px rgba(0,0,0,0.05); }
@@ -164,6 +168,9 @@
     .cert-bottom-block { height: 40px; background: #c2185b; }
     .cert-controls { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
 
+    .share-card { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .share-buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
     @media (max-width: 900px) {
       .mobile-nav-toggle { display: inline-flex; }
       .dash-layout { grid-template-columns: 1fr; }
@@ -183,13 +190,13 @@
       .main-panel h1 { font-size: 22px; }
       .brand { font-size: 18px; }
       .nav-actions { gap: 6px; }
-      .btn, .btn-outline, .btn-secondary { font-size: 12px; padding: 7px 12px; }
+      .btn, .btn-outline, .btn-secondary, .btn-social { font-size: 12px; padding: 7px 12px; }
     }
 
     @media print {
       @page { size: landscape; margin: 0; }
       body { background: white; padding: 0; margin: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .top, .sidebar, .mobile-nav-toggle, .drawer-overlay, .main-panel h1, .subtitle, .cert-controls, footer, .notice, .review-card-print-hide { display: none !important; }
+      .top, .sidebar, .mobile-nav-toggle, .drawer-overlay, .main-panel h1, .subtitle, .cert-controls, footer, .notice, .review-card-print-hide, .share-card { display: none !important; }
       .dash-layout { display: block; }
       .main-panel { padding: 0; margin: 0; max-height: none; background: white; }
       .cert-display-area { padding: 0; overflow: visible; }
@@ -237,10 +244,10 @@ const COURSE = {
       title: "Introduction, Key Terms and Core Principles",
       lessons: [{
         title: "Excel Basics and the Spreadsheet Interface",
-        duration: "45 minutes",
-        html: `<p><b>Microsoft Excel</b> is a spreadsheet program used to store, organise, analyse and visualise data. It is built around a grid of rows and columns where every cell can hold text, numbers, or formulas.</p>
+        duration: "55 minutes",
+        html: `<p><b>Microsoft Excel</b> is a spreadsheet program used to store, organise, analyse and visualise data. It is built around a grid of rows and columns where every cell can hold text, numbers, or formulas. Originally released in 1985, Excel has grown into the world's most widely used spreadsheet application, found in offices, schools and homes across the globe.</p>
 <div class="callout"><b>Core principle:</b> A spreadsheet is only as good as its structure. Understanding rows, columns, cells and references is the foundation for everything that follows.</div>
-<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to navigate the Excel interface, explain key terminology, and understand how cells, rows and columns relate to one another.</p>
+<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to navigate the Excel interface, explain key terminology, understand how cells, rows and columns relate to one another, and perform basic file operations.</p>
 <h3>1. The Excel Interface</h3>
 <div class="diagram">
   <svg viewBox="0 0 640 260" role="img" aria-label="Excel interface components">
@@ -297,6 +304,9 @@ const COURSE = {
   <li><b>Row</b> — horizontal, labelled with numbers (1, 2, 3…).</li>
   <li><b>Range</b> — a block of cells (e.g., A1:C5).</li>
   <li><b>Formula</b> — a calculation that begins with "=".</li>
+  <li><b>Function</b> — a built-in formula with a name (e.g., SUM).</li>
+  <li><b>Ribbon</b> — the toolbar at the top with tabs (Home, Insert, etc.).</li>
+  <li><b>Name Box</b> — shows the current cell reference or range name.</li>
 </ul>
 <h3>3. Navigating the spreadsheet</h3>
 <ul>
@@ -305,6 +315,8 @@ const COURSE = {
   <li>Ctrl + Home returns to A1.</li>
   <li>Name Box shows the current cell reference.</li>
   <li>Ctrl + Page Up / Down switches sheets.</li>
+  <li>Shift + Click extends the selection.</li>
+  <li>Ctrl + Click selects non-adjacent cells.</li>
 </ul>
 <h3>4. Entering and editing data</h3>
 <ul>
@@ -312,13 +324,27 @@ const COURSE = {
   <li>F2 edits an existing cell.</li>
   <li>Esc cancels an edit.</li>
   <li>Double-click the fill handle to copy formulas down.</li>
+  <li>Ctrl + Enter fills the selected range with the typed value.</li>
+  <li>Alt + Enter inserts a line break inside a cell.</li>
 </ul>
 <h3>5. Saving and file types</h3>
 <ul>
   <li><b>.xlsx</b> — standard Excel workbook.</li>
   <li><b>.xls</b> — older format (avoid for new work).</li>
   <li><b>.csv</b> — plain-text data, no formatting or formulas.</li>
+  <li><b>.xlsm</b> — macro-enabled workbook.</li>
   <li>Save early, save often — Ctrl + S.</li>
+  <li>Use AutoSave in OneDrive/SharePoint for cloud sync.</li>
+</ul>
+<h3>6. Understanding the Ribbon</h3>
+<table class="compare"><tr><th>Tab</th><th>What it does</th></tr><tr><td>Home</td><td>Basic formatting, clipboard, font, alignment, number formats</td></tr><tr><td>Insert</td><td>Charts, tables, pictures, pivot tables, shapes</td></tr><tr><td>Page Layout</td><td>Margins, orientation, print titles, themes</td></tr><tr><td>Formulas</td><td>Function library, defined names, formula auditing</td></tr><tr><td>Data</td><td>Sort, filter, validation, text-to-columns, remove duplicates</td></tr><tr><td>Review</td><td>Comments, track changes, protect sheet/workbook</td></tr><tr><td>View</td><td>Gridlines, freeze panes, split windows, zoom</td></tr></table>
+<h3>7. Practical activity</h3>
+<p>Open a new workbook and practise:</p>
+<ul>
+  <li>Type your name in A1 and today's date in A2.</li>
+  <li>Use the Name Box to jump to cell C5.</li>
+  <li>Press Ctrl + Home to return to A1.</li>
+  <li>Save the file as <i>practice.xlsx</i>.</li>
 </ul>`,
         quiz: [
           { q: "What is a cell?", opts: ["Intersection of row and column", "The whole worksheet", "A single row", "A chart"], answer: 0, explanation: "A cell is where a row and column meet, identified by a reference like A1." },
@@ -333,70 +359,85 @@ const COURSE = {
       title: "Fundamental Concepts and Methods",
       lessons: [{
         title: "Formulas, Functions and Cell References",
-        duration: "50 minutes",
-        html: `<p>Formulas are what make spreadsheets powerful. Instead of typing results by hand, you build calculations that update automatically when data changes.</p>
+        duration: "60 minutes",
+        html: `<p>Formulas are what make spreadsheets powerful. Instead of typing results by hand, you build calculations that update automatically when data changes. This lesson covers the mechanics of formulas, the most useful functions, and the critical concept of cell references.</p>
 <div class="callout"><b>Core principle:</b> Every formula starts with "=". Every function is a named formula that takes arguments in brackets.</div>
-<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to write basic formulas, use common functions, and understand relative vs absolute references.</p>
+<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to write basic formulas, use common functions, understand relative vs absolute references, and recognise and fix common errors.</p>
 <h3>1. Basic arithmetic formulas</h3>
 <ul>
   <li><code>=A1+B1</code> — addition.</li>
   <li><code>=A1-B1</code> — subtraction.</li>
   <li><code>=A1*B1</code> — multiplication.</li>
   <li><code>=A1/B1</code> — division.</li>
+  <li><code>=A1^2</code> — exponent (A1 squared).</li>
   <li><code>=(A1+B1)/2</code> — order with brackets.</li>
 </ul>
 <h3>2. Order of operations</h3>
-<p>Excel follows BODMAS/PEMDAS: brackets, orders, division/multiplication, addition/subtraction. Use brackets to control results.</p>
+<p>Excel follows BODMAS/PEMDAS: brackets, orders, division/multiplication, addition/subtraction. Use brackets to control results. For example, <code>=2+3*4</code> gives 14, but <code>=(2+3)*4</code> gives 20.</p>
 <h3>3. Common functions</h3>
 <div class="diagram">
-  <svg viewBox="0 0 640 240" role="img" aria-label="Common Excel functions">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Common Excel functions">
     <g font-family="Arial" font-size="11">
       <text x="320" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Common Excel Functions</text>
       <g>
-        <rect x="20" y="60" width="140" height="120" rx="8" fill="#ffe0ee" stroke="#e93680" stroke-width="2"/>
-        <text x="90" y="90" text-anchor="middle" font-weight="bold" fill="#e93680">SUM</text>
-        <text x="90" y="115" text-anchor="middle" font-size="9" fill="#555">adds a range</text>
-        <text x="90" y="135" text-anchor="middle" font-size="9" fill="#555">=SUM(A1:A10)</text>
+        <rect x="20" y="50" width="190" height="90" rx="8" fill="#ffe0ee" stroke="#e93680" stroke-width="2"/>
+        <text x="115" y="75" text-anchor="middle" font-weight="bold" fill="#e93680">SUM</text>
+        <text x="115" y="95" text-anchor="middle" font-size="9" fill="#555">adds a range</text>
+        <text x="115" y="115" text-anchor="middle" font-size="9" fill="#555">=SUM(A1:A10)</text>
       </g>
       <g>
-        <rect x="170" y="60" width="140" height="120" rx="8" fill="#fff2f7" stroke="#e93680"/>
-        <text x="240" y="90" text-anchor="middle" font-weight="bold" fill="#e93680">AVERAGE</text>
-        <text x="240" y="115" text-anchor="middle" font-size="9" fill="#555">mean of values</text>
-        <text x="240" y="135" text-anchor="middle" font-size="9" fill="#555">=AVERAGE(A1:A10)</text>
+        <rect x="225" y="50" width="190" height="90" rx="8" fill="#fff2f7" stroke="#e93680"/>
+        <text x="320" y="75" text-anchor="middle" font-weight="bold" fill="#e93680">AVERAGE</text>
+        <text x="320" y="95" text-anchor="middle" font-size="9" fill="#555">mean of values</text>
+        <text x="320" y="115" text-anchor="middle" font-size="9" fill="#555">=AVERAGE(A1:A10)</text>
       </g>
       <g>
-        <rect x="320" y="60" width="140" height="120" rx="8" fill="#ffe0ee" stroke="#e93680"/>
-        <text x="390" y="90" text-anchor="middle" font-weight="bold" fill="#e93680">COUNT</text>
-        <text x="390" y="115" text-anchor="middle" font-size="9" fill="#555">counts numbers</text>
-        <text x="390" y="135" text-anchor="middle" font-size="9" fill="#555">=COUNT(A1:A10)</text>
+        <rect x="430" y="50" width="190" height="90" rx="8" fill="#ffe0ee" stroke="#e93680"/>
+        <text x="525" y="75" text-anchor="middle" font-weight="bold" fill="#e93680">COUNT</text>
+        <text x="525" y="95" text-anchor="middle" font-size="9" fill="#555">counts numbers</text>
+        <text x="525" y="115" text-anchor="middle" font-size="9" fill="#555">=COUNT(A1:A10)</text>
       </g>
       <g>
-        <rect x="470" y="60" width="150" height="120" rx="8" fill="#dcecff" stroke="#438bd5"/>
-        <text x="545" y="90" text-anchor="middle" font-weight="bold" fill="#2b6cb0">IF</text>
-        <text x="545" y="115" text-anchor="middle" font-size="9" fill="#555">logical test</text>
-        <text x="545" y="135" text-anchor="middle" font-size="9" fill="#555">=IF(A1&gt;50,"Pass","Fail")</text>
+        <rect x="20" y="160" width="190" height="90" rx="8" fill="#dcecff" stroke="#438bd5"/>
+        <text x="115" y="185" text-anchor="middle" font-weight="bold" fill="#2b6cb0">IF</text>
+        <text x="115" y="205" text-anchor="middle" font-size="9" fill="#555">logical test</text>
+        <text x="115" y="225" text-anchor="middle" font-size="9" fill="#555">=IF(A1&gt;50,"Pass","Fail")</text>
       </g>
-      <text x="320" y="210" text-anchor="middle" font-size="10" fill="#777">Learn these four first — they cover most beginner needs</text>
+      <g>
+        <rect x="225" y="160" width="190" height="90" rx="8" fill="#dcecff" stroke="#438bd5"/>
+        <text x="320" y="185" text-anchor="middle" font-weight="bold" fill="#2b6cb0">MAX / MIN</text>
+        <text x="320" y="205" text-anchor="middle" font-size="9" fill="#555">largest / smallest</text>
+        <text x="320" y="225" text-anchor="middle" font-size="9" fill="#555">=MAX(A1:A10)</text>
+      </g>
+      <g>
+        <rect x="430" y="160" width="190" height="90" rx="8" fill="#dcecff" stroke="#438bd5"/>
+        <text x="525" y="185" text-anchor="middle" font-weight="bold" fill="#2b6cb0">CONCAT</text>
+        <text x="525" y="205" text-anchor="middle" font-size="9" fill="#555">joins text</text>
+        <text x="525" y="225" text-anchor="middle" font-size="9" fill="#555">=CONCAT(A1," ",B1)</text>
+      </g>
+      <text x="320" y="285" text-anchor="middle" font-size="10" fill="#777">Learn these six first — they cover most beginner needs</text>
     </g>
   </svg>
-  <div class="diagram-cap">SUM, AVERAGE, COUNT and IF — the beginner's toolkit.</div>
+  <div class="diagram-cap">SUM, AVERAGE, COUNT, IF, MAX/MIN and CONCAT — the beginner's toolkit.</div>
 </div>
 <h3>4. Relative vs absolute references</h3>
-<table class="compare"><tr><th>Reference</th><th>Example</th><th>Behaviour when copied</th></tr><tr><td>Relative</td><td>A1</td><td>Changes row/column</td></tr><tr><td>Absolute</td><td>$A$1</td><td>Stays fixed</td></tr><tr><td>Mixed</td><td>$A1 or A$1</td><td>Fixes one part only</td></tr></table>
-<p>Press F4 while editing a reference to cycle through the options.</p>
+<table class="compare"><tr><th>Reference</th><th>Example</th><th>Behaviour when copied</th></tr><tr><td>Relative</td><td>A1</td><td>Changes row/column</td></tr><tr><td>Absolute</td><td>$A$1</td><td>Stays fixed</td></tr><tr><td>Mixed (row fixed)</td><td>A$1</td><td>Row stays, column changes</td></tr><tr><td>Mixed (column fixed)</td><td>$A1</td><td>Column stays, row changes</td></tr></table>
+<p>Press F4 while editing a reference to cycle through the options. This is essential for building formulas like tax calculations where the tax rate lives in one fixed cell.</p>
 <h3>5. Copying formulas</h3>
 <ul>
   <li>Drag the fill handle (bottom-right corner).</li>
   <li>Double-click the handle to auto-fill down a column.</li>
   <li>Ctrl + D fills down; Ctrl + R fills right.</li>
+  <li>Ctrl + C then Ctrl + V pastes formulas, adjusting references.</li>
+  <li>Paste Special → Values keeps results without formulas.</li>
 </ul>
-<h3>6. Errors to recognise</h3>
-<ul>
-  <li><b>#DIV/0!</b> — dividing by zero.</li>
-  <li><b>#REF!</b> — broken reference to deleted cells.</li>
-  <li><b>#VALUE!</b> — wrong data type (e.g., text in a sum).</li>
-  <li><b>#NAME?</b> — unrecognised function name.</li>
-</ul>`,
+<h3>6. Nested functions</h3>
+<p>Functions can be placed inside other functions. For example, <code>=IF(AVERAGE(A1:A10)>50,"Good","Needs work")</code> uses AVERAGE inside IF. Start simple and build up gradually.</p>
+<h3>7. Errors to recognise and fix</h3>
+<table class="compare"><tr><th>Error</th><th>Cause</th><th>Fix</th></tr><tr><td>#DIV/0!</td><td>Dividing by zero or empty cell</td><td>Check divisor; use IFERROR</td></tr><tr><td>#REF!</td><td>Reference to deleted cells</td><td>Update the reference</td></tr><tr><td>#VALUE!</td><td>Wrong data type (text in a sum)</td><td>Clean the data; convert numbers</td></tr><tr><td>#NAME?</td><td>Unrecognised function or name</td><td>Check spelling; define the name</td></tr><tr><td>#N/A</td><td>Lookup value not found</td><td>Check lookup range and value</td></tr></table>
+<p>Use <code>=IFERROR(A1/B1,0)</code> to replace errors with a value you choose.</p>
+<h3>8. Practical activity</h3>
+<p>Create a small monthly budget with income and expenses. Use SUM to total each column, AVERAGE to find the average expense, and IF to flag months where expenses exceed income.</p>`,
         quiz: [
           { q: "How does every formula start?", opts: ["With =", "With +", "With a quote", "With #"], answer: 0, explanation: "All Excel formulas begin with an equals sign." },
           { q: "What does SUM do?", opts: ["Adds a range", "Multiplies values", "Counts text", "Formats cells"], answer: 0, explanation: "SUM adds all numbers in a given range." },
@@ -410,10 +451,10 @@ const COURSE = {
       title: "Tools, Techniques and Practical Applications",
       lessons: [{
         title: "Formatting, Charts and Practical Spreadsheets",
-        duration: "50 minutes",
-        html: `<p>A well-formatted spreadsheet is easier to read and harder to misinterpret. Charts and conditional formatting turn raw numbers into insight at a glance.</p>
+        duration: "60 minutes",
+        html: `<p>A well-formatted spreadsheet is easier to read and harder to misinterpret. Charts and conditional formatting turn raw numbers into insight at a glance. This lesson walks through the formatting tools you will use every day and shows how to build a complete practical spreadsheet.</p>
 <div class="callout"><b>Core principle:</b> Format for the reader, not the writer. Colour, number formats and charts should clarify — never decorate for decoration's sake.</div>
-<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to format cells, apply conditional formatting, create a basic chart, and set up a simple practical spreadsheet.</p>
+<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to format cells, apply conditional formatting, create and customise a chart, use sort and filter, and set up a simple practical spreadsheet.</p>
 <h3>1. Cell formatting</h3>
 <ul>
   <li>Bold, italic and underline for emphasis.</li>
@@ -421,16 +462,18 @@ const COURSE = {
   <li>Alignment and text wrapping.</li>
   <li>Fill colour and borders for clarity.</li>
   <li>Merge cells sparingly — they break formulas.</li>
+  <li>Row height and column width adjustments.</li>
+  <li>Cell styles for quick consistent formatting.</li>
 </ul>
 <h3>2. Conditional formatting</h3>
 <div class="diagram">
-  <svg viewBox="0 0 640 200" role="img" aria-label="Conditional formatting example">
+  <svg viewBox="0 0 640 260" role="img" aria-label="Conditional formatting example">
     <g font-family="Arial" font-size="11">
       <text x="320" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Conditional Formatting — Highlight Rules</text>
-      <rect x="180" y="50" width="280" height="120" rx="6" fill="white" stroke="#ddd"/>
+      <rect x="180" y="50" width="280" height="180" rx="6" fill="white" stroke="#ddd"/>
       <g font-size="10">
-        <text x="200" y="72" fill="#555">Score</text>
-        <text x="380" y="72" fill="#555">Result</text>
+        <text x="200" y="72" fill="#555" font-weight="bold">Score</text>
+        <text x="380" y="72" fill="#555" font-weight="bold">Result</text>
         <rect x="190" y="80" width="260" height="22" fill="#e8f5e9"/>
         <text x="200" y="95" fill="#2e7d32">85</text>
         <text x="380" y="95" fill="#2e7d32" font-weight="bold">PASS</text>
@@ -440,36 +483,66 @@ const COURSE = {
         <rect x="190" y="132" width="260" height="22" fill="#e8f5e9"/>
         <text x="200" y="147" fill="#2e7d32">91</text>
         <text x="380" y="147" fill="#2e7d32" font-weight="bold">PASS</text>
+        <rect x="190" y="158" width="260" height="22" fill="#fff3e0"/>
+        <text x="200" y="173" fill="#e65100">55</text>
+        <text x="380" y="173" fill="#e65100" font-weight="bold">BORDERLINE</text>
+        <rect x="190" y="184" width="260" height="22" fill="#ffebee"/>
+        <text x="200" y="199" fill="#b33">38</text>
+        <text x="380" y="199" fill="#b33" font-weight="bold">FAIL</text>
       </g>
-      <text x="320" y="190" text-anchor="middle" font-size="10" fill="#777">Rules colour cells automatically based on their values</text>
+      <text x="320" y="250" text-anchor="middle" font-size="10" fill="#777">Rules colour cells automatically based on their values</text>
     </g>
   </svg>
   <div class="diagram-cap">Conditional formatting highlights pass/fail automatically.</div>
 </div>
+<p>Use Home → Conditional Formatting to:</p>
+<ul>
+  <li>Highlight cells greater than, less than, or between values.</li>
+  <li>Apply colour scales (gradient from low to high).</li>
+  <li>Add data bars (in-cell bar charts).</li>
+  <li>Use icon sets (arrows, flags, traffic lights).</li>
+  <li>Create custom rules with formulas.</li>
+</ul>
 <h3>3. Charts</h3>
 <ul>
   <li><b>Column chart</b> — compare categories.</li>
   <li><b>Line chart</b> — show trends over time.</li>
-  <li><b>Pie chart</b> — show parts of a whole (use sparingly).</li>
-  <li><b>Bar chart</b> — like column but horizontal.</li>
+  <li><b>Pie chart</b> — show parts of a whole (use sparingly, max 5–6 slices).</li>
+  <li><b>Bar chart</b> — like column but horizontal, good for long labels.</li>
+  <li><b>Scatter chart</b> — show relationship between two numeric variables.</li>
 </ul>
-<p>Select the data, then Insert → Chart. Keep titles clear and axes labelled.</p>
+<p>Select the data, then Insert → Chart. Keep titles clear and axes labelled. Right-click a chart element to format it. Use Chart Design tab to change chart type or switch row/column.</p>
 <h3>4. Sorting and filtering</h3>
 <ul>
   <li>Data → Sort to order rows by one or more columns.</li>
   <li>Data → Filter to show only matching rows.</li>
   <li>Always keep a header row and sort the whole table, not one column.</li>
+  <li>Use custom sort for multiple levels (e.g., by region, then by sales).</li>
+  <li>Filter by text, number, date or colour.</li>
 </ul>
-<h3>5. Practical spreadsheet example — a budget</h3>
-<table class="compare"><tr><th>Item</th><th>Cost</th><th>Paid?</th></tr><tr><td>Rent</td><td>800</td><td>Yes</td></tr><tr><td>Food</td><td>250</td><td>No</td></tr><tr><td>Transport</td><td>120</td><td>Yes</td></tr><tr><td><b>Total</b></td><td><b>=SUM(B2:B4)</b></td><td></td></tr></table>
-<p>Use IF to mark paid/unpaid, SUM for totals, and conditional formatting to highlight unpaid items in red.</p>
-<h3>6. Printing and sharing</h3>
+<h3>5. Tables</h3>
+<p>Select your data and press Ctrl + T to create an Excel Table. Tables give you:</p>
+<ul>
+  <li>Automatic header formatting and banded rows.</li>
+  <li>Filter buttons on every column.</li>
+  <li>Structured references (e.g., Table1[Sales]).</li>
+  <li>Auto-expansion when you add rows.</li>
+  <li>Total row with a dropdown of functions.</li>
+</ul>
+<h3>6. Practical spreadsheet example — a budget</h3>
+<table class="compare"><tr><th>Item</th><th>Cost</th><th>Paid?</th></tr><tr><td>Rent</td><td>800</td><td>Yes</td></tr><tr><td>Food</td><td>250</td><td>No</td></tr><tr><td>Transport</td><td>120</td><td>Yes</td></tr><tr><td>Utilities</td><td>90</td><td>No</td></tr><tr><td><b>Total</b></td><td><b>=SUM(B2:B5)</b></td><td></td></tr></table>
+<p>Use IF to mark paid/unpaid, SUM for totals, and conditional formatting to highlight unpaid items in red. Add a pie chart showing cost distribution by category.</p>
+<h3>7. Printing and sharing</h3>
 <ul>
   <li>Page Layout → Orientation and Margins.</li>
-  <li>Print Titles to repeat header rows.</li>
+  <li>Print Titles to repeat header rows on every page.</li>
   <li>Freeze Panes to keep headers visible while scrolling.</li>
+  <li>Set Print Area to print only part of the sheet.</li>
   <li>Protect sheets before sharing sensitive files.</li>
-</ul>`,
+  <li>Use PDF export for final reports.</li>
+</ul>
+<h3>8. Practical activity</h3>
+<p>Build a two-week expense tracker: enter dates, descriptions, categories and amounts. Format the amount column as currency, add a SUM total, apply conditional formatting to highlight any expense over 100, and insert a column chart showing daily spending.</p>`,
         quiz: [
           { q: "Why use conditional formatting?", opts: ["Highlights values automatically", "Changes file type", "Deletes errors", "Encrypts data"], answer: 0, explanation: "Conditional formatting applies colours or styles based on cell values." },
           { q: "Which chart shows trends?", opts: ["Line chart", "Pie chart", "Scatter chart", "Doughnut chart"], answer: 0, explanation: "Line charts are best for showing change over time." },
@@ -483,10 +556,10 @@ const COURSE = {
       title: "Professional Practice, Standards and Considerations",
       lessons: [{
         title: "Best Practices, Errors and Data Integrity",
-        duration: "45 minutes",
-        html: `<p>Professional spreadsheets are not just working spreadsheets — they are understandable, maintainable and reliable. Following standards prevents costly mistakes.</p>
+        duration: "55 minutes",
+        html: `<p>Professional spreadsheets are not just working spreadsheets — they are understandable, maintainable and reliable. Following standards prevents costly mistakes and makes collaboration easier. This lesson covers layout conventions, common errors, documentation and security.</p>
 <div class="callout"><b>Core principle:</b> A spreadsheet another person cannot understand is a liability. Document, organise and test your work.</div>
-<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to apply spreadsheet best practices, identify common errors, and describe data-integrity considerations.</p>
+<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to apply spreadsheet best practices, identify and fix common errors, use data validation, document your work, and describe security considerations.</p>
 <h3>1. Layout best practices</h3>
 <ul>
   <li>One table per sheet where possible.</li>
@@ -494,63 +567,96 @@ const COURSE = {
   <li>Avoid blank rows and columns inside data.</li>
   <li>Do not use colour as the only way to convey meaning.</li>
   <li>Keep raw data separate from calculations and reports.</li>
+  <li>Put inputs in one area and calculations in another.</li>
+  <li>Use consistent alignment: text left, numbers right, dates consistent.</li>
 </ul>
 <h3>2. Common mistakes</h3>
 <div class="diagram">
-  <svg viewBox="0 0 640 220" role="img" aria-label="Common spreadsheet mistakes">
+  <svg viewBox="0 0 640 260" role="img" aria-label="Common spreadsheet mistakes">
     <g font-family="Arial" font-size="11">
       <text x="320" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Common Spreadsheet Mistakes</text>
       <g>
-        <rect x="20" y="60" width="180" height="120" rx="8" fill="#ffe0ee" stroke="#e93680" stroke-width="2"/>
-        <text x="110" y="90" text-anchor="middle" font-weight="bold" fill="#e93680">Hard-coded numbers</text>
-        <text x="110" y="115" text-anchor="middle" font-size="10" fill="#555">typing results</text>
-        <text x="110" y="135" text-anchor="middle" font-size="10" fill="#555">instead of formulas</text>
+        <rect x="20" y="50" width="190" height="100" rx="8" fill="#ffe0ee" stroke="#e93680" stroke-width="2"/>
+        <text x="115" y="78" text-anchor="middle" font-weight="bold" fill="#e93680">Hard-coded numbers</text>
+        <text x="115" y="100" text-anchor="middle" font-size="10" fill="#555">typing results</text>
+        <text x="115" y="120" text-anchor="middle" font-size="10" fill="#555">instead of formulas</text>
       </g>
       <g>
-        <rect x="220" y="60" width="180" height="120" rx="8" fill="#fff2f7" stroke="#e93680"/>
-        <text x="310" y="90" text-anchor="middle" font-weight="bold" fill="#e93680">Mixed data types</text>
-        <text x="310" y="115" text-anchor="middle" font-size="10" fill="#555">numbers stored</text>
-        <text x="310" y="135" text-anchor="middle" font-size="10" fill="#555">as text</text>
+        <rect x="225" y="50" width="190" height="100" rx="8" fill="#fff2f7" stroke="#e93680"/>
+        <text x="320" y="78" text-anchor="middle" font-weight="bold" fill="#e93680">Mixed data types</text>
+        <text x="320" y="100" text-anchor="middle" font-size="10" fill="#555">numbers stored</text>
+        <text x="320" y="120" text-anchor="middle" font-size="10" fill="#555">as text</text>
       </g>
       <g>
-        <rect x="420" y="60" width="200" height="120" rx="8" fill="#dcecff" stroke="#438bd5"/>
-        <text x="520" y="90" text-anchor="middle" font-weight="bold" fill="#2b6cb0">No version control</text>
-        <text x="520" y="115" text-anchor="middle" font-size="10" fill="#555">multiple copies</text>
-        <text x="520" y="135" text-anchor="middle" font-size="10" fill="#555">with different data</text>
+        <rect x="430" y="50" width="190" height="100" rx="8" fill="#dcecff" stroke="#438bd5"/>
+        <text x="525" y="78" text-anchor="middle" font-weight="bold" fill="#2b6cb0">No version control</text>
+        <text x="525" y="100" text-anchor="middle" font-size="10" fill="#555">multiple copies</text>
+        <text x="525" y="120" text-anchor="middle" font-size="10" fill="#555">with different data</text>
       </g>
-      <text x="320" y="205" text-anchor="middle" font-size="10" fill="#777">Every mistake here can be avoided with discipline and clear conventions</text>
+      <g>
+        <rect x="20" y="170" width="190" height="70" rx="8" fill="#dcecff" stroke="#438bd5"/>
+        <text x="115" y="195" text-anchor="middle" font-weight="bold" fill="#2b6cb0">Merged cells</text>
+        <text x="115" y="215" text-anchor="middle" font-size="10" fill="#555">break references</text>
+      </g>
+      <g>
+        <rect x="225" y="170" width="190" height="70" rx="8" fill="#ffe0ee" stroke="#e93680"/>
+        <text x="320" y="195" text-anchor="middle" font-weight="bold" fill="#e93680">Inconsistent names</text>
+        <text x="320" y="215" text-anchor="middle" font-size="10" fill="#555">same thing, different labels</text>
+      </g>
+      <g>
+        <rect x="430" y="170" width="190" height="70" rx="8" fill="#fff2f7" stroke="#e93680"/>
+        <text x="525" y="195" text-anchor="middle" font-weight="bold" fill="#e93680">No backup</text>
+        <text x="525" y="215" text-anchor="middle" font-size="10" fill="#555">single copy, no history</text>
+      </g>
     </g>
   </svg>
-  <div class="diagram-cap">The three most costly beginner mistakes.</div>
+  <div class="diagram-cap">Six costly beginner mistakes — all preventable with discipline.</div>
 </div>
 <h3>3. Data integrity</h3>
 <ul>
-  <li>Validate inputs with Data Validation (dropdowns, number ranges).</li>
-  <li>Never store dates as text.</li>
+  <li>Validate inputs with Data Validation (dropdowns, number ranges, date ranges).</li>
+  <li>Never store dates as text — use Date format so sorting and calculations work.</li>
   <li>Use consistent units and currency.</li>
   <li>Keep a single source of truth — do not duplicate data across sheets.</li>
+  <li>Use Remove Duplicates (Data tab) to clean up lists.</li>
+  <li>Use Trim and Clean functions to remove stray spaces and non-printable characters.</li>
 </ul>
-<h3>4. Documentation</h3>
+<h3>4. Data Validation in practice</h3>
+<p>Select a column, then Data → Data Validation. Common rules:</p>
+<ul>
+  <li>List: restrict to a dropdown of allowed values.</li>
+  <li>Whole number: allow only integers between min and max.</li>
+  <li>Date: allow only dates after a specific date.</li>
+  <li>Text length: limit character count (e.g., 10 for phone numbers).</li>
+  <li>Custom formula: e.g., <code>=ISNUMBER(A2)</code> to allow only numbers.</li>
+</ul>
+<h3>5. Documentation</h3>
 <ul>
   <li>Add a notes or README sheet for complex workbooks.</li>
   <li>Label assumptions clearly.</li>
   <li>Use comments (right-click → New Comment) for formulas that are not obvious.</li>
   <li>Name ranges to make formulas readable (Formulas → Define Name).</li>
+  <li>Include a version log with date, author, and summary of changes.</li>
 </ul>
-<h3>5. Security considerations</h3>
+<h3>6. Security considerations</h3>
 <ul>
   <li>Protect sheets and workbooks with passwords where sensitive.</li>
   <li>Do not email sensitive spreadsheets unencrypted.</li>
   <li>Be cautious with macros from unknown sources.</li>
   <li>Back up important workbooks regularly.</li>
+  <li>Use password managers to store workbook passwords securely.</li>
 </ul>
-<h3>6. Testing your work</h3>
+<h3>7. Testing your work</h3>
 <ul>
   <li>Check a few formula results by hand.</li>
   <li>Sort and filter to ensure data is clean.</li>
   <li>Test edge cases — zero, blank cells, negative values.</li>
   <li>Have a colleague review critical spreadsheets.</li>
-</ul>`,
+  <li>Use formula auditing (Formulas → Trace Precedents/Dependents).</li>
+  <li>Press Ctrl + ` (backtick) to show all formulas at once for review.</li>
+</ul>
+<h3>8. Practical activity</h3>
+<p>Take the budget spreadsheet from the previous module and: add data validation to the Paid column (Yes/No dropdown), document the tax assumption in a comment, protect the Total cell from accidental deletion, and create a README sheet describing the file's purpose and structure.</p>`,
         quiz: [
           { q: "Why avoid hard-coded results?", opts: ["They do not update", "They use too much space", "They look bad", "They are faster"], answer: 0, explanation: "Hard-coded results do not change when input data changes — always use formulas." },
           { q: "What does Data Validation do?", opts: ["Restricts allowed inputs", "Deletes invalid rows", "Changes number format", "Creates charts"], answer: 0, explanation: "Data Validation restricts what can be entered into a cell — e.g., dropdowns or ranges." },
@@ -564,28 +670,31 @@ const COURSE = {
       title: "Applied Case Study and Final Assessment",
       lessons: [{
         title: "Putting It All Together — A Sales Tracker",
-        duration: "45 minutes",
-        html: `<p>This final module brings everything together in a realistic scenario. You will build a simple sales tracker that uses formulas, formatting, conditional formatting and a chart.</p>
+        duration: "55 minutes",
+        html: `<p>This final module brings everything together in a realistic scenario. You will build a simple sales tracker that uses formulas, formatting, conditional formatting, charts and data validation — everything you have learned across the course.</p>
 <div class="callout"><b>Core principle:</b> Real work combines every skill. The best way to learn Excel is to build something you would actually use.</div>
-<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to combine formulas, functions, formatting and charts to produce a professional spreadsheet.</p>
+<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to combine formulas, functions, formatting, conditional formatting, charts and data validation to produce a professional spreadsheet.</p>
 <h3>1. The scenario</h3>
-<p>A small business tracks monthly sales of five products. You will build a spreadsheet that calculates totals, shows the best-selling product, and highlights months where sales drop below target.</p>
+<p>A small business tracks monthly sales of five products. You will build a spreadsheet that calculates totals, shows the best-selling product, highlights months where sales drop below target, and presents a chart summary for management.</p>
 <h3>2. Step-by-step build</h3>
 <ul>
   <li>Create headers: Month, Product A, Product B, Product C, Product D, Product E, Total.</li>
-  <li>Enter six months of sample data.</li>
+  <li>Enter six months of sample data (Jan–Jun).</li>
   <li>Use <code>=SUM(B2:F2)</code> to total each row.</li>
   <li>Use <code>=SUM(B2:B7)</code> to total each product column.</li>
   <li>Use <code>=MAX(G2:G7)</code> to find the highest monthly total.</li>
   <li>Use <code>=AVERAGE(G2:G7)</code> for the average monthly total.</li>
   <li>Use <code>=IF(G2&lt;1000,"Below target","On target")</code> to flag months.</li>
+  <li>Use <code>=INDEX(B1:F1,MATCH(MAX(B8:F8),B8:F8,0))</code> to name the best-selling product.</li>
 </ul>
 <h3>3. Applying formatting</h3>
 <ul>
   <li>Bold the header row with a fill colour.</li>
-  <li>Format numbers as currency.</li>
+  <li>Format numbers as currency with two decimals.</li>
   <li>Add borders around the data table.</li>
   <li>Use conditional formatting to colour cells red where sales are below target.</li>
+  <li>Use colour scale on the product columns to show relative performance.</li>
+  <li>Freeze the top row and first column.</li>
 </ul>
 <h3>4. Adding a chart</h3>
 <div class="diagram">
@@ -615,20 +724,31 @@ const COURSE = {
   </svg>
   <div class="diagram-cap">A column chart compares monthly sales at a glance.</div>
 </div>
-<h3>5. Review and present</h3>
+<p>Insert a column chart from the monthly totals. Add a chart title, label the axes, and place it below the data table. Consider adding a second chart (pie) showing product share of total sales.</p>
+<h3>5. Adding data validation</h3>
+<ul>
+  <li>Apply a dropdown to product names to prevent typos.</li>
+  <li>Restrict month entries to a list of valid month names.</li>
+  <li>Set sales values to be whole numbers greater than or equal to zero.</li>
+</ul>
+<h3>6. Review and present</h3>
 <ul>
   <li>Check totals by adding a few values by hand.</li>
   <li>Freeze the header row so it stays visible while scrolling.</li>
   <li>Add a title and notes at the top of the sheet.</li>
   <li>Save a clean copy before sharing.</li>
+  <li>Print to PDF with print titles enabled.</li>
 </ul>
-<h3>6. Extension ideas</h3>
+<h3>7. Extension ideas</h3>
 <ul>
-  <li>Add a "Best Seller" cell using INDEX + MATCH.</li>
-  <li>Build a second sheet for a dashboard view.</li>
-  <li>Add data validation for the product names.</li>
-  <li>Add a PivotTable to summarise by product.</li>
-</ul>`,
+  <li>Add a "Best Seller" cell using INDEX + MATCH (as above).</li>
+  <li>Build a second sheet for a dashboard view with summary cards.</li>
+  <li>Add a PivotTable to summarise by product and month.</li>
+  <li>Add a slicer to filter the chart interactively.</li>
+  <li>Protect the formula cells so they cannot be overwritten.</li>
+</ul>
+<h3>8. Practical activity</h3>
+<p>Build the full sales tracker described above. Save it as <i>sales_tracker.xlsx</i>. When complete, write a short note (in a README sheet) describing the structure, the formulas used, and any assumptions you made.</p>`,
         quiz: [
           { q: "Which formula totals a row?", opts: ["=SUM(B2:F2)", "=COUNT(B2:F2)", "=IF(B2:F2)", "=MAX(B2:F2)"], answer: 0, explanation: "SUM adds all the values in the range B2:F2." },
           { q: "Which function finds the highest value?", opts: ["MAX", "MIN", "SUM", "AVERAGE"], answer: 0, explanation: "MAX returns the largest number in a range." },
@@ -1482,15 +1602,35 @@ const App = (() => {
           `)}
 
           ${showReviewCard ? `
-            <div class="card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
+            <div class="card share-card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
               <div style="font-size:32px;margin-bottom:6px;">⭐⭐⭐⭐⭐</div>
               <h2 style="margin:0 0 8px;">Enjoying the course?</h2>
               <p style="margin:0 0 16px;color:#666;">Your honest review on Google helps other learners find us. It only takes 30 seconds.</p>
-              <a class="btn" href="https://g.page/r/CVymILKivi5SEAE/review"
-                 target="_blank" rel="noopener"
-                 onclick="App.markReviewClicked()">
-                ⭐ Leave a Google Review
-              </a>
+              <div class="share-buttons">
+                <a class="btn" href="https://g.page/r/CVymILKivi5SEAE/review"
+                   target="_blank" rel="noopener"
+                   onclick="App.markReviewClicked()">
+                  ⭐ Leave a Google Review
+                </a>
+              </div>
+            </div>
+          ` : ''}
+
+          ${cert ? `
+            <div class="card share-card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">
+              <div style="font-size:32px;margin-bottom:6px;">🎉</div>
+              <h2 style="margin:0 0 8px;">Share your achievement</h2>
+              <p style="margin:0 0 16px;color:#666;">Let your network know you've completed Microsoft Excel for Beginners with Living Oracles Global Institute.</p>
+              <div class="share-buttons">
+                <button class="btn-social btn-li" onclick="App.shareOnLinkedIn()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+                  Share on LinkedIn
+                </button>
+                <button class="btn-social btn-fb" onclick="App.shareOnFacebook()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  Share on Facebook
+                </button>
+              </div>
             </div>
           ` : ''}
         </main>
@@ -1558,6 +1698,30 @@ const App = (() => {
     });
   }
 
+  function markReviewClicked() {
+    const reviewClicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    const u = state.user;
+    if (u) {
+      reviewClicked[u.username] = true;
+      localStorage.setItem('logi_review_clicked', JSON.stringify(reviewClicked));
+    }
+  }
+
+  function shareOnLinkedIn() {
+    const u = state.user;
+    const name = u?.fullName || 'a learner';
+    const certUrl = window.location.href;
+    const text = encodeURIComponent(`I've just completed Microsoft Excel for Beginners with Living Oracles Global Institute! 🎓`);
+    const url = encodeURIComponent(certUrl);
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&summary=${text}`, '_blank', 'noopener');
+  }
+
+  function shareOnFacebook() {
+    const certUrl = window.location.href;
+    const url = encodeURIComponent(certUrl);
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener');
+  }
+
   async function showDiscussion() {
     const u = await currentUser();
     if (!u) { showLogin(); return; }
@@ -1616,7 +1780,8 @@ const App = (() => {
     openCourse, prevLesson, nextLesson, markCurrentLesson, submitQuiz, selectOption,
     alertLocked, previousFromAssessment, continueAfterAssessment, goHome,
     toggleAccordion, openAssessment, toggleMobileMenu, closeMobileMenu,
-    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage
+    toggleModuleMenu, closeModuleMenu, navigate, downloadCertificateImage,
+    markReviewClicked, shareOnLinkedIn, shareOnFacebook
   };
 })();
 
