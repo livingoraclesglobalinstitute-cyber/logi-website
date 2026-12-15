@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOGI | Transport Phenomena — Chapter 1: Mathematical and Graphical Study</title>
+<style>
+:root{--brand:#8B5353;--dark:#553333;--soft:#f7eeee;--ink:#263238;--muted:#5c6b72;--line:#dfe5e8;--bg:#f2f4f6;--white:#fff;--blue:#edf5fb;--green:#edf7f0;--gold:#fff7e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,var(--dark),var(--brand));color:#fff;padding:48px 22px}.hero{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:bold;opacity:.88}
+h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.15;margin:12px 0}header p{max-width:900px;font-size:1.08rem}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.chips span{border:1px solid #ffffff66;border-radius:30px;padding:5px 12px;font-size:.85rem}
+.shell{max-width:1120px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:23px}
+nav{position:sticky;top:14px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 5px 20px #25313a0c;max-height:calc(100vh - 28px);overflow:auto}
+nav b{display:block;color:var(--dark);margin-bottom:8px}nav a{display:block;color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:6px;font-size:.9rem;line-height:1.45}nav a:hover{background:var(--soft);color:var(--dark)}
+main{min-width:0}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(20px,3.5vw,34px);margin-bottom:22px;box-shadow:0 5px 20px #25313a0a}
+h2{color:var(--dark);font-size:1.65rem;line-height:1.28;margin:0 0 17px}h3{color:var(--brand);font-size:1.22rem;margin:30px 0 9px}h4{color:var(--dark);margin:19px 0 7px}
+p{margin:10px 0}.intro{font-size:1.08rem;color:#43525a}.section-label{display:inline-block;background:var(--soft);color:var(--dark);font-weight:bold;font-size:.78rem;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.callout{background:var(--soft);border-left:5px solid var(--brand);border-radius:8px;padding:15px 18px;margin:18px 0}.callout.blue{background:var(--blue);border-color:#5487aa}.callout.green{background:var(--green);border-color:#43845c}.callout.gold{background:var(--gold);border-color:#c28c34}
+.eq{font:1.18rem/1.8 "Times New Roman",serif;text-align:center;background:transparent!important;border:0!important;border-radius:0;padding:10px 2px;margin:15px 0;overflow-x:visible}.eq .note{display:block;font: .82rem/1.5 Arial,sans-serif;color:var(--muted);margin-top:4px}
+.boxed{font:1.18rem/1.8 "Times New Roman",serif;text-align:center;background:transparent!important;border:0!important;border-radius:0;padding:10px 2px;margin:16px 0;overflow-x:visible}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f5eded;color:var(--dark)}
+.math{font-family:"Times New Roman",serif;font-size:1.08em;white-space:normal}.small{font-size:.9rem;color:var(--muted)}.worked{border:1px solid #d7e7dc;background:#fbfefc;border-radius:11px;padding:18px;margin:18px 0}.worked h4{margin-top:0;color:#286342}
+.steps{list-style:none;padding:0;counter-reset:step}.steps li{counter-increment:step;border-bottom:1px solid var(--line);padding:10px 8px 10px 45px;position:relative}.steps li:before{content:counter(step);position:absolute;left:5px;top:10px;background:var(--brand);color:#fff;width:27px;height:27px;line-height:27px;text-align:center;border-radius:50%;font-weight:bold}
+details{border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:13px 0}summary{cursor:pointer;font-weight:bold;color:var(--dark)}
+.quizq{padding:15px 0;border-bottom:1px solid var(--line)}.quizq label{display:block;padding:6px 9px;margin:5px 0;border:1px solid var(--line);border-radius:7px;cursor:pointer}.quizq label:hover{background:#faf5f5}
+button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer;margin-top:12px}button:hover{background:var(--dark)}#score{font-weight:bold;margin-top:12px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.5}
+svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:9px}
+.diagram-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.diagram-grid.two{grid-template-columns:1fr 1fr}}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
+@media(max-width:820px){.shell{grid-template-columns:1fr}nav{position:static;max-height:none}nav .navlinks{display:grid;grid-template-columns:1fr 1fr;gap:2px}}
+@media(max-width:480px){nav .navlinks{grid-template-columns:1fr}.panel{padding:19px}table{font-size:.86rem}th,td{padding:8px}}
+@media print{body{background:#fff}.shell{display:block}nav,button{display:none}.panel{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000;padding:20px}}
+
+.bookref{display:inline-block;background:#f5f1ed;border:1px solid #e7d9d2;border-left:4px solid var(--brand);border-radius:6px;padding:6px 11px;margin:4px 0 13px;color:#684747;font-size:.84rem;line-height:1.5}
+.bookref b{color:var(--dark)}
+
+/* MathJax display support */
+mjx-container[jax="CHTML"][display="true"]{margin:1.15em 0!important;overflow-x:auto;overflow-y:hidden;padding:5px 2px}
+mjx-container{max-width:100%}
+.math-note{font-size:.9rem;color:var(--muted);margin-top:-5px}
+.graph-card{background:#fbfcfd;border:1px solid var(--line);border-radius:11px;padding:14px;margin:16px 0}
+.graph-card h4{margin:0 0 8px}
+.graph-card svg{width:100%;height:auto}
+.problem{border:1px solid #e7d9d2;border-left:5px solid var(--brand);border-radius:9px;padding:15px 17px;margin:15px 0;background:#fffdfc}
+.problem h4{margin:0 0 8px;color:var(--dark)}
+.answer{background:#f4f8f5;border-left:4px solid #43845c;padding:12px 15px;border-radius:7px;margin:12px 0}
+
+
+/* Clean equation presentation: no shaded boxes or borders behind formulas */
+.eq mjx-container, .boxed mjx-container {background:transparent!important}
+mjx-container[jax="CHTML"][display="true"] {
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:4px 0;
+}
+@media(max-width:600px){
+  .eq,.boxed{padding-left:0;padding-right:0;font-size:1.04rem}
+  mjx-container[jax="CHTML"][display="true"]{font-size:95%}
+}
+
+</style>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\\\(', '\\\\)'], ['$', '$']],
+    displayMath: [['\\\\[', '\\\\]'], ['$$', '$$']],
+    processEscapes: true
+  },
+  chtml: { scale: 1.04 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Living Oracles Global Institute · MTech Chemical Engineering</div>
+<h1>Chapter 1: Viscosity and the Mechanisms of Momentum Transport</h1>
+<p><b>Textbook-guided discussion:</b> Newton’s law of viscosity, its three-dimensional generalization, and convective momentum transport. This lesson follows Bird, Stewart and Lightfoot’s progression, terminology, notation and examples, explaining each passage in expanded teaching language, with explanations that follow the book’s order and printed page references, supported by the existing SVG illustrations.</p>
+<div class="chips"><span>Section 1.1</span><span>Section 1.2</span><span>Section 1.7</span><span>Book discussion</span><span>Worked examples</span><span>MathJax equations</span><span>Graphs</span><span>Chapter-end problems</span></div>
+</div></header>
+<div class="shell">
+<nav><b>Discussion roadmap</b><div class="navlinks">
+<a href="#orientation">Chapter introduction</a>
+<a href="#s11">1.1 Newton’s law</a>
+<a href="#plates">Parallel plates</a>
+<a href="#force">Why a force is required</a>
+<a href="#stress">Shear stress</a>
+<a href="#newton">Newton’s law of viscosity</a>
+<a href="#fluidtypes">Newtonian and non-Newtonian</a>
+<a href="#momentum">Momentum transport inside the fluid</a>
+<a href="#viscosities">Dynamic and kinematic viscosity</a>
+<a href="#units">Units of viscosity</a>
+<a href="#check11">Check your understanding 1.1</a>
+<a href="#s12">1.2 Generalization</a>
+<a href="#stresscomponents">Nine stress components</a>
+<a href="#moleculartensor">Molecular stress tensor</a>
+<a href="#generalized">Generalized Newton’s law</a>
+<a href="#divergence">Velocity divergence</a>
+<a href="#coordinates">Coordinates and signs</a>
+<a href="#s17">1.7 Convective transport</a>
+<a href="#whatis">What is convective transport?</a>
+<a href="#moved">Momentum carried by a moving fluid</a>
+<a href="#xsurface">Flow through an x-normal surface</a>
+<a href="#othersurfaces">Other coordinate surfaces</a>
+<a href="#tensor17">Convective tensor</a>
+<a href="#arbitrary">Arbitrary surface</a>
+<a href="#combined">Combined flux</a>
+<a href="#example17">Worked numerical example</a>
+<a href="#lessons17">Most important lessons</a>
+<a href="#check17">Check your understanding 1.7</a>
+<a href="#connections">How the sections connect</a>
+<a href="#graphs">Graphs and physical interpretation</a>
+<a href="#chapter1problems">Chapter 1 exam practice</a>
+<a href="#closing">Closing connection</a>
+</div></nav>
+<main>
+
+<section class="panel" id="orientation">
+<span class="section-label">BEFORE THE DISCUSSIONS</span><h2>How Chapter 1 develops the subject</h2>
+<div class="bookref"><b>Textbook reference:</b> Chapter 1 introduction · printed pp. 11–12</div>
+<p class="intro">The chapter begins with a simple mechanical situation and gradually builds a general description of momentum movement in fluids. We follow that same intellectual path rather than jumping straight to a list of equations.</p>
+<p class="small"><b>How to use the page references:</b> The page numbers shown in the brown reference labels are the printed page numbers in Bird, Stewart and Lightfoot, <i>Transport Phenomena</i>, Second Edition. The PDF viewer may show a different page count because its cover and front matter are included.</p>
+
+<p>First, we examine a liquid or gas between two parallel plates. The motion of one plate creates a velocity difference between neighbouring fluid layers. This introduces viscosity and molecular momentum transport. Next, the book asks how the same idea can be expressed when velocity has three components and changes in three spatial directions. Finally, it introduces another mechanism: the bulk fluid can carry momentum as it flows.</p>
+<div class="callout"><b>Important distinction throughout this lesson:</b> Molecular momentum transport is associated with pressure and viscous stresses. Convective momentum transport is associated with the bulk movement of the fluid. The two mechanisms must be distinguished before they are combined in a momentum balance.</div>
+<p>Think about two types of oil. Oil A flows easily when poured. Oil B flows slowly and appears thicker. Oil B has a higher viscosity than Oil A. Viscosity also depends on temperature — this is why the same engine oil may flow more easily when hot than when cold.</p>
+<p>By the end, you should be able to explain where each term in the momentum-flux equations comes from, identify what a stress component means physically, check its units, and decide which transport mechanism is represented in a process situation.</p>
+</section>
+
+<section class="panel" id="s11">
+<span class="section-label">SECTION 1.1 · MOLECULAR MOMENTUM TRANSPORT</span>
+<h2>Newton’s Law of Viscosity</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed pp. 12–15</div>
+<p>The book introduces viscosity by considering a very simple flow. This is deliberate: before studying complicated pipe, channel or equipment flows, we need to understand how a fluid resists the relative movement of neighbouring layers.</p>
+<div class="callout blue"><b>Think about this first:</b> If you place a layer of oil between two surfaces and move one surface while holding the other fixed, why does the oil resist that movement? The resistance is connected to the transfer of momentum between layers of fluid. Viscosity quantifies this behaviour for a Newtonian fluid.</div>
+</section>
+
+<section class="panel" id="plates">
+<h2>1. The arrangement of two parallel plates</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed p. 12 · Fig. 1.1-1</div>
+<p>The textbook introduces two large, parallel plates. The arrangement has these features:</p>
+<ul>
+<li>Each plate has an area <span class="math">A</span>.</li>
+<li>The distance separating the plates is <span class="math">Y</span>.</li>
+<li>A fluid, either a gas or a liquid, occupies the space between them.</li>
+<li>Initially, the fluid and both plates are at rest.</li>
+</ul>
+<p>At time <span class="math">t=0</span>, the lower plate begins moving in the positive <span class="math">x</span>-direction at a constant velocity <span class="math">V</span>. The upper plate remains stationary.</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Parallel-plate Couette flow with linear velocity profile">
+<defs>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#553333"/></marker>
+<marker id="arrowBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#5487aa"/></marker>
+</defs>
+<rect x="60" y="60" width="520" height="14" fill="#c9b8b8" stroke="#553333" stroke-width="1.5"/>
+<rect x="60" y="226" width="520" height="14" fill="#8B5353" stroke="#553333" stroke-width="1.5"/>
+<text x="590" y="72" font-size="14" fill="#553333">Upper plate (fixed)</text>
+<text x="590" y="240" font-size="14" fill="#553333">Lower plate (moves at V)</text>
+<line x1="300" y1="252" x2="420" y2="252" stroke="#553333" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="430" y="256" font-size="14" fill="#553333">V</text>
+<line x1="100" y1="74" x2="100" y2="226" stroke="#5c6b72" stroke-width="1.5"/>
+<line x1="94" y1="74" x2="106" y2="74" stroke="#5c6b72"/>
+<line x1="94" y1="226" x2="106" y2="226" stroke="#5c6b72"/>
+<text x="76" y="155" font-size="14" fill="#5c6b72">Y</text>
+<polygon points="180,226 180,74 420,74 420,226" fill="#edf5fb" stroke="#5487aa" stroke-width="1.5" opacity="0.55"/>
+<line x1="180" y1="226" x2="420" y2="74" stroke="#5487aa" stroke-width="2"/>
+<line x1="180" y1="226" x2="260" y2="226" stroke="#5487aa" stroke-width="2" marker-end="url(#arrowBlue)"/>
+<line x1="225" y1="188" x2="285" y2="188" stroke="#5487aa" stroke-width="2" marker-end="url(#arrowBlue)"/>
+<line x1="270" y1="150" x2="310" y2="150" stroke="#5487aa" stroke-width="2" marker-end="url(#arrowBlue)"/>
+<line x1="315" y1="112" x2="335" y2="112" stroke="#5487aa" stroke-width="2" marker-end="url(#arrowBlue)"/>
+<text x="430" y="150" font-size="13" fill="#5487aa">v<tspan baseline-shift="sub" font-size="10">x</tspan>(y) linear</text>
+<text x="180" y="286" font-size="13" fill="#5c6b72">y = 0 at moving plate; y = Y at fixed plate</text>
+</svg>
+<figcaption><b>Figure 1.1-1.</b> Couette flow between two parallel plates. The lower plate moves at velocity V; the upper plate is fixed. At steady state the velocity profile is linear, v<sub>x</sub> = V(1 − y/Y).</figcaption>
+</figure>
+
+<p>As the lower plate moves, the fluid close to it also begins to move. That fluid then influences the neighbouring fluid layers. Eventually, a steady velocity distribution is established across the space between the plates. The book calls this <b>laminar flow</b>.</p>
+
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="Transient development of velocity profile toward steady linear profile">
+<defs>
+<marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker>
+</defs>
+<line x1="70" y1="210" x2="600" y2="210" stroke="#5c6b72" stroke-width="1.5"/>
+<line x1="70" y1="40" x2="600" y2="40" stroke="#5c6b72" stroke-width="1.5"/>
+<text x="610" y="215" font-size="12" fill="#5c6b72">y</text>
+<text x="76" y="30" font-size="12" fill="#5c6b72">fixed plate</text>
+<text x="76" y="236" font-size="12" fill="#5c6b72">moving plate, v = V</text>
+<path d="M70,210 C120,208 150,205 170,205 L170,210 Z" fill="#f2d9d9" stroke="#c08a8a" stroke-dasharray="4 3"/>
+<path d="M70,210 C140,205 200,150 260,150 C320,150 360,185 420,200 L420,210 Z" fill="#edf5fb" stroke="#8fb3cc" stroke-dasharray="4 3"/>
+<line x1="70" y1="210" x2="600" y2="40" stroke="#5487aa" stroke-width="2.2"/>
+<text x="470" y="120" font-size="12" fill="#5487aa">steady linear profile</text>
+<text x="190" y="196" font-size="11" fill="#c08a8a">small t</text>
+<text x="300" y="140" font-size="11" fill="#8fb3cc">intermediate t</text>
+</svg>
+<figcaption><b>Figure 1.1-2.</b> Transient development of the velocity profile. Momentum diffuses from the moving plate into the fluid; the profile approaches the steady linear shape as t → ∞.</figcaption>
+</figure>
+
+<h3>What is laminar flow?</h3>
+<p>Laminar flow is an orderly type of fluid motion in which neighbouring fluid layers slide past one another. For comparison, imagine pouring syrup slowly — its motion is relatively orderly. Turbulent flow, on the other hand, is irregular and chaotic, as can occur in a high-speed mixer. For this first example, we are considering laminar flow.</p>
+</section>
+
+<section class="panel" id="force">
+<h2>2. Why is a force required?</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed p. 12 · Eq. 1.1-1</div>
+<p>After the steady motion has been established, a constant force <span class="math">F</span> must be applied to the lower plate to keep it moving. Why? Because the fluid resists the relative motion between its layers.</p>
+<p>The force required depends on three things:</p>
+<ol>
+<li>The area of the plate, <span class="math">A</span>.</li>
+<li>The velocity of the moving plate, <span class="math">V</span>.</li>
+<li>The distance between the plates, <span class="math">Y</span>.</li>
+</ol>
+<p>The book introduces the following proportional relationship:</p>
+<div class="eq">F ∝ A V / Y</div>
+<p>Introducing a proportionality constant, the relationship becomes:</p>
+<div class="boxed">F = μ A V / Y</div>
+<p>Here, <span class="math">μ</span> represents the viscosity of the fluid.</p>
+<div class="callout gold"><b>Important:</b> This relationship describes the simple steady shearing arrangement being studied. It is not yet the most general form of Newton’s law of viscosity.</div>
+<h3>Understanding the equation</h3>
+<ul>
+<li><b><span class="math">F</span>:</b> force required to maintain the plate’s motion, measured in newtons (N).</li>
+<li><b><span class="math">μ</span>:</b> dynamic viscosity of the fluid.</li>
+<li><b><span class="math">A</span>:</b> area of the plate, measured in square metres (m²).</li>
+<li><b><span class="math">V</span>:</b> velocity of the moving plate, measured in metres per second (m/s).</li>
+<li><b><span class="math">Y</span>:</b> distance between the plates, measured in metres (m).</li>
+</ul>
+<p>Let us understand what happens when each variable changes.</p>
+<ul>
+<li><b>If the plate area increases:</b> more fluid is affected by the moving plate, so a greater force is required.</li>
+<li><b>If the plate velocity increases:</b> the fluid experiences a greater rate of shearing, so a greater force is required.</li>
+<li><b>If the distance between the plates increases:</b> the velocity change occurs over a greater distance, so the required force decreases.</li>
+<li><b>If viscosity increases:</b> the fluid offers greater resistance to shearing, so a greater force is required.</li>
+</ul>
+</section>
+
+<section class="panel" id="stress">
+<h2>3. Introducing shear stress</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed p. 12</div>
+<p>The textbook now changes its notation. Instead of working directly with the force <span class="math">F</span>, it introduces the force per unit area. This quantity is called <b>shear stress</b>. We write:</p>
+<div class="boxed">τ<sub>yx</sub> = F / A</div>
+<p>The notation indicates the direction of the force and the orientation of the surface. For this arrangement, <span class="math">τ<sub>yx</sub></span> represents the <span class="math">x</span>-direction force per unit area acting across a plane perpendicular to the <span class="math">y</span>-direction, using the book’s convention.</p>
+<p>The velocity difference divided by the distance between the plates is represented by <span class="math">V/Y</span>. For the velocity distribution, the book expresses this using the velocity gradient:</p>
+<div class="eq">−dv<sub>x</sub>/dy</div>
+<p>The negative sign is important because it follows the book’s chosen direction and sign convention for momentum transport.</p>
+</section>
+
+<section class="panel" id="newton">
+<h2>4. Newton’s law of viscosity</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed pp. 12–13 · Eq. 1.1-2</div>
+<p>Combining these quantities gives:</p>
+<div class="boxed">τ<sub>yx</sub> = −μ (dv<sub>x</sub>/dy)</div>
+<p>This is <b>Newton’s law of viscosity</b>, as introduced in Section 1.1.</p>
+<table><tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td><span class="math">τ<sub>yx</sub></span></td><td>Shear stress</td></tr>
+<tr><td><span class="math">μ</span></td><td>Dynamic viscosity</td></tr>
+<tr><td><span class="math">v<sub>x</sub></span></td><td>Fluid velocity in the x-direction</td></tr>
+<tr><td><span class="math">y</span></td><td>Distance in the y-direction</td></tr>
+<tr><td><span class="math">dv<sub>x</sub>/dy</span></td><td>Velocity gradient in the y-direction</td></tr>
+<tr><td>Negative sign</td><td>Represents the book’s momentum-flux sign convention</td></tr></table>
+<h3>What does this equation tell us?</h3>
+<p>It tells us that, for a Newtonian fluid, the shear stress is proportional to the negative velocity gradient. In simpler language: <b>the greater the change in fluid velocity over a given distance, the greater the shear stress required to produce that motion, provided the viscosity remains constant.</b></p>
+<p>This relationship is fundamental to fluid mechanics and chemical engineering.</p>
+</section>
+
+<section class="panel" id="fluidtypes">
+<h2>5. Newtonian and non-Newtonian fluids</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed p. 13</div>
+<p>The textbook explains that fluids described by Newton’s law of viscosity are called <b>Newtonian fluids</b>. Examples include many ordinary gases and liquids under normal conditions.</p>
+<p>However, some complex fluids do not follow this simple relationship. These are called <b>non-Newtonian fluids</b>. Examples include:</p>
+<ul>
+<li>Some polymeric liquids.</li>
+<li>Suspensions.</li>
+<li>Pastes.</li>
+<li>Slurries.</li>
+</ul>
+<p>The distinction is important because the ordinary constant-viscosity model may not adequately describe the flow of non-Newtonian materials.</p>
+</section>
+
+<section class="panel" id="momentum">
+<h2>6. Momentum transport inside the fluid</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed p. 13</div>
+<p>This is one of the most important physical explanations in Section 1.1.</p>
+<p>Consider the fluid close to the moving lower plate. The plate transfers momentum to the fluid near its surface. That fluid then transfers momentum to the neighbouring fluid layer. The process continues through the fluid. Consequently, <span class="math">x</span>-momentum is transported in the positive <span class="math">y</span>-direction.</p>
+<p>The book explains that shear stress can also be interpreted as a <b>flux of momentum</b>. Remember:</p>
+<div class="eq">Flux = quantity transferred per unit area per unit time</div>
+<p>This means that viscosity is not merely about a fluid being thick or thin. It is also a mechanism through which momentum is transferred between neighbouring fluid layers.</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Molecular exchange carrying x-momentum between fluid layers">
+<defs>
+<marker id="m1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker>
+<marker id="m2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5487aa"/></marker>
+</defs>
+<rect x="60" y="60" width="520" height="90" fill="#edf5fb" stroke="#5487aa" stroke-width="1.2"/>
+<rect x="60" y="150" width="520" height="90" fill="#f7eeee" stroke="#8B5353" stroke-width="1.2"/>
+<text x="70" y="82" font-size="13" fill="#5487aa">Upper layer: lower x-velocity</text>
+<text x="70" y="232" font-size="13" fill="#8B5353">Lower layer: higher x-velocity</text>
+<line x1="60" y1="150" x2="580" y2="150" stroke="#553333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="150" cy="105" r="7" fill="#5487aa"/><text x="140" y="109" font-size="11" fill="#fff">A</text>
+<circle cx="260" cy="195" r="7" fill="#8B5353"/><text x="250" y="199" font-size="11" fill="#fff">B</text>
+<circle cx="380" cy="110" r="7" fill="#5487aa"/><text x="370" y="114" font-size="11" fill="#fff">C</text>
+<circle cx="490" cy="190" r="7" fill="#8B5353"/><text x="480" y="194" font-size="11" fill="#fff">D</text>
+<line x1="160" y1="118" x2="250" y2="178" stroke="#8B5353" stroke-width="2" marker-end="url(#m1)"/>
+<line x1="270" y1="182" x2="190" y2="122" stroke="#5487aa" stroke-width="2" marker-end="url(#m2)"/>
+<line x1="390" y1="122" x2="480" y2="178" stroke="#8B5353" stroke-width="2" marker-end="url(#m1)"/>
+<line x1="500" y1="182" x2="410" y2="122" stroke="#5487aa" stroke-width="2" marker-end="url(#m2)"/>
+<text x="300" y="276" font-size="12" fill="#5c6b72">net x-momentum transfer is from the faster layer to the slower layer (+y direction)</text>
+</svg>
+<figcaption><b>Figure 1.1-3.</b> Molecular picture of momentum transport. Molecules crossing from the faster layer into the slower layer carry excess x-momentum; the reverse exchange carries less. The net result is a flux of x-momentum in the +y direction.</figcaption>
+</figure>
+
+<h3>The downhill analogy</h3>
+<p>The book uses the idea of something moving downhill. Think about these three situations:</p>
+<ul>
+<li>A ball moves from a higher elevation towards a lower elevation.</li>
+<li>Heat moves from a region of higher temperature towards a region of lower temperature.</li>
+<li>Momentum is transferred from a region of higher fluid velocity towards a region of lower fluid velocity.</li>
+</ul>
+<p>In this explanation, the velocity gradient acts as the driving force for momentum transport. This idea will become particularly important when we study heat and mass transfer later.</p>
+</section>
+
+<section class="panel" id="viscosities">
+<h2>7. Dynamic viscosity and kinematic viscosity</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed p. 13</div>
+<h3>Dynamic viscosity</h3>
+<p>Dynamic viscosity is represented by:</p>
+<div class="boxed">μ</div>
+<p>Its SI unit is:</p>
+<div class="boxed">Pa·s</div>
+<p>It measures a fluid’s resistance to shearing motion.</p>
+<h3>Kinematic viscosity</h3>
+<p>Kinematic viscosity is represented by the Greek letter:</p>
+<div class="boxed">ν</div>
+<p>It is defined as:</p>
+<div class="boxed">ν = μ / ρ</div>
+<p>Where:</p>
+<ul>
+<li><span class="math">ν</span> = kinematic viscosity.</li>
+<li><span class="math">μ</span> = dynamic viscosity.</li>
+<li><span class="math">ρ</span> = fluid density.</li>
+</ul>
+<p>Its SI unit is:</p>
+<div class="boxed">m²/s</div>
+<div class="callout blue"><b>Do not confuse the two:</b> dynamic viscosity measures resistance to shearing. Kinematic viscosity is dynamic viscosity divided by density.</div>
+</section>
+
+<section class="panel" id="units">
+<h2>8. Units of viscosity</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.1 · printed pp. 13–15 · Tables 1.1-1 to 1.1-4</div>
+<p>From Newton’s law:</p>
+<div class="eq">τ<sub>yx</sub> = −μ (dv<sub>x</sub>/dy)</div>
+<p>Rearranging:</p>
+<div class="eq">μ = −τ<sub>yx</sub> / (dv<sub>x</sub>/dy)</div>
+<p>In SI units:</p>
+<div class="eq">τ<sub>yx</sub> = N/m²</div>
+<div class="eq">dv<sub>x</sub>/dy = (m/s)/m = s⁻¹</div>
+<p>Therefore:</p>
+<div class="eq">μ = (N/m²) / s⁻¹</div>
+<p>Hence:</p>
+<div class="boxed">μ = Pa·s</div>
+<p>This is the SI unit of dynamic viscosity.</p>
+<h3>Temperature and pressure dependence (brief note)</h3>
+<p>The textbook notes that gas viscosity generally increases with temperature at low density, whereas liquid viscosity usually decreases with temperature. For gases away from the critical point, viscosity is essentially independent of pressure over moderate ranges; for liquids, the pressure dependence is weak at ordinary conditions and becomes significant only at very high pressures. Near the critical point, both phases become sensitive to pressure.</p>
+</section>
+
+<section class="panel" id="check11">
+<span class="section-label">CHECK YOUR UNDERSTANDING · SECTION 1.1</span>
+<h2>Before we proceed further</h2>
+<div class="bookref"><b>Textbook reference:</b> Review of Section 1.1 · printed pp. 12–15</div>
+<p>These questions will help us confirm that you understand the foundation of Section 1.1.</p>
+<div class="quizq"><b>Question 1:</b> What physical property describes a fluid’s resistance to flow?<details><summary>Reveal discussion</summary>Viscosity (dynamic viscosity, μ).</details></div>
+<div class="quizq"><b>Question 2:</b> In the two-parallel-plate arrangement, why is a force required to keep the lower plate moving at constant velocity?<details><summary>Reveal discussion</summary>Because the fluid resists the relative motion between its layers. A constant force must be applied to balance the viscous resistance and maintain steady motion.</details></div>
+<div class="quizq"><b>Question 3:</b> State Newton’s law of viscosity as presented in the textbook.<details><summary>Reveal discussion</summary>τ<sub>yx</sub> = −μ (dv<sub>x</sub>/dy).</details></div>
+<div class="quizq"><b>Question 4:</b> What is the difference between a Newtonian fluid and a non-Newtonian fluid?<details><summary>Reveal discussion</summary>A Newtonian fluid follows τ = −μ dv/dy with a constant viscosity; a non-Newtonian fluid does not follow this simple linear relationship — its apparent resistance can depend on shear rate, time or flow history.</details></div>
+<div class="quizq"><b>Question 5:</b> What does the velocity gradient dv<sub>x</sub>/dy represent physically?<details><summary>Reveal discussion</summary>The rate at which the x-velocity changes with distance in the y-direction. It has units of s⁻¹ and acts as the driving force for molecular momentum transport.</details></div>
+<div class="quizq"><b>Question 6:</b> State the relationship between dynamic viscosity and kinematic viscosity.<details><summary>Reveal discussion</summary>ν = μ/ρ, with SI units m²/s.</details></div>
+<div class="quizq"><b>Question 7:</b> What is the SI unit of dynamic viscosity?<details><summary>Reveal discussion</summary>Pa·s = kg/(m·s).</details></div>
+<div class="quizq"><b>Question 8:</b> Explain how momentum is transferred from the moving plate through the fluid.<details><summary>Reveal discussion</summary>The moving plate transfers x-momentum to the adjacent fluid layer. That layer transfers momentum to the next, and so on. The net effect is x-momentum transported in the positive y-direction, described as a momentum flux.</details></div>
+</section>
+
+<section class="panel" id="s12">
+<span class="section-label">SECTION 1.2</span><h2>Generalization of Newton’s Law of Viscosity</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.2 · printed pp. 16–20</div>
+<p>Section 1.1 considered a restricted flow: the fluid moved in the x-direction, the x-velocity varied only with y, and the other two velocity components were zero. That simple situation allowed one shear-stress component to describe the viscous momentum transfer.</p>
+<p>Most fluid flows are more complicated. In a pipe bend, stirred tank, converging passage, mixing vessel or reactor, the fluid can move in several directions. Each velocity component may vary with all three spatial coordinates and may also change with time. We therefore need a relationship that is more general than the one-dimensional law, but which reduces to it in the parallel-plate case.</p>
+</section>
+
+<section class="panel" id="stresscomponents">
+<h2>1.2.1 Velocity components and the nine stress components</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.2 · printed pp. 16–18 · Fig. 1.2-1 and Table 1.2-1</div>
+<p>For a general flow, the velocity vector is written:</p>
+<div class="eq">v = v<sub>x</sub> i + v<sub>y</sub> j + v<sub>z</sub> k</div>
+<p>The scalar components <span class="math">v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub></span> describe motion along x, y and z. Each may be a function of x, y, z and time t.</p>
+<p>Now consider a tiny cube of fluid. There are three possible orientations for a coordinate-aligned face: a face perpendicular to x, one perpendicular to y, and one perpendicular to z. On each face, the force per unit area can have x-, y- and z-components. Three face orientations multiplied by three force directions produce nine stress components.</p>
+
+<figure>
+<svg viewBox="0 0 640 360" role="img" aria-label="Fluid cube showing stress components on its faces">
+<defs>
+<marker id="s1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#553333"/></marker>
+<marker id="s2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5487aa"/></marker>
+<marker id="s3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#43845c"/></marker>
+</defs>
+<polygon points="250,120 400,120 400,240 250,240" fill="#f7f8fa" stroke="#553333" stroke-width="1.6"/>
+<polygon points="250,120 310,80 460,80 400,120" fill="#eef2f4" stroke="#553333" stroke-width="1.6"/>
+<polygon points="400,120 460,80 460,200 400,240" fill="#e4eaee" stroke="#553333" stroke-width="1.6"/>
+<text x="300" y="186" font-size="12" fill="#5c6b72">fluid element</text>
+<line x1="400" y1="150" x2="450" y2="150" stroke="#553333" stroke-width="2" marker-end="url(#s1)"/>
+<line x1="400" y1="180" x2="450" y2="180" stroke="#5487aa" stroke-width="2" marker-end="url(#s2)"/>
+<line x1="400" y1="210" x2="450" y2="210" stroke="#43845c" stroke-width="2" marker-end="url(#s3)"/>
+<text x="455" y="154" font-size="11" fill="#553333">τ<tspan baseline-shift="sub" font-size="9">xx</tspan></text>
+<text x="455" y="184" font-size="11" fill="#5487aa">τ<tspan baseline-shift="sub" font-size="9">xy</tspan></text>
+<text x="455" y="214" font-size="11" fill="#43845c">τ<tspan baseline-shift="sub" font-size="9">xz</tspan></text>
+<line x1="330" y1="120" x2="330" y2="70" stroke="#553333" stroke-width="2" marker-end="url(#s1)"/>
+<line x1="360" y1="120" x2="360" y2="70" stroke="#5487aa" stroke-width="2" marker-end="url(#s2)"/>
+<line x1="390" y1="120" x2="390" y2="70" stroke="#43845c" stroke-width="2" marker-end="url(#s3)"/>
+<text x="300" y="64" font-size="11" fill="#553333">τ<tspan baseline-shift="sub" font-size="9">yx</tspan></text>
+<text x="345" y="64" font-size="11" fill="#5487aa">τ<tspan baseline-shift="sub" font-size="9">yy</tspan></text>
+<text x="385" y="64" font-size="11" fill="#43845c">τ<tspan baseline-shift="sub" font-size="9">yz</tspan></text>
+<line x1="310" y1="80" x2="270" y2="55" stroke="#553333" stroke-width="2" marker-end="url(#s1)"/>
+<line x1="340" y1="80" x2="300" y2="55" stroke="#5487aa" stroke-width="2" marker-end="url(#s2)"/>
+<line x1="370" y1="80" x2="330" y2="55" stroke="#43845c" stroke-width="2" marker-end="url(#s3)"/>
+<text x="230" y="52" font-size="11" fill="#553333">τ<tspan baseline-shift="sub" font-size="9">zx</tspan></text>
+<text x="300" y="40" font-size="11" fill="#5487aa">τ<tspan baseline-shift="sub" font-size="9">zy</tspan></text>
+<text x="365" y="40" font-size="11" fill="#43845c">τ<tspan baseline-shift="sub" font-size="9">zz</tspan></text>
+<line x1="80" y1="300" x2="150" y2="300" stroke="#5c6b72" stroke-width="1.5" marker-end="url(#s1)"/>
+<line x1="80" y1="300" x2="80" y2="230" stroke="#5c6b72" stroke-width="1.5" marker-end="url(#s1)"/>
+<line x1="80" y1="300" x2="40" y2="320" stroke="#5c6b72" stroke-width="1.5" marker-end="url(#s1)"/>
+<text x="154" y="304" font-size="12" fill="#5c6b72">x</text>
+<text x="72" y="224" font-size="12" fill="#5c6b72">y</text>
+<text x="26" y="334" font-size="12" fill="#5c6b72">z</text>
+</svg>
+<figcaption><b>Figure 1.2-1.</b> A fluid element with the nine stress components. On each coordinate face there are three force directions. The first subscript gives the face normal direction; the second gives the force or momentum direction.</figcaption>
+</figure>
+
+<div class="eq">τ = <br>⎡ τ<sub>xx</sub> &nbsp; τ<sub>xy</sub> &nbsp; τ<sub>xz</sub> ⎤<br>⎢ τ<sub>yx</sub> &nbsp; τ<sub>yy</sub> &nbsp; τ<sub>yz</sub> ⎥<br>⎣ τ<sub>zx</sub> &nbsp; τ<sub>zy</sub> &nbsp; τ<sub>zz</sub> ⎦</div>
+<p>This matrix is the viscous-stress tensor. It is a compact way of storing all nine components. The first index identifies the direction normal to the surface (the direction across which the momentum flux is considered); the second index identifies the direction of the momentum component or force.</p>
+<table><tr><th>Component</th><th>Physical interpretation</th></tr>
+<tr><td><span class="math">τ<sub>yx</sub></span></td><td>x-momentum flux across a surface perpendicular to y</td></tr>
+<tr><td><span class="math">τ<sub>xy</sub></span></td><td>y-momentum flux across a surface perpendicular to x</td></tr>
+<tr><td><span class="math">τ<sub>zz</sub></span></td><td>z-momentum flux across a surface perpendicular to z; a normal viscous stress</td></tr>
+<tr><td><span class="math">τ<sub>rz</sub></span></td><td>In cylindrical coordinates, z-momentum flux across a surface perpendicular to r</td></tr></table>
+<p>The diagonal terms (<span class="math">τ<sub>xx</sub>, τ<sub>yy</sub>, τ<sub>zz</sub></span>) are normal viscous stresses. The off-diagonal terms are shear stresses. Do not confuse the index order with the row or column labels used in a different convention; use the physical definition given by the textbook.</p>
+<div class="callout gold"><b>Normal viscous stress is not pressure:</b> pressure acts normal to a surface even in a fluid at rest. A normal viscous stress such as τ<sub>xx</sub> exists only when there is a velocity gradient along the corresponding direction, for example in an extensional or converging flow.</div>
+</section>
+
+<section class="panel" id="moleculartensor">
+<h2>1.2.2 Pressure forces and molecular stresses</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.2 · printed pp. 17–18 · Eq. 1.2-2</div>
+<p>When the tiny cube is cut along a plane, the force that the removed portion of fluid had exerted on the exposed surface must be represented. The book separates this force into two contributions.</p>
+<p><b>Pressure contribution:</b> pressure acts perpendicular to the surface. It is present whether the fluid is stationary or moving.</p>
+<p><b>Viscous contribution:</b> viscous forces arise when there are velocity gradients. In a general flow, a viscous force on a surface need not point purely normal or purely tangential to that surface; its vector can have several components.</p>
+<p>To combine pressure and viscous effects, the book defines the molecular stress (molecular momentum-flux) tensor:</p>
+<div class="boxed">π<sub>ij</sub> = p δ<sub>ij</sub> + τ<sub>ij</sub></div>
+<p>Here <span class="math">p</span> is thermodynamic pressure, <span class="math">δ<sub>ij</sub></span> is the Kronecker delta, and <span class="math">τ<sub>ij</sub></span> is the viscous-stress component.</p>
+<div class="eq">δ<sub>ij</sub> = { 1, when i = j; &nbsp; 0, when i ≠ j }</div>
+<p>The Kronecker delta ensures that pressure contributes only when the two indices are the same. Thus pressure appears on the diagonal of the molecular tensor:</p>
+<div class="eq">π = <br>⎡ p+τ<sub>xx</sub> &nbsp; τ<sub>xy</sub> &nbsp; τ<sub>xz</sub> ⎤<br>⎢ τ<sub>yx</sub> &nbsp; p+τ<sub>yy</sub> &nbsp; τ<sub>yz</sub> ⎥<br>⎣ τ<sub>zx</sub> &nbsp; τ<sub>zy</sub> &nbsp; p+τ<sub>zz</sub> ⎦</div>
+<p>The word “molecular” distinguishes this tensor from the convective momentum-flux tensor introduced later in Section 1.7. The pressure term is associated with molecular motion, and the viscous term represents momentum transfer arising from velocity gradients.</p>
+</section>
+
+<section class="panel" id="generalized">
+<h2>1.2.3 The generalized Newton’s law</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.2 · printed pp. 18–19 · Eqs. 1.2-3 to 1.2-7</div>
+<p>The book develops the form of a general Newtonian constitutive relationship. There are nine stress components and nine velocity-gradient components. In the most general linear proposal, each stress component could be a linear combination of all nine velocity gradients, giving 81 coefficients:</p>
+<div class="eq">3 × 3 × 3 × 3 = 3⁴ = 81</div>
+<p>These coefficients are not all independent for an ordinary isotropic Newtonian fluid. The book imposes physical restrictions to reduce the number of material constants.</p>
+<h3>Restriction 1 — Linear dependence</h3>
+<p>The viscous stresses are taken to be linear combinations of the velocity gradients. Doubling a velocity-gradient contribution doubles its corresponding stress contribution, with the material coefficients unchanged.</p>
+<h3>Restriction 2 — No time derivatives or time integrals</h3>
+<p>For the Newtonian-fluid model being developed, the stress at a given instant is related to the velocity gradients at that instant. Viscoelastic fluids require time derivatives or time integrals to represent elastic response and memory effects.</p>
+<h3>Restriction 3 — Pure rigid-body rotation should not create viscous stress</h3>
+<p>Imagine a fluid element rotating as a perfectly rigid object, without changing its shape. Pure rotation is not the same as shearing or stretching. The constitutive relationship must therefore respond to deformation, not to rigid-body rotation alone. This requirement leads to symmetric combinations of velocity gradients:</p>
+<div class="eq">∂v<sub>j</sub>/∂x<sub>i</sub> + ∂v<sub>i</sub>/∂x<sub>j</sub></div>
+<p>Interchanging i and j leaves this combination unchanged. It is the symmetric part of the velocity-gradient information that describes local deformation.</p>
+
+<div class="diagram-grid two">
+<figure>
+<svg viewBox="0 0 300 260" role="img" aria-label="Rigid-body rotation of a fluid element">
+<defs><marker id="r1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5487aa"/></marker></defs>
+<rect x="90" y="80" width="90" height="90" fill="#edf5fb" stroke="#5487aa" stroke-width="1.6"/>
+<text x="100" y="196" font-size="12" fill="#5c6b72">initial square</text>
+<path d="M135 50 A 60 60 0 0 1 190 95" fill="none" stroke="#5487aa" stroke-width="2" marker-end="url(#r1)"/>
+<text x="150" y="44" font-size="12" fill="#5487aa">rotation Ω</text>
+<rect x="90" y="80" width="90" height="90" fill="none" stroke="#5487aa" stroke-width="1.6" stroke-dasharray="5 4" transform="rotate(18 135 125)"/>
+<text x="60" y="235" font-size="12" fill="#5c6b72">shape unchanged, no viscous stress</text>
+</svg>
+<figcaption><b>Figure 1.2-2a.</b> Rigid-body rotation: the element rotates but does not change shape. No viscous deformation, hence no viscous stress from this motion alone.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 260" role="img" aria-label="Shear deformation of a fluid element">
+<defs><marker id="r2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker></defs>
+<rect x="90" y="80" width="90" height="90" fill="#f7eeee" stroke="#8B5353" stroke-width="1.6"/>
+<polygon points="90,170 180,170 210,80 120,80" fill="#f2d9d9" stroke="#8B5353" stroke-width="1.6" opacity="0.75"/>
+<line x1="180" y1="170" x2="210" y2="80" stroke="#8B5353" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="90" y="205" font-size="12" fill="#5c6b72">shear deformation</text>
+<text x="60" y="235" font-size="12" fill="#5c6b72">shape changes → viscous stress</text>
+</svg>
+<figcaption><b>Figure 1.2-2b.</b> Shear deformation: the element changes shape. The symmetric velocity-gradient combination captures this deformation and produces viscous stress.</figcaption>
+</figure>
+</div>
+
+<h3>Restriction 4 — Isotropy</h3>
+<p>An isotropic fluid has no preferred material direction. Its viscous response should not depend on how the coordinate axes are rotated. After applying these restrictions, the 81 general coefficients reduce to two scalar coefficients:</p>
+<div class="eq">A = −μ &nbsp;&nbsp;&nbsp;&nbsp; B = 2μ/3 − K</div>
+<p><span class="math">μ</span> is the viscosity introduced in Section 1.1. <span class="math">K</span> is the dilatational viscosity, associated with the part of the viscous response connected with volumetric expansion or contraction.</p>
+<h3>1.2.4 Generalized Newton’s law</h3>
+<div class="boxed">τ<sub>ij</sub> = −μ(∂v<sub>j</sub>/∂x<sub>i</sub> + ∂v<sub>i</sub>/∂x<sub>j</sub>) + (2μ/3 − K)(∇·v)δ<sub>ij</sub></div>
+<p>This is the generalized Newtonian viscous-stress relationship. It describes the viscous stress components for a three-dimensional Newtonian fluid under the assumptions just outlined.</p>
+<table><tr><th>Symbol / expression</th><th>Meaning</th><th>Units</th></tr>
+<tr><td><span class="math">τ<sub>ij</sub></span></td><td>Viscous momentum-flux / stress component</td><td>Pa</td></tr>
+<tr><td><span class="math">μ</span></td><td>Viscosity</td><td>Pa·s</td></tr>
+<tr><td><span class="math">K</span></td><td>Dilatational viscosity</td><td>Pa·s</td></tr>
+<tr><td><span class="math">v<sub>i</sub>, v<sub>j</sub></span></td><td>Velocity components</td><td>m/s</td></tr>
+<tr><td><span class="math">x<sub>i</sub>, x<sub>j</sub></span></td><td>Cartesian coordinates</td><td>m</td></tr>
+<tr><td><span class="math">∂v/∂x</span></td><td>Velocity gradient</td><td>s⁻¹</td></tr>
+<tr><td><span class="math">∇·v</span></td><td>Divergence of velocity</td><td>s⁻¹</td></tr>
+<tr><td><span class="math">δ<sub>ij</sub></span></td><td>Kronecker delta</td><td>Dimensionless</td></tr></table>
+<p>Notice the structure. The first term contains the symmetric velocity-gradient combination and viscosity. The second term contains the divergence, the Kronecker delta and the coefficient involving μ and K. The divergence term affects diagonal components because the Kronecker delta is zero for off-diagonal indices.</p>
+</section>
+
+<section class="panel" id="divergence">
+<h2>1.2.5 Understanding velocity divergence and dilatational viscosity</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.2 · printed pp. 19–20</div>
+<p>The divergence of the velocity vector in Cartesian coordinates is:</p>
+<div class="eq">∇·v = ∂v<sub>x</sub>/∂x + ∂v<sub>y</sub>/∂y + ∂v<sub>z</sub>/∂z</div>
+<p>Each term measures how the corresponding velocity component changes along its own coordinate direction. Their sum gives the local volumetric expansion rate per unit volume for a continuum fluid element.</p>
+<ul><li><b>Positive divergence:</b> the small fluid element is locally expanding.</li><li><b>Negative divergence:</b> the small fluid element is locally contracting.</li><li><b>Zero divergence:</b> there is no local volumetric expansion or contraction.</li></ul>
+<p>For an incompressible liquid under the usual continuum-flow description, the velocity field satisfies <span class="math">∇·v=0</span>. Therefore the term involving the divergence vanishes from the generalized viscous-stress expression.</p>
+<div class="eq">∇·v = 0 &nbsp; ⇒ &nbsp; (2μ/3 − K)(∇·v)δ<sub>ij</sub> = 0</div>
+<p>The book also notes that kinetic theory gives <span class="math">K=0</span> for monatomic gases at low density. Dilatational viscosity can matter in describing sound absorption in polyatomic gases and in liquid systems containing gas bubbles. In many ordinary incompressible-liquid flow calculations, the divergence term is zero and K is not needed.</p>
+<div class="callout blue"><b>Stokes’ hypothesis:</b> a common simplification sets K = 0 (equivalently, the bulk viscosity λ = −2μ/3 in an alternative notation). This is exact for monatomic gases at low density and is a good approximation for many ordinary fluids. It is an assumption, not a law; for polyatomic gases and for sound-absorption problems, K may be retained.</div>
+<h3>Recovering Section 1.1 from the generalized law</h3>
+<p>This is a key consistency test. Return to the parallel-plate flow: <span class="math">v<sub>x</sub>=v<sub>x</sub>(y)</span>, while <span class="math">v<sub>y</sub>=0</span> and <span class="math">v<sub>z</sub>=0</span>. The divergence is zero. Choose the component <span class="math">i=y</span>, <span class="math">j=x</span>:</p>
+<div class="eq">τ<sub>yx</sub> = −μ(∂v<sub>x</sub>/∂y + ∂v<sub>y</sub>/∂x)</div>
+<p>Since <span class="math">v<sub>y</sub>=0</span>, its x-derivative is zero. Hence:</p>
+<div class="eq">τ<sub>yx</sub> = −μ dv<sub>x</sub>/dy</div>
+<p>We have recovered the original one-dimensional Newton’s law. This confirms that the generalized equation includes the simple plate-flow relationship as a special case.</p>
+</section>
+
+<section class="panel" id="coordinates">
+<h2>1.2.6 Coordinate systems and the sign convention</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.2 · printed pp. 19–20 · Fig. 1.2-2</div>
+<p>The book later uses Cartesian, cylindrical and spherical coordinates. Cartesian coordinates are useful for rectangular channels and simple geometries. Cylindrical coordinates are natural for pipes, annuli and rotating equipment. Spherical coordinates are useful for spherical particles, droplets and other spherical geometries.</p>
+<p>The physical interpretation of a stress component remains the same in each coordinate system. For example, <span class="math">τ<sub>rz</sub></span> in cylindrical coordinates is the viscous flux of z-momentum across a surface perpendicular to the radial direction r. Equivalently, it is the viscous force in the z-direction per unit area of a surface normal to r.</p>
+<h3>Selected stress components in cylindrical coordinates</h3>
+<table>
+<tr><th>Component</th><th>Expression for a Newtonian fluid (incompressible, K term omitted)</th></tr>
+<tr><td>τ<sub>rz</sub></td><td>−μ[∂v<sub>z</sub>/∂r + ∂v<sub>r</sub>/∂z]</td></tr>
+<tr><td>τ<sub>rθ</sub></td><td>−μ[r ∂(v<sub>θ</sub>/r)/∂r + (1/r) ∂v<sub>r</sub>/∂θ]</td></tr>
+<tr><td>τ<sub>θz</sub></td><td>−μ[(1/r) ∂v<sub>z</sub>/∂θ + ∂v<sub>θ</sub>/∂z]</td></tr>
+<tr><td>τ<sub>rr</sub></td><td>−2μ ∂v<sub>r</sub>/∂r</td></tr>
+<tr><td>τ<sub>θθ</sub></td><td>−2μ[(1/r) ∂v<sub>θ</sub>/∂θ + v<sub>r</sub>/r]</td></tr>
+<tr><td>τ<sub>zz</sub></td><td>−2μ ∂v<sub>z</sub>/∂z</td></tr>
+</table>
+<p>These expressions are the cylindrical-coordinate forms of the generalized law with the divergence term dropped for incompressible flow. They are listed here so that the notation encountered later in the textbook is recognizable; the derivation follows the same symmetry and isotropy reasoning as in Cartesian coordinates.</p>
+<h3>The sign convention must be kept consistent</h3>
+<p>In this book, <span class="math">τ<sub>yx</sub></span> is defined as the x-direction force on a plane perpendicular to y, with the specified direction from the fluid region of lesser y toward the region of greater y. Other fluid mechanics texts may use the opposite sign convention and write the simple-shear relation with a plus sign.</p>
+<div class="callout gold"><b>Do not mix conventions:</b> A positive or negative sign has meaning only after the surface normal, momentum direction and side of the surface have been specified. The book’s convention is internally consistent with its treatment of heat flux, mass flux and convective momentum flux. Use the book’s convention throughout this course.</div>
+<h3>Normal stresses are also possible in a flowing fluid</h3>
+<p>It is tempting to think that viscosity produces only shear stresses. The generalized relationship shows why that is incomplete. When a velocity component changes along its own direction, a normal viscous stress can occur. For example, in a converging passage, the axial velocity can increase as the available cross-sectional area decreases. The corresponding axial velocity gradient can produce a nonzero normal viscous-stress component.</p>
+
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="Normal viscous stress in extensional flow">
+<defs><marker id="e1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker></defs>
+<polygon points="80,70 560,110 560,150 80,190" fill="#f7eeee" stroke="#8B5353" stroke-width="1.6"/>
+<line x1="120" y1="130" x2="220" y2="130" stroke="#8B5353" stroke-width="2" marker-end="url(#e1)"/>
+<line x1="420" y1="130" x2="520" y2="130" stroke="#8B5353" stroke-width="2" marker-end="url(#e1)"/>
+<text x="250" y="122" font-size="12" fill="#5c6b72">∂v<tspan baseline-shift="sub" font-size="9">x</tspan>/∂x &gt; 0</text>
+<text x="250" y="156" font-size="12" fill="#5c6b72">produces normal stress τ<tspan baseline-shift="sub" font-size="9">xx</tspan></text>
+<text x="80" y="220" font-size="12" fill="#5c6b72">converging passage: axial velocity increases along x</text>
+</svg>
+<figcaption><b>Figure 1.2-3.</b> Extensional or converging flow. The axial velocity changes along its own direction, producing a normal viscous stress τ<sub>xx</sub>. Viscosity is not limited to shear stresses.</figcaption>
+</figure>
+</section>
+
+<section class="panel" id="s17">
+<span class="section-label">SECTION 1.7</span><h2>Convective Momentum Transport</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed pp. 34–36 · Figs. 1.7-1 and 1.7-2</div>
+<p>We are now moving directly to <b>Section 1.7</b>. This section introduces a second way momentum moves in a fluid. In Section 1.2, we studied <b>molecular momentum transport</b>. Here, we study <b>convective momentum transport</b> — the transport of momentum because the fluid itself is moving.</p>
+<p>This distinction is very important because it will help us develop the momentum balance equations in the following chapters.</p>
+</section>
+
+<section class="panel" id="whatis">
+<h2>1. What is convective momentum transport?</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed p. 34</div>
+<p>Let us begin with a simple idea. Imagine water flowing through a pipe. The water has:</p>
+<ul>
+<li>A density, <span class="math">ρ</span>.</li>
+<li>A velocity, <span class="math">v</span>.</li>
+<li>Momentum because it has mass and is moving.</li>
+</ul>
+<p>As the water flows, it carries its momentum from one location to another. That movement of momentum due to the <b>bulk motion of the fluid</b> is called convective momentum transport.</p>
+<p>Compare the two mechanisms:</p>
+<table><tr><th>Mechanism</th><th>How momentum is transported</th></tr>
+<tr><td>Molecular transport</td><td>Through molecular motion and molecular interactions, even when considering motion relative to the bulk fluid</td></tr>
+<tr><td>Convective transport</td><td>By the bulk fluid moving and carrying its momentum with it</td></tr></table>
+<p>For example, when water flows through a pipe, the water entering a particular section carries momentum into that section. That is convective transport.</p>
+</section>
+
+<section class="panel" id="moved">
+<h2>2. Momentum carried by a moving fluid</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed pp. 34–35 · Fig. 1.7-1</div>
+<p>The momentum of an object is:</p>
+<div class="eq">Momentum = mass × velocity</div>
+<p>For a fluid, we often work with momentum per unit volume. The mass of fluid per unit volume is its density, <span class="math">ρ</span>. Therefore:</p>
+<div class="boxed">Momentum per unit volume = ρv</div>
+<p>Let us examine every term:</p>
+<ul>
+<li><span class="math">ρ</span> = fluid density, measured in kg/m³.</li>
+<li><span class="math">v</span> = fluid velocity vector, measured in m/s.</li>
+<li><span class="math">ρv</span> = momentum per unit volume.</li>
+</ul>
+<p><b>Unit check:</b></p>
+<div class="eq">(kg/m³) × (m/s) = kg/(m²·s)</div>
+<p>This is the unit of momentum per unit volume.</p>
+<p>Remember that velocity is a vector. It has three components:</p>
+<div class="eq">v = v<sub>x</sub> i + v<sub>y</sub> j + v<sub>z</sub> k</div>
+<p>Consequently, the fluid can carry x-, y- and z-momentum.</p>
+</section>
+
+<section class="panel" id="xsurface">
+<h2>3. Momentum crossing a surface perpendicular to the x-direction</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed pp. 34–35 · Table 1.7-1</div>
+<p>Bird first considers a small cube-shaped region of fluid and examines three mutually perpendicular surfaces. Let us concentrate on the surface perpendicular to the x-direction.</p>
+<p>The volume rate of flow through a surface of unit area perpendicular to x is:</p>
+<div class="eq">v<sub>x</sub></div>
+<p>Why? The general volume flow rate through a surface is:</p>
+<div class="eq">Q = A v<sub>x</sub></div>
+<p>where:</p>
+<ul>
+<li><span class="math">Q</span> = volume flow rate, m³/s.</li>
+<li><span class="math">A</span> = surface area, m².</li>
+<li><span class="math">v<sub>x</sub></span> = velocity component normal to the surface, m/s.</li>
+</ul>
+<p>For unit area, <span class="math">A = 1 m²</span>, so:</p>
+<div class="eq">Q = v<sub>x</sub></div>
+<p>The fluid crossing this surface carries momentum per unit volume equal to <span class="math">ρv</span>. Therefore, the convective momentum flux vector is:</p>
+<div class="boxed">ρ v<sub>x</sub> v</div>
+<p>This is one of the most important expressions in this section.</p>
+<h3>Breaking down the formula</h3>
+<ul>
+<li><span class="math">ρ</span>: density of the fluid.</li>
+<li><span class="math">v<sub>x</sub></span>: velocity carrying fluid across the surface in the x-direction.</li>
+<li><span class="math">v</span>: momentum per unit mass, represented by the velocity vector.</li>
+</ul>
+<p>Notice something important: there are two velocity factors. One describes how quickly fluid crosses the surface. The other identifies the momentum carried by that fluid.</p>
+<p>Expanding the vector gives:</p>
+<div class="eq">ρ v<sub>x</sub> v = ρ v<sub>x</sub> (v<sub>x</sub> i + v<sub>y</sub> j + v<sub>z</sub> k)</div>
+<p>Multiplying through:</p>
+<div class="boxed">ρ v<sub>x</sub> v = ρ v<sub>x</sub>² i + ρ v<sub>x</sub> v<sub>y</sub> j + ρ v<sub>x</sub> v<sub>z</sub> k</div>
+<p>These three terms represent:</p>
+<table><tr><th>Expression</th><th>Meaning</th></tr>
+<tr><td><span class="math">ρ v<sub>x</sub>²</span></td><td>x-momentum transported across a surface perpendicular to x</td></tr>
+<tr><td><span class="math">ρ v<sub>x</sub> v<sub>y</sub></span></td><td>y-momentum transported across a surface perpendicular to x</td></tr>
+<tr><td><span class="math">ρ v<sub>x</sub> v<sub>z</sub></span></td><td>z-momentum transported across a surface perpendicular to x</td></tr></table>
+<div class="callout blue"><b>Important:</b> The surface is perpendicular to x in all three cases. What changes is the component of momentum being transported.</div>
+
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="Convective momentum flux through three coordinate planes">
+<defs>
+<marker id="c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5487aa"/></marker>
+<marker id="c2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker>
+</defs>
+<line x1="120" y1="240" x2="260" y2="240" stroke="#5c6b72" stroke-width="1.5" marker-end="url(#c1)"/>
+<line x1="120" y1="240" x2="120" y2="100" stroke="#5c6b72" stroke-width="1.5" marker-end="url(#c1)"/>
+<line x1="120" y1="240" x2="50" y2="285" stroke="#5c6b72" stroke-width="1.5" marker-end="url(#c1)"/>
+<text x="264" y="244" font-size="12" fill="#5c6b72">x</text>
+<text x="112" y="94" font-size="12" fill="#5c6b72">y</text>
+<text x="36" y="298" font-size="12" fill="#5c6b72">z</text>
+<rect x="300" y="110" width="80" height="130" fill="#edf5fb" stroke="#5487aa" stroke-width="1.6" opacity="0.85"/>
+<text x="306" y="104" font-size="12" fill="#5487aa">x-normal surface</text>
+<line x1="340" y1="175" x2="420" y2="175" stroke="#5487aa" stroke-width="2.4" marker-end="url(#c1)"/>
+<text x="424" y="179" font-size="12" fill="#5487aa">v<tspan baseline-shift="sub" font-size="9">x</tspan>ρv</text>
+<rect x="440" y="150" width="120" height="70" fill="#f7eeee" stroke="#8B5353" stroke-width="1.6" opacity="0.85"/>
+<text x="446" y="144" font-size="12" fill="#8B5353">y-normal surface</text>
+<line x1="500" y1="185" x2="500" y2="250" stroke="#8B5353" stroke-width="2.4" marker-end="url(#c2)"/>
+<text x="506" y="248" font-size="12" fill="#8B5353">v<tspan baseline-shift="sub" font-size="9">y</tspan>ρv</text>
+<rect x="200" y="250" width="120" height="50" fill="#edf7f0" stroke="#43845c" stroke-width="1.6" opacity="0.85"/>
+<text x="200" y="316" font-size="12" fill="#43845c">z-normal surface</text>
+<line x1="260" y1="275" x2="330" y2="300" stroke="#43845c" stroke-width="2.4" marker-end="url(#c1)"/>
+<text x="336" y="304" font-size="12" fill="#43845c">v<tspan baseline-shift="sub" font-size="9">z</tspan>ρv</text>
+</svg>
+<figcaption><b>Figure 1.7-1.</b> Convective momentum flux across the three coordinate planes. The first velocity factor is the normal component that carries fluid across the surface; the vector ρv is the momentum per unit volume carried by that fluid.</figcaption>
+</figure>
+</section>
+
+<section class="panel" id="othersurfaces">
+<h2>4. Momentum transport through the other two surfaces</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed p. 35 · Table 1.7-1</div>
+<p>The same reasoning applies to surfaces perpendicular to the y- and z-directions.</p>
+<p>For a surface perpendicular to y:</p>
+<div class="boxed">ρ v<sub>y</sub> v</div>
+<p>Expanding:</p>
+<div class="eq">ρ v<sub>y</sub> v = ρ v<sub>y</sub> v<sub>x</sub> i + ρ v<sub>y</sub>² j + ρ v<sub>y</sub> v<sub>z</sub> k</div>
+<p>For a surface perpendicular to z:</p>
+<div class="boxed">ρ v<sub>z</sub> v</div>
+<p>Expanding:</p>
+<div class="eq">ρ v<sub>z</sub> v = ρ v<sub>z</sub> v<sub>x</sub> i + ρ v<sub>z</sub> v<sub>y</sub> j + ρ v<sub>z</sub>² k</div>
+<p>We can now collect all nine components into one matrix.</p>
+</section>
+
+<section class="panel" id="tensor17">
+<h2>5. The convective momentum-flux tensor</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed p. 35 · Table 1.7-1</div>
+<p>The complete convective momentum-flux tensor is:</p>
+<div class="boxed">ρ v v = ρ<br>⎡ v<sub>x</sub>² &nbsp; v<sub>x</sub>v<sub>y</sub> &nbsp; v<sub>x</sub>v<sub>z</sub> ⎤<br>⎢ v<sub>y</sub>v<sub>x</sub> &nbsp; v<sub>y</sub>² &nbsp; v<sub>y</sub>v<sub>z</sub> ⎥<br>⎣ v<sub>z</sub>v<sub>x</sub> &nbsp; v<sub>z</sub>v<sub>y</sub> &nbsp; v<sub>z</sub>² ⎦</div>
+<p>This is a <b>second-order tensor</b> because it has two indices, representing the direction of transport and the component of momentum transported.</p>
+<p>Let us understand its arrangement.</p>
+<table><tr><th>Component</th><th>Meaning</th></tr>
+<tr><td><span class="math">ρ v<sub>x</sub>²</span></td><td>x-momentum across a surface perpendicular to x</td></tr>
+<tr><td><span class="math">ρ v<sub>x</sub>v<sub>y</sub></span></td><td>y-momentum across a surface perpendicular to x</td></tr>
+<tr><td><span class="math">ρ v<sub>y</sub>v<sub>x</sub></span></td><td>x-momentum across a surface perpendicular to y</td></tr>
+<tr><td><span class="math">ρ v<sub>y</sub>²</span></td><td>y-momentum across a surface perpendicular to y</td></tr>
+<tr><td><span class="math">ρ v<sub>z</sub>v<sub>x</sub></span></td><td>x-momentum across a surface perpendicular to z</td></tr>
+<tr><td><span class="math">ρ v<sub>z</sub>²</span></td><td>z-momentum across a surface perpendicular to z</td></tr></table>
+<p>The rule to remember is:</p>
+<ul>
+<li><b>First index:</b> direction normal to the surface, or direction of transport.</li>
+<li><b>Second index:</b> component of momentum being transported.</li>
+</ul>
+<p>This is consistent with the convention we established earlier in the chapter.</p>
+<h3>Unit analysis of the tensor</h3>
+<p>Consider one component:</p>
+<div class="eq">ρ v<sub>x</sub>v<sub>y</sub></div>
+<p>Substitute the SI units:</p>
+<div class="eq">= (kg/m³) × (m/s) × (m/s)</div>
+<p>Therefore:</p>
+<div class="boxed">ρ v<sub>x</sub>v<sub>y</sub> = kg/(m·s²) = Pa</div>
+<p>Every component of the convective momentum-flux tensor has units of pressure, or N/m². This is a useful result: <b>convective momentum flux has the same dimensions as stress.</b></p>
+<div class="callout gold"><b>However, do not confuse their physical origins.</b> Convective momentum flux comes from bulk fluid motion, while molecular momentum flux comes from molecular processes and pressure.</div>
+
+<table>
+<tr><th>Surface normal</th><th>x-momentum flux</th><th>y-momentum flux</th><th>z-momentum flux</th></tr>
+<tr><td>x</td><td>ρv<sub>x</sub>v<sub>x</sub></td><td>ρv<sub>x</sub>v<sub>y</sub></td><td>ρv<sub>x</sub>v<sub>z</sub></td></tr>
+<tr><td>y</td><td>ρv<sub>y</sub>v<sub>x</sub></td><td>ρv<sub>y</sub>v<sub>y</sub></td><td>ρv<sub>y</sub>v<sub>z</sub></td></tr>
+<tr><td>z</td><td>ρv<sub>z</sub>v<sub>x</sub></td><td>ρv<sub>z</sub>v<sub>y</sub></td><td>ρv<sub>z</sub>v<sub>z</sub></td></tr>
+</table>
+<p class="small">Table 1.7-1 (summary). Convective momentum-flux components for the three coordinate planes.</p>
+</section>
+
+<section class="panel" id="arbitrary">
+<h2>6. Convective momentum flux through an arbitrarily oriented surface</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed p. 36 · Fig. 1.7-2</div>
+<p>So far, we have considered surfaces perpendicular to the x-, y- and z-directions. But what happens if a surface is tilted? Bird introduces a unit normal vector, <span class="math">n</span>, to describe the orientation of any surface. A unit normal vector has magnitude one:</p>
+<div class="eq">|n| = 1</div>
+<p>The velocity component normal to that surface is:</p>
+<div class="eq">n · v</div>
+<p>The dot product tells us how much of the fluid velocity is directed through the surface. For a small surface area <span class="math">dS</span>, the volume flow rate through it is:</p>
+<div class="boxed">dQ = (n · v) dS</div>
+<p>where:</p>
+<ul>
+<li><span class="math">dQ</span> = volume flow rate through the small surface, m³/s.</li>
+<li><span class="math">n</span> = unit normal vector.</li>
+<li><span class="math">v</span> = fluid velocity vector.</li>
+<li><span class="math">dS</span> = small surface area, m².</li>
+</ul>
+<p>Multiplying the volume flow rate by density gives the mass flow rate:</p>
+<div class="eq">dṁ = ρ(n · v) dS</div>
+<p>The momentum transported per unit mass is <span class="math">v</span>. Therefore, the rate of momentum transport is:</p>
+<div class="eq">ρ(n · v) v dS</div>
+<p>Dividing by the surface area <span class="math">dS</span>, we obtain the convective momentum flux:</p>
+<div class="boxed">(n · v) ρ v</div>
+<p>Using tensor notation, Bird expresses this as:</p>
+<div class="boxed">n · (ρ v v)</div>
+<p>These two expressions describe the same physical quantity: the convective momentum flux through a surface with unit normal <span class="math">n</span>.</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Convective flux through an arbitrarily oriented surface">
+<defs>
+<marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5487aa"/></marker>
+<marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker>
+<marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#43845c"/></marker>
+</defs>
+<polygon points="230,150 410,100 460,190 280,240" fill="#edf5fb" stroke="#5487aa" stroke-width="1.8" opacity="0.85"/>
+<text x="300" y="270" font-size="13" fill="#5487aa">tilted surface dS</text>
+<line x1="345" y1="170" x2="345" y2="60" stroke="#8B5353" stroke-width="2.4" marker-end="url(#a2)"/>
+<text x="352" y="70" font-size="13" fill="#8B5353">n (unit normal)</text>
+<line x1="345" y1="170" x2="520" y2="120" stroke="#5487aa" stroke-width="2.4" marker-end="url(#a1)"/>
+<text x="500" y="108" font-size="13" fill="#5487aa">v</text>
+<line x1="345" y1="170" x2="345" y2="120" stroke="#43845c" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+<text x="352" y="136" font-size="12" fill="#43845c">n·v</text>
+<path d="M345 140 A 30 30 0 0 1 372 158" fill="none" stroke="#5c6b72" stroke-width="1.4"/>
+<text x="372" y="140" font-size="12" fill="#5c6b72">θ</text>
+<text x="80" y="60" font-size="13" fill="#5c6b72">flux through surface = (n·v)ρv</text>
+<text x="80" y="82" font-size="12" fill="#5c6b72">only the normal velocity component carries fluid across the surface</text>
+</svg>
+<figcaption><b>Figure 1.7-2.</b> Convective flux through an arbitrarily oriented surface. The unit normal n defines the surface orientation; n·v is the normal velocity that carries fluid across dS; the momentum per unit volume is ρv.</figcaption>
+</figure>
+
+<h3>What does the sign mean?</h3>
+<ul>
+<li>If <span class="math">n·v &gt; 0</span>, fluid crosses the surface in the direction of the chosen normal.</li>
+<li>If <span class="math">n·v &lt; 0</span>, fluid crosses in the opposite direction.</li>
+<li>If <span class="math">n·v = 0</span>, there is no flow through the surface, so the convective momentum flux through it is zero.</li>
+</ul>
+<p>This is why the surface orientation matters.</p>
+</section>
+
+<section class="panel" id="combined">
+<h2>7. Combining molecular and convective momentum transport</h2>
+<div class="bookref"><b>Textbook reference:</b> Section 1.7 · printed p. 36 · Eq. 1.7-2 and Table 1.7-2</div>
+<p>Now we connect Section 1.7 to what we studied in Section 1.2. Recall that molecular momentum transport involves:</p>
+<ol>
+<li>Pressure contribution.</li>
+<li>Viscous contribution.</li>
+</ol>
+<p>We represented the molecular momentum-flux tensor as:</p>
+<div class="boxed">π = p δ + τ</div>
+<p>where:</p>
+<ul>
+<li><span class="math">p</span> = thermodynamic pressure.</li>
+<li><span class="math">δ</span> = identity tensor, represented by the Kronecker delta.</li>
+<li><span class="math">τ</span> = viscous stress tensor.</li>
+</ul>
+<p>Section 1.7 adds convective momentum transport:</p>
+<div class="eq">ρ v v</div>
+<p>Therefore, the <b>combined momentum-flux tensor</b> is:</p>
+<div class="boxed">Φ = p δ + τ + ρ v v</div>
+<p>Here, <span class="math">Φ</span> represents the total momentum flux by molecular and convective mechanisms.</p>
+<table><tr><th>Contribution</th><th>What it represents</th></tr>
+<tr><td><span class="math">p δ</span></td><td>Momentum transport associated with pressure</td></tr>
+<tr><td><span class="math">τ</span></td><td>Momentum transport associated with viscosity</td></tr>
+<tr><td><span class="math">ρ v v</span></td><td>Momentum transport associated with bulk fluid motion</td></tr></table>
+<h3>Why is this equation important?</h3>
+<p>Because when we analyse fluid flow, we cannot always consider molecular transport alone. For example, consider liquid flowing through a pipe:</p>
+<ul>
+<li>The moving liquid carries momentum along the pipe: convective transport.</li>
+<li>Viscous interactions transfer momentum between neighbouring layers of liquid: molecular transport.</li>
+<li>Pressure also contributes to the momentum flux.</li>
+</ul>
+<p>The combined expression accounts for all three.</p>
+
+<figure>
+<svg viewBox="0 0 640 280" role="img" aria-label="Control volume with molecular and convective momentum fluxes">
+<defs>
+<marker id="f1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5487aa"/></marker>
+<marker id="f2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8B5353"/></marker>
+<marker id="f3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#43845c"/></marker>
+</defs>
+<rect x="200" y="80" width="240" height="130" fill="#f7f8fa" stroke="#553333" stroke-width="1.8"/>
+<text x="270" y="150" font-size="13" fill="#5c6b72">control volume</text>
+<line x1="120" y1="120" x2="198" y2="120" stroke="#5487aa" stroke-width="2.4" marker-end="url(#f1)"/>
+<line x1="442" y1="170" x2="520" y2="170" stroke="#5487aa" stroke-width="2.4" marker-end="url(#f1)"/>
+<text x="90" y="112" font-size="12" fill="#5487aa">convective in</text>
+<text x="500" y="160" font-size="12" fill="#5487aa">convective out</text>
+<line x1="200" y1="100" x2="160" y2="70" stroke="#8B5353" stroke-width="2.2" marker-end="url(#f2)"/>
+<text x="120" y="62" font-size="12" fill="#8B5353">molecular (p, τ)</text>
+<line x1="440" y1="190" x2="480" y2="220" stroke="#8B5353" stroke-width="2.2" marker-end="url(#f2)"/>
+<line x1="320" y1="210" x2="320" y2="250" stroke="#43845c" stroke-width="2.2" marker-end="url(#f3)"/>
+<text x="330" y="248" font-size="12" fill="#43845c">gravity / external force</text>
+<text x="80" y="250" font-size="12" fill="#5c6b72">net momentum flux + forces = rate of momentum accumulation</text>
+</svg>
+<figcaption><b>Figure 1.7-3.</b> A control volume receiving and losing momentum by molecular and convective mechanisms. The combined tensor Φ = pδ + τ + ρvv is the object that enters the momentum balance.</figcaption>
+</figure>
+
+<h3>8. Understanding the components of the combined tensor</h3>
+<p>The combined tensor is:</p>
+<div class="eq">Φ = <br>⎡ p+τ<sub>xx</sub>+ρv<sub>x</sub>² &nbsp; τ<sub>xy</sub>+ρv<sub>x</sub>v<sub>y</sub> &nbsp; τ<sub>xz</sub>+ρv<sub>x</sub>v<sub>z</sub> ⎤<br>⎢ τ<sub>yx</sub>+ρv<sub>y</sub>v<sub>x</sub> &nbsp; p+τ<sub>yy</sub>+ρv<sub>y</sub>² &nbsp; τ<sub>yz</sub>+ρv<sub>y</sub>v<sub>z</sub> ⎥<br>⎣ τ<sub>zx</sub>+ρv<sub>z</sub>v<sub>x</sub> &nbsp; τ<sub>zy</sub>+ρv<sub>z</sub>v<sub>y</sub> &nbsp; p+τ<sub>zz</sub>+ρv<sub>z</sub>² ⎦</div>
+<p>Notice that pressure appears only on the diagonal because the pressure contribution acts normal to a surface. The viscous and convective contributions can have both diagonal and off-diagonal components.</p>
+<p>For example:</p>
+<div class="boxed">Φ<sub>xy</sub> = τ<sub>xy</sub> + ρ v<sub>x</sub>v<sub>y</sub></div>
+<p>This represents the combined flux of y-momentum across a surface perpendicular to x. It contains:</p>
+<ul>
+<li><span class="math">τ<sub>xy</sub></span>: molecular transport of y-momentum.</li>
+<li><span class="math">ρ v<sub>x</sub>v<sub>y</sub></span>: convective transport of y-momentum.</li>
+</ul>
+<div class="callout blue"><b>Important:</b> The first subscript identifies the direction of transport; the second identifies the momentum component being transported.</div>
+<div class="callout green"><b>Preview of the equation of motion:</b> when the combined flux Φ is inserted into a momentum balance on a differential fluid element, the result is the equation of motion. For a Newtonian fluid with constant ρ and μ, that equation becomes the Navier–Stokes equation. The convective term ρvv is the origin of the nonlinear inertia term (v·∇)v that makes the Navier–Stokes equation so much harder to solve than the corresponding heat or mass diffusion equations.</div>
+</section>
+
+<section class="panel" id="example17">
+<span class="section-label">WORKED NUMERICAL EXAMPLE</span>
+<h2>9. Worked numerical example</h2>
+<div class="bookref"><b>Textbook reference:</b> Teaching example based on the flux definition in Section 1.7 · printed pp. 34–36</div>
+<div class="worked"><h4>Given</h4>
+<div class="eq">ρ = 1000 kg/m³; &nbsp; v<sub>x</sub> = 2 m/s; &nbsp; v<sub>y</sub> = 0.5 m/s</div>
+<p>Calculate the convective flux of y-momentum across a surface perpendicular to x.</p>
+<h4>Step 1: Identify the required equation</h4>
+<div class="boxed">ρ v<sub>x</sub>v<sub>y</sub></div>
+<h4>Step 2: Substitute the values</h4>
+<div class="eq">= 1000(2)(0.5)</div>
+<h4>Step 3: Calculate</h4>
+<div class="boxed">1000 Pa</div>
+<h4>Step 4: Interpret the result</h4>
+<p>The convective flux of y-momentum across the x-normal surface is 1000 Pa. In physical terms, the fluid is moving through the surface in the x-direction while carrying y-momentum because it also has a y-velocity component.</p>
+<p>If <span class="math">v<sub>y</sub> = 0</span>, this particular convective flux would be zero, even though fluid might still be flowing in the x-direction.</p>
+</div>
+</section>
+
+<section class="panel" id="lessons17">
+<h2>10. The most important lessons from Section 1.7</h2>
+<div class="bookref"><b>Textbook reference:</b> Review of Section 1.7 · printed pp. 34–36</div>
+<p>Let us consolidate the equations.</p>
+<table><tr><th>Equation</th><th>What it tells us</th></tr>
+<tr><td><span class="math">ρ v</span></td><td>Momentum per unit volume</td></tr>
+<tr><td><span class="math">ρ v<sub>x</sub> v</span></td><td>Convective momentum flux through an x-normal surface</td></tr>
+<tr><td><span class="math">ρ v<sub>y</sub> v</span></td><td>Convective momentum flux through a y-normal surface</td></tr>
+<tr><td><span class="math">ρ v<sub>z</sub> v</span></td><td>Convective momentum flux through a z-normal surface</td></tr>
+<tr><td><span class="math">ρ v v</span></td><td>Convective momentum-flux tensor</td></tr>
+<tr><td><span class="math">(n·v) ρ v</span></td><td>Convective momentum flux through an arbitrarily oriented surface</td></tr>
+<tr><td><span class="math">p δ + τ + ρ v v</span></td><td>Combined momentum-flux tensor</td></tr></table>
+<h3>A final conceptual distinction</h3>
+<p>Do not confuse these three ideas:</p>
+<ol>
+<li><b>Momentum:</b> how much motion-related momentum the fluid possesses.</li>
+<li><b>Momentum flux:</b> how quickly momentum is transported across a unit area.</li>
+<li><b>Momentum-flux tensor:</b> a mathematical representation of momentum flux in different directions and for different momentum components.</li>
+</ol>
+<p>Section 1.7 completes Chapter 1’s introduction to the mechanisms of momentum transport. The chapter has now established that momentum moves through a fluid by molecular and convective mechanisms. These concepts become essential when we formulate momentum balances in Chapters 2 and 3.</p>
+</section>
+
+<section class="panel" id="check17">
+<span class="section-label">CHECK YOUR UNDERSTANDING · SECTION 1.7</span>
+<h2>Try these questions before we proceed</h2>
+<div class="bookref"><b>Textbook reference:</b> Review of Section 1.7 · printed pp. 34–36</div>
+<div class="quizq"><b>1.</b> What is the main difference between molecular and convective momentum transport?<details><summary>Reveal discussion</summary>Molecular transport occurs through molecular motion and interactions relative to the bulk fluid; convective transport occurs because the bulk fluid itself moves and carries its momentum with it.</details></div>
+<div class="quizq"><b>2.</b> Why does the expression for convective momentum flux contain two velocity terms?<details><summary>Reveal discussion</summary>One velocity factor describes how quickly fluid crosses the surface (the normal component), and the other identifies the momentum carried per unit mass by that fluid (the velocity vector).</details></div>
+<div class="quizq"><b>3.</b> What does ρv<sub>x</sub>v<sub>y</sub> physically represent?<details><summary>Reveal discussion</summary>The convective flux of y-momentum across a surface perpendicular to x. Fluid crosses the surface with x-velocity and carries y-momentum because it has a y-velocity component.</details></div>
+<div class="quizq"><b>4.</b> What is the SI unit of ρv<sub>x</sub>v<sub>y</sub>?<details><summary>Reveal discussion</summary>Pa = kg/(m·s²), the same dimensions as stress.</details></div>
+<div class="quizq"><b>5.</b> In the tensor ρvv, what do the two indices represent?<details><summary>Reveal discussion</summary>The first index is the direction normal to the surface (direction of transport); the second is the component of momentum being transported.</details></div>
+<div class="quizq"><b>6.</b> What happens to convective momentum flux through a surface if the fluid velocity is entirely parallel to that surface?<details><summary>Reveal discussion</summary>It is zero, because n·v = 0, so no fluid crosses the surface.</details></div>
+<div class="quizq"><b>7.</b> Write the expression for the combined momentum-flux tensor and explain its three contributions.<details><summary>Reveal discussion</summary>Φ = pδ + τ + ρvv. pδ is the pressure contribution; τ is the viscous molecular contribution; ρvv is the convective contribution due to bulk fluid motion.</details></div>
+</section>
+
+
+<section class="panel" id="connections">
+<span class="section-label">PUTTING THE IDEAS TOGETHER</span>
+<h2>How Sections 1.1, 1.2 and 1.7 are related</h2>
+<div class="bookref"><b>Textbook connection:</b> Sections 1.1, 1.2 and 1.7 · printed pp. 12–20 and 34–37</div>
+<p>These sections are not three unrelated topics. Bird is building one description of momentum transport in a fluid, moving from a simple one-dimensional case to a general three-dimensional description.</p>
+<div class="callout blue"><b>Start with Section 1.1:</b> A velocity gradient between adjacent fluid layers produces viscous momentum transport. For a Newtonian fluid, viscosity connects the shear stress to the velocity gradient.</div>
+<div class="eq">\[\tau_{yx}=-\mu\dfrac{\partial v_x}{\partial y}\]</div>
+<p>Section 1.1 therefore answers: <em>How is momentum transferred molecularly when neighbouring fluid layers move at different velocities?</em></p>
+<div class="callout"><b>Then Section 1.2 generalizes the same idea:</b> Real flows can have velocity components in the \(x\), \(y\), and \(z\) directions, and each component can vary in all three spatial directions. The single shear-stress relation becomes a stress tensor containing normal and shear components.</div>
+<div class="eq">\[\boldsymbol{\tau}=
+\begin{bmatrix}
+\tau_{xx}&\tau_{xy}&\tau_{xz}\\
+\tau_{yx}&\tau_{yy}&\tau_{yz}\\
+\tau_{zx}&\tau_{zy}&\tau_{zz}
+\end{bmatrix}\]</div>
+<p>Section 1.2 answers: <em>How do we describe molecular momentum transport in a general three-dimensional flow?</em></p>
+<div class="callout green"><b>Finally Section 1.7 introduces bulk-flow transport:</b> A moving fluid carries its own momentum with it. This transport occurs even when we are not describing molecular movement between neighbouring layers.</div>
+<div class="eq">\[\boldsymbol{\Phi}=\boldsymbol{\pi}+\rho\,\mathbf{v}\mathbf{v}
+=p\boldsymbol{\delta}+\boldsymbol{\tau}+\rho\,\mathbf{v}\mathbf{v}\]</div>
+<p>Section 1.7 answers: <em>How much momentum is carried across a surface by the fluid's overall motion, and how do we combine that with molecular transport?</em></p>
+<table>
+<thead><tr><th>Section</th><th>Main question</th><th>Transport mechanism</th><th>What it contributes</th></tr></thead>
+<tbody>
+<tr><td>1.1</td><td>How does a velocity gradient create shear stress?</td><td>Molecular</td><td>Newton's law of viscosity and the meaning of \(\mu\).</td></tr>
+<tr><td>1.2</td><td>How is viscous stress represented in 3D?</td><td>Molecular</td><td>The nine stress components and generalized Newtonian constitutive equation.</td></tr>
+<tr><td>1.7</td><td>How does bulk flow carry momentum?</td><td>Convective</td><td>The tensor \(\rho\mathbf{v}\mathbf{v}\) and the combined momentum-flux tensor.</td></tr>
+</tbody></table>
+<p><b>The overall lesson:</b> When a momentum balance is developed in later chapters, the momentum crossing a surface can involve pressure, viscous stresses, and convective transport. Section 1.1 supplies the physical starting point; Section 1.2 makes the molecular description general; Section 1.7 adds the bulk-flow contribution.</p>
+<div class="callout gold"><b>Important scope note:</b> The complete Chapter 1 also contains Sections 1.3–1.6 on viscosity correlations and molecular theories for gases, liquids, suspensions and emulsions. The current teaching page has detailed discussions of Sections 1.1, 1.2 and 1.7; it should not be mistaken for a complete treatment of every Chapter 1 section.</div>
+</section>
+
+<section class="panel" id="graphs">
+<span class="section-label">GRAPHICAL INTERPRETATION</span>
+<h2>Graphs: turning the equations into physical pictures</h2>
+<p>A graph helps us see what an equation says about the flow. The following examples use simple illustrative values to show the shape and meaning of the relationships. They are teaching plots, not experimental measurements from the textbook.</p>
+
+<div class="graph-card">
+<h4>Graph 1 — Linear velocity profile between parallel plates</h4>
+<p>For steady Newtonian flow between plates, with the lower plate stationary and the upper plate moving at speed \(V\), the idealized profile is linear:</p>
+<div class="eq">\[v_x(y)=\dfrac{V}{Y}y\qquad 0\leq y\leq Y\]</div>
+<svg viewBox="0 0 680 330" role="img" aria-label="Linear velocity profile between two parallel plates">
+<defs><marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#8B5353"/></marker></defs>
+<line x1="90" y1="270" x2="610" y2="270" stroke="#263238" stroke-width="2"/>
+<line x1="90" y1="270" x2="90" y2="35" stroke="#263238" stroke-width="2"/>
+<line x1="90" y1="270" x2="560" y2="65" stroke="#8B5353" stroke-width="4"/>
+<line x1="90" y1="65" x2="560" y2="65" stroke="#8B5353" stroke-dasharray="7 6" stroke-width="2"/>
+<line x1="90" y1="270" x2="560" y2="270" stroke="#8B5353" stroke-dasharray="7 6" stroke-width="2"/>
+<line x1="90" y1="270" x2="90" y2="65" stroke="#8B5353" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="610" y="292" font-size="15" fill="#263238">Velocity, vₓ</text>
+<text x="20" y="40" font-size="15" fill="#263238">y</text>
+<text x="72" y="291" font-size="13" fill="#263238">0</text>
+<text x="65" y="69" font-size="13" fill="#263238">Y</text>
+<text x="100" y="292" font-size="13" fill="#263238">0</text>
+<text x="545" y="52" font-size="14" fill="#8B5353">V</text>
+<text x="285" y="155" font-size="16" fill="#8B5353">vₓ(y) = Vy/Y</text>
+<text x="105" y="310" font-size="13" fill="#5c6b72">Stationary lower plate</text>
+<text x="390" y="35" font-size="13" fill="#5c6b72">Moving upper plate</text>
+<line x1="390" y1="48" x2="540" y2="48" stroke="#8B5353" stroke-width="2" marker-end="url(#arrA)"/>
+</svg>
+<figcaption>The horizontal axis represents the fluid velocity and the vertical axis represents distance across the gap. The straight line means the velocity gradient is constant.</figcaption>
+<p>Because the slope is \(dv_x/dy=V/Y\), the shear-stress magnitude is constant for constant viscosity:</p>
+<div class="eq">\[|\tau_{yx}|=\mu\dfrac{V}{Y}\]</div>
+</div>
+
+<div class="graph-card">
+<h4>Graph 2 — Shear stress versus velocity gradient</h4>
+<p>For a Newtonian fluid, the relationship is linear. The slope of a plot of shear-stress magnitude against the magnitude of the velocity gradient is the dynamic viscosity \(\mu\).</p>
+<svg viewBox="0 0 680 320" role="img" aria-label="Linear Newtonian shear stress versus velocity gradient graph">
+<line x1="85" y1="265" x2="615" y2="265" stroke="#263238" stroke-width="2"/>
+<line x1="85" y1="265" x2="85" y2="30" stroke="#263238" stroke-width="2"/>
+<line x1="85" y1="265" x2="540" y2="55" stroke="#8B5353" stroke-width="4"/>
+<text x="440" y="295" font-size="15" fill="#263238">|dvₓ/dy| (s⁻¹)</text>
+<text x="18" y="35" font-size="15" fill="#263238">|τᵧₓ|</text>
+<text x="68" y="284" font-size="13" fill="#263238">0</text>
+<text x="280" y="155" font-size="16" fill="#8B5353">slope = μ</text>
+<text x="95" y="45" font-size="13" fill="#5c6b72">Newtonian fluid: straight line</text>
+</svg>
+<figcaption>A steeper line represents a larger viscosity. The plot illustrates the constitutive relationship; its numerical scale is intentionally illustrative.</figcaption>
+</div>
+
+<div class="graph-card">
+<h4>Graph 3 — Convective momentum transport depends on bulk velocity</h4>
+<p>For one-dimensional flow in the \(x\)-direction, the \(x\)-momentum carried across an \(x\)-normal plane per unit area per unit time is:</p>
+<div class="eq">\[\rho v_x^2\]</div>
+<p>At constant density, this contribution increases with the square of velocity. Doubling the velocity makes this particular convective momentum-flux component four times as large.</p>
+<svg viewBox="0 0 680 320" role="img" aria-label="Quadratic convective momentum flux versus velocity">
+<line x1="85" y1="265" x2="615" y2="265" stroke="#263238" stroke-width="2"/>
+<line x1="85" y1="265" x2="85" y2="30" stroke="#263238" stroke-width="2"/>
+<path d="M85 265 Q180 262 245 235 T385 155 T540 45" fill="none" stroke="#8B5353" stroke-width="4"/>
+<text x="465" y="295" font-size="15" fill="#263238">Velocity, vₓ</text>
+<text x="18" y="35" font-size="15" fill="#263238">ρvₓ²</text>
+<text x="68" y="284" font-size="13" fill="#263238">0</text>
+<text x="355" y="115" font-size="16" fill="#8B5353">Quadratic trend</text>
+</svg>
+<figcaption>The curve is upward and nonlinear because velocity is squared. The density is treated as constant in this illustration.</figcaption>
+</div>
+</section>
+
+<section class="panel" id="chapter1problems">
+<span class="section-label">CHAPTER-END PRACTICE</span>
+<h2>Chapter 1: selected examples and examination-style problems</h2>
+<div class="bookref"><b>Textbook reference:</b> Questions for Discussion and Problems · printed pp. 37–39</div>
+<p>The book's Chapter 1 end matter contains conceptual questions and problem groups on viscosity, velocity fields, stress components, molecular motion and tensor mechanics. The problems below are selected from those themes and organized as a guided practice set. The statements are paraphrased for teaching; consult the printed problem pages for the complete original wording and data.</p>
+
+<div class="problem">
+<h4>Problem 1 — Velocity profiles and stress components (Textbook Problem 1B.1)</h4>
+<p>For each velocity field, sketch the flow pattern and determine the viscous stress tensor and the convective momentum-flux tensor for a Newtonian fluid. The book uses a constant parameter \(b\).</p>
+<div class="eq">\[\text{(a)}\quad v_x=by,\quad v_y=0,\quad v_z=0\]</div>
+<div class="eq">\[\text{(b)}\quad v_x=by,\quad v_y=bx,\quad v_z=0\]</div>
+<div class="eq">\[\text{(c)}\quad v_x=-by,\quad v_y=bx,\quad v_z=0\]</div>
+<div class="eq">\[\text{(d)}\quad v_x=-\dfrac{1}{2}bx,\quad v_y=-\dfrac{1}{2}by,\quad v_z=bz\]</div>
+<p><b>How to approach it:</b> First calculate the nine velocity derivatives. Then use the generalized Newtonian constitutive equation from Section 1.2 to obtain \(\boldsymbol{\tau}\). Finally form \(\rho\mathbf{v}\mathbf{v}\) using the velocity components to obtain the convective tensor.</p>
+<details><summary>Open the worked guidance for part (a)</summary>
+<p>For \(v_x=by\), the only non-zero first derivative is \(\partial v_x/\partial y=b\). For a Newtonian fluid, the shear components associated with this simple shear are equal in magnitude and symmetric under the usual constitutive relation. In Bird's index convention, \(\tau_{yx}\) is the \(x\)-momentum flux through a \(y\)-normal plane.</p>
+<div class="eq">\[\tau_{yx}=\tau_{xy}=-\mu b\]</div>
+<p>All velocity components except \(v_x\) are zero, so the convective tensor has only its \(xx\) component potentially non-zero:</p>
+<div class="eq">\[\rho\mathbf{v}\mathbf{v}=
+\rho\begin{bmatrix}
+b^2y^2&0&0\\
+0&0&0\\
+0&0&0
+\end{bmatrix}\]</div>
+<p>This is the key distinction: the viscous tensor depends on velocity derivatives, whereas the convective tensor depends on products of velocity components.</p>
+</details>
+</div>
+
+<div class="problem">
+<h4>Problem 2 — A fluid in rigid rotation (Textbook Problem 1B.2)</h4>
+<p>Examine the velocity field in part (c) of Problem 1B.1:</p>
+<div class="eq">\[v_x=-by,\qquad v_y=bx,\qquad v_z=0\]</div>
+<p>(a) Show that the fluid rotates as a rigid body and determine its angular velocity. (b) Evaluate the symmetric and antisymmetric combinations of the velocity derivatives. (c) Explain what this reveals about the development of the generalized Newtonian law in Section 1.2.</p>
+<details><summary>Open the worked reasoning</summary>
+<p>The velocity field can be compared with planar rigid-body rotation:</p>
+<div class="eq">\[\mathbf{v}=\boldsymbol{\omega}\times\mathbf{r}\]</div>
+<p>For rotation about the \(z\)-axis, \(\boldsymbol{\omega}=\omega_z\mathbf{k}\), so \(v_x=-\omega_z y\) and \(v_y=\omega_z x\). Comparing coefficients gives \(\omega_z=b\).</p>
+<p>The symmetric shear-rate combination is:</p>
+<div class="eq">\[\dfrac{\partial v_x}{\partial y}+\dfrac{\partial v_y}{\partial x}=-b+b=0\]</div>
+<p>The antisymmetric combination is:</p>
+<div class="eq">\[\dfrac{\partial v_x}{\partial y}-\dfrac{\partial v_y}{\partial x}=-b-b=-2b\]</div>
+<p>Thus rigid-body rotation has angular motion but no rate of deformation in this idealized field. This is why the constitutive law is built from the appropriate symmetric velocity-gradient combinations rather than treating every velocity derivative as a viscous deformation.</p>
+</details>
+</div>
+
+<div class="problem">
+<h4>Problem 3 — Uniform rotation in vector form (Textbook Problem 1D.1)</h4>
+<p>Show that a fluid undergoing pure rigid rotation can be represented by:</p>
+<div class="eq">\[\mathbf{v}=\boldsymbol{\omega}\times\mathbf{r}\]</div>
+<p>Then determine the relevant velocity-gradient combinations and interpret the result using the generalized stress relation. This problem tests whether you can connect vector notation, Cartesian components and the tensor discussion.</p>
+</div>
+
+<div class="problem">
+<h4>Problem 4 — Force on a surface of arbitrary orientation (Textbook Problem 1D.2)</h4>
+<p>Use a small tetrahedral fluid element in mechanical equilibrium to show how the force per unit area acting on an arbitrarily oriented plane is related to the stress tensor and the plane's unit normal.</p>
+<div class="eq">\[\mathbf{t}(\mathbf{n})=\mathbf{n}\cdot\boldsymbol{\pi}\]</div>
+<p><b>What the examiner is testing:</b> whether you understand why a stress tensor is needed, how projected areas enter the force balance, and how the normal vector identifies the orientation of the plane.</p>
+</div>
+
+<div class="problem">
+<h4>Problem 5 — Conceptual comparison: molecular and convective momentum transport</h4>
+<p>Explain the difference between molecular and convective momentum transport. Give one physical situation in which each is important, and explain why both contributions appear in the combined momentum-flux tensor.</p>
+<div class="eq">\[\boldsymbol{\Phi}=\underbrace{p\boldsymbol{\delta}+\boldsymbol{\tau}}_{\text{molecular}}
++\underbrace{\rho\mathbf{v}\mathbf{v}}_{\text{convective}}\]</div>
+</div>
+
+<div class="callout gold"><b>Exam technique:</b> For every tensor problem, write down the velocity components first, list their derivatives, state the index convention, calculate the viscous stress, and only then calculate the convective tensor. Keep the two mechanisms separate until the final combination.</div>
+<p class="small">Scope reminder: Chapter 1 also includes end problems on dense-gas viscosity, gas mixtures, liquid viscosity, molecular velocity distributions and suspension viscosity. Those require the omitted Sections 1.3–1.6 and should be handled after those sections have been taught in detail.</p>
+</section>
+
+<section class="panel" id="closing">
+<h2>Closing connection to the next chapters</h2>
+<div class="bookref"><b>Textbook reference:</b> Connection to the momentum balances in Chapters 2 and 3 · printed p. 36</div>
+<p>We have followed the progression of Chapter 1: from the simple shear experiment, to the tensor description of molecular momentum transport, and then to momentum carried by bulk fluid motion. The next step in the textbook is to use these fluxes in momentum balances. In those balances, we will account for momentum entering and leaving a region, momentum accumulation, and forces acting on the fluid.</p>
+<div class="callout green"><b>Keep these three ideas clear:</b><br>1. Newton’s law relates viscous stress to velocity gradient for a Newtonian fluid.<br>2. The generalized law extends that relation to three-dimensional flow.<br>3. The convective tensor accounts for momentum carried by the moving fluid itself.</div>
+<p class="small">Next: Chapter 2 — applying momentum transport concepts to fluid-flow problems and momentum balances.</p>
+</section>
+<footer>Living Oracles Global Institute · LOGI<br><b>Faith. Excellence. Impact.</b></footer>
+</main></div>
+</body></html>
