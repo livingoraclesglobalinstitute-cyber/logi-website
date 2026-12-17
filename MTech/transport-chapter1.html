@@ -35,9 +35,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
 .explain-box b{color:#2d5e3f}
 .ref-eq{background:#fff;border:1px dashed #8B5353;border-radius:8px;padding:12px 16px;margin:12px 0;font:1.05rem/1.7 "Times New Roman",serif}
 .ref-eq .src{display:block;font: .78rem/1.4 Arial,sans-serif;color:var(--muted);margin-top:5px}
-.sol-step{border-left:4px solid #8B5353;padding:2px 0 2px 16px;margin:22px 0}
-.sol-step h4{margin:0 0 6px;color:var(--brand);font-size:1.08rem}
-.sol-step .why{font-size:.92rem;color:var(--muted);margin:6px 0 10px}
 @media(max-width:820px){.shell{grid-template-columns:1fr}nav{position:static;max-height:none}nav .navlinks{display:grid;grid-template-columns:1fr 1fr;gap:2px}}
 @media(max-width:480px){nav .navlinks{grid-template-columns:1fr}.panel{padding:19px}table{font-size:.86rem}th,td{padding:8px}}
 @media print{body{background:#fff}.shell{display:block}nav,button{display:none}.panel{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000;padding:20px}}
@@ -45,7 +42,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
 </head>
 <body>
 <header><div class="hero">
-<div class="eyebrow">MTech Chemical Engineering</div>
+<div class="eyebrow">Living Oracles Global Institute · MTech Chemical Engineering</div>
 <h1>Chapter 1: Viscosity and the Mechanisms of Momentum Transport</h1>
 <p><b>Textbook-guided discussion:</b> Newton’s law of viscosity, its three-dimensional generalization, and convective momentum transport, following Bird, Stewart and Lightfoot’s progression, terminology, notation and examples — with drawn SVG diagrams and a dedicated exam application section solving MChe 551 Question 2 and Question 3.</p>
 <div class="chips"><span>Section 1.1</span><span>Section 1.2</span><span>Section 1.7</span><span>Book discussion</span><span>Worked examples</span><span>SVG diagrams</span><span>Exam Q2 &amp; Q3</span><span>Formula-sheet equations</span></div>
@@ -680,15 +677,17 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
 <section class="panel" id="examintro">
 <span class="section-label">EXAM APPLICATION · MCHE 551</span>
 <h2>Solving Question 2 and Question 3 using Chapter 1</h2>
-<p>This section reproduces the original exam questions <b>verbatim</b>, explains what each question is really asking and how it connects to Chapter 1, then carries out the <b>full detailed solution</b> for every part: every simplification, every integration, every boundary condition and every numerical substitution is shown.</p>
-<div class="callout blue"><b>Structure of each part:</b> (1) Original exam text → (2) What is this question really asking? → (3) Formula-sheet equation used → (4) Detailed step-by-step solution → (5) Boxed final answer.</div>
+<p>This section reproduces the original exam questions <b>verbatim</b>, explains what each question is really asking and how it connects to Chapter 1, then carries out the full solution.</p>
+<div class="callout blue"><b>Structure of each part:</b> (1) Original exam text → (2) What is this question really asking? → (3) Chapter 1 connection → (4) Step-by-step solution → (5) Boxed final answer.</div>
 <div class="callout gold"><b>Relevant equations from the supplied formula sheet used in this section:</b><br>
 • Continuity (general): <span class="math">∂ρ/∂t + ∇·(ρv) = 0</span>; for constant ρ: <span class="math">∇·v = 0</span><br>
-• §B.6 equation of motion for Newtonian fluid, constant ρ and μ, Cartesian x-component:<br>
+• Equation of motion for Newtonian fluid, constant ρ and μ (§B.6), Cartesian x-component:<br>
 <span class="math">ρ(∂v<sub>x</sub>/∂t + v<sub>x</sub>∂v<sub>x</sub>/∂x + v<sub>y</sub>∂v<sub>x</sub>/∂y + v<sub>z</sub>∂v<sub>x</sub>/∂z) = −∂p/∂x + μ(∂²v<sub>x</sub>/∂x² + ∂²v<sub>x</sub>/∂y² + ∂²v<sub>x</sub>/∂z²) + ρg<sub>x</sub></span><br>
-• §B.9 equation of energy for pure Newtonian fluid, constant ρ and k, Cartesian:<br>
+• Equation of energy for pure Newtonian fluid, constant ρ and k (§B.9), Cartesian:<br>
 <span class="math">ρĈ<sub>p</sub>(∂T/∂t + v<sub>x</sub>∂T/∂x + v<sub>y</sub>∂T/∂y + v<sub>z</sub>∂T/∂z) = k(∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z²) + μΦ<sub>v</sub></span><br>
-• §B.5-5 equation of motion in terms of τ, cylindrical θ-component, with <span class="math">τ<sub>rθ</sub> = −μ r d(v<sub>θ</sub>/r)/dr</span>
+• Equation of motion in terms of τ, cylindrical θ-component (§B.5-5):<br>
+<span class="math">ρ(∂v<sub>θ</sub>/∂t + v<sub>r</sub>∂v<sub>θ</sub>/∂r + (v<sub>θ</sub>/r)∂v<sub>θ</sub>/∂θ + v<sub>r</sub>v<sub>θ</sub>/r + v<sub>z</sub>∂v<sub>θ</sub>/∂z) = −(1/r)∂p/∂θ + [ (1/r²)∂(r²τ<sub>rθ</sub>)/∂r + (1/r)∂τ<sub>θθ</sub>/∂θ + ∂τ<sub>zθ</sub>/∂z + (τ<sub>θr</sub> − τ<sub>rθ</sub>)/r ] + ρg<sub>θ</sub></span><br>
+• Generalized Newton’s law in cylindrical coordinates (Section 1.2.6): <span class="math">τ<sub>rθ</sub> = −μ[r ∂(v<sub>θ</sub>/r)/∂r + (1/r)∂v<sub>r</sub>/∂θ]</span>
 </div>
 </section>
 
@@ -711,8 +710,8 @@ This is a three-layer problem wrapped around one physical setup: two infinite pa
 <ul>
 <li><b>Part A</b> asks you to write the continuity equation and show it is automatically satisfied for this flow.</li>
 <li><b>Part B</b> asks you to start from the full momentum (Navier–Stokes) equation, simplify it using the Couette assumptions, and integrate twice with no-slip boundary conditions to get the velocity profile.</li>
-<li><b>Part C</b> asks you to start from the full energy equation, include the viscous dissipation term, simplify, and integrate twice with the two plate temperatures as boundary conditions.</li>
-<li><b>Part D</b> plugs in engine oil and the given numbers to find the heat flux at each plate and the location and value of the maximum temperature.</li>
+<li><b>Part C</b> asks you to start from the full energy equation, include the viscous dissipation term (the heat generated by shearing the oil), simplify, and integrate twice with the two plate temperatures as boundary conditions.</li>
+<li><b>Part D</b> plugs in engine oil and the given numbers to find the heat flux at each plate (using Fourier’s law on the temperature gradient) and the location and value of the maximum temperature (set dT/dy = 0).</li>
 </ul>
 <b>Chapter 1 connection:</b> The velocity profile is exactly the linear Couette profile from <b>Section 1.1</b>. The shear stress that generates the viscous dissipation comes from <b>Newton’s law of viscosity</b> in Section 1.1 and its Cartesian form in <b>Section 1.2</b>. The continuity equation <span class="math">∇·v = 0</span> is the incompressible divergence condition from <b>Section 1.2.5</b>.
 </div>
@@ -749,35 +748,15 @@ This is a three-layer problem wrapped around one physical setup: two infinite pa
 </div>
 <p><b>Equation from the formula sheet — THE EQUATION OF CONTINUITY:</b></p>
 <div class="ref-eq">∂ρ/∂t + ∇·(ρv) = 0<span class="src">General form (top of formula sheet)</span></div>
-
-<div class="sol-step">
-<h4>Step 1 — Start from the general continuity equation in Cartesian coordinates</h4>
-<div class="eq">∂ρ/∂t + ∂(ρv<sub>x</sub>)/∂x + ∂(ρv<sub>y</sub>)/∂y + ∂(ρv<sub>z</sub>)/∂z = 0</div>
-<p class="why">The formula sheet gives this as the Cartesian form. Note that the derivatives act on <i>ρv<sub>i</sub></i>, not just <i>v<sub>i</sub></i>.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 2 — Apply the incompressible-fluid assumption</h4>
-<p>For constant density ρ, ρ factors out of each derivative and is divided through:</p>
-<div class="eq">ρ(∂v<sub>x</sub>/∂x + ∂v<sub>y</sub>/∂y + ∂v<sub>z</sub>/∂z) = 0</div>
+<p>In Cartesian coordinates \((x,y,z)\), the sheet gives:</p>
+<div class="ref-eq">∂ρ/∂t + ∂(ρv<sub>x</sub>)/∂x + ∂(ρv<sub>y</sub>)/∂y + ∂(ρv<sub>z</sub>)/∂z = 0<span class="src">Continuity — Cartesian coordinates</span></div>
+<p>For an incompressible fluid, <span class="math">ρ</span> is constant and the equation reduces to:</p>
+<div class="boxed">∇ · v = 0</div>
+<p>In Cartesian coordinates:</p>
 <div class="eq">∂v<sub>x</sub>/∂x + ∂v<sub>y</sub>/∂y + ∂v<sub>z</sub>/∂z = 0</div>
-<p class="why">This is the constant-density simplification stated in the footnote of the formula sheet: <span class="math">∇·v = 0</span>.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 3 — Apply the Couette-flow (parallel-flow) assumptions</h4>
-<p>The flow is in the x-direction only, between infinite plates:</p>
-<div class="eq">v<sub>y</sub> = 0, &nbsp; v<sub>z</sub> = 0</div>
-<p>Because the plates are infinite in x and the flow is fully developed, nothing changes with x:</p>
-<div class="eq">∂v<sub>x</sub>/∂x = 0</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 4 — Substitute and conclude</h4>
-<div class="eq">0 + 0 + 0 = 0</div>
-<div class="boxed">∇·v = 0 is identically satisfied for Couette flow</div>
-<p class="why">The continuity equation places no additional restriction on <i>v<sub>x</sub></i>: it can be any function of y alone, which is exactly what Part B will find.</p>
-</div>
+<p>For parallel flow in the x-direction only, with infinite plates:</p>
+<div class="eq">v<sub>y</sub> = 0, &nbsp; v<sub>z</sub> = 0, &nbsp; ∂v<sub>x</sub>/∂x = 0</div>
+<p>The continuity equation is therefore <b>identically satisfied</b>: <span class="math">0 = 0</span>.</p>
 </div>
 
 <div id="q2b">
@@ -786,58 +765,27 @@ This is a three-layer problem wrapped around one physical setup: two infinite pa
 <b>What is asked:</b> start from the x-component of the equation of motion, cross out every term that vanishes for Couette flow, integrate twice, and apply no-slip at both plates.<br>
 <b>Chapter 1 connection:</b> generalized Newton’s law (Section 1.2.4) and the linear parallel-plate profile (Section 1.1).
 </div>
-<p><b>Equation from the formula sheet — §B.6, Cartesian x-component:</b></p>
+<p><b>Equation from the formula sheet — §B.6, equation of motion for a Newtonian fluid with constant ρ and μ, Cartesian x-component:</b></p>
 <div class="ref-eq">ρ(∂v<sub>x</sub>/∂t + v<sub>x</sub>∂v<sub>x</sub>/∂x + v<sub>y</sub>∂v<sub>x</sub>/∂y + v<sub>z</sub>∂v<sub>x</sub>/∂z) = −∂p/∂x + μ(∂²v<sub>x</sub>/∂x² + ∂²v<sub>x</sub>/∂y² + ∂²v<sub>x</sub>/∂z²) + ρg<sub>x</sub><span class="src">§B.6 — Cartesian (x,y,z)</span></div>
-
-<div class="sol-step">
-<h4>Step 1 — List the Couette-flow assumptions</h4>
+<p>Apply the Couette-flow assumptions:</p>
 <ul>
 <li>Steady: <span class="math">∂/∂t = 0</span>.</li>
-<li>Fully developed, infinite plates: <span class="math">∂/∂x = 0</span>, <span class="math">v<sub>y</sub> = v<sub>z</sub> = 0</span>.</li>
+<li>Fully developed, infinite plates: <span class="math">∂/∂x = 0</span>, <span class="math">v<sub>y</sub>=v<sub>z</sub>=0</span>.</li>
 <li>No pressure gradient along x: <span class="math">∂p/∂x = 0</span>.</li>
 <li>No gravity along x: <span class="math">g<sub>x</sub> = 0</span>.</li>
 <li>No z-dependence: <span class="math">∂/∂z = 0</span>.</li>
 </ul>
-</div>
-
-<div class="sol-step">
-<h4>Step 2 — Cross out the vanishing terms</h4>
-<p><b>Left-hand side:</b></p>
-<div class="eq">∂v<sub>x</sub>/∂t = 0; &nbsp; v<sub>x</sub>∂v<sub>x</sub>/∂x = 0; &nbsp; v<sub>y</sub>∂v<sub>x</sub>/∂y = 0; &nbsp; v<sub>z</sub>∂v<sub>x</sub>/∂z = 0</div>
-<p><b>Right-hand side:</b></p>
-<div class="eq">−∂p/∂x = 0; &nbsp; ∂²v<sub>x</sub>/∂x² = 0; &nbsp; ∂²v<sub>x</sub>/∂z² = 0; &nbsp; ρg<sub>x</sub> = 0</div>
-<p>Only the y-diffusion term survives:</p>
+<p>The equation reduces to:</p>
 <div class="boxed">d²v<sub>x</sub>/dy² = 0</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 3 — Integrate once</h4>
-<div class="eq">dv<sub>x</sub>/dy = C<sub>1</sub></div>
-<p class="why">The shear rate is constant across the gap — this is the mathematical statement that the profile is linear.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 4 — Integrate a second time</h4>
+<p>Integrate twice:</p>
 <div class="eq">v<sub>x</sub>(y) = C<sub>1</sub> y + C<sub>2</sub></div>
-</div>
-
-<div class="sol-step">
-<h4>Step 5 — Apply the no-slip boundary conditions</h4>
+<p>Apply the no-slip boundary conditions:</p>
 <ul>
-<li>At the stationary plate, <span class="math">y = 0</span>: <span class="math">v<sub>x</sub> = 0</span>.</li>
-<li>At the moving plate, <span class="math">y = L</span>: <span class="math">v<sub>x</sub> = U</span>.</li>
+<li>At <span class="math">y = 0</span>: <span class="math">v<sub>x</sub> = 0</span> ⇒ <span class="math">C<sub>2</sub> = 0</span>.</li>
+<li>At <span class="math">y = L</span>: <span class="math">v<sub>x</sub> = U</span> ⇒ <span class="math">C<sub>1</sub> = U/L</span>.</li>
 </ul>
-<p>First condition:</p>
-<div class="eq">0 = C<sub>1</sub>(0) + C<sub>2</sub> &nbsp; ⇒ &nbsp; C<sub>2</sub> = 0</div>
-<p>Second condition:</p>
-<div class="eq">U = C<sub>1</sub> L &nbsp; ⇒ &nbsp; C<sub>1</sub> = U/L</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 6 — Write the final velocity profile</h4>
-<div class="boxed">v<sub>x</sub>(y) = (U/L) y</div>
-<p class="why">This is the linear Couette velocity profile from Section 1.1, now derived from the full momentum equation. The shear rate is <span class="math">dv<sub>x</sub>/dy = U/L</span>.</p>
-</div>
+<div class="boxed">v<sub>x</sub>(y) = U y / L</div>
+<p>This is the linear Couette velocity profile from Section 1.1, now derived from the full momentum equation.</p>
 </div>
 
 <div id="q2c">
@@ -846,60 +794,30 @@ This is a three-layer problem wrapped around one physical setup: two infinite pa
 <b>What is asked:</b> start from the energy equation, keep the viscous-dissipation term <span class="math">μΦ<sub>v</sub></span>, simplify to a one-dimensional balance between conduction and viscous heating, integrate twice, and apply the two plate temperatures.<br>
 <b>Chapter 1 connection:</b> Newton’s law of viscosity gives <span class="math">τ<sub>yx</sub> = −μ dv<sub>x</sub>/dy</span>; the viscous dissipation is the product of stress and velocity gradient.
 </div>
-<p><b>Equation from the formula sheet — §B.9, Cartesian:</b></p>
+<p><b>Equation from the formula sheet — §B.9, equation of energy for pure Newtonian fluids with constant ρ and k, Cartesian:</b></p>
 <div class="ref-eq">ρĈ<sub>p</sub>(∂T/∂t + v<sub>x</sub>∂T/∂x + v<sub>y</sub>∂T/∂y + v<sub>z</sub>∂T/∂z) = k(∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z²) + μΦ<sub>v</sub><span class="src">§B.9 — Cartesian (x,y,z)</span></div>
-
-<div class="sol-step">
-<h4>Step 1 — Apply the Couette-flow assumptions to the energy equation</h4>
+<p>For Couette flow between infinite plates:</p>
 <ul>
 <li>Steady: <span class="math">∂T/∂t = 0</span>.</li>
 <li>Fully developed: <span class="math">∂T/∂x = 0</span>.</li>
 <li>No z-dependence: <span class="math">∂T/∂z = 0</span>.</li>
-<li><span class="math">v<sub>y</sub> = v<sub>z</sub> = 0</span>.</li>
+<li><span class="math">v<sub>y</sub>=v<sub>z</sub>=0</span>.</li>
 </ul>
-<p>All convective terms on the left vanish, and only y-conduction survives:</p>
-<div class="boxed">k d²T/dy² + μΦ<sub>v</sub> = 0</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 2 — Evaluate the viscous dissipation for Couette flow</h4>
-<p>For this one-dimensional shear, the dissipation function reduces to:</p>
-<div class="eq">Φ<sub>v</sub> = (dv<sub>x</sub>/dy)²</div>
-<p>Using the Part B result <span class="math">dv<sub>x</sub>/dy = U/L</span>:</p>
-<div class="eq">Φ<sub>v</sub> = (U/L)²</div>
-<div class="eq">μΦ<sub>v</sub> = μU²/L²</div>
-<p class="why">The source term is a constant — uniform volumetric heating across the gap.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 3 — Rewrite and integrate once</h4>
-<div class="eq">d²T/dy² = − μU²/(kL²)</div>
-<div class="eq">dT/dy = − μU²/(kL²) y + C<sub>1</sub></div>
-</div>
-
-<div class="sol-step">
-<h4>Step 4 — Integrate a second time</h4>
-<div class="eq">T(y) = − μU²/(2kL²) y² + C<sub>1</sub> y + C<sub>2</sub></div>
-</div>
-
-<div class="sol-step">
-<h4>Step 5 — Apply the thermal boundary conditions</h4>
+<p>The energy equation reduces to:</p>
+<div class="boxed">k d²T/dy² + μ (dv<sub>x</sub>/dy)² = 0</div>
+<p>Since <span class="math">dv<sub>x</sub>/dy = U/L</span> is constant, the viscous dissipation is constant:</p>
+<div class="eq">μ (dv<sub>x</sub>/dy)² = μ (U/L)² = μU²/L²</div>
+<p>Thus:</p>
+<div class="eq">d²T/dy² = − μU² / (k L²)</div>
+<p>Integrate twice:</p>
+<div class="eq">T(y) = − (μU² / (2kL²)) y² + C<sub>1</sub> y + C<sub>2</sub></div>
+<p>Apply the thermal boundary conditions:</p>
 <ul>
-<li>At the stationary plate, <span class="math">y = 0</span>: <span class="math">T = T<sub>0</sub></span>.</li>
-<li>At the moving plate, <span class="math">y = L</span>: <span class="math">T = T<sub>L</sub></span>.</li>
+<li>At <span class="math">y = 0</span>: <span class="math">T = T<sub>0</sub></span> ⇒ <span class="math">C<sub>2</sub> = T<sub>0</sub></span>.</li>
+<li>At <span class="math">y = L</span>: <span class="math">T = T<sub>L</sub></span> ⇒ <span class="math">T<sub>L</sub> = − μU²/(2k) + C<sub>1</sub>L + T<sub>0</sub></span>, so <span class="math">C<sub>1</sub> = (T<sub>L</sub> − T<sub>0</sub>)/L + μU²/(2kL)</span>.</li>
 </ul>
-<p>First condition:</p>
-<div class="eq">T<sub>0</sub> = 0 + 0 + C<sub>2</sub> &nbsp; ⇒ &nbsp; C<sub>2</sub> = T<sub>0</sub></div>
-<p>Second condition:</p>
-<div class="eq">T<sub>L</sub> = − μU²/(2kL²) L² + C<sub>1</sub>L + T<sub>0</sub> = − μU²/(2k) + C<sub>1</sub>L + T<sub>0</sub></div>
-<div class="eq">C<sub>1</sub> = (T<sub>L</sub> − T<sub>0</sub>)/L + μU²/(2kL)</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 6 — Write the final temperature profile</h4>
 <div class="boxed">T(y) = T<sub>0</sub> + (T<sub>L</sub> − T<sub>0</sub>)(y/L) + (μU²/(2k))(y/L)(1 − y/L)</div>
-<p class="why">First term: stationary-plate temperature. Second term: linear conduction between the plates. Third term: parabolic viscous-dissipation rise. Note the dissipation term vanishes at both walls and is maximum at <span class="math">y = L/2</span>.</p>
-</div>
+<p>The first two terms give the linear conduction profile; the third term is the <b>viscous-dissipation parabolic rise</b>.</p>
 </div>
 
 <div id="q2d">
@@ -915,70 +833,39 @@ This is a three-layer problem wrapped around one physical setup: two infinite pa
 <tr><td>Moving plate temperature, T<sub>L</sub></td><td>30 °C</td></tr>
 <tr><td>Fluid</td><td>Engine oil (take typical μ ≈ 0.1 Pa·s, k ≈ 0.13 W/(m·K))</td></tr></table>
 
-<div class="sol-step">
-<h4>Step 1 — Differentiate the temperature profile</h4>
-<p>From Part C:</p>
-<div class="eq">T(y) = T<sub>0</sub> + (T<sub>L</sub> − T<sub>0</sub>)(y/L) + (μU²/(2k))(y/L)(1 − y/L)</div>
-<p>Differentiate term by term:</p>
+<h4>Step 1 — Temperature gradient from the derived profile</h4>
 <div class="eq">dT/dy = (T<sub>L</sub> − T<sub>0</sub>)/L + (μU²/(2kL))(1 − 2y/L)</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 2 — Evaluate the gradient at each wall</h4>
 <p>At <span class="math">y = 0</span> (stationary plate):</p>
 <div class="eq">(dT/dy)|<sub>0</sub> = (T<sub>L</sub> − T<sub>0</sub>)/L + μU²/(2kL)</div>
 <p>At <span class="math">y = L</span> (moving plate):</p>
 <div class="eq">(dT/dy)|<sub>L</sub> = (T<sub>L</sub> − T<sub>0</sub>)/L − μU²/(2kL)</div>
-</div>
 
-<div class="sol-step">
-<h4>Step 3 — Apply Fourier’s law at each plate</h4>
+<h4>Step 2 — Heat flux to each plate (Fourier’s law)</h4>
 <div class="eq">q<sub>0</sub> = −k (dT/dy)|<sub>0</sub> = −k(T<sub>L</sub> − T<sub>0</sub>)/L − μU²/(2L)</div>
 <div class="eq">q<sub>L</sub> = −k (dT/dy)|<sub>L</sub> = −k(T<sub>L</sub> − T<sub>0</sub>)/L + μU²/(2L)</div>
-<p class="why">The conduction part is the same at both walls; the viscous-dissipation part changes sign, so heat is driven away from the interior towards both plates.</p>
-</div>
 
-<div class="sol-step">
-<h4>Step 4 — Substitute the numbers</h4>
-<p><b>Conduction part:</b></p>
-<div class="eq">k(T<sub>L</sub> − T<sub>0</sub>)/L = 0.13 × (30 − 10)/0.003 = 0.13 × 20/0.003 ≈ 866.7 W/m²</div>
-<p><b>Viscous-dissipation part:</b></p>
-<div class="eq">μU²/(2L) = 0.1 × 10²/(2 × 0.003) = 10/0.006 ≈ 1666.7 W/m²</div>
+<h4>Step 3 — Numbers</h4>
+<p>Conduction part:</p>
+<div class="eq">k(T<sub>L</sub> − T<sub>0</sub>)/L = 0.13 × 20 / 0.003 ≈ 866.7 W/m²</div>
+<p>Viscous-dissipation part:</p>
+<div class="eq">μU²/(2L) = 0.1 × 100 / (2 × 0.003) ≈ 1666.7 W/m²</div>
 <p>Therefore:</p>
-<div class="eq">q<sub>0</sub> = −866.7 − 1666.7 ≈ −2533 W/m²</div>
-<div class="eq">q<sub>L</sub> = −866.7 + 1666.7 ≈ +800 W/m²</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 5 — Locate the maximum temperature</h4>
-<p>Set <span class="math">dT/dy = 0</span>:</p>
-<div class="eq">(T<sub>L</sub> − T<sub>0</sub>)/L + (μU²/(2kL))(1 − 2y<sub>max</sub>/L) = 0</div>
-<p>Multiply through by <span class="math">2kL/(μU²)</span>:</p>
-<div class="eq">2k(T<sub>L</sub> − T<sub>0</sub>)/(μU²) + 1 − 2y<sub>max</sub>/L = 0</div>
-<div class="eq">y<sub>max</sub>/L = 1/2 + k(T<sub>L</sub> − T<sub>0</sub>)/(μU²)</div>
-<p>Substitute:</p>
-<div class="eq">k(T<sub>L</sub> − T<sub>0</sub>)/(μU²) = 0.13 × 20/(0.1 × 100) = 2.6/10 = 0.26</div>
-<div class="eq">y<sub>max</sub>/L = 0.5 + 0.26 = 0.76</div>
-<p>So <span class="math">y<sub>max</sub> = 0.76 L = 0.76 × 3 mm ≈ 2.28 mm</span> from the stationary plate.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 6 — Evaluate the maximum temperature</h4>
-<p>Substitute <span class="math">y/L = 0.76</span> into the Part C profile:</p>
-<div class="eq">T<sub>max</sub> = T<sub>0</sub> + (T<sub>L</sub> − T<sub>0</sub>)(0.76) + (μU²/(2k))(0.76)(1 − 0.76)</div>
-<div class="eq">= 10 + 20(0.76) + (0.1 × 100/(2 × 0.13))(0.76)(0.24)</div>
-<div class="eq">= 10 + 15.2 + (10/0.26)(0.1824)</div>
-<div class="eq">= 10 + 15.2 + 38.46 × 0.1824</div>
-<div class="eq">= 10 + 15.2 + 7.02 ≈ 32.2 °C</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 7 — State the final answers</h4>
 <div class="boxed">q<sub>0</sub> ≈ −2533 W/m² (into the stationary plate)</div>
 <div class="boxed">q<sub>L</sub> ≈ +800 W/m² (out of the moving plate)</div>
-<div class="boxed">T<sub>max</sub> ≈ 32.2 °C at y ≈ 2.28 mm from the stationary plate</div>
+
+<h4>Step 4 — Maximum temperature</h4>
+<p>Set <span class="math">dT/dy = 0</span>:</p>
+<div class="eq">(T<sub>L</sub> − T<sub>0</sub>)/L + (μU²/(2kL))(1 − 2y<sub>max</sub>/L) = 0</div>
+<div class="eq">y<sub>max</sub>/L = 1/2 + k(T<sub>L</sub> − T<sub>0</sub>)/(μU²)</div>
+<p>Substitute:</p>
+<div class="eq">k(T<sub>L</sub> − T<sub>0</sub>)/(μU²) = 0.13 × 20 / (0.1 × 100) = 0.26</div>
+<div class="eq">y<sub>max</sub>/L = 0.5 + 0.26 = 0.76</div>
+<p>So the maximum temperature occurs at <span class="math">y ≈ 0.76 L ≈ 2.28 mm</span> from the stationary plate.</p>
+<p>Substitute back into <span class="math">T(y)</span>:</p>
+<div class="eq">T<sub>max</sub> = T<sub>0</sub> + (T<sub>L</sub> − T<sub>0</sub>)(0.76) + (μU²/(2k))(0.76)(1 − 0.76)</div>
+<div class="eq">T<sub>max</sub> ≈ 10 + 15.2 + 7.02 ≈ 32.2 °C</div>
+<div class="boxed">T<sub>max</sub> ≈ 32.2 °C (at y ≈ 2.28 mm)</div>
 <div class="callout gold"><b>Exam note:</b> the exact numerical answer depends on the engine-oil μ and k values supplied in your exam data sheet. The method above is the full mark-earning structure: profile → gradient → Fourier flux → set dT/dy = 0 for T<sub>max</sub>.</div>
-</div>
 </div>
 </section>
 
@@ -1001,7 +888,7 @@ You are given a cylindrical geometry with two rotating walls and asked for two t
 </ol>
 <b>Chapter 1 connection:</b> The starting point is the cylindrical-coordinate form of the generalized Newton’s law from <b>Section 1.2.6</b>:
 <div class="eq">τ<sub>rθ</sub> = −μ r d(v<sub>θ</sub>/r)/dr</div>
-The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) = 0</span>, which integrates to <span class="math">v<sub>θ</sub> = Ar + B/r</span>. The no-slip condition at both walls fixes A and B. The rigid-body check (<span class="math">Ω<sub>i</sub> = Ω<sub>o</sub></span> gives zero torque) is exactly the Section 1.2.3 restriction that pure rotation produces no viscous stress.
+The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) = 0</span>, which integrates to <span class="math">v<sub>θ</sub> = Ar + B/r</span>. The no-slip condition at both walls (the same boundary condition used in Section 1.1) fixes A and B. The rigid-body check (<span class="math">Ω<sub>i</sub> = Ω<sub>o</sub></span> gives zero torque) is exactly the Section 1.2.3 restriction that pure rotation produces no viscous stress.
 </div>
 
 <figure>
@@ -1032,36 +919,17 @@ The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) 
 <div class="explain-box">
 <b>What is asked:</b> identify the relevant stress component in cylindrical coordinates, write the angular-momentum balance, and simplify using the axisymmetric purely tangential flow assumptions.
 </div>
-<p><b>Equation from the formula sheet — §B.5-5, cylindrical θ-component:</b></p>
+<p><b>Equation from the formula sheet — §B.5-5, cylindrical θ-component of the equation of motion in terms of τ:</b></p>
 <div class="ref-eq">ρ(∂v<sub>θ</sub>/∂t + v<sub>r</sub>∂v<sub>θ</sub>/∂r + (v<sub>θ</sub>/r)∂v<sub>θ</sub>/∂θ + v<sub>r</sub>v<sub>θ</sub>/r + v<sub>z</sub>∂v<sub>θ</sub>/∂z) = −(1/r)∂p/∂θ + [ (1/r²)∂(r²τ<sub>rθ</sub>)/∂r + (1/r)∂τ<sub>θθ</sub>/∂θ + ∂τ<sub>zθ</sub>/∂z + (τ<sub>θr</sub> − τ<sub>rθ</sub>)/r ] + ρg<sub>θ</sub><span class="src">§B.5-5 — Cylindrical coordinates (r,θ,z), θ-component</span></div>
-<p><b>Equation from Section 1.2.6 — cylindrical generalized Newton’s law:</b></p>
+<p><b>Equation from Section 1.2.6 — generalized Newton’s law in cylindrical coordinates, τ<sub>rθ</sub> component:</b></p>
 <div class="ref-eq">τ<sub>rθ</sub> = −μ[r ∂(v<sub>θ</sub>/r)/∂r + (1/r)∂v<sub>r</sub>/∂θ]<span class="src">Section 1.2.6 — cylindrical stress components</span></div>
-
-<div class="sol-step">
-<h4>Assumptions for steady, axisymmetric, purely tangential flow</h4>
+<p>For steady, axisymmetric, purely tangential flow:</p>
 <div class="eq">v<sub>r</sub> = 0, &nbsp; v<sub>z</sub> = 0, &nbsp; ∂/∂θ = 0, &nbsp; ∂/∂t = 0, &nbsp; ∂/∂z = 0</div>
-</div>
-
-<div class="sol-step">
-<h4>Simplify the stress–rate relation</h4>
-<p>With <span class="math">v<sub>r</sub> = 0</span> and <span class="math">∂/∂θ = 0</span>:</p>
+<p>Thus:</p>
 <div class="boxed">τ<sub>rθ</sub> = −μ r d(v<sub>θ</sub>/r)/dr</div>
-</div>
-
-<div class="sol-step">
-<h4>Simplify the θ-momentum equation</h4>
-<ul>
-<li>All time and convective terms on the left vanish.</li>
-<li>No θ-pressure gradient: <span class="math">∂p/∂θ = 0</span>.</li>
-<li>No gravity in θ: <span class="math">g<sub>θ</sub> = 0</span>.</li>
-<li>Symmetry of the stress tensor: <span class="math">τ<sub>θr</sub> = τ<sub>rθ</sub></span>, so the last bracket term vanishes.</li>
-<li>Axisymmetry: <span class="math">∂τ<sub>θθ</sub>/∂θ = 0</span>.</li>
-<li>No z-dependence: <span class="math">∂τ<sub>zθ</sub>/∂z = 0</span>.</li>
-</ul>
-<p>Only one term survives:</p>
+<p>With these assumptions, and assuming a symmetric stress tensor (<span class="math">τ<sub>θr</sub> = τ<sub>rθ</sub></span>), no θ-pressure gradient, and no gravity in θ, eq. §B.5-5 reduces to:</p>
 <div class="boxed">d/dr (r² τ<sub>rθ</sub>) = 0</div>
-<p class="why">This is the angular-momentum balance: the torque <span class="math">2πr²L τ<sub>rθ</sub></span> is constant with radius.</p>
-</div>
+<p>This is the angular-momentum balance: the torque <span class="math">2πr²L τ<sub>rθ</sub></span> is constant with radius.</p>
 </div>
 
 <div id="q3vel">
@@ -1069,42 +937,26 @@ The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) 
 <div class="explain-box">
 <b>What is asked:</b> integrate the angular-momentum balance twice, then apply the no-slip boundary conditions at the two cylinder walls to determine the two constants.
 </div>
-
-<div class="sol-step">
-<h4>Step 2.1 — Integrate the angular-momentum balance once</h4>
+<p>Integrate:</p>
 <div class="eq">r² τ<sub>rθ</sub> = C<sub>1</sub></div>
-</div>
-
-<div class="sol-step">
-<h4>Step 2.2 — Substitute the stress–rate relation</h4>
+<p>Substitute <span class="math">τ<sub>rθ</sub> = −μ r d(v<sub>θ</sub>/r)/dr</span>:</p>
 <div class="eq">r² (−μ r d(v<sub>θ</sub>/r)/dr) = C<sub>1</sub></div>
 <div class="eq">r³ d(v<sub>θ</sub>/r)/dr = −C<sub>1</sub>/μ</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 2.3 — Integrate again</h4>
-<div class="eq">d(v<sub>θ</sub>/r)/dr = −C<sub>1</sub>/(μ r³)</div>
+<p>Integrate again:</p>
 <div class="eq">v<sub>θ</sub>/r = C<sub>1</sub>/(2μ r²) + C<sub>2</sub></div>
 <p>Rewrite in the standard form:</p>
 <div class="boxed">v<sub>θ</sub>(r) = A r + B/r</div>
-<p class="why">A and B are the two constants to be fixed by the wall boundary conditions.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 2.4 — Apply the no-slip boundary conditions</h4>
+<h4>Boundary conditions</h4>
 <ul>
-<li>At the inner cylinder, <span class="math">r = κR</span>: <span class="math">v<sub>θ</sub> = Ω<sub>i</sub> κR</span>.</li>
-<li>At the outer cylinder, <span class="math">r = R</span>: <span class="math">v<sub>θ</sub> = Ω<sub>o</sub> R</span>.</li>
+<li>At <span class="math">r = κR</span> (inner cylinder): <span class="math">v<sub>θ</sub> = Ω<sub>i</sub> κR</span>.</li>
+<li>At <span class="math">r = R</span> (outer cylinder): <span class="math">v<sub>θ</sub> = Ω<sub>o</sub> R</span>.</li>
 </ul>
-<div class="eq">Ω<sub>i</sub> κR = A(κR) + B/(κR) &nbsp;&nbsp;&nbsp;&nbsp; (1)</div>
-<div class="eq">Ω<sub>o</sub> R = A R + B/R &nbsp;&nbsp;&nbsp;&nbsp; (2)</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 2.5 — Solve the two simultaneous equations</h4>
-<p>From (2):</p>
+<p>Apply them:</p>
+<div class="eq">Ω<sub>i</sub> κR = A(κR) + B/(κR)</div>
+<div class="eq">Ω<sub>o</sub> R = A R + B/R</div>
+<p>Solve the two simultaneous equations. From the second:</p>
 <div class="eq">A = Ω<sub>o</sub> − B/R²</div>
-<p>Substitute into (1):</p>
+<p>Substitute into the first:</p>
 <div class="eq">Ω<sub>i</sub> κR = (Ω<sub>o</sub> − B/R²)(κR) + B/(κR)</div>
 <div class="eq">Ω<sub>i</sub> κR = Ω<sub>o</sub> κR − B κ/R + B/(κR)</div>
 <div class="eq">B [1/(κR) − κ/R] = (Ω<sub>i</sub> − Ω<sub>o</sub>) κR</div>
@@ -1112,17 +964,13 @@ The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) 
 <div class="boxed">B = (Ω<sub>i</sub> − Ω<sub>o</sub>) κ² R² / (1 − κ²)</div>
 <p>Then:</p>
 <div class="boxed">A = [Ω<sub>o</sub> − Ω<sub>i</sub> κ²] / (1 − κ²)</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 2.6 — Write the final velocity distribution</h4>
+<h4>Final velocity distribution</h4>
 <div class="boxed">v<sub>θ</sub>(r) = [ (Ω<sub>o</sub> − Ω<sub>i</sub> κ²)/(1 − κ²) ] r + [ (Ω<sub>i</sub> − Ω<sub>o</sub>) κ² R²/(1 − κ²) ] (1/r)</div>
 <p>Check special cases:</p>
 <ul>
-<li>If <span class="math">Ω<sub>i</sub> = Ω<sub>o</sub> = Ω</span>: <span class="math">B = 0</span>, <span class="math">A = Ω</span>, so <span class="math">v<sub>θ</sub> = Ωr</span>. No viscous stress — rigid-body rotation.</li>
+<li>If <span class="math">Ω<sub>i</sub> = Ω<sub>o</sub> = Ω</span>: <span class="math">B = 0</span>, <span class="math">A = Ω</span>, so <span class="math">v<sub>θ</sub> = Ωr</span>. No viscous stress — consistent with Chapter 1’s requirement that rigid-body rotation produces no viscous deformation.</li>
 <li>If <span class="math">Ω<sub>o</sub> = 0</span>: the profile is a combination of rigid rotation and a free vortex <span class="math">B/r</span>.</li>
 </ul>
-</div>
 </div>
 
 <div id="q3torque">
@@ -1130,47 +978,23 @@ The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) 
 <div class="explain-box">
 <b>What is asked:</b> compute the shear stress from the velocity profile, multiply by the wetted area and the moment arm to get the torque on each cylinder, and note that the two torques are equal and opposite.
 </div>
-
-<div class="sol-step">
-<h4>Step 3.1 — Compute the shear stress τ<sub>rθ</sub>(r)</h4>
-<p>From <span class="math">v<sub>θ</sub>/r = A + B/r²</span>:</p>
-<div class="eq">d(v<sub>θ</sub>/r)/dr = −2B/r³</div>
-<div class="eq">τ<sub>rθ</sub> = −μ r (−2B/r³) = 2μB/r²</div>
-<p class="why">Notice that <span class="math">r² τ<sub>rθ</sub> = 2μB</span> is independent of radius — the constant-torque result already seen in Step 1.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 3.2 — Compute the torque on a cylinder of radius r and length L</h4>
-<div class="eq">T = (wetted area) × (shear stress) × (moment arm)</div>
-<div class="eq">T = (2πrL) · τ<sub>rθ</sub> · r</div>
-<div class="eq">T = 2π r² L τ<sub>rθ</sub></div>
-<div class="eq">T = 2π r² L (2μB/r²) = 4π μ B L</div>
-</div>
-
-<div class="sol-step">
-<h4>Step 3.3 — Substitute B</h4>
+<p>The shear stress at any radius is:</p>
+<div class="eq">τ<sub>rθ</sub> = −μ r d(v<sub>θ</sub>/r)/dr = −μ r d(A + B/r²)/dr = −μ r (−2B/r³) = 2μB/r²</div>
+<p>Notice that <span class="math">r² τ<sub>rθ</sub> = 2μB</span> is independent of radius — the constant torque result.</p>
+<p>The torque exerted by the fluid on a cylinder of radius <span class="math">r</span> and length <span class="math">L</span> is:</p>
+<div class="boxed">T = (2πrL) · τ<sub>rθ</sub> · r = 2π r² L τ<sub>rθ</sub> = 4π μ B L</div>
+<p>Substitute <span class="math">B</span>:</p>
 <div class="boxed">T = 4π μ L (Ω<sub>i</sub> − Ω<sub>o</sub>) κ² R² / (1 − κ²)</div>
-<p class="why">The radius r has cancelled — the torque is the same on every cylindrical surface, as required by steady angular-momentum conservation.</p>
-</div>
+<p>This is the torque transmitted through the fluid. The torque on the inner cylinder is <span class="math">T<sub>i</sub> = T</span> (in the direction of <span class="math">Ω<sub>i</sub></span>); the torque on the outer cylinder is <span class="math">T<sub>o</sub> = −T</span> (opposite direction, by angular-momentum conservation).</p>
+<div class="callout gold"><b>Sign and magnitude:</b> the magnitude of the torque required to maintain the motion on each cylinder is <span class="math">|T| = 4πμL|Ω<sub>i</sub> − Ω<sub>o</sub>|κ²R²/(1 − κ²)</span>. If <span class="math">Ω<sub>i</sub> = Ω<sub>o</sub></span>, the torque is zero — rigid-body rotation again.</div>
 
-<div class="sol-step">
-<h4>Step 3.4 — Assign the torques to the two cylinders</h4>
-<ul>
-<li>Torque on the inner cylinder: <span class="math">T<sub>i</sub> = T</span> (in the direction of <span class="math">Ω<sub>i</sub></span>).</li>
-<li>Torque on the outer cylinder: <span class="math">T<sub>o</sub> = −T</span> (opposite direction).</li>
-</ul>
-<div class="boxed">|T| = 4πμL |Ω<sub>i</sub> − Ω<sub>o</sub>| κ²R² / (1 − κ²)</div>
-<p>If <span class="math">Ω<sub>i</sub> = Ω<sub>o</sub></span>, the torque is zero — rigid-body rotation again.</p>
-</div>
-
-<div class="sol-step">
-<h4>Step 3.5 — Check against Chapter 1</h4>
+<h4>Check against Chapter 1</h4>
+<p>This derivation uses three Chapter 1 results directly:</p>
 <ol>
 <li><b>Section 1.2.6</b> — cylindrical form of the generalized Newton’s law: <span class="math">τ<sub>rθ</sub> = −μ r d(v<sub>θ</sub>/r)/dr</span>.</li>
 <li><b>Section 1.2.3</b> — rigid-body rotation produces no viscous stress (the <span class="math">Ω<sub>i</sub> = Ω<sub>o</sub></span> case).</li>
 <li><b>Section 1.1</b> — no-slip boundary condition at each cylinder wall.</li>
 </ol>
-</div>
 </div>
 </section>
 
