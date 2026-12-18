@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LOGI | Transport Phenomena — Chapter 1: Sections 1.1, 1.2, 1.7 + Exam Q2 & Q3</title>
+<title>LOGI | Transport Phenomena — Chapter 1: Sections 1.1, 1.2, 1.7 + Exam Q2 & Q3 + Tensor Fundamentals</title>
 <style>
 :root{--brand:#8B5353;--dark:#553333;--soft:#f7eeee;--ink:#263238;--muted:#5c6b72;--line:#dfe5e8;--bg:#f2f4f6;--white:#fff;--blue:#edf5fb;--green:#edf7f0;--gold:#fff7e8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 Arial,Helvetica,sans-serif}
@@ -51,8 +51,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
 <header><div class="hero">
 <div class="eyebrow">MTech Chemical Engineering</div>
 <h1>Chapter 1: Viscosity and the Mechanisms of Momentum Transport</h1>
-<p><b>Textbook-guided discussion:</b> Newton’s law of viscosity, its three-dimensional generalization, and convective momentum transport, following Bird, Stewart and Lightfoot’s progression, terminology, notation and examples — with drawn SVG diagrams and a dedicated exam application section solving MChe 551 Question 2 and Question 3.</p>
-<div class="chips"><span>Section 1.1</span><span>Section 1.2</span><span>Section 1.7</span><span>Book discussion</span><span>Worked examples</span><span>SVG diagrams</span><span>Exam Q2 &amp; Q3</span><span>Formula-sheet equations</span></div>
+<p><b>Textbook-guided discussion:</b> Newton’s law of viscosity, its three-dimensional generalization, and convective momentum transport, following Bird, Stewart and Lightfoot’s progression, terminology, notation and examples — with drawn SVG diagrams, a dedicated exam application section solving MChe 551 Question 2 and Question 3, and a full tensor-algebra foundation section solving Assignment 3.</p>
+<div class="chips"><span>Section 1.1</span><span>Section 1.2</span><span>Section 1.7</span><span>Book discussion</span><span>Worked examples</span><span>SVG diagrams</span><span>Exam Q2 &amp; Q3</span><span>Formula-sheet equations</span><span>Assignment 3 · Tensor algebra</span></div>
 </div></header>
 <div class="shell">
 <nav><b>Discussion roadmap</b><div class="navlinks">
@@ -94,6 +94,11 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
 <a href="#q3gov">Governing equation</a>
 <a href="#q3vel">Velocity distribution</a>
 <a href="#q3torque">Torques on cylinders</a>
+<a href="#tensorintro">Assignment 3 — Tensor algebra</a>
+<a href="#asg1">1. ε<sub>ijk</sub>ε<sub>ijk</sub> &amp; det A</a>
+<a href="#asg2">2. Vector v(x)</a>
+<a href="#asg3">3. ∇·(u×v)</a>
+<a href="#asg4">4. Elemental forms</a>
 <a href="#closing">Closing connection</a>
 </div></nav>
 <main>
@@ -1199,9 +1204,339 @@ The angular-momentum balance gives <span class="math">d/dr(r²τ<sub>rθ</sub>) 
 </div>
 </section>
 
+<!-- ============ ASSIGNMENT 3: TENSOR ALGEBRA ============ -->
+<section class="panel" id="tensorintro">
+<span class="section-label">ASSIGNMENT 3 · TENSOR ALGEBRA</span>
+<h2>Fundamental mathematics for transport phenomena</h2>
+<p>Every tensor operation used in Chapter 1 — the generalized Newton’s law, the stress tensor, the convective momentum-flux tensor, and the vector identities behind the equation of motion — rests on the index notation of Cartesian tensors. This section solves Assignment 3 completely, step by step, using the summation convention, the Kronecker delta <span class="math">δ<sub>ij</sub></span>, and the alternating (permutation) symbol <span class="math">ε<sub>ijk</sub></span>.</p>
+
+<div class="exam-box">
+<div class="exam-header">Assignment 3 — Kumasi Technical University, MTech Chemical Engineering, Adv. Transport Phenomena</div>
+<p><b>1.</b> Show that:</p>
+<div class="eq">ε<sub>ijk</sub> ε<sub>ijk</sub> = 6</div>
+<div class="eq">det A = ε<sub>ijk</sub> A<sub>i1</sub> A<sub>j2</sub> A<sub>k3</sub></div>
+<p><b>2.</b> Given the vector <span class="math">v = v(x) = x<sub>1</sub>x<sub>2</sub>x<sub>2</sub> i + x<sub>1</sub>x<sub>2</sub> j + x<sub>1</sub> k</span></p>
+<p>Determine <span class="math">∇v</span>, <span class="math">∇·v</span>, <span class="math">∇×v</span></p>
+<p><b>3.</b> In Cartesian coordinates, show that</p>
+<div class="eq">∇ · (u × v) = v · (∇ × u) − u · (∇ × v)</div>
+<p><b>4.</b> Expand the following into elemental forms for i,j,k = 1,2,3</p>
+<p>a) δ<sub>ij</sub>δ<sub>ij</sub><br>b) e<sub>ijk</sub>e<sub>ijk</sub><br>c) e<sub>ijk</sub>A<sub>j</sub>A<sub>k</sub></p>
+</div>
+
+<div class="explain-box">
+<b>Notation used throughout (Cartesian index notation):</b>
+<ul>
+<li><b>Summation convention:</b> a repeated index is summed over 1, 2, 3. E.g. <span class="math">A<sub>i</sub>B<sub>i</sub> = A<sub>1</sub>B<sub>1</sub> + A<sub>2</sub>B<sub>2</sub> + A<sub>3</sub>B<sub>3</sub></span>.</li>
+<li><b>Kronecker delta:</b> <span class="math">δ<sub>ij</sub> = 1</span> if <span class="math">i = j</span>, and <span class="math">0</span> if <span class="math">i ≠ j</span>.</li>
+<li><b>Alternating symbol:</b> <span class="math">ε<sub>ijk</sub></span> (written also <span class="math">e<sub>ijk</sub></span>) = +1 for cyclic (1,2,3), (2,3,1), (3,1,2); −1 for anticyclic (1,3,2), (3,2,1), (2,1,3); 0 if any two indices are equal.</li>
+<li><b>Key identity:</b> <span class="math">ε<sub>ijk</sub> ε<sub>ipq</sub> = δ<sub>jp</sub>δ<sub>kq</sub> − δ<sub>jq</sub>δ<sub>kp</sub></span>.</li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="asg1">
+<h3>Question 1 — Show that ε<sub>ijk</sub>ε<sub>ijk</sub> = 6 and det A = ε<sub>ijk</sub>A<sub>i1</sub>A<sub>j2</sub>A<sub>k3</sub></h3>
+
+<h4>Part 1a — Proof that ε<sub>ijk</sub>ε<sub>ijk</sub> = 6</h4>
+
+<div class="sol-step">
+<h4>Step 1 — Use the epsilon–delta identity</h4>
+<p>Set the second pair of indices equal to the first pair (<span class="math">i = p</span>, <span class="math">j = q</span>, <span class="math">k = r</span>):</p>
+<div class="eq">ε<sub>ijk</sub> ε<sub>ijk</sub> = ε<sub>ijk</sub> ε<sub>ipq</sub> δ<sub>jp</sub> δ<sub>kq</sub> ... </div>
+<p>More directly, the identity gives:</p>
+<div class="eq">ε<sub>ijk</sub> ε<sub>ipq</sub> = δ<sub>jp</sub>δ<sub>kq</sub> − δ<sub>jq</sub>δ<sub>kp</sub></div>
+<p>Contract with <span class="math">p = j</span>, <span class="math">q = k</span>:</p>
+<div class="eq">ε<sub>ijk</sub> ε<sub>ijk</sub> = δ<sub>jj</sub>δ<sub>kk</sub> − δ<sub>jk</sub>δ<sub>kj</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Evaluate the delta contractions</h4>
+<div class="eq">δ<sub>jj</sub> = δ<sub>11</sub> + δ<sub>22</sub> + δ<sub>33</sub> = 1 + 1 + 1 = 3</div>
+<div class="eq">δ<sub>kk</sub> = 3</div>
+<div class="eq">δ<sub>jk</sub>δ<sub>kj</sub> = δ<sub>jj</sub> = 3</div>
+<p class="why">Since <span class="math">δ<sub>jk</sub>δ<sub>kj</sub> = δ<sub>jj</sub></span> (only the <span class="math">j = k</span> terms survive).</p>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Combine</h4>
+<div class="eq">ε<sub>ijk</sub> ε<sub>ijk</sub> = (3)(3) − 3 = 9 − 3 = 6</div>
+<div class="boxed">ε<sub>ijk</sub> ε<sub>ijk</sub> = 6 ✓</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 4 — Direct count (check)</h4>
+<p>The only nonzero contributions come from the 6 permutations of (1,2,3):</p>
+<table><tr><th>(i,j,k)</th><th>ε<sub>ijk</sub></th><th>ε<sub>ijk</sub>²</th></tr>
+<tr><td>(1,2,3)</td><td>+1</td><td>1</td></tr>
+<tr><td>(2,3,1)</td><td>+1</td><td>1</td></tr>
+<tr><td>(3,1,2)</td><td>+1</td><td>1</td></tr>
+<tr><td>(1,3,2)</td><td>−1</td><td>1</td></tr>
+<tr><td>(3,2,1)</td><td>−1</td><td>1</td></tr>
+<tr><td>(2,1,3)</td><td>−1</td><td>1</td></tr></table>
+<div class="eq">Total = 1+1+1+1+1+1 = 6 ✓</div>
+</div>
+
+<h4>Part 1b — Proof that det A = ε<sub>ijk</sub>A<sub>i1</sub>A<sub>j2</sub>A<sub>k3</sub></h4>
+
+<div class="sol-step">
+<h4>Step 1 — Write the definition of a 3×3 determinant</h4>
+<p>For the matrix <span class="math">A</span> with entries <span class="math">A<sub>ij</sub></span>:</p>
+<div class="eq">det A = A<sub>11</sub>(A<sub>22</sub>A<sub>33</sub> − A<sub>23</sub>A<sub>32</sub>) − A<sub>12</sub>(A<sub>21</sub>A<sub>33</sub> − A<sub>23</sub>A<sub>31</sub>) + A<sub>13</sub>(A<sub>21</sub>A<sub>32</sub> − A<sub>22</sub>A<sub>31</sub>)</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Rewrite as a sum over permutations of the column indices</h4>
+<p>Each term is of the form <span class="math">± A<sub>i1</sub>A<sub>j2</sub>A<sub>k3</sub></span> where <span class="math">(i,j,k)</span> is a permutation of (1,2,3):</p>
+<div class="eq">det A = Σ<sub>(i,j,k) ∈ S<sub>3</sub></sub> ε<sub>ijk</sub> A<sub>i1</sub> A<sub>j2</sub> A<sub>k3</sub></div>
+<p>where <span class="math">S<sub>3</sub></span> is the set of all 6 permutations.</p>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Write explicitly with the 6 terms</h4>
+<div class="eq">= (+1)A<sub>11</sub>A<sub>22</sub>A<sub>33</sub> + (+1)A<sub>21</sub>A<sub>32</sub>A<sub>13</sub> + (+1)A<sub>31</sub>A<sub>12</sub>A<sub>23</sub> + (−1)A<sub>11</sub>A<sub>32</sub>A<sub>23</sub> + (−1)A<sub>31</sub>A<sub>22</sub>A<sub>13</sub> + (−1)A<sub>21</sub>A<sub>12</sub>A<sub>33</sub></div>
+<p>Collect by first-column entry:</p>
+<div class="eq">= A<sub>11</sub>(A<sub>22</sub>A<sub>33</sub> − A<sub>23</sub>A<sub>32</sub>) − A<sub>12</sub>(A<sub>21</sub>A<sub>33</sub> − A<sub>23</sub>A<sub>31</sub>) + A<sub>13</sub>(A<sub>21</sub>A<sub>32</sub> − A<sub>22</sub>A<sub>31</sub>)</div>
+<p class="why">This is exactly the cofactor expansion of the determinant. The three cyclic terms are positive, the three anticyclic terms are negative, and any repeated index term has <span class="math">ε<sub>ijk</sub> = 0</span>.</p>
+</div>
+
+<div class="sol-step">
+<h4>Step 4 — Conclude</h4>
+<div class="boxed">det A = ε<sub>ijk</sub> A<sub>i1</sub> A<sub>j2</sub> A<sub>k3</sub> ✓</div>
+<p class="why">The indices <span class="math">1,2,3</span> in the second position label the three columns; <span class="math">i,j,k</span> run over the rows and are summed.</p>
+</div>
+</section>
+
+<section class="panel" id="asg2">
+<h3>Question 2 — v(x) = x₁x₂x₂ i + x₁x₂ j + x₁ k: ∇v, ∇·v, ∇×v</h3>
+
+<div class="explain-box">
+<b>Given:</b> the vector field
+<div class="eq">v = (v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub>) = (x<sub>1</sub>x<sub>2</sub>x<sub>2</sub>, x<sub>1</sub>x<sub>2</sub>, x<sub>1</sub>) = (x<sub>1</sub>x<sub>2</sub>², x<sub>1</sub>x<sub>2</sub>, x<sub>1</sub>)</div>
+where <span class="math">x<sub>1</sub> = x</span>, <span class="math">x<sub>2</sub> = y</span>, <span class="math">x<sub>3</sub> = z</span>.
+</div>
+
+<h4>Part 2a — The velocity gradient ∇v (a second-order tensor)</h4>
+
+<div class="sol-step">
+<h4>Step 1 — Write the definition</h4>
+<p>In index notation, the components of the velocity gradient are:</p>
+<div class="eq">(∇v)<sub>ij</sub> = ∂v<sub>i</sub>/∂x<sub>j</sub></div>
+<p>This is a 3×3 matrix whose <span class="math">i</span>-th row contains the gradient of <span class="math">v<sub>i</sub></span>.</p>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — List the three components and their partial derivatives</h4>
+<div class="eq">v<sub>1</sub> = x<sub>1</sub>x<sub>2</sub>²</div>
+<div class="eq">v<sub>2</sub> = x<sub>1</sub>x<sub>2</sub></div>
+<div class="eq">v<sub>3</sub> = x<sub>1</sub></div>
+<p>Derivatives:</p>
+<div class="eq">∂v<sub>1</sub>/∂x<sub>1</sub> = x<sub>2</sub>², &nbsp; ∂v<sub>1</sub>/∂x<sub>2</sub> = 2x<sub>1</sub>x<sub>2</sub>, &nbsp; ∂v<sub>1</sub>/∂x<sub>3</sub> = 0</div>
+<div class="eq">∂v<sub>2</sub>/∂x<sub>1</sub> = x<sub>2</sub>, &nbsp; ∂v<sub>2</sub>/∂x<sub>2</sub> = x<sub>1</sub>, &nbsp; ∂v<sub>2</sub>/∂x<sub>3</sub> = 0</div>
+<div class="eq">∂v<sub>3</sub>/∂x<sub>1</sub> = 1, &nbsp; ∂v<sub>3</sub>/∂x<sub>2</sub> = 0, &nbsp; ∂v<sub>3</sub>/∂x<sub>3</sub> = 0</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Assemble the matrix</h4>
+<div class="boxed">∇v = ⎡ x<sub>2</sub>² &nbsp; 2x<sub>1</sub>x<sub>2</sub> &nbsp; 0 ⎤<br>⎢ x<sub>2</sub> &nbsp; x<sub>1</sub> &nbsp; 0 ⎥<br>⎣ 1 &nbsp; 0 &nbsp; 0 ⎦</div>
+</div>
+
+<h4>Part 2b — The divergence ∇·v (a scalar)</h4>
+
+<div class="sol-step">
+<h4>Step 1 — Write the definition</h4>
+<div class="eq">∇·v = ∂v<sub>i</sub>/∂x<sub>i</sub> = ∂v<sub>1</sub>/∂x<sub>1</sub> + ∂v<sub>2</sub>/∂x<sub>2</sub> + ∂v<sub>3</sub>/∂x<sub>3</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Substitute</h4>
+<div class="eq">∇·v = x<sub>2</sub>² + x<sub>1</sub> + 0</div>
+<div class="boxed">∇·v = x<sub>1</sub> + x<sub>2</sub>²</div>
+</div>
+
+<h4>Part 2c — The curl ∇×v (a vector)</h4>
+
+<div class="sol-step">
+<h4>Step 1 — Write the definition in index notation</h4>
+<div class="eq">(∇×v)<sub>i</sub> = ε<sub>ijk</sub> ∂v<sub>k</sub>/∂x<sub>j</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Evaluate component 1 (i = 1)</h4>
+<div class="eq">(∇×v)<sub>1</sub> = ∂v<sub>3</sub>/∂x<sub>2</sub> − ∂v<sub>2</sub>/∂x<sub>3</sub> = 0 − 0 = 0</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Evaluate component 2 (i = 2)</h4>
+<div class="eq">(∇×v)<sub>2</sub> = ∂v<sub>1</sub>/∂x<sub>3</sub> − ∂v<sub>3</sub>/∂x<sub>1</sub> = 0 − 1 = −1</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 4 — Evaluate component 3 (i = 3)</h4>
+<div class="eq">(∇×v)<sub>3</sub> = ∂v<sub>2</sub>/∂x<sub>1</sub> − ∂v<sub>1</sub>/∂x<sub>2</sub> = x<sub>2</sub> − 2x<sub>1</sub>x<sub>2</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 5 — Write the final vector</h4>
+<div class="boxed">∇×v = (0, −1, x<sub>2</sub> − 2x<sub>1</sub>x<sub>2</sub>)</div>
+<p class="why">Equivalently, in determinant form:
+<div class="eq">∇×v = ⎡ i &nbsp; j &nbsp; k ⎤<br>⎢ ∂/∂x<sub>1</sub> &nbsp; ∂/∂x<sub>2</sub> &nbsp; ∂/∂x<sub>3</sub> ⎥<br>⎣ v<sub>1</sub> &nbsp; v<sub>2</sub> &nbsp; v<sub>3</sub> ⎦</div>
+</p>
+</div>
+</section>
+
+<section class="panel" id="asg3">
+<h3>Question 3 — Show that ∇·(u×v) = v·(∇×u) − u·(∇×v)</h3>
+
+<div class="explain-box">
+<b>What is asked:</b> prove the vector identity in Cartesian coordinates using index notation and the epsilon–delta identity. This identity is used repeatedly in deriving the vorticity form of the equation of motion.
+</div>
+
+<div class="sol-step">
+<h4>Step 1 — Write the left-hand side in index notation</h4>
+<p>The <span class="math">i</span>-th component of <span class="math">u×v</span> is:</p>
+<div class="eq">(u×v)<sub>i</sub> = ε<sub>ijk</sub> u<sub>j</sub> v<sub>k</sub></div>
+<p>Take the divergence (sum over <span class="math">i</span> of <span class="math">∂/∂x<sub>i</sub></span>):</p>
+<div class="eq">∇·(u×v) = ∂/∂x<sub>i</sub> (ε<sub>ijk</sub> u<sub>j</sub> v<sub>k</sub>) = ε<sub>ijk</sub> ∂/∂x<sub>i</sub> (u<sub>j</sub> v<sub>k</sub>)</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Apply the product rule</h4>
+<div class="eq">= ε<sub>ijk</sub> [ (∂u<sub>j</sub>/∂x<sub>i</sub>) v<sub>k</sub> + u<sub>j</sub> (∂v<sub>k</sub>/∂x<sub>i</sub>) ]</div>
+<div class="eq">= ε<sub>ijk</sub> v<sub>k</sub> ∂u<sub>j</sub>/∂x<sub>i</sub> + ε<sub>ijk</sub> u<sub>j</sub> ∂v<sub>k</sub>/∂x<sub>i</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Transform the first term</h4>
+<p>Use the antisymmetry <span class="math">ε<sub>ijk</sub> = −ε<sub>jik</sub></span> to reorder indices so that <span class="math">v</span> is contracted with the curl of <span class="math">u</span>:</p>
+<div class="eq">ε<sub>ijk</sub> v<sub>k</sub> ∂u<sub>j</sub>/∂x<sub>i</sub> = − ε<sub>jik</sub> v<sub>k</sub> ∂u<sub>j</sub>/∂x<sub>i</sub></div>
+<p>Relabel to the standard curl form <span class="math">(∇×u)<sub>k</sub> = ε<sub>kij</sub> ∂u<sub>j</sub>/∂x<sub>i</sub></span>:</p>
+<div class="eq">= v<sub>k</sub> ε<sub>kij</sub> ∂u<sub>j</sub>/∂x<sub>i</sub> = v<sub>k</sub> (∇×u)<sub>k</sub> = v · (∇×u)</div>
+<p class="why">The cyclic permutation <span class="math">ijk → kij</span> leaves <span class="math">ε</span> unchanged; the sign flip converts <span class="math">ε<sub>ijk</sub></span> into <span class="math">−ε<sub>jik</sub> = ε<sub>kij</sub></span> up to the relabelling.</p>
+</div>
+
+<div class="sol-step">
+<h4>Step 4 — Transform the second term</h4>
+<p>Similarly, relabel so that <span class="math">u</span> is contracted with the curl of <span class="math">v</span>:</p>
+<div class="eq">ε<sub>ijk</sub> u<sub>j</sub> ∂v<sub>k</sub>/∂x<sub>i</sub> = − ε<sub>ikj</sub> u<sub>j</sub> ∂v<sub>k</sub>/∂x<sub>i</sub> = − u<sub>j</sub> ε<sub>jik</sub> ∂v<sub>k</sub>/∂x<sub>i</sub></div>
+<div class="eq">= − u<sub>j</sub> (∇×v)<sub>j</sub> = − u · (∇×v)</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 5 — Combine the two terms</h4>
+<div class="boxed">∇·(u×v) = v·(∇×u) − u·(∇×v) ✓</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 6 — Alternative check with the epsilon–delta identity</h4>
+<p>Start again from <span class="math">ε<sub>ijk</sub> ∂(u<sub>j</sub>v<sub>k</sub>)/∂x<sub>i</sub></span> and use <span class="math">ε<sub>ijk</sub> = ε<sub>kij</sub></span>:</p>
+<div class="eq">= ε<sub>kij</sub> v<sub>k</sub> ∂u<sub>j</sub>/∂x<sub>i</sub> + ε<sub>ijk</sub> u<sub>j</sub> ∂v<sub>k</sub>/∂x<sub>i</sub></div>
+<div class="eq">= v<sub>k</sub> (∇×u)<sub>k</sub> − u<sub>j</sub> (∇×v)<sub>j</sub></div>
+<div class="eq">= v·(∇×u) − u·(∇×v) ✓</div>
+</div>
+</section>
+
+<section class="panel" id="asg4">
+<h3>Question 4 — Expand into elemental forms for i, j, k = 1, 2, 3</h3>
+
+<h4>4a — δ<sub>ij</sub>δ<sub>ij</sub></h4>
+
+<div class="sol-step">
+<h4>Step 1 — Write the double sum</h4>
+<div class="eq">δ<sub>ij</sub>δ<sub>ij</sub> = Σ<sub>i=1</sub><sup>3</sup> Σ<sub>j=1</sub><sup>3</sup> δ<sub>ij</sub>δ<sub>ij</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Use the property δ<sub>ij</sub>² = δ<sub>ij</sub></h4>
+<p>Since <span class="math">δ<sub>ij</sub></span> is either 0 or 1, its square equals itself:</p>
+<div class="eq">δ<sub>ij</sub>δ<sub>ij</sub> = δ<sub>ij</sub>δ<sub>ji</sub> = δ<sub>ii</sub></div>
+<p class="why">The contraction <span class="math">δ<sub>ij</sub>δ<sub>ji</sub></span> replaces <span class="math">j</span> by <span class="math">i</span> in the second delta.</p>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Evaluate δ<sub>ii</sub></h4>
+<div class="eq">δ<sub>ii</sub> = δ<sub>11</sub> + δ<sub>22</sub> + δ<sub>33</sub> = 1 + 1 + 1 = 3</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 4 — Elemental expansion (all 9 terms)</h4>
+<table><tr><th>i \ j</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>1</td><td>δ<sub>11</sub>δ<sub>11</sub> = 1</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>0</td><td>δ<sub>22</sub>δ<sub>22</sub> = 1</td><td>0</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>δ<sub>33</sub>δ<sub>33</sub> = 1</td></tr></table>
+<div class="boxed">δ<sub>ij</sub>δ<sub>ij</sub> = 1 + 1 + 1 = 3</div>
+</div>
+
+<h4>4b — e<sub>ijk</sub>e<sub>ijk</sub></h4>
+
+<div class="sol-step">
+<h4>Step 1 — Use the epsilon–delta identity</h4>
+<div class="eq">e<sub>ijk</sub> e<sub>ijk</sub> = e<sub>ijk</sub> e<sub>ipq</sub> δ<sub>jp</sub> δ<sub>kq</sub> = (δ<sub>jp</sub>δ<sub>kq</sub> − δ<sub>jq</sub>δ<sub>kp</sub>) δ<sub>jp</sub> δ<sub>kq</sub></div>
+<div class="eq">= δ<sub>jj</sub>δ<sub>kk</sub> − δ<sub>jk</sub>δ<sub>kj</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Evaluate</h4>
+<div class="eq">= (3)(3) − 3 = 9 − 3 = 6</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Elemental expansion (the 6 nonzero terms)</h4>
+<p>The alternating symbol is nonzero only when <span class="math">(i,j,k)</span> are all distinct:</p>
+<table><tr><th>(i,j,k)</th><th>e<sub>ijk</sub></th><th>e<sub>ijk</sub>²</th></tr>
+<tr><td>(1,2,3)</td><td>+1</td><td>1</td></tr>
+<tr><td>(2,3,1)</td><td>+1</td><td>1</td></tr>
+<tr><td>(3,1,2)</td><td>+1</td><td>1</td></tr>
+<tr><td>(1,3,2)</td><td>−1</td><td>1</td></tr>
+<tr><td>(3,2,1)</td><td>−1</td><td>1</td></tr>
+<tr><td>(2,1,3)</td><td>−1</td><td>1</td></tr></table>
+<p>All other 21 combinations have at least one repeated index, so <span class="math">e<sub>ijk</sub> = 0</span> and contribute nothing.</p>
+<div class="boxed">e<sub>ijk</sub>e<sub>ijk</sub> = 6</div>
+</div>
+
+<h4>4c — e<sub>ijk</sub>A<sub>j</sub>A<sub>k</sub></h4>
+
+<div class="sol-step">
+<h4>Step 1 — Interpret the expression</h4>
+<p>For each fixed <span class="math">i</span>, this is the <span class="math">i</span>-th component of the cross product <span class="math">A×A</span>:</p>
+<div class="eq">(A×A)<sub>i</sub> = e<sub>ijk</sub> A<sub>j</sub> A<sub>k</sub></div>
+</div>
+
+<div class="sol-step">
+<h4>Step 2 — Use antisymmetry of e<sub>ijk</sub></h4>
+<p>Swap <span class="math">j</span> and <span class="math">k</span>:</p>
+<div class="eq">e<sub>ijk</sub> A<sub>j</sub> A<sub>k</sub> = − e<sub>ikj</sub> A<sub>j</sub> A<sub>k</sub></div>
+<p>Relabel <span class="math">j ↔ k</span> in the second form:</p>
+<div class="eq">= − e<sub>ijk</sub> A<sub>k</sub> A<sub>j</sub> = − e<sub>ijk</sub> A<sub>j</sub> A<sub>k</sub></div>
+<p>Therefore:</p>
+<div class="eq">2 e<sub>ijk</sub> A<sub>j</sub> A<sub>k</sub> = 0 &nbsp; ⇒ &nbsp; e<sub>ijk</sub> A<sub>j</sub> A<sub>k</sub> = 0</div>
+<div class="boxed">e<sub>ijk</sub> A<sub>j</sub> A<sub>k</sub> = 0 (identically, for all i)</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 3 — Elemental expansion for i = 1</h4>
+<div class="eq">(e<sub>1jk</sub>A<sub>j</sub>A<sub>k</sub>) = e<sub>123</sub>A<sub>2</sub>A<sub>3</sub> + e<sub>132</sub>A<sub>3</sub>A<sub>2</sub> + (all other terms zero)</div>
+<div class="eq">= (+1)A<sub>2</sub>A<sub>3</sub> + (−1)A<sub>3</sub>A<sub>2</sub> = A<sub>2</sub>A<sub>3</sub> − A<sub>3</sub>A<sub>2</sub> = 0</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 4 — Elemental expansion for i = 2</h4>
+<div class="eq">e<sub>2jk</sub>A<sub>j</sub>A<sub>k</sub> = e<sub>213</sub>A<sub>1</sub>A<sub>3</sub> + e<sub>231</sub>A<sub>3</sub>A<sub>1</sub> = (−1)A<sub>1</sub>A<sub>3</sub> + (+1)A<sub>3</sub>A<sub>1</sub> = 0</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 5 — Elemental expansion for i = 3</h4>
+<div class="eq">e<sub>3jk</sub>A<sub>j</sub>A<sub>k</sub> = e<sub>312</sub>A<sub>1</sub>A<sub>2</sub> + e<sub>321</sub>A<sub>2</sub>A<sub>1</sub> = (+1)A<sub>1</sub>A<sub>2</sub> + (−1)A<sub>2</sub>A<sub>1</sub> = 0</div>
+</div>
+
+<div class="sol-step">
+<h4>Step 6 — Physical meaning</h4>
+<p>Because the cross product of any vector with itself is zero, <span class="math">e<sub>ijk</sub>A<sub>j</sub>A<sub>k</sub> = 0</span> is the index-notation statement of <span class="math">A×A = 0</span>. This is why the nonlinear "vorticity" term in the convective derivative can be rewritten without self-interaction, and why rigid-body rotation (<span class="math">v = Ω×r</span>) produces no viscous stress in Section 1.2.3.</p>
+</div>
+</section>
+
 <section class="panel" id="closing">
 <h2>Closing connection to the next chapters</h2>
-<p>We have followed the progression of Chapter 1: from the simple shear experiment, to the tensor description of molecular momentum transport, to momentum carried by bulk fluid motion — and then applied those tools directly to the exam’s Couette-flow and coaxial-cylinder problems.</p>
+<p>We have followed the progression of Chapter 1: from the simple shear experiment, to the tensor description of molecular momentum transport, to momentum carried by bulk fluid motion — and then applied those tools directly to the exam’s Couette-flow and coaxial-cylinder problems, and to the tensor-algebra foundation needed for the derivations.</p>
 <div class="callout green"><b>Keep these three ideas clear:</b><br>1. Newton’s law relates viscous stress to velocity gradient for a Newtonian fluid.<br>2. The generalized law extends that relation to three-dimensional flow, including cylindrical coordinates (<span class="math">τ<sub>rθ</sub></span>).<br>3. The convective tensor accounts for momentum carried by the moving fluid itself, leading to the combined flux <span class="math">Φ = pδ + τ + ρvv</span>.</div>
 <p class="small">Next: Chapter 2 — applying momentum transport concepts to fluid-flow problems and momentum balances.</p>
 </section>
