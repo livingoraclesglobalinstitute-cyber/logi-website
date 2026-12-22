@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Introduction and Basic Concepts of Thermodynamics</title>
+
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: {
+        ignoreHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
   <style>
     :root {
       --primary: #1b5e20;
@@ -26,7 +43,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text);
       background-color: var(--bg);
       padding: 2rem 1rem;
@@ -127,13 +144,11 @@
       background: #f4f6f9;
       border: 1px solid #d0d7de;
       border-radius: 6px;
-      padding: 0.6rem 1rem;
-      font-family: "Cambria Math", "Times New Roman", serif;
-      font-size: 1.15rem;
-      text-align: center;
+      padding: 0.65rem 1rem;
       margin: 0.75rem 0;
       font-weight: 600;
       color: #111;
+      overflow-x: auto;
     }
 
     .svg-box {
@@ -198,9 +213,9 @@
     .solution {
       background: #f8f9fa;
       border-left: 3px solid #888;
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1rem;
       margin-top: 0.75rem;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .badge {
@@ -250,7 +265,7 @@
         <ul>
           <li>Predict heat and work effects, maximum work output, and minimum work required.</li>
           <li>Determine <em>a priori</em> whether a reaction is possible and calculate equilibrium yield.</li>
-          <li>Find optimum operating conditions (T, P, concentration, solvents).</li>
+          <li>Find optimum operating conditions (\(T\), \(P\), concentration, solvents).</li>
         </ul>
         <strong>What Thermodynamics CANNOT do:</strong>
         <ul>
@@ -259,7 +274,7 @@
         </ul>
       </div>
 
-      <p><strong>Classic Engineering Lesson (Blast Furnace):</strong> Early engineers tried to improve iron reduction (<code>Fe₂O₃ + 3CO → 2Fe + 3CO₂</code>) by building furnaces 30–40 m tall for longer contact time, but conversion never exceeded the thermodynamic equilibrium limit. Thermodynamics defines the absolute ceiling that process improvements cannot cross.</p>
+      <p><strong>Classic Engineering Lesson (Blast Furnace):</strong> Early engineers tried to improve iron reduction \(\left(\text{Fe}_2\text{O}_3 + 3\text{CO} \rightarrow 2\text{Fe} + 3\text{CO}_2\right)\) by building furnaces \(30\text{–}40\text{ m}\) tall for longer contact time, but conversion never exceeded the thermodynamic equilibrium limit. Thermodynamics defines the absolute ceiling that process improvements cannot cross.</p>
     </section>
 
     <!-- 2. DEFINITIONS -->
@@ -294,7 +309,7 @@
         </div>
       </div>
 
-      <div class="svg-box">
+      <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 650 190" xmlns="http://www.w3.org/2000/svg">
           <!-- Homogeneous Beaker -->
           <rect x="90" y="30" width="110" height="120" rx="8" fill="none" stroke="#333" stroke-width="3"/>
@@ -316,17 +331,15 @@
       </div>
 
       <h3>1.2.3 Closed, Open, and Isolated Systems</h3>
-      <div class="svg-box">
+      <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
           <!-- OPEN SYSTEM -->
           <rect x="30" y="40" width="180" height="130" rx="10" fill="#f5f5f5" stroke="#0d47a1" stroke-width="2.5"/>
           <text x="120" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">Open System</text>
-          <!-- Mass in/out arrows -->
           <path d="M 15 80 L 65 80" stroke="#d84315" stroke-width="3" marker-end="url(#arrow-red)"/>
           <text x="85" y="84" font-size="12" fill="#d84315">Mass In</text>
           <path d="M 175 125 L 225 125" stroke="#d84315" stroke-width="3" marker-end="url(#arrow-red)"/>
           <text x="130" y="145" font-size="12" fill="#d84315">Mass Out</text>
-          <!-- Energy arrows -->
           <path d="M 120 75 L 120 130" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow-green)"/>
           <text x="145" y="110" font-size="12" fill="#2e7d32">Energy (Q, W)</text>
           <text x="120" y="192" text-anchor="middle" font-size="12" fill="#444">Exchanges Mass + Energy</text>
@@ -334,7 +347,6 @@
           <!-- CLOSED SYSTEM -->
           <rect x="270" y="40" width="180" height="130" rx="10" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2.5"/>
           <text x="360" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">Closed System</text>
-          <!-- No mass crossing, energy crossing -->
           <path d="M 360 75 L 360 125" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow-green)"/>
           <text x="385" y="105" font-size="12" fill="#2e7d32">Energy (Q, W)</text>
           <text x="315" y="105" font-size="12" fill="#666" font-style="italic">No Mass</text>
@@ -371,13 +383,13 @@
       <h3>1.2.4 – 1.2.6 State, Properties, and Functions</h3>
       <div class="grid-2">
         <div class="card">
-          <h4>State & State Functions</h4>
-          <p>The condition of a system defined by its properties (\(P, V, T\)). A <strong>state function</strong> depends only on the present state, not on history.</p>
+          <h4>State &amp; State Functions</h4>
+          <p>The condition of a system defined by its properties \((P, V, T)\). A <strong>state function</strong> depends only on the present state, not on history.</p>
           <p><span class="badge">Key Rule</span> Change \(\Delta M = M_2 - M_1\) is independent of path. For a cycle, \(\Delta M = 0\).</p>
         </div>
         <div class="card">
           <h4>Path Functions</h4>
-          <p>Quantities that depend on the route taken between states. <strong>Heat (\(Q\))</strong> and <strong>Work (\(W\))** are path functions.</p>
+          <p>Quantities that depend on the route taken between states. <strong>Heat (\(Q\))</strong> and <strong>Work (\(W\))</strong> are path functions.</p>
           <p><span class="badge">Example</span> Burning fuel at constant volume releases only heat; in an engine cylinder it produces work + heat along different paths.</p>
         </div>
       </div>
@@ -414,32 +426,50 @@
 
       <div class="example">
         <div class="example-title">Example 1.1: Mass and Weight</div>
-        <p>A man weighs 300 N where gravitational acceleration \(g = 4.5\text{ m/s}^2\). Find his mass and Earth weight (\(g = 9.81\text{ m/s}^2\)).</p>
+        <p>A man weighs \(300\text{ N}\) where gravitational acceleration \(g = 4.5\text{ m/s}^2\). Find his mass and Earth weight (\(g = 9.81\text{ m/s}^2\)).</p>
         <div class="solution">
-          <strong>Solution:</strong><br>
-          \(m = \frac{F}{a} = \frac{300}{4.5} = 66.67\text{ kg}\)<br>
-          Earth weight: \(F_{\text{Earth}} = m \cdot g = 66.67 \times 9.81 = \mathbf{654\text{ N}}\)
+          <strong>Solution:</strong>
+          \[
+            m = \frac{F}{a} = \frac{300}{4.5} = 66.67\text{ kg}
+          \]
+          \[
+            F_{\text{Earth}} = m \cdot g = 66.67 \times 9.81 = \mathbf{654\text{ N}}
+          \]
         </div>
       </div>
 
       <h3>1.3.2 Pressure</h3>
-      <p>Normal force per unit area: <strong>Pascal (\(\text{Pa} = \text{N/m}^2\))**.</p>
+      <p>Normal force per unit area: <strong>Pascal</strong> (\(\text{Pa} = \text{N/m}^2\)).</p>
       <div class="formula">
-        1 bar = 10⁵ Pa = 10⁵ N/m²<br>
-        1 atm = 1.01325 bar = 1.01325 × 10⁵ Pa = 760 mmHg
+        \[
+          1\text{ bar} = 10^5\text{ Pa} = 10^5\text{ N/m}^2
+        \]
+        \[
+          1\text{ atm} = 1.01325\text{ bar} = 1.01325 \times 10^5\text{ Pa} = 760\text{ mmHg}
+        \]
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h4>Hydrostatic Pressure</h4>
-          <div class="formula">ΔP = ρ g h</div>
+          <div class="formula">
+            \[
+              \Delta P = \rho g h
+            \]
+          </div>
           <p>Used in manometers to measure pressure difference via liquid column height \(h\).</p>
         </div>
         <div class="card">
           <h4>Manometer Example (1.2)</h4>
-          <p>Fluid SG = 2.95 (\(\rho = 2.95 \times 10^3\text{ kg/m}^3\)), gauge pressure 1.15 bar, barometer 760 mmHg.</p>
-          <div class="formula">ΔP = (1.15 − 1.01325) × 10⁵ = 0.13675 × 10⁵ Pa</div>
-          <p>\(h = \frac{\Delta P}{\rho g} = \frac{0.13675 \times 10^5}{2.95 \times 10^3 \times 9.8067} \approx \mathbf{0.4727\text{ m} = 472.7\text{ mm}}\)</p>
+          <p>Fluid \(\text{SG} = 2.95\) (\(\rho = 2.95 \times 10^3\text{ kg/m}^3\)), gauge pressure \(1.15\text{ bar}\), barometer \(760\text{ mmHg}\).</p>
+          <div class="formula">
+            \[
+              \Delta P = (1.15 - 1.01325) \times 10^5 = 0.13675 \times 10^5\text{ Pa}
+            \]
+            \[
+              h = \frac{\Delta P}{\rho g} = \frac{0.13675 \times 10^5}{2.95 \times 10^3 \times 9.8067} \approx \mathbf{0.4727\text{ m} = 472.7\text{ mm}}
+            \]
+          </div>
         </div>
       </div>
 
@@ -448,25 +478,50 @@
         <div class="card">
           <h4>Work (\(W\))</h4>
           <p>Force acting through a distance:</p>
-          <div class="formula">dW = F dz = P dV</div>
+          <div class="formula">
+            \[
+              dW = F\,dz = P\,dV
+            \]
+          </div>
           <p>Expansion work in a cylinder:</p>
-          <div class="formula">W = ∫<sub>V₁</sub><sup>V₂</sup> P dV</div>
+          <div class="formula">
+            \[
+              W = \int_{V_1}^{V_2} P\,dV
+            \]
+          </div>
         </div>
         <div class="card">
           <h4>Heat (\(Q\))</h4>
           <p>Energy transferred due to temperature difference. Energy in transit (path function).</p>
-          <p><strong>Units:</strong><br>1 cal = 4.1868 J<br>1 BTU = 1055.04 J</p>
+          <p><strong>Units:</strong></p>
+          <div class="formula">
+            \[
+              1\text{ cal} = 4.1868\text{ J}
+            \]
+            \[
+              1\text{ BTU} = 1055.04\text{ J}
+            \]
+          </div>
         </div>
         <div class="card">
-          <h4>Stored Energy</h4>
-          <p><strong>Potential:</strong> \(PE = mgz\)<br>
-             <strong>Kinetic:</strong> \(KE = \frac{1}{2}mu^2\)<br>
-             <strong>Power:</strong> \(P = W/t\) (Watts = J/s; 1 hp = 745.7 W)</p>
+          <h4>Stored Energy &amp; Power</h4>
+          <div class="formula">
+            \[
+              PE = mgz
+            \]
+            \[
+              KE = \frac{1}{2}mu^2
+            \]
+            \[
+              P = \frac{W}{t}
+            \]
+          </div>
+          <p>Watts (\(\text{J/s}\)); \(1\text{ hp} = 745.7\text{ W}\).</p>
         </div>
       </div>
 
       <!-- P-V Diagram SVG -->
-      <div class="svg-box">
+      <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg">
           <!-- Axes -->
           <line x1="70" y1="240" x2="500" y2="240" stroke="#333" stroke-width="2.5"/>
@@ -506,7 +561,7 @@
       </div>
 
       <!-- Piston Cylinder SVG -->
-      <div class="svg-box">
+      <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg">
           <!-- Cylinder Walls -->
           <path d="M 190 50 L 190 200 L 410 200 L 410 50" fill="none" stroke="#333" stroke-width="4"/>
@@ -537,20 +592,40 @@
             </marker>
           </defs>
         </svg>
-        <div class="svg-caption">Figure: Piston-cylinder expansion work (dW = P dV).</div>
+        <div class="svg-caption">Figure: Piston-cylinder expansion work (\(dW = P\,dV\)).</div>
       </div>
 
       <div class="example">
         <div class="example-title">Key Worked Examples Summary</div>
         <div class="solution">
-          <strong>Example 1.3 (PE & KE):</strong> Mass = 10 kg, PE = 1.5 kJ → \(z = \frac{1500}{10 \times 9.8067} = \mathbf{15.3\text{ m}}\). At 50 m/s: \(KE = \frac{1}{2}(10)(50^2) = \mathbf{12.5\text{ kJ}}\).<br><br>
-          <strong>Example 1.4 (Stair Climbing Power):</strong> 600 N man climbs 20 stairs × 0.18 m = 3.6 m in 2 min (120 s). Work = \(2160\text{ J}\) → Power = \(\mathbf{18\text{ W}}\).<br><br>
-          <strong>Example 1.5 (Piston-Cylinder):</strong> Piston Ø100 mm (\(A = 7.854 \times 10^{-3}\text{ m}^2\)), mass 50 kg, \(P_{\text{atm}} = 1.01325\text{ bar}\).<br>
-          • Atmospheric force = \(795.8\text{ N}\); Weight force = \(490.5\text{ N}\) → Total = \(\mathbf{1286.3\text{ N}}\).<br>
-          • Gas pressure = \(\mathbf{1.6378\text{ bar}}\).<br>
-          • Expansion 400 mm: Work = \(1286.3 \times 0.4 = \mathbf{514.5\text{ J}}\).<br>
-          • Increase in PE = \(mg\Delta z = 50 \times 9.81 \times 0.4 = \mathbf{196.2\text{ J}}\).<br><br>
-          <strong>Example 1.6 (Spherical Balloon):</strong> \(D_1 = 0.5\text{ m}\) at 1 bar; \(P/D = \text{const}\) → reaches 5 bar at \(D_2 = 2.5\text{ m}\). Integrating \(W = \int P dV\) for \(V = \frac{\pi}{6}D^3\) gives \(W = \mathbf{3.063 \times 10^6\text{ J}}\).
+          <p><strong>Example 1.3 (PE &amp; KE):</strong> Mass \(= 10\text{ kg}\), \(PE = 1.5\text{ kJ}\)</p>
+          \[
+            z = \frac{1500}{10 \times 9.8067} = \mathbf{15.3\text{ m}}
+          \]
+          \[
+            KE = \frac{1}{2}(10)(50^2) = \mathbf{12.5\text{ kJ}}
+          \]
+
+          <p><strong>Example 1.4 (Stair Climbing Power):</strong> \(600\text{ N}\) man climbs \(20\text{ stairs} \times 0.18\text{ m} = 3.6\text{ m}\) in \(2\text{ min}\) (\(120\text{ s}\)).</p>
+          \[
+            \text{Work} = 600 \times 3.6 = 2160\text{ J}, \quad \text{Power} = \frac{2160}{120} = \mathbf{18\text{ W}}
+          \]
+
+          <p><strong>Example 1.5 (Piston-Cylinder):</strong> Piston Ø\(100\text{ mm}\) (\(A = 7.854 \times 10^{-3}\text{ m}^2\)), mass \(50\text{ kg}\), \(P_{\text{atm}} = 1.01325\text{ bar}\).</p>
+          \[
+            F_{\text{atm}} = 795.8\text{ N}, \quad F_{\text{weight}} = 490.5\text{ N} \implies F_{\text{total}} = \mathbf{1286.3\text{ N}}
+          \]
+          \[
+            P_{\text{gas}} = \frac{1286.3}{7.854 \times 10^{-3}} = \mathbf{1.6378\text{ bar}}
+          \]
+          \[
+            W = 1286.3 \times 0.4 = \mathbf{514.5\text{ J}}, \quad \Delta PE = 50 \times 9.81 \times 0.4 = \mathbf{196.2\text{ J}}
+          \]
+
+          <p><strong>Example 1.6 (Spherical Balloon):</strong> \(D_1 = 0.5\text{ m}\) at \(1\text{ bar}\); \(P/D = \text{const} \implies D_2 = 2.5\text{ m}\) at \(5\text{ bar}\).</p>
+          \[
+            W = \int P\,dV = \int_{0.5}^{2.5} (2 \times 10^5 D)\,d\left(\frac{\pi}{6}D^3\right) = \frac{\pi}{4}\times 10^5\left(2.5^4 - 0.5^4\right) = \mathbf{3.063 \times 10^6\text{ J}}
+          \]
         </div>
       </div>
     </section>
