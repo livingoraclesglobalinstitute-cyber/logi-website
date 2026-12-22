@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction and Basic Concepts of Thermodynamics</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #e8f5e9;
+      --secondary: #0d47a1;
+      --secondary-light: #e3f2fd;
+      --accent: #d84315;
+      --text: #212121;
+      --muted: #555;
+      --bg: #f9fbfd;
+      --card-bg: #ffffff;
+      --border: #dce4ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: white;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    h2 {
+      color: var(--secondary);
+      font-size: 1.6rem;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--secondary-light);
+    }
+
+    h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    p, ul, ol {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .card h4 {
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout-blue {
+      background: var(--secondary-light);
+      border-left-color: var(--secondary);
+    }
+
+    .formula {
+      background: #f4f6f9;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.15rem;
+      text-align: center;
+      margin: 0.75rem 0;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .svg-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      margin: 1.25rem 0;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .example {
+      background: #fffdf7;
+      border: 1px solid #f0e0b6;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .solution {
+      background: #f8f9fa;
+      border-left: 3px solid #888;
+      padding: 0.75rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--secondary-light);
+      color: var(--secondary);
+      margin-right: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Introduction and Basic Concepts</h1>
+      <p>A simplified guide to thermodynamics: scope, systems, properties, pressure, work, energy, and equilibrium.</p>
+    </header>
+
+    <!-- 1. SCOPE AND LIMITATIONS -->
+    <section>
+      <h2>1.1 Scope and Limitations of Thermodynamics</h2>
+      <p>Thermodynamics deals with <strong>energy and its transformation</strong>, predicting the direction of natural changes and the equilibrium conditions of systems.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Unit Operations vs. Unit Processes</h4>
+          <ul>
+            <li><strong>Unit Operations:</strong> Physical transformations (distillation, absorption, heat transfer, filtration).</li>
+            <li><strong>Unit Processes:</strong> Physical + chemical changes (oxidation, nitration, ammonia synthesis).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Two Core Questions in Engineering</h4>
+          <ul>
+            <li><strong>Equilibrium:</strong> How far can a change go? (Thermodynamics answers this).</li>
+            <li><strong>Rate of Change:</strong> How fast does it happen? (Kinetics/Mechanisms answer this).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>What Thermodynamics CAN do:</strong>
+        <ul>
+          <li>Predict heat and work effects, maximum work output, and minimum work required.</li>
+          <li>Determine <em>a priori</em> whether a reaction is possible and calculate equilibrium yield.</li>
+          <li>Find optimum operating conditions (T, P, concentration, solvents).</li>
+        </ul>
+        <strong>What Thermodynamics CANNOT do:</strong>
+        <ul>
+          <li>Predict <em>reaction rate</em> or how long a process takes to reach equilibrium.</li>
+          <li>Determine actual work when frictional losses or mechanism resistance are involved.</li>
+        </ul>
+      </div>
+
+      <p><strong>Classic Engineering Lesson (Blast Furnace):</strong> Early engineers tried to improve iron reduction (<code>Fe₂O₃ + 3CO → 2Fe + 3CO₂</code>) by building furnaces 30–40 m tall for longer contact time, but conversion never exceeded the thermodynamic equilibrium limit. Thermodynamics defines the absolute ceiling that process improvements cannot cross.</p>
+    </section>
+
+    <!-- 2. DEFINITIONS -->
+    <section>
+      <h2>1.2 Definitions and Fundamental Concepts</h2>
+
+      <h3>1.2.1 Systems and Processes</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h4>System</h4>
+          <p>The specific substance or region of the universe chosen for study (e.g., reaction vessel, heat engine).</p>
+        </div>
+        <div class="card">
+          <h4>Surroundings</h4>
+          <p>Everything outside the system, restricted practically to the immediate vicinity affected by changes.</p>
+        </div>
+        <div class="card">
+          <h4>Process</h4>
+          <p>The change taking place within the system (e.g., fuel combustion).</p>
+        </div>
+      </div>
+
+      <h3>1.2.2 Homogeneous vs. Heterogeneous Systems</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Homogeneous System (Single Phase)</h4>
+          <p>Properties are identical throughout with no discontinuity at boundaries. <br><em>Examples:</em> Liquid water, dust-free air.</p>
+        </div>
+        <div class="card">
+          <h4>Heterogeneous System (Multiple Phases)</h4>
+          <p>Two or more distinct regions with sudden changes in properties at phase boundaries. <br><em>Examples:</em> Benzene + water layers, ice + water vapor.</p>
+        </div>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 650 190" xmlns="http://www.w3.org/2000/svg">
+          <!-- Homogeneous Beaker -->
+          <rect x="90" y="30" width="110" height="120" rx="8" fill="none" stroke="#333" stroke-width="3"/>
+          <rect x="93" y="70" width="104" height="77" rx="4" fill="#90caf9" opacity="0.7"/>
+          <text x="145" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Homogeneous</text>
+          <text x="145" y="22" text-anchor="middle" font-size="12" fill="#555">Uniform Phase</text>
+
+          <!-- Heterogeneous Beaker -->
+          <rect x="430" y="30" width="110" height="120" rx="8" fill="none" stroke="#333" stroke-width="3"/>
+          <rect x="433" y="95" width="104" height="52" rx="2" fill="#90caf9" opacity="0.7"/>
+          <rect x="433" y="55" width="104" height="40" fill="#ffcc80" opacity="0.75"/>
+          <line x1="433" y1="95" x2="537" y2="95" stroke="#e65100" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="485" y="80" text-anchor="middle" font-size="12" fill="#8d4b00">Phase 1 (Benzene)</text>
+          <text x="485" y="125" text-anchor="middle" font-size="12" fill="#0d47a1">Phase 2 (Water)</text>
+          <text x="485" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#d84315">Heterogeneous</text>
+          <text x="485" y="22" text-anchor="middle" font-size="12" fill="#555">Two Distinct Phases</text>
+        </svg>
+        <div class="svg-caption">Figure: Homogeneous system (uniform properties) vs. Heterogeneous system (phase boundary).</div>
+      </div>
+
+      <h3>1.2.3 Closed, Open, and Isolated Systems</h3>
+      <div class="svg-box">
+        <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
+          <!-- OPEN SYSTEM -->
+          <rect x="30" y="40" width="180" height="130" rx="10" fill="#f5f5f5" stroke="#0d47a1" stroke-width="2.5"/>
+          <text x="120" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">Open System</text>
+          <!-- Mass in/out arrows -->
+          <path d="M 15 80 L 65 80" stroke="#d84315" stroke-width="3" marker-end="url(#arrow-red)"/>
+          <text x="85" y="84" font-size="12" fill="#d84315">Mass In</text>
+          <path d="M 175 125 L 225 125" stroke="#d84315" stroke-width="3" marker-end="url(#arrow-red)"/>
+          <text x="130" y="145" font-size="12" fill="#d84315">Mass Out</text>
+          <!-- Energy arrows -->
+          <path d="M 120 75 L 120 130" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow-green)"/>
+          <text x="145" y="110" font-size="12" fill="#2e7d32">Energy (Q, W)</text>
+          <text x="120" y="192" text-anchor="middle" font-size="12" fill="#444">Exchanges Mass + Energy</text>
+
+          <!-- CLOSED SYSTEM -->
+          <rect x="270" y="40" width="180" height="130" rx="10" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2.5"/>
+          <text x="360" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">Closed System</text>
+          <!-- No mass crossing, energy crossing -->
+          <path d="M 360 75 L 360 125" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow-green)"/>
+          <text x="385" y="105" font-size="12" fill="#2e7d32">Energy (Q, W)</text>
+          <text x="315" y="105" font-size="12" fill="#666" font-style="italic">No Mass</text>
+          <text x="360" y="192" text-anchor="middle" font-size="12" fill="#444">Exchanges Energy Only</text>
+
+          <!-- ISOLATED SYSTEM -->
+          <rect x="510" y="40" width="180" height="130" rx="10" fill="#eeeeee" stroke="#424242" stroke-width="4" stroke-dasharray="8,4"/>
+          <text x="600" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#212121">Isolated System</text>
+          <text x="600" y="95" text-anchor="middle" font-size="13" fill="#333">Rigid + Insulated</text>
+          <text x="600" y="118" text-anchor="middle" font-size="13" fill="#333">No Mass, No Energy</text>
+          <text x="600" y="192" text-anchor="middle" font-size="12" fill="#444">Totally Unaffected by Surroundings</text>
+
+          <defs>
+            <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#d84315"/>
+            </marker>
+            <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#2e7d32"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="svg-caption">Figure: Classification of thermodynamic systems based on mass and energy exchange.</div>
+      </div>
+
+      <div class="callout callout-blue">
+        <strong>Sub-types of Isolation:</strong>
+        <ul>
+          <li><strong>Thermally isolated:</strong> Walls are impervious to heat flow.</li>
+          <li><strong>Mechanically isolated:</strong> Enclosed by rigid walls (no work via boundary motion).</li>
+          <li><strong>Completely isolated:</strong> Neither matter nor energy in any form can enter or leave. (Note: The universe itself is an ideal isolated system.)</li>
+        </ul>
+      </div>
+
+      <h3>1.2.4 – 1.2.6 State, Properties, and Functions</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>State & State Functions</h4>
+          <p>The condition of a system defined by its properties (\(P, V, T\)). A <strong>state function</strong> depends only on the present state, not on history.</p>
+          <p><span class="badge">Key Rule</span> Change \(\Delta M = M_2 - M_1\) is independent of path. For a cycle, \(\Delta M = 0\).</p>
+        </div>
+        <div class="card">
+          <h4>Path Functions</h4>
+          <p>Quantities that depend on the route taken between states. <strong>Heat (\(Q\))</strong> and <strong>Work (\(W\))** are path functions.</p>
+          <p><span class="badge">Example</span> Burning fuel at constant volume releases only heat; in an engine cylinder it produces work + heat along different paths.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property Type</th>
+            <th>Depends on Size/Mass?</th>
+            <th>Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Extensive</strong></td>
+            <td>Yes (additive for subsystems)</td>
+            <td>Mass (\(m\)), Volume (\(V\)), Total Energy, Heat Capacity</td>
+          </tr>
+          <tr>
+            <td><strong>Intensive</strong></td>
+            <td>No (independent of amount)</td>
+            <td>Pressure (\(P\)), Temperature (\(T\)), Density (\(\rho\)), Specific Volume (\(v\)), Specific Heat (\(c_p\))</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. FORCE, PRESSURE, ENERGY -->
+    <section>
+      <h2>1.3 Force, Pressure, and Energy</h2>
+
+      <h3>1.3.1 Force</h3>
+      <p>From Newton’s second law (\(F = ma\)). In SI units, \(1\text{ N} = 1\text{ kg}\cdot\text{m/s}^2\).</p>
+
+      <div class="example">
+        <div class="example-title">Example 1.1: Mass and Weight</div>
+        <p>A man weighs 300 N where gravitational acceleration \(g = 4.5\text{ m/s}^2\). Find his mass and Earth weight (\(g = 9.81\text{ m/s}^2\)).</p>
+        <div class="solution">
+          <strong>Solution:</strong><br>
+          \(m = \frac{F}{a} = \frac{300}{4.5} = 66.67\text{ kg}\)<br>
+          Earth weight: \(F_{\text{Earth}} = m \cdot g = 66.67 \times 9.81 = \mathbf{654\text{ N}}\)
+        </div>
+      </div>
+
+      <h3>1.3.2 Pressure</h3>
+      <p>Normal force per unit area: <strong>Pascal (\(\text{Pa} = \text{N/m}^2\))**.</p>
+      <div class="formula">
+        1 bar = 10⁵ Pa = 10⁵ N/m²<br>
+        1 atm = 1.01325 bar = 1.01325 × 10⁵ Pa = 760 mmHg
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Hydrostatic Pressure</h4>
+          <div class="formula">ΔP = ρ g h</div>
+          <p>Used in manometers to measure pressure difference via liquid column height \(h\).</p>
+        </div>
+        <div class="card">
+          <h4>Manometer Example (1.2)</h4>
+          <p>Fluid SG = 2.95 (\(\rho = 2.95 \times 10^3\text{ kg/m}^3\)), gauge pressure 1.15 bar, barometer 760 mmHg.</p>
+          <div class="formula">ΔP = (1.15 − 1.01325) × 10⁵ = 0.13675 × 10⁵ Pa</div>
+          <p>\(h = \frac{\Delta P}{\rho g} = \frac{0.13675 \times 10^5}{2.95 \times 10^3 \times 9.8067} \approx \mathbf{0.4727\text{ m} = 472.7\text{ mm}}\)</p>
+        </div>
+      </div>
+
+      <h3>1.3.3 Energy, Work, Heat, and Power</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Work (\(W\))</h4>
+          <p>Force acting through a distance:</p>
+          <div class="formula">dW = F dz = P dV</div>
+          <p>Expansion work in a cylinder:</p>
+          <div class="formula">W = ∫<sub>V₁</sub><sup>V₂</sup> P dV</div>
+        </div>
+        <div class="card">
+          <h4>Heat (\(Q\))</h4>
+          <p>Energy transferred due to temperature difference. Energy in transit (path function).</p>
+          <p><strong>Units:</strong><br>1 cal = 4.1868 J<br>1 BTU = 1055.04 J</p>
+        </div>
+        <div class="card">
+          <h4>Stored Energy</h4>
+          <p><strong>Potential:</strong> \(PE = mgz\)<br>
+             <strong>Kinetic:</strong> \(KE = \frac{1}{2}mu^2\)<br>
+             <strong>Power:</strong> \(P = W/t\) (Watts = J/s; 1 hp = 745.7 W)</p>
+        </div>
+      </div>
+
+      <!-- P-V Diagram SVG -->
+      <div class="svg-box">
+        <svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="70" y1="240" x2="500" y2="240" stroke="#333" stroke-width="2.5"/>
+          <line x1="70" y1="240" x2="70" y2="30" stroke="#333" stroke-width="2.5"/>
+          <text x="285" y="278" text-anchor="middle" font-size="14" font-weight="bold">Volume (V)</text>
+          <text x="25" y="135" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90 25,135)">Pressure (P)</text>
+
+          <!-- Shaded Area under curve -->
+          <path d="M 130 50 C 190 130, 260 180, 430 205 L 430 240 L 130 240 Z" fill="#bbdefb" opacity="0.65"/>
+          <path d="M 130 50 C 190 130, 260 180, 430 205 L 430 240 L 130 240" fill="none" stroke="#0d47a1" stroke-width="3"/>
+
+          <!-- Second Path (dashed) to show path dependence -->
+          <path d="M 130 50 L 130 205 L 430 205" fill="none" stroke="#d84315" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="280" y="195" font-size="11" fill="#d84315">Alternative Path (Different Work)</text>
+
+          <!-- State Points -->
+          <circle cx="130" cy="50" r="5" fill="#0d47a1"/>
+          <circle cx="430" cy="205" r="5" fill="#0d47a1"/>
+          <text x="115" y="42" font-size="13" font-weight="bold" fill="#0d47a1">1 (P₁, V₁)</text>
+          <text x="445" y="210" font-size="13" font-weight="bold" fill="#0d47a1">2 (P₂, V₂)</text>
+
+          <!-- Dashed Projection Lines -->
+          <line x1="130" y1="50" x2="70" y2="50" stroke="#555" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="430" y1="205" x2="70" y2="205" stroke="#555" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="130" y1="240" x2="130" y2="50" stroke="#555" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="430" y1="240" x2="430" y2="205" stroke="#555" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+          <text x="105" y="260" font-size="13" font-weight="bold">V₁</text>
+          <text x="425" y="260" font-size="13" font-weight="bold">V₂</text>
+          <text x="45" y="55" font-size="13" font-weight="bold">P₁</text>
+          <text x="45" y="210" font-size="13" font-weight="bold">P₂</text>
+
+          <!-- Area label -->
+          <text x="265" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">Area = ∫ P dV = Work</text>
+        </svg>
+        <div class="svg-caption">Figure 1.1: Work of expansion on a P-V diagram. The shaded area depends on the path taken.</div>
+      </div>
+
+      <!-- Piston Cylinder SVG -->
+      <div class="svg-box">
+        <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cylinder Walls -->
+          <path d="M 190 50 L 190 200 L 410 200 L 410 50" fill="none" stroke="#333" stroke-width="4"/>
+          <!-- Gas Region -->
+          <rect x="194" y="105" width="212" height="92" fill="#e1f5fe"/>
+          <text x="300" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#0277bd">Gas (P, V)</text>
+          <!-- Piston -->
+          <rect x="192" y="90" width="216" height="18" fill="#78909c" stroke="#263238" stroke-width="2"/>
+          <!-- Weight block -->
+          <rect x="240" y="55" width="120" height="35" rx="4" fill="#37474f"/>
+          <text x="300" y="77" text-anchor="middle" font-size="12" fill="#fff">Mass + Piston (m)</text>
+          <!-- Atmospheric pressure arrows -->
+          <path d="M 140 40 L 140 85" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arr-g)"/>
+          <path d="M 460 40 L 460 85" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arr-g)"/>
+          <text x="125" y="32" font-size="12" fill="#2e7d32" font-weight="bold">P_atm</text>
+          <text x="445" y="32" font-size="12" fill="#2e7d32" font-weight="bold">P_atm</text>
+          <!-- Displacement arrow -->
+          <path d="M 435 95 L 435 45" stroke="#d84315" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arr-o)"/>
+          <text x="445" y="75" font-size="13" fill="#d84315" font-weight="bold">dz = dV/A</text>
+          <!-- Area label -->
+          <text x="300" y="220" text-anchor="middle" font-size="13" fill="#333">Cross-sectional Area = A; Force on gas F = P·A</text>
+          <defs>
+            <marker id="arr-g" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#2e7d32"/>
+            </marker>
+            <marker id="arr-o" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#d84315"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="svg-caption">Figure: Piston-cylinder expansion work (dW = P dV).</div>
+      </div>
+
+      <div class="example">
+        <div class="example-title">Key Worked Examples Summary</div>
+        <div class="solution">
+          <strong>Example 1.3 (PE & KE):</strong> Mass = 10 kg, PE = 1.5 kJ → \(z = \frac{1500}{10 \times 9.8067} = \mathbf{15.3\text{ m}}\). At 50 m/s: \(KE = \frac{1}{2}(10)(50^2) = \mathbf{12.5\text{ kJ}}\).<br><br>
+          <strong>Example 1.4 (Stair Climbing Power):</strong> 600 N man climbs 20 stairs × 0.18 m = 3.6 m in 2 min (120 s). Work = \(2160\text{ J}\) → Power = \(\mathbf{18\text{ W}}\).<br><br>
+          <strong>Example 1.5 (Piston-Cylinder):</strong> Piston Ø100 mm (\(A = 7.854 \times 10^{-3}\text{ m}^2\)), mass 50 kg, \(P_{\text{atm}} = 1.01325\text{ bar}\).<br>
+          • Atmospheric force = \(795.8\text{ N}\); Weight force = \(490.5\text{ N}\) → Total = \(\mathbf{1286.3\text{ N}}\).<br>
+          • Gas pressure = \(\mathbf{1.6378\text{ bar}}\).<br>
+          • Expansion 400 mm: Work = \(1286.3 \times 0.4 = \mathbf{514.5\text{ J}}\).<br>
+          • Increase in PE = \(mg\Delta z = 50 \times 9.81 \times 0.4 = \mathbf{196.2\text{ J}}\).<br><br>
+          <strong>Example 1.6 (Spherical Balloon):</strong> \(D_1 = 0.5\text{ m}\) at 1 bar; \(P/D = \text{const}\) → reaches 5 bar at \(D_2 = 2.5\text{ m}\). Integrating \(W = \int P dV\) for \(V = \frac{\pi}{6}D^3\) gives \(W = \mathbf{3.063 \times 10^6\text{ J}}\).
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EQUILIBRIUM STATE -->
+    <section>
+      <h2>1.4 Equilibrium State and the Phase Rule</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Steady State</h4>
+          <p>Properties at a <em>specific location</em> do not vary with time, even though properties at different locations may differ and the system exchanges mass/heat/work with surroundings.</p>
+          <p><em>Example:</em> Furnace wall with hot inside and cool outside—temperature at any fixed point is constant over time.</p>
+        </div>
+        <div class="card">
+          <h4>Equilibrium State</h4>
+          <p>Properties are <strong>uniform throughout</strong> the system and <strong>do not vary with time</strong> on a macroscopic scale.</p>
+          <p>No further spontaneous change is possible under the given conditions.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Takeaway:</strong> Every equilibrium state is steady, but a steady state is not necessarily in equilibrium (e.g., a wall conducting a constant heat flux has a steady temperature profile, not uniform equilibrium).
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
