@@ -192,7 +192,7 @@ tr:nth-child(even){background:#fafafa}
     <h1>Ordinary Differential Equations</h1>
     <p><strong>Master of Technology (MTech)</strong></p>
     <p>Detailed Lectures, Mathematical Explanations and Worked Examples</p>
-    <span class="tag">Complete Study Guide (Pages 1–14 & Exact Equations)</span>
+    <span class="tag">Complete Study Guide (Pages 1–14, Exact Equations & Second-Order ODEs)</span>
 </header>
 
 <!-- FOUNDATION: CALCULUS RULES -->
@@ -2001,6 +2001,583 @@ to evaluate the solution.
 </div>
 </section>
 
+<!-- ============================================================ -->
+<!-- NEW SECTION: SECOND-ORDER LINEAR DIFFERENTIAL EQUATIONS      -->
+<!-- ============================================================ -->
+
+<section class="section">
+<h2>SECOND-ORDER LINEAR DIFFERENTIAL EQUATIONS</h2>
+
+<p>
+The most general linear second-order differential equation is in the form
+</p>
+<div class="math">$$ p(t)y'' + q(t)y' + r(t)y = g(t) \quad (1) $$</div>
+<p>
+In fact, we will rarely look at non-constant coefficient linear second-order differential equations. In the case where we assume constant coefficients we will use the following differential equation
+</p>
+<div class="math">$$ ay'' + by' + cy = g(t) \quad (2) $$</div>
+<p>
+Where possible we will use (1) just to make the point that certain facts, theorems, properties, and/or techniques can be used with the non-constant form. However, most of the time we will be using (2) as it can be fairly difficult to solve second-order non-constant coefficient differential equations.
+</p>
+<p>
+Initially we will make our life easier by looking at differential equations with \(g(t) = 0\). When \(g(t) = 0\) we call the differential equation <strong>homogeneous</strong> and when \(g(t) \neq 0\) we call the differential equation <strong>nonhomogeneous</strong>.
+</p>
+<p>
+So, let's start thinking about how to go about solving a constant coefficient, homogeneous, linear, second-order differential equation. Here is the general constant coefficient, homogeneous, linear, second-order differential equation.
+</p>
+<div class="math">$$ ay'' + by' + cy = 0 $$</div>
+<p>
+It's probably best to start off with an example. This example will lead us to a very important fact that we will use in every problem from this point on. The example will also give us clues into how to go about solving these in general.
+</p>
+
+<div class="definition">
+<strong>Example 1</strong> Determine some solutions to
+<div class="math">$$ y'' - 9y = 0 $$</div>
+<strong>Solution</strong><br>
+We can get some solutions here simply by inspection. We need functions whose second derivative is 9 times the original function. One of the first functions that I can think of that comes back to itself after two derivatives is an exponential function and with proper exponents the 9 will get taken care of as well.<br><br>
+So, it looks like the following two functions are solutions.
+<div class="math">$$ y(t) = e^{3t} \quad \text{and} \quad y(t) = e^{-3t} $$</div>
+We'll leave it to you to verify that these are in fact solutions.<br><br>
+These two functions are not the only solutions to the differential equation however. Any of the following are also solutions to the differential equation.
+<div class="math">$$ y(t) = -9e^{3t} \qquad y(t) = 123e^{3t} $$</div>
+<div class="math">$$ y(t) = 56e^{-3t} \qquad y(t) = \frac{14}{9}e^{-3t} $$</div>
+<div class="math">$$ y(t) = 7e^{3t} - 6e^{-3t} \qquad y(t) = -92e^{3t} - 16e^{-3t} $$</div>
+In fact if you think about it any function that is in the form
+<div class="math">$$ y(t) = c_1 e^{3t} + c_2 e^{-3t} $$</div>
+will be a solution to the differential equation.
+</div>
+
+<p>
+This example leads us to a very important fact that we will use in practically every problem in this chapter.
+</p>
+
+<h3>Principle of Superposition</h3>
+<div class="definition">
+If \(y_1(t)\) and \(y_2(t)\) are two solutions to a linear, homogeneous differential equation then so is
+<div class="math">$$ y(t) = c_1 y_1(t) + c_2 y_2(t) \quad (3) $$</div>
+</div>
+<p>
+Note that we didn't include the restriction of constant coefficient or second order in this. This will work for any linear homogeneous differential equation.
+</p>
+<p>
+If we further assume second order and one other condition (which we'll give in a second) we can go a step further.
+</p>
+<p>
+If \(y_1(t)\) and \(y_2(t)\) are two solutions to a linear, second order homogeneous differential equation and they are "nice enough" then the general solution to the linear, second order homogeneous differential equation is given by (3).
+</p>
+<p>
+So, just what do we mean by "nice enough"? We'll hold off on that until a later section. At this point you'll hopefully believe it when we say that specific functions are "nice enough".
+</p>
+<p>
+So, if we now make the assumption that we are dealing with a linear, second order homogeneous differential equation, we now know that (3) will be its general solution. The next question that we can ask is how to find the constants \(c_1\) and \(c_2\). Since we have two constants it makes sense, hopefully, that we will need two equations, or conditions, to find them.
+</p>
+<p>
+One way to do this is to specify the value of the solution at two distinct points, or,
+</p>
+<div class="math">$$ y(t_0) = y_0 \qquad y(t_1) = y_1 $$</div>
+<p>
+These are typically called boundary values and are not really the focus of this course so we won't be working with them here. We do give a brief introduction to boundary values in a later chapter if you are interested in seeing how they work and some of the issues that arise when working with boundary values.
+</p>
+<p>
+Another way to find the constants would be to specify the value of the solution and its derivative at a particular point. Or,
+</p>
+<div class="math">$$ y(t_0) = y_0 \qquad y'(t_0) = y'_0 $$</div>
+<p>
+These are the two conditions that we'll be using here. As with the first order differential equations these will be called initial conditions.
+</p>
+
+<div class="definition">
+<strong>Example 2</strong> Solve the following IVP.
+<div class="math">$$ y'' - 9y = 0 \qquad y(0) = 2 \quad y'(0) = -1 $$</div>
+<strong>Solution</strong><br>
+First, the two functions
+<div class="math">$$ y(t) = e^{3t} \quad \text{and} \quad y(t) = e^{-3t} $$</div>
+are "nice enough" for us to form the general solution to the differential equation. At this point, please just believe this. You will be able to verify this for yourself in a couple of sections.<br><br>
+The general solution to our differential equation is then
+<div class="math">$$ y(t) = c_1 e^{-3t} + c_2 e^{3t} $$</div>
+Now all we need to do is apply the initial conditions. This means we need the derivative of the solution.
+<div class="math">$$ y'(t) = -3c_1 e^{-3t} + 3c_2 e^{3t} $$</div>
+Plug in the initial conditions
+<div class="math">$$ 2 = y(0) = c_1 + c_2 $$</div>
+<div class="math">$$ -1 = y'(0) = -3c_1 + 3c_2 $$</div>
+This gives us a system of two equations and two unknowns that can be solved. Doing this yields
+<div class="math">$$ c_1 = \frac{7}{6} \qquad c_2 = \frac{5}{6} $$</div>
+The solution to the IVP is then,
+<div class="math">$$ y(t) = \frac{7}{6}e^{-3t} + \frac{5}{6}e^{3t} $$</div>
+</div>
+
+<p>
+Up to this point we've only looked at a single differential equation and we got its solution by inspection. For a rare few differential equations we can do this. However, for the vast majority of the second order differential equations out there we will be unable to do this.
+</p>
+<p>
+So, we would like a method for arriving at the two solutions we will need in order to form a general solution that will work for any linear, constant coefficient, second order homogeneous differential equation. This is easier than it might initially look.
+</p>
+<p>
+We will use the solutions we found in the first example as a guide. All of the solutions in this example were in the form
+</p>
+<div class="math">$$ y(t) = e^{rt} $$</div>
+<p>
+Note, that we didn't include a constant in front of it since we can literally include any constant that we want and still get a solution. The important idea here is to get the exponential function. Once we have that we can add on constants to our hearts content.
+</p>
+<p>
+So, let's assume that all solutions to
+</p>
+<div class="math">$$ ay'' + by' + cy = 0 \quad (4) $$</div>
+<p>will be of the form</p>
+<div class="math">$$ y(t) = e^{rt} \quad (5) $$</div>
+<p>
+To see if we are correct all we need to do is plug this into the differential equation and see what happens. So, let's get some derivatives and then plug in.
+</p>
+<div class="math">$$ y'(t) = r e^{rt} \qquad y''(t) = r^2 e^{rt} $$</div>
+<div class="math">$$ a(r^2 e^{rt}) + b(r e^{rt}) + c(e^{rt}) = 0 $$</div>
+<div class="math">$$ e^{rt}(ar^2 + br + c) = 0 $$</div>
+<p>
+So, if (5) is to be a solution to (4) then the following must be true
+</p>
+<div class="math">$$ e^{rt}(ar^2 + br + c) = 0 $$</div>
+<p>
+This can be reduced further by noting that exponentials are never zero. Therefore, (5) will be a solution to (4) provided \(r\) is a solution to
+</p>
+<div class="math">$$ ar^2 + br + c = 0 \quad (6) $$</div>
+<p>
+This equation is typically called the <strong>characteristic equation</strong> for (4).
+</p>
+<p>
+Okay, so how do we use this to find solutions to a linear, constant coefficient, second order homogeneous differential equation? First write down the characteristic equation, (6), for the differential equation, (4). This will be a quadratic equation and so we should expect two roots, \(r_1\) and \(r_2\). Once we have these two roots we have two solutions to the differential equation.
+</p>
+<div class="math">$$ y_1(t) = e^{r_1 t} \qquad \text{and} \qquad y_2(t) = e^{r_2 t} \quad (7) $$</div>
+<p>Let's take a look at a quick example.</p>
+
+<div class="definition">
+<strong>Example 3</strong> Find two solutions to
+<div class="math">$$ y'' - 9y = 0 $$</div>
+<strong>Solution</strong><br>
+This is the same differential equation that we looked at in the first example. This time however, let's not just guess. Let's go through the process as outlined above to see the functions that we guess above are the same as the functions the process gives us.<br><br>
+First write down the characteristic equation for this differential equation and solve it.
+<div class="math">$$ r^2 - 9 = 0 \quad \Rightarrow \quad r = \pm 3 $$</div>
+The two roots are 3 and -3. Therefore, two solutions are
+<div class="math">$$ y_1(t) = e^{3t} \qquad \text{and} \qquad y_2(t) = e^{-3t} $$</div>
+These match up with the first guesses that we made in the first example.
+</div>
+
+<p>
+You'll notice that we neglected to mention whether or not the two solutions listed in (7) are in fact "nice enough" to form the general solution to (4). This was intentional. We have three cases that we need to look at and this will be addressed differently in each of these cases.
+</p>
+<p>
+So, what are the cases? As we previously noted the characteristic equation is quadratic and so will have two roots, \(r_1\) and \(r_2\). The roots will have three possible forms. These are
+</p>
+<ol>
+<li>Real, distinct roots, \(r_1 \neq r_2\).</li>
+<li>Complex root, \(r_{1,2} = \lambda \pm \mu i\).</li>
+<li>Double roots, \(r_1 = r_2 = r\).</li>
+</ol>
+<p>
+The next three sections will look at each of these in some more depth, including giving forms for the solution that will be "nice enough" to get a general solution.
+</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- REAL AND DISTINCT ROOTS                                      -->
+<!-- ============================================================ -->
+
+<section class="section">
+<h2>REAL &amp; DISTINCT ROOTS</h2>
+
+<p>
+Let us look at solving constant coefficient, homogeneous, linear, second order differential equations. So, let's recap how we do this from the last section. We start with the differential equation.
+</p>
+<div class="math">$$ ay'' + by' + cy = 0 $$</div>
+<p>Write down the characteristic equation.</p>
+<div class="math">$$ ar^2 + br + c = 0 $$</div>
+<p>
+Solve the characteristic equation for the two roots, \(r_1\) and \(r_2\). This gives the two solutions
+</p>
+<div class="math">$$ y_1(t) = e^{r_1 t} \qquad \text{and} \qquad y_2(t) = e^{r_2 t} $$</div>
+<p>
+Now, if the two roots are real and distinct (i.e. \(r_1 \neq r_2\)) it will turn out that these two solutions are "nice enough" to form the general solution
+</p>
+<div class="math">$$ y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t} $$</div>
+<p>
+With real, distinct roots there really isn't a whole lot to do other than work a couple of examples so let's do that.
+</p>
+
+<div class="definition">
+<strong>Example 1</strong> Solve the following IVP.
+<div class="math">$$ y'' + 11y' + 24y = 0 \qquad y(0) = 0 \quad y'(0) = -7 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation is
+<div class="math">$$ r^2 + 11r + 24 = 0 $$</div>
+<div class="math">$$ (r + 8)(r + 3) = 0 $$</div>
+Its roots are \(r_1 = -8\) and \(r_2 = -3\) and so the general solution and its derivative is
+<div class="math">$$ y(t) = c_1 e^{-8t} + c_2 e^{-3t} $$</div>
+<div class="math">$$ y'(t) = -8c_1 e^{-8t} - 3c_2 e^{-3t} $$</div>
+Now, plug in the initial conditions to get the following system of equations.
+<div class="math">$$ 0 = y(0) = c_1 + c_2 $$</div>
+<div class="math">$$ -7 = y'(0) = -8c_1 - 3c_2 $$</div>
+Solving this system gives \(c_1 = \frac{7}{5}\) and \(c_2 = -\frac{7}{5}\). The actual solution to the differential equation is then
+<div class="math">$$ y(t) = \frac{7}{5}e^{-8t} - \frac{7}{5}e^{-3t} $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 2</strong> Solve the following IVP
+<div class="math">$$ y'' + 3y' - 10y = 0 \qquad y(0) = 4 \quad y'(0) = -2 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation is
+<div class="math">$$ r^2 + 3r - 10 = 0 $$</div>
+<div class="math">$$ (r + 5)(r - 2) = 0 $$</div>
+Its roots are \(r_1 = -5\) and \(r_2 = 2\) and so the general solution and its derivative is
+<div class="math">$$ y(t) = c_1 e^{-5t} + c_2 e^{2t} $$</div>
+<div class="math">$$ y'(t) = -5c_1 e^{-5t} + 2c_2 e^{2t} $$</div>
+Now, plug in the initial conditions to get the following system of equations.
+<div class="math">$$ 4 = y(0) = c_1 + c_2 $$</div>
+<div class="math">$$ -2 = y'(0) = -5c_1 + 2c_2 $$</div>
+Solving this system gives \(c_1 = \frac{10}{7}\) and \(c_2 = \frac{18}{7}\). The actual solution to the differential equation is then
+<div class="math">$$ y(t) = \frac{10}{7}e^{-5t} + \frac{18}{7}e^{2t} $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 3</strong> Solve the following IVP.
+<div class="math">$$ 3y'' + 2y' - 8y = 0 \qquad y(0) = -6 \quad y'(0) = -18 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation is
+<div class="math">$$ 3r^2 + 2r - 8 = 0 $$</div>
+<div class="math">$$ (3r - 4)(r + 2) = 0 $$</div>
+Its roots are \(r_1 = \frac{4}{3}\) and \(r_2 = -2\) and so the general solution and its derivative is
+<div class="math">$$ y(t) = c_1 e^{\frac{4}{3}t} + c_2 e^{-2t} $$</div>
+<div class="math">$$ y'(t) = \frac{4}{3}c_1 e^{\frac{4}{3}t} - 2c_2 e^{-2t} $$</div>
+Now, plug in the initial conditions to get the following system of equations.
+<div class="math">$$ -6 = y(0) = c_1 + c_2 $$</div>
+<div class="math">$$ -18 = y'(0) = \frac{4}{3}c_1 - 2c_2 $$</div>
+Solving this system gives \(c_1 = -9\) and \(c_2 = 3\). The actual solution to the differential equation is then.
+<div class="math">$$ y(t) = -9e^{\frac{4}{3}t} + 3e^{-2t} $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 4</strong> Solve the following IVP.
+<div class="math">$$ 4y'' - 5y' = 0 \qquad y(-2) = 0 \quad y'(-2) = 7 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation is
+<div class="math">$$ 4r^2 - 5r = 0 $$</div>
+<div class="math">$$ r(4r - 5) = 0 $$</div>
+The roots of this equation are \(r_1 = 0\) and \(r_2 = \frac{5}{4}\). Here is the general solution as well as its derivative.
+<div class="math">$$ y(t) = c_1 e^0 + c_2 e^{\frac{5}{4}t} = c_1 + c_2 e^{\frac{5}{4}t} $$</div>
+<div class="math">$$ y'(t) = \frac{5}{4}c_2 e^{\frac{5}{4}t} $$</div>
+Up to this point all of the initial conditions have been at \(t = 0\) and this one isn't. Don't get too locked into initial conditions always being at \(t = 0\) and you just automatically use that instead of the actual value for a given problem.<br><br>
+So, plugging in the initial conditions gives the following system of equations to solve.
+<div class="math">$$ 0 = y(-2) = c_1 + c_2 e^{-\frac{5}{2}} $$</div>
+<div class="math">$$ 7 = y'(-2) = \frac{5}{4}c_2 e^{-\frac{5}{2}} $$</div>
+Solving this gives.
+<div class="math">$$ c_1 = -\frac{28}{5} \qquad c_2 = \frac{28}{5}e^{\frac{5}{2}} $$</div>
+The solution to the differential equation is then.
+<div class="math">$$ y(t) = -\frac{28}{5} + \frac{28}{5}e^{\frac{5}{2}}e^{\frac{5}{4}t} = -\frac{28}{5} + \frac{28}{5}e^{\frac{5}{4}t + \frac{5}{2}} $$</div>
+</div>
+
+<p>
+In a differential equations class most instructors (including me....) tend to use initial conditions at \(t = 0\) because it makes the work a little easier for the students as they are trying to learn the subject. However, there is no reason to always expect that this will be the case, so do not start to always expect initial conditions at \(t = 0\)!
+</p>
+<p>
+Let's do one final example to make another point that you need to be made aware of.
+</p>
+
+<div class="definition">
+<strong>Example 5</strong> Find the general solution to the following differential equation.
+<div class="math">$$ y'' - 6y' - 2y = 0 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation is.
+<div class="math">$$ r^2 - 6r - 2 = 0 $$</div>
+The roots of this equation are.
+<div class="math">$$ r_{1,2} = 3 \pm \sqrt{11} $$</div>
+Now, do NOT get excited about these roots they are just two real numbers.
+<div class="math">$$ r_1 = 3 + \sqrt{11} \qquad \text{and} \qquad r_1 = 3 - \sqrt{11} $$</div>
+Admittedly they are not as nice looking as we may be used to, but they are just real numbers. Therefore, the general solution is
+<div class="math">$$ y(t) = c_1 e^{(3+\sqrt{11})t} + c_2 e^{(3-\sqrt{11})t} $$</div>
+If we had initial conditions we could proceed as we did in the previous two examples although the work would be somewhat messy and so we aren't going to do that for this example.
+</div>
+
+<p>
+The point of the last example is make sure that you don't get used to "nice", simple roots. In practice roots of the characteristic equation will generally not be nice, simple integers or fractions so don't get too used to them!
+</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- COMPLEX ROOTS                                                 -->
+<!-- ============================================================ -->
+
+<section class="section">
+<h2>COMPLEX ROOTS</h2>
+
+<p>
+In this section we will be looking at solutions to the differential equation
+</p>
+<div class="math">$$ ay'' + by' + cy = 0 $$</div>
+<p>in which roots of the characteristic equation,</p>
+<div class="math">$$ ar^2 + br + c = 0 $$</div>
+<p>
+are complex roots in the form \(r_{1,2} = \lambda \pm \mu i\).
+</p>
+<p>
+Now, recall that we arrived at the characteristic equation by assuming that all solutions to the differential equation will be of the form
+</p>
+<div class="math">$$ y(t) = e^{rt} $$</div>
+<p>
+Plugging our two roots into the general form of the solution gives the following solutions to the differential equation.
+</p>
+<div class="math">$$ y_1(t) = e^{(\lambda + \mu i)t} \qquad \text{and} \qquad y_2(t) = e^{(\lambda - \mu i)t} $$</div>
+<p>
+Now, these two functions are "nice enough" (there's those words again... we'll get around to defining them eventually) to form the general solution. We do have a problem however. Since we started with only real numbers in our differential equation we would like our solution to only involve real numbers. The two solutions above are complex and so we would like to get our hands on a couple of solutions ("nice enough" of course...) that are real.
+</p>
+<p>
+To do this we'll need Euler's Formula.
+</p>
+<div class="math">$$ e^{i\theta} = \cos\theta + i\sin\theta $$</div>
+<p>A nice variant of Euler's Formula that we'll need is.</p>
+<div class="math">$$ e^{-i\theta} = \cos(-\theta) + i\sin(-\theta) = \cos\theta - i\sin\theta $$</div>
+<p>
+Now, split up our two solutions into exponentials that only have real exponents and exponentials that only have imaginary exponents. Then use Euler's formula, or its variant, to rewrite the second exponential.
+</p>
+<div class="math">$$ y_1(t) = e^{\lambda t}e^{i\mu t} = e^{\lambda t}(\cos(\mu t) + i\sin(\mu t)) $$</div>
+<div class="math">$$ y_2(t) = e^{\lambda t}e^{-i\mu t} = e^{\lambda t}(\cos(\mu t) - i\sin(\mu t)) $$</div>
+<p>
+This doesn't eliminate the complex nature of the solutions, but it does put the two solutions into a form that we can eliminate the complex parts.
+</p>
+<p>
+Recall from the basics section that if two solutions are "nice enough" then any solution can be written as a combination of the two solutions. In other words,
+</p>
+<div class="math">$$ y(t) = c_1 y_1(t) + c_2 y_2(t) $$</div>
+<p>will also be a solution.</p>
+<p>Using this let's notice that if we add the two solutions together we will arrive at.</p>
+<div class="math">$$ y_1(t) + y_2(t) = 2e^{\lambda t}\cos(\mu t) $$</div>
+<p>
+This is a real solution and just to eliminate the extraneous 2 let's divide everything by a 2. This gives the first real solution that we're after.
+</p>
+<div class="math">$$ u(t) = \frac{1}{2}y_1(t) + \frac{1}{2}y_2(t) = e^{\lambda t}\cos(\mu t) $$</div>
+<p>Note that this is just equivalent to taking</p>
+<div class="math">$$ c_1 = c_2 = \frac{1}{2} $$</div>
+<p>
+Now, we can arrive at a second solution in a similar manner. This time let's subtract the two original solutions to arrive at.
+</p>
+<div class="math">$$ y_1(t) - y_2(t) = 2ie^{\lambda t}\sin(\mu t) $$</div>
+<p>
+On the surface this doesn't appear to fix the problem as the solution is still complex. However, upon learning that the two constants, \(c_1\) and \(c_2\) can be complex numbers we can arrive at a real solution by dividing this by \(2i\). This is equivalent to taking
+</p>
+<div class="math">$$ c_1 = \frac{1}{2i} \qquad \text{and} \qquad c_2 = -\frac{1}{2i} $$</div>
+<p>Our second solution will then be</p>
+<div class="math">$$ v(t) = \frac{1}{2i}y_1(t) - \frac{1}{2i}y_2(t) = e^{\lambda t}\sin(\mu t) $$</div>
+<p>
+We now have two solutions (we'll leave it to you to check that they are in fact solutions) to the differential equation.
+</p>
+<div class="math">$$ u(t) = e^{\lambda t}\cos(\mu t) \qquad \text{and} \qquad v(t) = e^{\lambda t}\sin(\mu t) $$</div>
+<p>
+It also turns out that these two solutions are "nice enough" to form a general solution.
+</p>
+<p>
+So, if the roots of the characteristic equation happen to be \(r_{1,2} = \lambda \pm \mu i\) the general solution to the differential equation is.
+</p>
+<div class="math">$$ y(t) = c_1 e^{\lambda t}\cos(\mu t) + c_2 e^{\lambda t}\sin(\mu t) $$</div>
+<p>Let's consider a couple of examples.</p>
+
+<div class="definition">
+<strong>Example 1</strong> Solve the following IVP.
+<div class="math">$$ y'' - 4y' + 9y = 0 \qquad y(0) = 0 \quad y'(0) = -8 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation for this differential equation is.
+<div class="math">$$ r^2 - 4r + 9 = 0 $$</div>
+The roots of this equation are \(r_{1,2} = 2 \pm \sqrt{5}i\). The general solution to the differential equation is then.
+<div class="math">$$ y(t) = c_1 e^{2t}\cos(\sqrt{5}t) + c_2 e^{2t}\sin(\sqrt{5}t) $$</div>
+Now, you'll note that we didn't differentiate this right away as we did in the last section. The reason for this is simple. While the differentiation is not terribly difficult, it can get a little messy. So, first looking at the initial conditions we can see from the first one that if we just applied it we would get the following.
+<div class="math">$$ 0 = y(0) = c_1 $$</div>
+In other words, the first term will drop out in order to meet the first condition. This makes the solution, along with its derivative
+<div class="math">$$ y(t) = c_2 e^{2t}\sin(\sqrt{5}t) $$</div>
+<div class="math">$$ y'(t) = 2c_2 e^{2t}\sin(\sqrt{5}t) + \sqrt{5}c_2 e^{2t}\cos(\sqrt{5}t) $$</div>
+A much nicer derivative than if we'd done the original solution. Now, apply the second initial condition to the derivative to get.
+<div class="math">$$ -8 = y'(0) = \sqrt{5}c_2 \quad \Rightarrow \quad c_2 = -\frac{8}{\sqrt{5}} $$</div>
+The actual solution is then.
+<div class="math">$$ y(t) = -\frac{8}{\sqrt{5}}e^{2t}\sin(\sqrt{5}t) $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 2</strong> Solve the following IVP.
+<div class="math">$$ y'' - 8y' + 17y = 0 \qquad y(0) = -4 \quad y'(0) = -1 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation this time is.
+<div class="math">$$ r^2 - 8r + 17 = 0 $$</div>
+The roots of this are \(r_{1,2} = 4 \pm i\). The general solution as well as its derivative is
+<div class="math">$$ y(t) = c_1 e^{4t}\cos(t) + c_2 e^{4t}\sin(t) $$</div>
+<div class="math">$$ y'(t) = 4c_1 e^{4t}\cos(t) - c_1 e^{4t}\sin(t) + 4c_2 e^{4t}\sin(t) + c_2 e^{4t}\cos(t) $$</div>
+Notice that this time we will need the derivative from the start as we won't be having one of the terms drop out. Applying the initial conditions gives the following system.
+<div class="math">$$ -4 = y(0) = c_1 $$</div>
+<div class="math">$$ -1 = y'(0) = 4c_1 + c_2 $$</div>
+Solving this system gives \(c_1 = -4\) and \(c_2 = 15\). The actual solution to the IVP is then.
+<div class="math">$$ y(t) = -4e^{4t}\cos(t) + 15e^{4t}\sin(t) $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 3</strong> Solve the following IVP.
+<div class="math">$$ 4y'' + 24y' + 37y = 0 \qquad y(\pi) = 1 \quad y'(\pi) = 0 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation this time is.
+<div class="math">$$ 4r^2 + 24r + 37 = 0 $$</div>
+The roots of this are \(r_{1,2} = -3 \pm \frac{1}{2}i\). The general solution as well as its derivative is
+<div class="math">$$ y(t) = c_1 e^{-3t}\cos\left(\frac{t}{2}\right) + c_2 e^{-3t}\sin\left(\frac{t}{2}\right) $$</div>
+<div class="math">$$ y'(t) = -3c_1 e^{-3t}\cos\left(\frac{t}{2}\right) - \frac{c_1}{2}e^{-3t}\sin\left(\frac{t}{2}\right) - 3c_2 e^{-3t}\sin\left(\frac{t}{2}\right) + \frac{c_2}{2}e^{-3t}\cos\left(\frac{t}{2}\right) $$</div>
+Applying the initial conditions gives the following system.
+<div class="math">$$ 1 = y(\pi) = c_1 e^{-3\pi}\cos\left(\frac{\pi}{2}\right) + c_2 e^{-3\pi}\sin\left(\frac{\pi}{2}\right) = c_2 e^{-3\pi} $$</div>
+<div class="math">$$ 0 = y'(\pi) = -\frac{c_1}{2}e^{-3\pi} - 3c_2 e^{-3\pi} $$</div>
+Do not forget to plug the \(t = \pi\) into the exponential! This is one of the more common mistakes that students make on these problems. Also, make sure that you evaluate the trig functions as much as possible in these cases. It will only make your life simpler. Solving this system gives
+<div class="math">$$ c_1 = -6e^{3\pi} \qquad c_2 = e^{3\pi} $$</div>
+The actual solution to the IVP is then.
+<div class="math">$$ y(t) = -6e^{3\pi}e^{-3t}\cos\left(\frac{t}{2}\right) + e^{3\pi}e^{-3t}\sin\left(\frac{t}{2}\right) $$</div>
+<div class="math">$$ y(t) = -6e^{-3(t-\pi)}\cos\left(\frac{t}{2}\right) + e^{-3(t-\pi)}\sin\left(\frac{t}{2}\right) $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 4</strong> Solve the following IVP.
+<div class="math">$$ y'' + 16y = 0 \qquad y\left(\frac{\pi}{2}\right) = -10 \quad y'\left(\frac{\pi}{2}\right) = 3 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation for this differential equation and its roots are.
+<div class="math">$$ r^2 + 16 = 0 \quad \Rightarrow \quad r = \pm 4i $$</div>
+Be careful with this characteristic polynomial. One of the biggest mistakes students make here is to write it as,
+<div class="math">$$ r^2 + 16r = 0 $$</div>
+The problem is that the second term will only have an \(r\) if the second term in the differential equation has a \(y'\) in it and this one clearly does not. Students however, tend to just start at \(r^2\) and write times down until they run out of terms in the differential equation. That can, and often does mean, they write down the wrong characteristic polynomial so be careful.<br><br>
+Okay, back to the problem.<br><br>
+The general solution to this differential equation and its derivative is.
+<div class="math">$$ y(t) = c_1\cos(4t) + c_2\sin(4t) $$</div>
+<div class="math">$$ y'(t) = -4c_1\sin(4t) + 4c_2\cos(4t) $$</div>
+Plugging in the initial conditions gives the following system.
+<div class="math">$$ -10 = y\left(\frac{\pi}{2}\right) = c_1 \qquad c_1 = -10 $$</div>
+<div class="math">$$ 3 = y'\left(\frac{\pi}{2}\right) = 4c_2 \qquad c_2 = \frac{3}{4} $$</div>
+So, the constants drop right out with this system and the actual solution is.
+<div class="math">$$ y(t) = -10\cos(4t) + \frac{3}{4}\sin(4t) $$</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- REPEATED ROOTS                                                -->
+<!-- ============================================================ -->
+
+<section class="section">
+<h2>REPEATED ROOTS</h2>
+
+<p>
+We will be looking at the last case for the constant coefficient, linear, homogeneous second order differential equations. In this case we want solutions to
+</p>
+<div class="math">$$ ay'' + by' + cy = 0 $$</div>
+<p>where solutions to the characteristic equation</p>
+<div class="math">$$ ar^2 + br + c = 0 $$</div>
+<p>are double roots \(r_1 = r_2 = r\).</p>
+<p>This leads to a problem however. Recall that the solutions are</p>
+<div class="math">$$ y_1(t) = e^{r_1 t} = e^{rt} \qquad y_2(t) = e^{r_2 t} = e^{rt} $$</div>
+<p>
+These are the same solution and will NOT be "nice enough" to form a general solution. We can use the first solution, but we're going to need a second solution.
+</p>
+<p>
+Before finding this second solution let's take a little side trip. The reason for the side trip will be clear eventually. From the quadratic formula we know that the roots to the characteristic equation are,
+</p>
+<div class="math">$$ r_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $$</div>
+<p>In this case, since we have double roots we must have</p>
+<div class="math">$$ b^2 - 4ac = 0 $$</div>
+<p>This is the only way that we can get double roots and in this case the roots will be</p>
+<div class="math">$$ r_{1,2} = \frac{-b}{2a} $$</div>
+<p>So, the one solution that we've got is</p>
+<div class="math">$$ y_1(t) = e^{\frac{-bt}{2a}} $$</div>
+<p>
+To find a second solution we will use the fact that a constant times a solution to a linear homogeneous differential equation is also a solution. If this is true then <em>maybe</em> we'll get lucky and the following will also be a solution.
+</p>
+<div class="math">$$ y_2(t) = v(t)y_1(t) = v(t)e^{\frac{-bt}{2a}} \quad (1) $$</div>
+<p>
+with a proper choice of \(v(t)\). To determine if this in fact can be done, let's plug this back into the differential equation and see what we get. We'll first need a couple of derivatives.
+</p>
+<div class="math">$$ y'_2(t) = v'e^{\frac{-bt}{2a}} - \frac{b}{2a}ve^{\frac{-bt}{2a}} $$</div>
+<div class="math">$$ y''_2(t) = v''e^{\frac{-bt}{2a}} - \frac{b}{2a}v'e^{\frac{-bt}{2a}} - \frac{b}{2a}v'e^{\frac{-bt}{2a}} + \frac{b^2}{4a^2}ve^{\frac{-bt}{2a}} $$</div>
+<div class="math">$$ = v''e^{\frac{-bt}{2a}} - \frac{b}{a}v'e^{\frac{-bt}{2a}} + \frac{b^2}{4a^2}ve^{\frac{-bt}{2a}} $$</div>
+<p>
+We dropped the \((t)\) on the \(v\) to simplify things a little for the writing out of the derivatives. Now, plug these into the differential equation.
+</p>
+<div class="math">$$ a\left( v''e^{\frac{-bt}{2a}} - \frac{b}{a}v'e^{\frac{-bt}{2a}} + \frac{b^2}{4a^2}ve^{\frac{-bt}{2a}} \right) + b\left( v'e^{\frac{-bt}{2a}} - \frac{b}{2a}ve^{\frac{-bt}{2a}} \right) + c\left( ve^{\frac{-bt}{2a}} \right) = 0 $$</div>
+<p>We can factor an exponential out of all the terms so let's do that. We'll also collect all the coefficients of \(v\) and its derivatives.</p>
+<div class="math">$$ e^{\frac{-bt}{2a}}\left( av'' + (-b + b)v' + \left( \frac{b^2}{4a} - \frac{b^2}{2a} + c \right)v \right) = 0 $$</div>
+<div class="math">$$ e^{\frac{-bt}{2a}}\left( av'' + \left( -\frac{b^2}{4a} + c \right)v \right) = 0 $$</div>
+<div class="math">$$ e^{\frac{-bt}{2a}}\left( av'' - \frac{1}{4a}(b^2 - 4ac)v \right) = 0 $$</div>
+<p>
+Now, because we are working with a double root we know that the second term will be zero. Also exponentials are never zero. Therefore, (1) will be a solution to the differential equation provided \(v(t)\) is a function that satisfies the following differential equation.
+</p>
+<div class="math">$$ av'' = 0 \qquad \text{OR} \qquad v'' = 0 $$</div>
+<p>
+We can drop the \(a\) because we know that it can't be zero. If it were we wouldn't have a second order differential equation! So, we can now determine the most general possible form that is allowable for \(v(t)\).
+</p>
+<div class="math">$$ v' = \int v'' dt = c \qquad v(t) = \int v' dt = ct + k $$</div>
+<p>
+This is actually more complicated than we need and in fact we can drop both of the constants from this. To see why this is let's go ahead and use this to get the second solution. The two solutions are then
+</p>
+<div class="math">$$ y_1(t) = e^{\frac{-bt}{2a}} \qquad y_2(t) = (ct + k)e^{\frac{-bt}{2a}} $$</div>
+<p>
+Eventually you will be able to show that these two solutions are "nice enough" to form a general solution. The general solution would then be the following.
+</p>
+<div class="math">$$ y(t) = c_1 e^{\frac{-bt}{2a}} + c_2(ct + k)e^{\frac{-bt}{2a}} $$</div>
+<div class="math">$$ = c_1 e^{\frac{-bt}{2a}} + (c_2ct + c_2k)e^{\frac{-bt}{2a}} $$</div>
+<div class="math">$$ = (c_1 + c_2k)e^{\frac{-bt}{2a}} + c_2ct e^{\frac{-bt}{2a}} $$</div>
+<p>
+Notice that we rearranged things a little. Now, \(c\), \(k\), \(c_1\), and \(c_2\) are all unknown constants so any combination of them will also be unknown constants. In particular, \(c_1 + c_2k\) and \(c_2c\) are unknown constants so we'll just rewrite them as follows.
+</p>
+<div class="math">$$ y(t) = c_1 e^{\frac{-bt}{2a}} + c_2 t e^{\frac{-bt}{2a}} $$</div>
+<p>So, if we go back to the most general form for \(v(t)\) we can take \(c=1\) and \(k=0\) and we will arrive at the same general solution.</p>
+<p>
+Let's recap. If the roots of the characteristic equation are \(r_1 = r_2 = r\), then the general solution is then
+</p>
+<div class="math">$$ y(t) = c_1 e^{rt} + c_2 t e^{rt} $$</div>
+
+<div class="definition">
+<strong>Example 1</strong> Solve the following IVP.
+<div class="math">$$ y'' - 4y' + 4y = 0 \qquad y(0) = 12 \quad y'(0) = -3 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation and its roots are.
+<div class="math">$$ r^2 - 4r + 4 = (r - 2)^2 = 0 \qquad r_{1,2} = 2 $$</div>
+The general solution and its derivative are
+<div class="math">$$ y(t) = c_1 e^{2t} + c_2 t e^{2t} $$</div>
+<div class="math">$$ y'(t) = 2c_1 e^{2t} + c_2 e^{2t} + 2c_2 t e^{2t} $$</div>
+Don't forget to product rule the second term! Plugging in the initial conditions gives the following system.
+<div class="math">$$ 12 = y(0) = c_1 $$</div>
+<div class="math">$$ -3 = y'(0) = 2c_1 + c_2 $$</div>
+This system is easily solved to get \(c_1 = 12\) and \(c_2 = -27\). The actual solution to the IVP is then.
+<div class="math">$$ y(t) = 12e^{2t} - 27te^{2t} $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 2</strong> Solve the following IVP.
+<div class="math">$$ 16y'' - 40y' + 25y = 0 \qquad y(0) = 3 \quad y'(0) = -\frac{9}{4} $$</div>
+<strong>Solution</strong><br>
+The characteristic equation and its roots are.
+<div class="math">$$ 16r^2 - 40r + 25 = (4r - 5)^2 = 0 \qquad r_{1,2} = \frac{5}{4} $$</div>
+The general solution and its derivative are
+<div class="math">$$ y(t) = c_1 e^{\frac{5}{4}t} + c_2 t e^{\frac{5}{4}t} $$</div>
+<div class="math">$$ y'(t) = \frac{5}{4}c_1 e^{\frac{5}{4}t} + c_2 e^{\frac{5}{4}t} + \frac{5}{4}c_2 t e^{\frac{5}{4}t} $$</div>
+Don't forget to product rule the second term! Plugging in the initial conditions gives the following system.
+<div class="math">$$ 3 = y(0) = c_1 $$</div>
+<div class="math">$$ -\frac{9}{4} = y'(0) = \frac{5}{4}c_1 + c_2 $$</div>
+This system is easily solved to get \(c_1 = 3\) and \(c_2 = -6\). The actual solution to the IVP is then.
+<div class="math">$$ y(t) = 3e^{\frac{5}{4}t} - 6te^{\frac{5}{4}t} $$</div>
+</div>
+
+<div class="definition">
+<strong>Example 3</strong> Solve the following IVP.
+<div class="math">$$ y'' + 14y' + 49y = 0 \qquad y(-4) = -1 \quad y'(-4) = 5 $$</div>
+<strong>Solution</strong><br>
+The characteristic equation and its roots are.
+<div class="math">$$ r^2 + 14r + 49 = (r + 7)^2 = 0 \qquad r_{1,2} = -7 $$</div>
+The general solution and its derivative are
+<div class="math">$$ y(t) = c_1 e^{-7t} + c_2 t e^{-7t} $$</div>
+<div class="math">$$ y'(t) = -7c_1 e^{-7t} + c_2 e^{-7t} - 7c_2 t e^{-7t} $$</div>
+Plugging in the initial conditions gives the following system of equations.
+<div class="math">$$ -1 = y(-4) = c_1 e^{28} - 4c_2 e^{28} $$</div>
+<div class="math">$$ 5 = y'(-4) = -7c_1 e^{28} + c_2 e^{28} + 28c_2 e^{28} = -7c_1 e^{28} + 29c_2 e^{28} $$</div>
+Solving this system gives the following constants.
+<div class="math">$$ c_1 = -9e^{-28} \qquad c_2 = -2e^{-28} $$</div>
+The actual solution to the IVP is then.
+<div class="math">$$ y(t) = -9e^{-28}e^{-7t} - 2te^{-28}e^{-7t} $$</div>
+<div class="math">$$ y(t) = -9e^{-7(t+4)} - 2te^{-7(t+4)} $$</div>
+</div>
+</section>
+
 <!-- RECOMMENDED REVISION -->
 <section class="section">
 <h2>12. RECOMMENDED MTECH REVISION: STRENGTHENING YOUR UNDERSTANDING</h2>
@@ -2277,6 +2854,9 @@ checking any worked solution.
 <li>Represent simultaneous equations using vector notation.</li>
 <li>Explain existence and uniqueness of solutions.</li>
 <li>Recognize when numerical or special-function methods may be needed.</li>
+<li>Solve constant-coefficient, second-order, homogeneous linear ODEs.</li>
+<li>Apply the principle of superposition.</li>
+<li>Find general solutions for real distinct, complex, and repeated roots.</li>
 </ol>
 
 <div class="answer">
