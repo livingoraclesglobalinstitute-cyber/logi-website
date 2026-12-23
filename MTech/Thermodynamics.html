@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Introduction and Basic Concepts of Thermodynamics — Complete Guide & Solutions</title>
+  <title>Introduction and Basic Concepts of Thermodynamics — Notes, Questions & Objectives</title>
 
   <!-- MathJax Configuration -->
   <script>
@@ -41,98 +41,110 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
       color: var(--text);
       background-color: var(--bg);
-      padding: 2rem 1rem;
+      padding: 1rem 0.75rem;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 900px;
       margin: 0 auto;
+      width: 100%;
     }
 
     header {
       background: linear-gradient(135deg, #1b5e20, #2e7d32);
       color: white;
-      padding: 2.5rem 2rem;
+      padding: 1.75rem 1.25rem;
       border-radius: 12px;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
     header h1 {
-      font-size: 2.2rem;
+      font-size: 1.65rem;
       margin-bottom: 0.5rem;
+      line-height: 1.3;
     }
 
     header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
+      font-size: 1rem;
+      opacity: 0.92;
     }
 
     h2 {
       color: var(--secondary);
-      font-size: 1.6rem;
-      margin: 2.5rem 0 1rem;
-      padding-bottom: 0.4rem;
+      font-size: 1.35rem;
+      margin: 2rem 0 0.85rem;
+      padding-bottom: 0.35rem;
       border-bottom: 2px solid var(--secondary-light);
     }
 
     h3 {
       color: var(--primary);
-      font-size: 1.25rem;
-      margin: 1.5rem 0 0.75rem;
+      font-size: 1.12rem;
+      margin: 1.25rem 0 0.65rem;
     }
 
     p, ul, ol {
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     ul, ol {
-      padding-left: 1.5rem;
+      padding-left: 1.25rem;
     }
 
     li {
       margin-bottom: 0.4rem;
     }
 
-    .grid-2 {
+    .grid-2, .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-      margin: 1.25rem 0;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin: 1.25rem 0;
+    @media (min-width: 650px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.25rem;
+      padding: 1rem;
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      width: 100%;
+      overflow-wrap: break-word;
     }
 
     .card h4 {
       color: var(--secondary);
-      margin-bottom: 0.5rem;
-      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      font-size: 1rem;
     }
 
     .callout {
       background: var(--primary-light);
       border-left: 4px solid var(--primary);
-      padding: 1rem 1.25rem;
+      padding: 0.85rem 1rem;
       border-radius: 0 8px 8px 0;
-      margin: 1.25rem 0;
+      margin: 1rem 0;
+      overflow-wrap: break-word;
     }
 
     .callout-blue {
@@ -144,20 +156,29 @@
       background: #f4f6f9;
       border: 1px solid #d0d7de;
       border-radius: 6px;
-      padding: 0.65rem 1rem;
-      margin: 0.75rem 0;
-      font-weight: 600;
+      padding: 0.65rem 0.5rem;
+      margin: 0.65rem 0;
       color: #111;
-      overflow-x: auto;
+      overflow-x: hidden;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .formula mjx-container {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      font-size: 95% !important;
     }
 
     .svg-box {
       background: white;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
+      padding: 0.75rem;
       text-align: center;
-      margin: 1.25rem 0;
+      margin: 1rem 0;
+      width: 100%;
     }
 
     .svg-box svg {
@@ -168,26 +189,28 @@
     }
 
     .svg-caption {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 0.5rem;
+      margin-top: 0.4rem;
       font-style: italic;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1rem 0;
+      margin: 0.85rem 0;
       background: white;
       border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      font-size: 0.92rem;
     }
 
     th, td {
-      padding: 0.75rem 1rem;
+      padding: 0.55rem 0.6rem;
       border: 1px solid var(--border);
       text-align: left;
+      overflow-wrap: break-word;
     }
 
     th {
@@ -200,8 +223,9 @@
       background: #fffdf7;
       border: 1px solid #f0e0b6;
       border-radius: 10px;
-      padding: 1.25rem;
-      margin: 1.25rem 0;
+      padding: 1rem;
+      margin: 1rem 0;
+      overflow-wrap: break-word;
     }
 
     .example-title {
@@ -213,20 +237,74 @@
     .solution {
       background: #f8f9fa;
       border-left: 3px solid #888;
-      padding: 0.85rem 1rem;
-      margin-top: 0.75rem;
-      font-size: 0.96rem;
+      padding: 0.75rem 0.8rem;
+      margin-top: 0.65rem;
+      font-size: 0.94rem;
+      overflow-wrap: break-word;
     }
 
     .badge {
       display: inline-block;
-      padding: 0.15rem 0.5rem;
+      padding: 0.15rem 0.45rem;
       border-radius: 4px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       background: var(--secondary-light);
       color: var(--secondary);
-      margin-right: 0.4rem;
+      margin-right: 0.35rem;
+    }
+
+    .q-item {
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed #d5dce3;
+    }
+
+    .q-item:last-child {
+      border-bottom: none;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      color: #1a237e;
+      margin-bottom: 0.35rem;
+    }
+
+    .options {
+      list-style-type: upper-alpha;
+      padding-left: 1.25rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.94rem;
+    }
+
+    .answer-key {
+      background: #e8f5e9;
+      border-left: 3px solid #2e7d32;
+      padding: 0.45rem 0.65rem;
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .review-q {
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed #d5dce3;
+    }
+
+    .review-q:last-child {
+      border-bottom: none;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--accent);
     }
   </style>
 </head>
@@ -235,7 +313,7 @@
 
     <header>
       <h1>Introduction and Basic Concepts</h1>
-      <p>A simplified guide to thermodynamics: scope, systems, properties, pressure, work, energy, equilibrium, temperature scales, heat engines, and reversibility — with full solved problems.</p>
+      <p>Complete simplified notes, diagrams, review questions, exercises, and powerful objective MCQs based on your textbook pages.</p>
     </header>
 
     <!-- 1. SCOPE AND LIMITATIONS -->
@@ -311,29 +389,26 @@
 
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 650 190" xmlns="http://www.w3.org/2000/svg">
-          <!-- Homogeneous Beaker -->
           <rect x="90" y="30" width="110" height="120" rx="8" fill="none" stroke="#333" stroke-width="3"/>
           <rect x="93" y="70" width="104" height="77" rx="4" fill="#90caf9" opacity="0.7"/>
           <text x="145" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Homogeneous</text>
           <text x="145" y="22" text-anchor="middle" font-size="12" fill="#555">Uniform Phase</text>
 
-          <!-- Heterogeneous Beaker -->
           <rect x="430" y="30" width="110" height="120" rx="8" fill="none" stroke="#333" stroke-width="3"/>
           <rect x="433" y="95" width="104" height="52" rx="2" fill="#90caf9" opacity="0.7"/>
           <rect x="433" y="55" width="104" height="40" fill="#ffcc80" opacity="0.75"/>
           <line x1="433" y1="95" x2="537" y2="95" stroke="#e65100" stroke-width="2" stroke-dasharray="5,4"/>
-          <text x="485" y="80" text-anchor="middle" font-size="12" fill="#8d4b00">Phase 1 (Benzene)</text>
-          <text x="485" y="125" text-anchor="middle" font-size="12" fill="#0d47a1">Phase 2 (Water)</text>
+          <text x="485" y="80" text-anchor="middle" font-size="12" fill="#8d4b00">Phase 1</text>
+          <text x="485" y="125" text-anchor="middle" font-size="12" fill="#0d47a1">Phase 2</text>
           <text x="485" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#d84315">Heterogeneous</text>
           <text x="485" y="22" text-anchor="middle" font-size="12" fill="#555">Two Distinct Phases</text>
         </svg>
-        <div class="svg-caption">Figure: Homogeneous system (uniform properties) vs. Heterogeneous system (phase boundary).</div>
+        <div class="svg-caption">Figure: Homogeneous system vs. Heterogeneous system.</div>
       </div>
 
       <h3>1.2.3 Closed, Open, and Isolated Systems</h3>
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
-          <!-- OPEN SYSTEM -->
           <rect x="30" y="40" width="180" height="130" rx="10" fill="#f5f5f5" stroke="#0d47a1" stroke-width="2.5"/>
           <text x="120" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">Open System</text>
           <path d="M 15 80 L 65 80" stroke="#d84315" stroke-width="3" marker-end="url(#arrow-red)"/>
@@ -341,23 +416,21 @@
           <path d="M 175 125 L 225 125" stroke="#d84315" stroke-width="3" marker-end="url(#arrow-red)"/>
           <text x="130" y="145" font-size="12" fill="#d84315">Mass Out</text>
           <path d="M 120 75 L 120 130" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow-green)"/>
-          <text x="145" y="110" font-size="12" fill="#2e7d32">Energy (Q, W)</text>
-          <text x="120" y="192" text-anchor="middle" font-size="12" fill="#444">Exchanges Mass + Energy</text>
+          <text x="145" y="110" font-size="12" fill="#2e7d32">Energy</text>
+          <text x="120" y="192" text-anchor="middle" font-size="12" fill="#444">Mass + Energy</text>
 
-          <!-- CLOSED SYSTEM -->
           <rect x="270" y="40" width="180" height="130" rx="10" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2.5"/>
           <text x="360" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">Closed System</text>
           <path d="M 360 75 L 360 125" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow-green)"/>
-          <text x="385" y="105" font-size="12" fill="#2e7d32">Energy (Q, W)</text>
+          <text x="385" y="105" font-size="12" fill="#2e7d32">Energy</text>
           <text x="315" y="105" font-size="12" fill="#666" font-style="italic">No Mass</text>
-          <text x="360" y="192" text-anchor="middle" font-size="12" fill="#444">Exchanges Energy Only</text>
+          <text x="360" y="192" text-anchor="middle" font-size="12" fill="#444">Energy Only</text>
 
-          <!-- ISOLATED SYSTEM -->
           <rect x="510" y="40" width="180" height="130" rx="10" fill="#eeeeee" stroke="#424242" stroke-width="4" stroke-dasharray="8,4"/>
           <text x="600" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#212121">Isolated System</text>
           <text x="600" y="95" text-anchor="middle" font-size="13" fill="#333">Rigid + Insulated</text>
           <text x="600" y="118" text-anchor="middle" font-size="13" fill="#333">No Mass, No Energy</text>
-          <text x="600" y="192" text-anchor="middle" font-size="12" fill="#444">Totally Unaffected by Surroundings</text>
+          <text x="600" y="192" text-anchor="middle" font-size="12" fill="#444">Totally Unaffected</text>
 
           <defs>
             <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -368,15 +441,15 @@
             </marker>
           </defs>
         </svg>
-        <div class="svg-caption">Figure: Classification of thermodynamic systems based on mass and energy exchange.</div>
+        <div class="svg-caption">Figure: Open, Closed, and Isolated systems.</div>
       </div>
 
       <div class="callout callout-blue">
         <strong>Sub-types of Isolation:</strong>
         <ul>
-          <li><strong>Thermally isolated:</strong> Walls are impervious to heat flow.</li>
-          <li><strong>Mechanically isolated:</strong> Enclosed by rigid walls (no work via boundary motion).</li>
-          <li><strong>Completely isolated:</strong> Neither matter nor energy in any form can enter or leave. (Note: The universe itself is an ideal isolated system.)</li>
+          <li><strong>Thermally isolated:</strong> Walls impervious to heat flow.</li>
+          <li><strong>Mechanically isolated:</strong> Rigid walls (no boundary work).</li>
+          <li><strong>Completely isolated:</strong> No mass or energy transfer. (The universe is an ideal isolated system.)</li>
         </ul>
       </div>
 
@@ -384,12 +457,12 @@
       <div class="grid-2">
         <div class="card">
           <h4>State &amp; State Functions</h4>
-          <p>The condition of a system defined by its properties \((P, V, T)\). A <strong>state function</strong> depends only on the present state, not on history.</p>
+          <p>The condition of a system defined by its properties \((P, V, T)\). A <strong>state function</strong> depends only on the present state, not history.</p>
           <p><span class="badge">Key Rule</span> Change \(\Delta M = M_2 - M_1\) is independent of path. For a cycle, \(\Delta M = 0\).</p>
         </div>
         <div class="card">
           <h4>Path Functions</h4>
-          <p>Quantities that depend on the route taken between states. <strong>Heat (\(Q\))</strong> and <strong>Work (\(W\))</strong> are path functions.</p>
+          <p>Quantities depending on the route taken between states. <strong>Heat (\(Q\))</strong> and <strong>Work (\(W\))</strong> are path functions.</p>
           <p><span class="badge">Example</span> Burning fuel at constant volume releases only heat; in an engine cylinder it produces work + heat along different paths.</p>
         </div>
       </div>
@@ -426,7 +499,7 @@
 
       <div class="example">
         <div class="example-title">Example 1.1: Mass and Weight</div>
-        <p>A man weighs \(300\text{ N}\) where gravitational acceleration \(g = 4.5\text{ m/s}^2\). Find his mass and Earth weight (\(g = 9.81\text{ m/s}^2\)).</p>
+        <p>A man weighs \(300\text{ N}\) where \(g = 4.5\text{ m/s}^2\). Find his mass and Earth weight (\(g = 9.81\text{ m/s}^2\)).</p>
         <div class="solution">
           <strong>Solution:</strong>
           \[
@@ -461,13 +534,13 @@
         </div>
         <div class="card">
           <h4>Manometer Example (1.2)</h4>
-          <p>Fluid \(\text{SG} = 2.95\) (\(\rho = 2.95 \times 10^3\text{ kg/m}^3\)), gauge pressure \(1.15\text{ bar}\), barometer \(760\text{ mmHg}\).</p>
+          <p>Fluid \(\text{SG} = 2.95\), gauge pressure \(1.15\text{ bar}\), barometer \(760\text{ mmHg}\).</p>
           <div class="formula">
             \[
               \Delta P = (1.15 - 1.01325) \times 10^5 = 0.13675 \times 10^5\text{ Pa}
             \]
             \[
-              h = \frac{\Delta P}{\rho g} = \frac{0.13675 \times 10^5}{2.95 \times 10^3 \times 9.8067} \approx \mathbf{0.4727\text{ m} = 472.7\text{ mm}}
+              h = \frac{\Delta P}{\rho g} \approx \mathbf{0.4727\text{ m} = 472.7\text{ mm}}
             \]
           </div>
         </div>
@@ -493,7 +566,6 @@
         <div class="card">
           <h4>Heat (\(Q\))</h4>
           <p>Energy transferred due to temperature difference. Energy in transit (path function).</p>
-          <p><strong>Units:</strong></p>
           <div class="formula">
             \[
               1\text{ cal} = 4.1868\text{ J}
@@ -520,7 +592,6 @@
         </div>
       </div>
 
-      <!-- P-V Diagram SVG -->
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg">
           <line x1="70" y1="240" x2="500" y2="240" stroke="#333" stroke-width="2.5"/>
@@ -532,7 +603,7 @@
           <path d="M 130 50 C 190 130, 260 180, 430 205 L 430 240 L 130 240" fill="none" stroke="#0d47a1" stroke-width="3"/>
 
           <path d="M 130 50 L 130 205 L 430 205" fill="none" stroke="#d84315" stroke-width="2" stroke-dasharray="6,4"/>
-          <text x="280" y="195" font-size="11" fill="#d84315">Alternative Path (Different Work)</text>
+          <text x="280" y="195" font-size="11" fill="#d84315">Alternative Path</text>
 
           <circle cx="130" cy="50" r="5" fill="#0d47a1"/>
           <circle cx="430" cy="205" r="5" fill="#0d47a1"/>
@@ -551,10 +622,9 @@
 
           <text x="265" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">Area = ∫ P dV = Work</text>
         </svg>
-        <div class="svg-caption">Figure 1.1: Work of expansion on a P-V diagram. The shaded area depends on the path taken.</div>
+        <div class="svg-caption">Figure 1.1: Work of expansion on a P-V diagram.</div>
       </div>
 
-      <!-- Piston Cylinder SVG -->
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg">
           <path d="M 190 50 L 190 200 L 410 200 L 410 50" fill="none" stroke="#333" stroke-width="4"/>
@@ -579,7 +649,7 @@
             </marker>
           </defs>
         </svg>
-        <div class="svg-caption">Figure: Piston-cylinder expansion work (\(dW = P\,dV\)).</div>
+        <div class="svg-caption">Figure: Piston-cylinder expansion work.</div>
       </div>
     </section>
 
@@ -588,14 +658,14 @@
       <h2>1.4 Equilibrium State and the Phase Rule</h2>
 
       <h3>1.4.1 Steady State</h3>
-      <p>A system interacting with surroundings is in a <strong>steady state</strong> when properties at a <em>specified location</em> do not vary with time. Heat, mass, or work may still cross the boundaries (e.g., a furnace wall with constant temperature profile over time, though different at inner vs. outer surfaces).</p>
+      <p>A system interacting with surroundings is in a <strong>steady state</strong> when properties at a <em>specified location</em> do not vary with time. Heat, mass, or work may still cross boundaries (e.g., furnace wall with constant temperature profile over time, though different at inner vs. outer surfaces).</p>
 
       <h3>1.4.2 Equilibrium State</h3>
       <p>Properties are <strong>uniform throughout</strong> and <strong>do not vary with time</strong> on a macroscopic scale. No spontaneous change occurs. Requires:</p>
       <ul>
         <li><strong>Thermal equilibrium:</strong> Uniform temperature throughout (no heat exchange).</li>
         <li><strong>Mechanical equilibrium:</strong> Uniform pressure throughout (no unbalanced forces).</li>
-        <li><strong>Thermodynamic equilibrium:</strong> No heat/work exchange, no mass transfer between phases, no diffusion, and no chemical reaction.</li>
+        <li><strong>Thermodynamic equilibrium:</strong> No heat/work exchange, no mass transfer between phases, no diffusion, no chemical reaction.</li>
       </ul>
 
       <h3>1.4.3 Phase Rule</h3>
@@ -640,18 +710,14 @@
       </div>
       <p>\(T^*\) corresponds to the triple point of water (\(273.16\text{ K}\)).</p>
 
-      <!-- Fig 1.2 Constant Volume Gas Thermometer SVG -->
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Bulb -->
           <circle cx="350" cy="150" r="35" fill="#e3f2fd" stroke="#333" stroke-width="3"/>
           <text x="350" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#0d47a1">Ideal Gas</text>
           <path d="M 315 150 L 260 150 L 260 230 C 260 255, 200 255, 200 230 L 200 60 L 215 60 L 215 225 C 215 235, 245 235, 245 225 L 245 165 L 315 165" fill="none" stroke="#333" stroke-width="3"/>
-          <!-- Mercury column inside left tube -->
           <rect x="200" y="60" width="15" height="100" fill="#222"/>
           <line x1="215" y1="160" x2="260" y2="160" stroke="#d84315" stroke-width="1.5" stroke-dasharray="3,3"/>
           <text x="270" y="164" font-size="12" font-weight="bold" fill="#d84315">M (Reference Level)</text>
-          <!-- Height h indicator -->
           <line x1="180" y1="60" x2="180" y2="160" stroke="#0d47a1" stroke-width="2" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
           <text x="165" y="115" font-size="14" font-weight="bold" fill="#0d47a1">h</text>
           <defs>
@@ -660,7 +726,7 @@
             </marker>
           </defs>
         </svg>
-        <div class="svg-caption">Fig. 1.2: Constant-volume gas thermometer. Column height \(h\) indicates gas pressure \(P\).</div>
+        <div class="svg-caption">Fig. 1.2: Constant-volume gas thermometer.</div>
       </div>
 
       <div class="grid-2">
@@ -720,17 +786,14 @@
         </div>
       </div>
 
-      <!-- Fig 1.3 & 1.4 SVG -->
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
-          <!-- Fig 1.3 Heat Engine -->
           <rect x="40" y="20" width="160" height="40" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
           <text x="120" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b71c1c">High-T Reservoir</text>
           <circle cx="120" cy="125" r="28" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
           <text x="120" y="129" text-anchor="middle" font-size="12" font-weight="bold">Engine</text>
           <rect x="40" y="190" width="160" height="40" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
           <text x="120" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d47a1">Low-T Reservoir</text>
-          <!-- Arrows -->
           <line x1="120" y1="60" x2="120" y2="95" stroke="#c62828" stroke-width="2.5" marker-end="url(#a-red)"/>
           <text x="130" y="82" font-size="13" font-weight="bold" fill="#c62828">Q₁</text>
           <line x1="120" y1="153" x2="120" y2="188" stroke="#1565c0" stroke-width="2.5" marker-end="url(#a-blue)"/>
@@ -739,14 +802,12 @@
           <text x="205" y="129" font-size="13" font-weight="bold" fill="#2e7d32">W (Work Out)</text>
           <text x="120" y="245" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Fig. 1.3: Heat Engine</text>
 
-          <!-- Fig 1.4 Heat Pump -->
           <rect x="480" y="20" width="160" height="40" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
           <text x="560" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b71c1c">High-T Reservoir</text>
           <circle cx="560" cy="125" r="28" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/>
           <text x="560" y="129" text-anchor="middle" font-size="12" font-weight="bold">Pump</text>
           <rect x="480" y="190" width="160" height="40" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
           <text x="560" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d47a1">Low-T Reservoir</text>
-          <!-- Arrows -->
           <line x1="560" y1="95" x2="560" y2="60" stroke="#c62828" stroke-width="2.5" marker-end="url(#a-red)"/>
           <text x="570" y="82" font-size="13" font-weight="bold" fill="#c62828">Q₁</text>
           <line x1="560" y1="190" x2="560" y2="155" stroke="#1565c0" stroke-width="2.5" marker-end="url(#a-blue)"/>
@@ -761,7 +822,7 @@
             <marker id="a-green" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#2e7d32"/></marker>
           </defs>
         </svg>
-        <div class="svg-caption">Figures 1.3 &amp; 1.4: Energy flow in a Heat Engine and a Heat Pump.</div>
+        <div class="svg-caption">Figures 1.3 &amp; 1.4: Heat Engine and Heat Pump.</div>
       </div>
     </section>
 
@@ -785,18 +846,14 @@
         </div>
       </div>
 
-      <!-- Fig 1.5 & 1.6 SVG -->
       <div class="svg-box tex2jax_ignore">
         <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
-          <!-- Fig 1.5 Irreversible -->
           <text x="180" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#d84315">Irreversible (Single Weight)</text>
-          <!-- Cylinder 1 -->
           <rect x="90" y="80" width="70" height="130" fill="none" stroke="#333" stroke-width="3"/>
           <rect x="93" y="155" width="64" height="52" fill="#e1f5fe"/>
           <rect x="90" y="145" width="70" height="10" fill="#78909c"/>
           <rect x="110" y="45" width="30" height="25" fill="#37474f"/>
           <text x="125" y="62" text-anchor="middle" font-size="11" fill="#fff">W</text>
-          <!-- Cylinder 2 -->
           <rect x="220" y="80" width="70" height="130" fill="none" stroke="#333" stroke-width="3"/>
           <rect x="223" y="115" width="64" height="92" fill="#e1f5fe"/>
           <rect x="220" y="105" width="70" height="10" fill="#78909c"/>
@@ -804,12 +861,10 @@
           <text x="305" y="77" text-anchor="middle" font-size="11" fill="#fff">W</text>
           <text x="180" y="238" text-anchor="middle" font-size="13" font-weight="bold">Fig. 1.5: Irreversible Expansion</text>
 
-          <!-- Fig 1.6 Reversible -->
           <text x="570" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">Reversible (Infinitely Many Fine Particles)</text>
           <rect x="470" y="80" width="70" height="130" fill="none" stroke="#333" stroke-width="3"/>
           <rect x="473" y="160" width="64" height="47" fill="#e8f5e9"/>
           <rect x="470" y="150" width="70" height="10" fill="#78909c"/>
-          <!-- Pile of tiny particles -->
           <polygon points="485,100 505,65 525,100" fill="#a5d6a7" stroke="#1b5e20"/>
           <rect x="555" y="80" width="70" height="130" fill="none" stroke="#333" stroke-width="3"/>
           <rect x="558" y="115" width="64" height="92" fill="#e8f5e9"/>
@@ -817,7 +872,7 @@
           <polygon points="570,60 590,25 610,60" fill="#a5d6a7" stroke="#1b5e20"/>
           <text x="570" y="238" text-anchor="middle" font-size="13" font-weight="bold">Fig. 1.6: Reversible Expansion</text>
         </svg>
-        <div class="svg-caption">Figures 1.5 &amp; 1.6: Irreversible sudden expansion vs. reversible infinitesimal-step expansion.</div>
+        <div class="svg-caption">Figures 1.5 &amp; 1.6: Irreversible vs. Reversible expansion.</div>
       </div>
 
       <div class="callout">
@@ -854,7 +909,6 @@
           \[
             W_{\text{surr}} = P_{\text{surr}}\Delta V = 1.50359 \times 10^5 \times 0.1746 = \mathbf{2.625 \times 10^4\text{ J} = 26.25\text{ kJ}}
           \]
-          <em>Note: Because the process is irreversible, \(W_{\text{surr}} \neq \int P_{\text{gas}} dV\).</em>
         </div>
       </div>
 
@@ -870,7 +924,7 @@
             700 = 1200V_2 - 140 \implies V_2 = 0.7\text{ m}^3
           \]
           \[
-            W = \int_{0.2}^{0.7} (1200V - 140)\,dV = \left[\frac{1200}{2}V^2 - 140V\right]_{0.2}^{0.7}
+            W = \int_{0.2}^{0.7} (1200V - 140)\,dV = \left[600V^2 - 140V\right]_{0.2}^{0.7}
           \]
           \[
             W = 600(0.7^2 - 0.2^2) - 140(0.7 - 0.2) = 270 - 70 = \mathbf{200\text{ kJ}}
@@ -879,241 +933,418 @@
       </div>
     </section>
 
-    <!-- SOLVED REVIEW QUESTIONS -->
+    <!-- REVIEW QUESTIONS (WITH SOLUTIONS) -->
     <section>
-      <h2>Solved Review Questions</h2>
+      <h2>Review Questions (from Textbook)</h2>
       <div class="example">
-        <ol>
-          <li><strong>Can thermodynamics determine maximum yield?</strong> Yes, it predicts equilibrium conversion and maximum theoretical yield under specified \(T, P\).</li>
-          <li><strong>Can thermodynamics determine reaction rate?</strong> No; rate depends on kinetics, mechanism, and resistance, which are outside thermodynamic scope.</li>
-          <li><strong>Blast furnace CO reduction by increasing furnace size:</strong> Invalid. Thermodynamics sets an equilibrium limit; excess residence time cannot push conversion beyond equilibrium.</li>
-          <li><strong>System vs. Surroundings:</strong> System is the chosen region of study; surroundings are everything outside it.</li>
-          <li><strong>Equimolar water + benzene at room \(T,P\):</strong> Heterogeneous (two immiscible liquid phases).</li>
-          <li><strong>Closed or Open?</strong> (a) Tubular reactor: Open. (b) Batch reactor: Closed. (c) Individual phases in multiphase system: Open (mass transfers between phases).</li>
-          <li><strong>Intensive vs. Extensive:</strong> (a) volume – Extensive; (b) density – Intensive; (c) specific volume – Intensive; (d) heat capacity – Extensive; (e) specific heat – Intensive; (f) potential energy – Extensive; (g) pressure – Intensive; (h) temperature – Intensive.</li>
-          <li><strong>State vs. Path function:</strong> State depends only on current state; path depends on route. In a cyclic process, \(\Delta(\text{state function}) = 0\).</li>
-          <li><strong>Why not treat PE/KE as thermodynamic properties?</strong> They depend on external reference frame and bulk motion/position, not internal molecular configuration/temperature/pressure.</li>
-          <li><strong>Zeroth law &amp; temperature:</strong> If \(A \sim B\) and \(B \sim C\), then \(A \sim C\). Allows thermometers to compare temperatures consistently.</li>
-          <li><strong>Same reading only at fixed calibration points?</strong> Different thermometric properties vary non-linearly; they agree at defined calibration points (ice and steam points).</li>
-          <li><strong>Importance of ideal-gas scale:</strong> It is independent of the nature of the thermometric fluid, providing a universal absolute temperature scale.</li>
-          <li><strong>Efficiency &amp; COP:</strong> \(\eta = W/Q_1\); \(\text{COP}_{\text{ref}} = Q_2/W\), \(\text{COP}_{\text{HP}} = Q_1/W\).</li>
-          <li><strong>Thermal reservoirs:</strong> Infinite-capacity heat sources/sinks that exchange heat without temperature change.</li>
-          <li><strong>Steady vs. Equilibrium:</strong> Steady has time-invariant properties at a point (gradients allowed); equilibrium has uniform properties throughout with no gradients or fluxes.</li>
-          <li><strong>Is \(W = \int P\,dV\) applicable to irreversible processes?</strong> No; it applies only to reversible processes where internal and external pressures are in balance.</li>
-          <li><strong>Why reversible process never attained?</strong> Friction, turbulence, finite driving forces, and heat transfer across finite \(\Delta T\) are unavoidable in real processes.</li>
-          <li><strong>Degrees of freedom for binary liquid + vapour:</strong> \(C = 2\), \(p = 2 \implies F = 2 - 2 + 2 = \mathbf{2}\).</li>
-        </ol>
+        <div class="review-q">
+          <span class="q-num">1.</span> Can thermodynamics help us to determine the maximum yield of a specified product in a chemical reaction?
+          <div class="solution"><strong>Answer:</strong> Yes. Thermodynamics predicts the equilibrium conversion and maximum theoretical yield under specified temperature and pressure.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">2.</span> Using thermodynamic principles, can you determine the rate of a chemical reaction? Why?
+          <div class="solution"><strong>Answer:</strong> No. Thermodynamics deals only with equilibrium and driving force, not kinetics/mechanisms/resistance, which determine the rate.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">3.</span> It is suggested that by increasing the size of the furnace and thereby providing sufficient reaction time, the CO content in the effluent gases leaving a blast furnace can be reduced to zero. Comment on this suggestion.
+          <div class="solution"><strong>Answer:</strong> Invalid. Thermodynamics sets an equilibrium limit. Increasing residence time cannot push conversion beyond equilibrium; CO cannot be reduced to zero.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">4.</span> Distinguish between system and surroundings.
+          <div class="solution"><strong>Answer:</strong> The system is the chosen region/substance under study; the surroundings are everything outside it that interacts with the system.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">5.</span> What do you understand by homogeneous system and heterogeneous system? Is the system consisting of an equimolar mixture of water and benzene at room temperature and pressure, homogeneous or heterogeneous?
+          <div class="solution"><strong>Answer:</strong> Homogeneous has uniform properties (single phase); heterogeneous has two or more distinct phases. Water + benzene form two immiscible liquid layers → <strong>heterogeneous</strong>.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">6.</span> Distinguish between closed system and open system. Say whether the following systems are closed or open: (a) tubular reactor, (b) batch reactor, (c) individual phases in a multiphase system.
+          <div class="solution"><strong>Answer:</strong> Closed exchanges only energy; open exchanges mass and energy. (a) Tubular reactor: <strong>Open</strong>; (b) Batch reactor: <strong>Closed</strong>; (c) Individual phases: <strong>Open</strong> (mass transfers between phases).</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">7.</span> How would you define extensive and intensive properties? State whether the following properties are intensive or extensive: (a) volume, (b) density, (c) specific volume, (d) heat capacity, (e) specific heat, (f) potential energy, (g) pressure, (h) temperature.
+          <div class="solution"><strong>Answer:</strong> Extensive depends on mass/size; intensive does not. (a) Extensive, (b) Intensive, (c) Intensive, (d) Extensive, (e) Intensive, (f) Extensive, (g) Intensive, (h) Intensive.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">8.</span> Distinguish between state function and path functions with examples. A cyclic process may be defined as the one in which after a series of changes, the system is brought back to its initial conditions. What would be the change in a state function in a cyclic process?
+          <div class="solution"><strong>Answer:</strong> State function depends only on current state (e.g., \(P, V, T\)); path function depends on route (e.g., \(Q, W\)). In a cyclic process, \(\Delta(\text{state function}) = 0\).</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">9.</span> Why don’t we treat the potential energy and kinetic energy of a system as its thermodynamic properties?
+          <div class="solution"><strong>Answer:</strong> They depend on external reference frame and bulk motion/position, not internal molecular configuration/temperature/pressure.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">10.</span> What is zeroth law of thermodynamics? How is it helpful in measuring temperature?
+          <div class="solution"><strong>Answer:</strong> If \(A \sim B\) and \(B \sim C\), then \(A \sim C\). It allows thermometers to compare temperatures consistently.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">11.</span> Is it true that the temperature indicated by different devices would be the same only at the fixed points used for calibrating them? Why?
+          <div class="solution"><strong>Answer:</strong> Yes. Different thermometric properties vary non-linearly; they agree only at defined calibration points (ice and steam points).</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">12.</span> What is the importance of the ideal-gas temperature scale?
+          <div class="solution"><strong>Answer:</strong> It is independent of the nature of the thermometric fluid, providing a universal absolute temperature scale.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">13.</span> How are the efficiency of a heat engine and the COP of a heat pump defined?
+          <div class="solution"><strong>Answer:</strong> \(\eta = W/Q_1\); \(\text{COP}_{\text{ref}} = Q_2/W\); \(\text{COP}_{\text{HP}} = Q_1/W\).</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">14.</span> What do you understand by thermal reservoirs?
+          <div class="solution"><strong>Answer:</strong> Infinite-capacity heat sources/sinks that exchange heat without temperature change.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">15.</span> Distinguish between steady state and equilibrium state.
+          <div class="solution"><strong>Answer:</strong> Steady has time-invariant properties at a point (gradients allowed); equilibrium has uniform properties throughout with no gradients or fluxes.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">16.</span> The work done by the gas during expansion can be calculated from the properties of the gas as \(\int P\,dV\). Is it applicable to irreversible processes?
+          <div class="solution"><strong>Answer:</strong> No; it applies only to reversible processes where internal and external pressures are in balance.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">17.</span> ‘A reversible process is never attained in practice. It can only be approached.’ What are the factors that make this statement true?
+          <div class="solution"><strong>Answer:</strong> Friction, turbulence, finite driving forces, and heat transfer across finite \(\Delta T\) are unavoidable in real processes.</div>
+        </div>
+        <div class="review-q">
+          <span class="q-num">18.</span> What do you mean by the number of degrees of freedom? What is the number of degrees of freedom when a binary liquid mixture is in equilibrium with its vapour?
+          <div class="solution"><strong>Answer:</strong> Minimum intensive variables needed to fix equilibrium state. For binary liquid + vapour: \(C=2, p=2 \implies F = 2 - 2 + 2 = \mathbf{2}\).</div>
+        </div>
       </div>
     </section>
 
-    <!-- SOLVED EXERCISES -->
+    <!-- EXERCISES (QUESTIONS + SOLUTIONS) -->
     <section>
-      <h2>Solved Exercises (1.1 – 1.16)</h2>
+      <h2>Exercises (1.1 – 1.16) with Solutions</h2>
       <p><em>Unless otherwise stated, \(g = 9.80671\text{ m/s}^2\).</em></p>
 
       <div class="example">
-        <div class="example-title">1.1 Man’s Mass &amp; Earth Weight</div>
-        <p>Weight = \(300\text{ N}\) where \(g = 3.35\text{ m/s}^2\). Find mass and Earth weight (\(g = 9.81\text{ m/s}^2\)).</p>
+        <div class="example-title">1.1</div>
+        <p>A man circling the earth in a spaceship weighed \(300\text{ N}\) at a location where the local gravitational acceleration was \(3.35\text{ m/s}^2\). Calculate the mass of the man and his weight on the earth, where the gravitational acceleration is \(9.81\text{ m/s}^2\).</p>
         <div class="solution">
-          \[
-            m = \frac{300}{3.35} = 89.55\text{ kg}; \quad W_{\text{Earth}} = 89.55 \times 9.81 = \mathbf{878.5\text{ N}}
-          \]
+          \(m = \frac{300}{3.35} = 89.55\text{ kg}\)<br>
+          \(W_{\text{Earth}} = 89.55 \times 9.81 = \mathbf{878.5\text{ N}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.2 Weight on Moon</div>
-        <p>Earth weight \(600\text{ N}\) (\(g = 9.81\)); Moon \(g = 1.67\text{ m/s}^2\).</p>
+        <div class="example-title">1.2</div>
+        <p>If a man weighs \(600\text{ N}\) at a place where the local acceleration due to gravity is \(9.81\text{ m/s}^2\), what would be his weight on the moon, where the acceleration due to gravity is \(1.67\text{ m/s}^2\)?</p>
         <div class="solution">
-          \[
-            m = \frac{600}{9.81} = 61.16\text{ kg}; \quad W_{\text{Moon}} = 61.16 \times 1.67 = \mathbf{102.1\text{ N}}
-          \]
+          \(m = \frac{600}{9.81} = 61.16\text{ kg}\)<br>
+          \(W_{\text{Moon}} = 61.16 \times 1.67 = \mathbf{102.1\text{ N}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.3 Manometer Height (SG = 3.65)</div>
-        <p>Pressure \(1.25\text{ bar}\), barometer \(760\text{ mmHg}\) (\(1.01325\text{ bar}\)).</p>
+        <div class="example-title">1.3</div>
+        <p>A special manometer fluid has a specific gravity of \(3.65\) and is used to measure a pressure of \(1.25\text{ bar}\) at a location where the barometric pressure is \(760\text{ mm Hg}\). What height will the manometer fluid register?</p>
         <div class="solution">
-          \[
-            \Delta P = (1.25 - 1.01325)\times 10^5 = 0.23675 \times 10^5\text{ Pa}
-          \]
-          \[
-            h = \frac{0.23675 \times 10^5}{3.65 \times 10^3 \times 9.80671} = \mathbf{0.6615\text{ m} = 661.5\text{ mm}}
-          \]
+          \(\Delta P = (1.25 - 1.01325)\times 10^5 = 0.23675 \times 10^5\text{ Pa}\)<br>
+          \(h = \frac{0.23675 \times 10^5}{3.65 \times 10^3 \times 9.80671} = \mathbf{0.6615\text{ m} = 661.5\text{ mm}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.4 Mercury Manometer (500 mm) in bar</div>
-        <p>\(\rho_{\text{Hg}} = 13.56 \times 10^3\text{ kg/m}^3\), \(h = 0.5\text{ m}\), \(g = 9.81\).</p>
+        <div class="example-title">1.4</div>
+        <p>A mercury manometer used for pressure measurement indicates \(500\text{ mm}\). The density of mercury is \(13.56 \times 10^3\text{ kg/m}^3\) and acceleration due to gravity is \(9.81\text{ m/s}^2\). Express the pressure indicated in bar.</p>
         <div class="solution">
-          \[
-            P = \rho g h = 13.56 \times 10^3 \times 9.81 \times 0.5 = 6.651 \times 10^4\text{ Pa} = \mathbf{0.6651\text{ bar}}
-          \]
+          \(P = \rho g h = 13.56 \times 10^3 \times 9.81 \times 0.5 = 6.651 \times 10^4\text{ Pa} = \mathbf{0.6651\text{ bar}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.5 Skin Diver Pressure at 20 m</div>
-        <p>\(P_{\text{atm}} = 1\text{ bar} = 10^5\text{ Pa}\), \(SG = 1.03\), \(h = 20\text{ m}\).</p>
+        <div class="example-title">1.5</div>
+        <p>What is the pressure exerted on a skin diver who has descended to \(20\text{ m}\) below the surface of the sea, if the atmospheric pressure is \(1\text{ bar}\) at the sea level and the specific gravity of the sea water is \(1.03\)?</p>
         <div class="solution">
-          \[
-            P_{\text{abs}} = 10^5 + (1.03 \times 1000 \times 9.80671 \times 20) = 10^5 + 2.020 \times 10^5 = \mathbf{3.020 \times 10^5\text{ N/m}^2\ (3.02\text{ bar})}
-          \]
+          \(P_{\text{abs}} = 10^5 + (1.03 \times 1000 \times 9.80671 \times 20) = \mathbf{3.020 \times 10^5\text{ N/m}^2\ (3.02\text{ bar})}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.6 Absolute Pressure in Vessel (400 mm Hg)</div>
-        <p>Manometer reads \(400\text{ mm Hg}\) above atmosphere (\(1.01325\text{ bar}\)). \(\rho_{\text{Hg}} = 13.56 \times 10^3\), \(g = 9.81\).</p>
+        <div class="example-title">1.6</div>
+        <p>A mercury manometer used to measure pressure inside a vessel indicates \(400\text{ mm}\). One end of the manometer is exposed to the atmosphere. The atmospheric pressure is \(1.01325\text{ bar}\). Density of mercury is \(13.56 \times 10^3\text{ kg/m}^3\) and \(g = 9.81\text{ m/s}^2\). What is the absolute pressure in the vessel in \(\text{N/m}^2\)?</p>
         <div class="solution">
-          \[
-            P_{\text{gauge}} = 13.56 \times 10^3 \times 9.81 \times 0.4 = 5.321 \times 10^4\text{ Pa}
-          \]
-          \[
-            P_{\text{abs}} = 1.01325 \times 10^5 + 5.321 \times 10^4 = \mathbf{1.545 \times 10^5\text{ N/m}^2}
-          \]
+          \(P_{\text{gauge}} = 13.56 \times 10^3 \times 9.81 \times 0.4 = 5.321 \times 10^4\text{ Pa}\)<br>
+          \(P_{\text{abs}} = 1.01325 \times 10^5 + 5.321 \times 10^4 = \mathbf{1.545 \times 10^5\text{ N/m}^2}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.7 PE and KE (20 kg)</div>
-        <p>\(PE = 3.5\text{ kJ}\); velocity = \(50\text{ m/s}\).</p>
+        <div class="example-title">1.7</div>
+        <p>The potential energy of a body of mass \(20\text{ kg}\) is \(3.5\text{ kJ}\). What is the height of the body from the ground? If a body of mass \(20\text{ kg}\) is moving at a velocity of \(50\text{ m/s}\), what is its kinetic energy?</p>
         <div class="solution">
-          \[
-            z = \frac{3500}{20 \times 9.80671} = \mathbf{17.85\text{ m}}
-          \]
-          \[
-            KE = \frac{1}{2}(20)(50^2) = 25000\text{ J} = \mathbf{25\text{ kJ}}
-          \]
+          \(z = \frac{3500}{20 \times 9.80671} = \mathbf{17.85\text{ m}}\)<br>
+          \(KE = \frac{1}{2}(20)(50^2) = 25000\text{ J} = \mathbf{25\text{ kJ}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.8 Car KE (1200 kg at 60 km/h) &amp; Braking Work</div>
+        <div class="example-title">1.8</div>
+        <p>A car having a mass of \(1200\text{ kg}\) is running at a speed of \(60\text{ km/h}\). What is the kinetic energy of the car in kJ? What is the work to be done to bring the car to a stop?</p>
         <div class="solution">
-          \[
-            u = \frac{60 \times 1000}{3600} = 16.67\text{ m/s}
-          \]
-          \[
-            KE = \frac{1}{2}(1200)(16.67^2) = 1.667 \times 10^5\text{ J} = \mathbf{166.7\text{ kJ}}
-          \]
-          Work to stop = \(\Delta KE = \mathbf{166.7\text{ kJ}}\).
+          \(u = 16.67\text{ m/s}\)<br>
+          \(KE = \frac{1}{2}(1200)(16.67^2) = \mathbf{166.7\text{ kJ}}\)<br>
+          Work to stop = \(\Delta KE = \mathbf{166.7\text{ kJ}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.9 Lifting 50 kg by 15 m in 2 min</div>
+        <div class="example-title">1.9</div>
+        <p>A body of mass \(50\text{ kg}\) is lifted through a distance of \(15\text{ m}\). What is the work done? If it took \(2\text{ min}\) for lifting the mass, calculate the power.</p>
         <div class="solution">
-          \[
-            W = 50 \times 9.80671 \times 15 = 7355\text{ J} = \mathbf{7.355\text{ kJ}}
-          \]
-          \[
-            P = \frac{7355}{120} = \mathbf{61.29\text{ W}}
-          \]
+          \(W = 50 \times 9.80671 \times 15 = \mathbf{7.355\text{ kJ}}\)<br>
+          \(P = \frac{7355}{120} = \mathbf{61.29\text{ W}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.10 Stair Climbing Power (700 N, 2.5 min)</div>
-        <p>20 stairs × 0.18 m = 3.6 m.</p>
+        <div class="example-title">1.10</div>
+        <p>A man whose weight is \(700\text{ N}\) takes \(2.5\text{ min}\) for climbing up a staircase. What is the power developed in him, if the staircase is made up of \(20\text{ stairs}\) each \(0.18\text{ m}\) in height?</p>
         <div class="solution">
-          \[
-            W = 700 \times 3.6 = 2520\text{ J}
-          \]
-          \[
-            P = \frac{2520}{2.5 \times 60} = \mathbf{16.8\text{ W}}
-          \]
+          \(W = 700 \times 3.6 = 2520\text{ J}\)<br>
+          \(P = \frac{2520}{150} = \mathbf{16.8\text{ W}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.11 Engine Efficiency 40% lifting 10 kg</div>
-        <p>Heat supplied = \(5000\text{ J}\); efficiency = \(0.40\).</p>
+        <div class="example-title">1.11</div>
+        <p>The steam supplied to an engine liberates \(5000\text{ J}\) of heat. If the engine efficiency is only \(40\text{ per cent}\), to what height a body of mass \(10\text{ kg}\) can be lifted using the work output from the engine?</p>
         <div class="solution">
-          \[
-            W_{\text{out}} = 0.40 \times 5000 = 2000\text{ J}
-          \]
-          \[
-            h = \frac{W}{mg} = \frac{2000}{10 \times 9.80671} = \mathbf{20.39\text{ m}}
-          \]
+          \(W_{\text{out}} = 0.40 \times 5000 = 2000\text{ J}\)<br>
+          \(h = \frac{2000}{10 \times 9.80671} = \mathbf{20.39\text{ m}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.12 Nitrogen Piston-Cylinder (100 kg, Ø200 mm, 500 mm expansion)</div>
+        <div class="example-title">1.12</div>
+        <p>Nitrogen gas is confined in a cylinder and the pressure of the gas is maintained by a weight placed on the piston. The mass of the piston and the weight together is \(100\text{ kg}\). The acceleration due to gravity is \(9.81\text{ m/s}^2\) and the atmospheric pressure is \(1.01325\text{ bar}\). Assume frictionless piston. Determine:<br>
+        (a) The force exerted by the atmosphere, the piston, and the weight on the gas if the piston is \(200\text{ mm}\) in diameter.<br>
+        (b) The pressure of the gas.<br>
+        (c) If the gas is allowed to expand pushing up the piston and the weight by \(500\text{ mm}\), what is the work done by the gas in kJ?<br>
+        (d) What is the change in the potential energy of the piston and the weight after the expansion in part (c)?</p>
         <div class="solution">
-          Area \(A = \frac{\pi}{4}(0.2)^2 = 0.031416\text{ m}^2\).<br>
-          (a) \(F_{\text{atm}} = 1.01325\times 10^5 \times 0.031416 = 3183.2\text{ N}\)<br>
-          Weight force \(= 100 \times 9.81 = 981\text{ N}\) → Total \(= \mathbf{4164.2\text{ N}}\)<br>
-          (b) \(P_{\text{gas}} = \frac{4164.2}{0.031416} = 1.3255 \times 10^5\text{ N/m}^2 = \mathbf{1.3255\text{ bar}}\)<br>
+          \(A = \frac{\pi}{4}(0.2)^2 = 0.031416\text{ m}^2\)<br>
+          (a) \(F_{\text{atm}} = 3183.2\text{ N}\); \(F_{\text{weight}} = 981\text{ N}\); Total \(F = \mathbf{4164.2\text{ N}}\)<br>
+          (b) \(P_{\text{gas}} = \frac{4164.2}{0.031416} = \mathbf{1.3255\text{ bar}}\)<br>
           (c) \(W = 4164.2 \times 0.5 = 2082.1\text{ J} = \mathbf{2.082\text{ kJ}}\)<br>
           (d) \(\Delta PE = 100 \times 9.81 \times 0.5 = \mathbf{490.5\text{ J}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.13 Spherical Balloon \(P \propto D^2\)</div>
-        <p>\(D_1 = 0.5\text{ m}\), \(P_1 = 1\text{ bar}\); reaches \(P_2 = 5\text{ bar}\).</p>
+        <div class="example-title">1.13</div>
+        <p>A spherical balloon of diameter \(0.5\text{ m}\) contains a gas at \(1\text{ bar}\) and \(300\text{ K}\). The gas is heated and the balloon is allowed to expand. The pressure inside the balloon is directly proportional to the square of the diameter. What would be the work done by the gas when the pressure inside reaches \(5\text{ bar}\)?</p>
         <div class="solution">
+          \(P \propto D^2 \implies D_2 = 0.5\sqrt{5} = 1.118\text{ m}\)<br>
+          \(k = \frac{10^5}{0.25} = 4\times 10^5\)<br>
           \[
-            \frac{P}{D^2} = \text{const} \implies D_2 = D_1 \sqrt{\frac{P_2}{P_1}} = 0.5\sqrt{5} = 1.118\text{ m}
-          \]
-          \[
-            P = k D^2,\ k = \frac{10^5}{0.25} = 4\times 10^5
-          \]
-          \[
-            W = \int P\,dV = \int_{D_1}^{D_2} (4\times 10^5 D^2)\,d\left(\frac{\pi}{6}D^3\right) = 4\times 10^5 \frac{\pi}{2}\int_{0.5}^{1.118} D^4\,dD
-          \]
-          \[
-            W = \frac{2\pi \times 10^5}{5}\left(1.118^5 - 0.5^5\right) \approx \mathbf{1.766 \times 10^5\text{ J} = 176.6\text{ kJ}}
+            W = \int_{0.5}^{1.118} (4\times 10^5 D^2)\,d\left(\frac{\pi}{6}D^3\right) \approx \mathbf{176.6\text{ kJ}}
           \]
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.14 20 kg Dropped from 15 m</div>
+        <div class="example-title">1.14</div>
+        <p>A body of mass \(20\text{ kg}\) is dropped from a height of \(15\text{ m}\). What is the potential energy of the body at the time of its release? Assume that the potential energy gets converted into kinetic energy when the body strikes the ground. At what velocity does it strike the ground?</p>
         <div class="solution">
-          \[
-            PE = 20 \times 9.80671 \times 15 = 2942\text{ J} = \mathbf{2.942\text{ kJ}}
-          \]
-          \[
-            v = \sqrt{2gh} = \sqrt{2 \times 9.80671 \times 15} = \mathbf{17.15\text{ m/s}}
-          \]
+          \(PE = 20 \times 9.80671 \times 15 = \mathbf{2.942\text{ kJ}}\)<br>
+          \(v = \sqrt{2gh} = \sqrt{2 \times 9.80671 \times 15} = \mathbf{17.15\text{ m/s}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.15 Hydrogen Balloon (Ø 6 m) Work Against Atmosphere</div>
-        <p>Constant \(T = 300\text{ K}\), \(P_{\text{atm}} = 1.01325\text{ bar}\).</p>
+        <div class="example-title">1.15</div>
+        <p>A balloon which was originally empty is being filled with hydrogen from a cylinder at a constant temperature of \(300\text{ K}\). The atmospheric pressure is \(1.01325\text{ bar}\). What is the work done by the balloon-cylinder system when the balloon attains a spherical shape \(6\text{ m}\) in diameter?</p>
         <div class="solution">
-          \[
-            V = \frac{\pi}{6}(6)^3 = 113.097\text{ m}^3
-          \]
-          \[
-            W = P_{\text{atm}} V = 1.01325 \times 10^5 \times 113.097 = \mathbf{1.146 \times 10^7\text{ J} = 11.46\text{ MJ}}
-          \]
+          \(V = \frac{\pi}{6}(6)^3 = 113.097\text{ m}^3\)<br>
+          \(W = P_{\text{atm}} V = 1.01325 \times 10^5 \times 113.097 = \mathbf{1.146 \times 10^7\text{ J} = 11.46\text{ MJ}}\)
         </div>
       </div>
 
       <div class="example">
-        <div class="example-title">1.16 CO₂ Piston-Cylinder (5 kg, 7.5 bar, 300 K, 6000 kg, 1 m²)</div>
-        <p>Expands to double volume; irreversible against atmosphere \(1.01325\text{ bar}\).</p>
+        <div class="example-title">1.16</div>
+        <p>Five kilograms of \(\text{CO}_2\) gas is contained in a piston-cylinder assembly at a pressure of \(7.5\text{ bar}\) and a temperature of \(300\text{ K}\). The piston has a mass of \(6000\text{ kg}\) and a surface area of \(1\text{ m}^2\). The friction of the piston on the walls is significant and cannot be ignored. The atmospheric pressure is \(1.01325\text{ bar}\). The latch holding the piston in position is suddenly removed and the gas is allowed to expand. The expansion is arrested when the volume is double the original volume. Determine the work done in the surroundings.</p>
         <div class="solution">
           \(n = \frac{5}{44} = 0.11364\text{ kmol}\)<br>
-          \[
-            V_1 = \frac{0.11364 \times 8.314 \times 10^3 \times 300}{7.5 \times 10^5} = 0.378\text{ m}^3
-          \]
-          \[
-            \Delta V = V_1 = 0.378\text{ m}^3
-          \]
-          \[
-            P_{\text{surr}} = 1.01325 \times 10^5 + 6000 \times 9.8067 = 1.60165 \times 10^5\text{ Pa}
-          \]
-          \[
-            W_{\text{surr}} = 1.60165 \times 10^5 \times 0.378 = \mathbf{6.054 \times 10^4\text{ J} = 60.54\text{ kJ}}
-          \]
+          \(V_1 = \frac{0.11364 \times 8.314 \times 10^3 \times 300}{7.5 \times 10^5} = 0.378\text{ m}^3\)<br>
+          \(\Delta V = 0.378\text{ m}^3\)<br>
+          \(P_{\text{surr}} = 1.01325 \times 10^5 + 6000 \times 9.8067 = 1.60165 \times 10^5\text{ Pa}\)<br>
+          \(W_{\text{surr}} = 1.60165 \times 10^5 \times 0.378 = \mathbf{60.54\text{ kJ}}\)
+        </div>
+      </div>
+    </section>
+
+    <!-- POWERFUL OBJECTIVE QUESTIONS -->
+    <section>
+      <h2>Powerful Objective Questions (MCQs)</h2>
+      <p>Test your understanding of the chapter with these multiple-choice questions, including answers and explanations.</p>
+
+      <div class="mcq-grid">
+        <div class="card">
+          <div class="q-item">
+            <p class="q-stem">1. Thermodynamics can predict which of the following?</p>
+            <ol class="options">
+              <li>Rate of a chemical reaction</li>
+              <li>Equilibrium yield of a reaction</li>
+              <li>Mechanism of a reaction</li>
+              <li>Turbulence in a fluid</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — Thermodynamics predicts equilibrium limits, not rates or mechanisms.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">2. Which of the following is a path function?</p>
+            <ol class="options">
+              <li>Temperature</li>
+              <li>Pressure</li>
+              <li>Work</li>
+              <li>Internal energy</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: C</strong> — Work (and heat) depend on the path taken between states.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">3. A system that exchanges energy but not mass with its surroundings is called:</p>
+            <ol class="options">
+              <li>Open system</li>
+              <li>Closed system</li>
+              <li>Isolated system</li>
+              <li>Heterogeneous system</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — A closed system allows energy transfer but no mass transfer.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">4. Which of the following is an intensive property?</p>
+            <ol class="options">
+              <li>Volume</li>
+              <li>Mass</li>
+              <li>Density</li>
+              <li>Total energy</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: C</strong> — Density is independent of the amount of matter.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">5. In a cyclic process, the change in a state function is:</p>
+            <ol class="options">
+              <li>Always positive</li>
+              <li>Always negative</li>
+              <li>Zero</li>
+              <li>Depends on the path</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: C</strong> — Initial and final states are identical, so \(\Delta M = 0\).</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">6. The Zeroth Law of Thermodynamics is the basis for:</p>
+            <ol class="options">
+              <li>Measuring pressure</li>
+              <li>Measuring temperature</li>
+              <li>Calculating work</li>
+              <li>Determining reaction rate</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — It establishes thermal equilibrium and allows temperature measurement.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">7. For a binary liquid mixture in equilibrium with its vapour, the number of degrees of freedom is:</p>
+            <ol class="options">
+              <li>0</li>
+              <li>1</li>
+              <li>2</li>
+              <li>3</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: C</strong> — \(F = C - p + 2 = 2 - 2 + 2 = 2\).</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">8. The expression \(W = \int P\,dV\) is valid for:</p>
+            <ol class="options">
+              <li>Irreversible processes only</li>
+              <li>Reversible processes only</li>
+              <li>All processes</li>
+              <li>Constant-volume processes</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — It applies only when internal and external pressures are in exact balance (reversible).</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">9. A reversible process:</p>
+            <ol class="options">
+              <li>Occurs in finite time</li>
+              <li>Involves friction</li>
+              <li>Takes infinite time to complete</li>
+              <li>Always occurs in nature</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: C</strong> — Infinitesimal driving forces make reversible processes infinitely slow.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">10. The triple point of water is assigned a temperature of:</p>
+            <ol class="options">
+              <li>273.15 K</li>
+              <li>273.16 K</li>
+              <li>300 K</li>
+              <li>373 K</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — The triple point of water is \(273.16\text{ K}\).</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">11. The thermal efficiency of a heat engine is defined as:</p>
+            <ol class="options">
+              <li>\(Q_1/W\)</li>
+              <li>\(W/Q_1\)</li>
+              <li>\(Q_2/W\)</li>
+              <li>\(W/Q_2\)</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — \(\eta = W/Q_1\), where \(Q_1\) is heat supplied.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">12. The COP of a refrigerator is defined as:</p>
+            <ol class="options">
+              <li>\(Q_1/W\)</li>
+              <li>\(Q_2/W\)</li>
+              <li>\(W/Q_1\)</li>
+              <li>\(W/Q_2\)</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — For a refrigerator, \(\text{COP} = Q_2/W\) (heat removed / work input).</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">13. In a steady-state system:</p>
+            <ol class="options">
+              <li>Properties are uniform everywhere</li>
+              <li>Properties at a given location do not vary with time</li>
+              <li>No energy crosses the boundary</li>
+              <li>No mass crosses the boundary</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: B</strong> — Steady state means time-invariance at each location, though spatial gradients may exist.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">14. Which of the following is NOT a thermometric property?</p>
+            <ol class="options">
+              <li>Electrical resistance</li>
+              <li>Volume of a liquid</li>
+              <li>Intensity of radiation</li>
+              <li>Reaction rate</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: D</strong> — Reaction rate is a kinetic property, not used in standard thermometry.</div>
+          </div>
+
+          <div class="q-item">
+            <p class="q-stem">15. An isolated system is one that:</p>
+            <ol class="options">
+              <li>Exchanges only mass</li>
+              <li>Exchanges only energy</li>
+              <li>Exchanges neither mass nor energy</li>
+              <li>Exchanges both mass and energy</li>
+            </ol>
+            <div class="answer-key"><strong>Answer: C</strong> — No mass or energy can cross the boundary of an isolated system.</div>
+          </div>
         </div>
       </div>
     </section>
