@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MCHE 559 — Complete Deep Solutions (All Questions)</title>
+<title>MCHE 559 — Vertical Complete Solutions (Fogler A.4, Ex 13-1/13-2, Both Q1s, Q2)</title>
 
+<!-- MathJax v3 SVG -->
 <script>
 window.MathJax = {
   tex: {
@@ -12,6 +13,7 @@ window.MathJax = {
     displayMath: [['\\[', '\\]']],
     processEscapes: true
   },
+  svg: { fontCache: 'global' },
   options: {
     skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
   }
@@ -29,73 +31,90 @@ window.MathJax = {
   --soft: #faf5f4;
 }
 * { box-sizing: border-box; }
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.75 Arial, sans-serif;
+  font: 15.5px/1.75 Arial, sans-serif;
+  word-wrap: break-word;
 }
 header {
   background: var(--dark);
   color: #fff;
-  padding: 28px 16px;
+  padding: 26px 14px;
 }
-header div, main, footer { max-width: 980px; margin: auto; }
-h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; margin: .4rem 0; }
-main { padding: 20px 14px 50px; }
+header div, main, footer { max-width: 860px; margin: auto; }
+h1 { font-size: clamp(1.35rem, 4vw, 2rem); line-height: 1.25; margin: .4rem 0; }
+main { padding: 16px 10px 50px; }
 nav {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 nav a {
   background: #fff;
   color: var(--dark);
-  padding: 8px 12px;
+  padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
   text-decoration: none;
   font-weight: bold;
+  font-size: .9rem;
 }
 section {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 20px;
-  margin: 18px 0;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
 }
 h2 {
   color: var(--dark);
   margin: 0 0 12px;
   border-bottom: 2px solid var(--brand);
   padding-bottom: 6px;
+  font-size: 1.25rem;
 }
-h3 { color: var(--brand); margin: 22px 0 8px; }
-h4 { color: #444; margin: 18px 0 6px; }
+h3 { color: var(--brand); margin: 20px 0 8px; font-size: 1.05rem; }
+h4 { color: #444; margin: 16px 0 6px; font-size: .98rem; }
 
-/* All equations vertical, no scroll */
+/* STRICT VERTICAL EQUATION BOXES */
 .eq {
   background: var(--soft);
   border-left: 4px solid var(--brand);
-  padding: 12px 14px;
-  margin: 12px 0;
-  white-space: normal;
-  overflow: visible;
-  word-break: break-word;
+  padding: 10px 12px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 .eq mjx-container {
-  max-width: 100%;
-  overflow-x: visible !important;
-  display: block;
-  margin: 6px 0;
+  display: block !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  margin: 4px auto !important;
+  text-align: center;
 }
+.eq svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+/* Force inline math to wrap naturally */
+p, li, td, th {
+  overflow-wrap: anywhere;
+}
+
 .result {
   background: #e8f5e9;
   border: 1px solid #b7dfb9;
   border-radius: 7px;
-  padding: 12px;
-  margin: 14px 0;
+  padding: 10px 12px;
+  margin: 12px 0;
   font-weight: bold;
   color: #1b5e20;
 }
@@ -103,39 +122,37 @@ h4 { color: #444; margin: 18px 0 6px; }
   background: #faf7ed;
   border: 1px solid #eadfbd;
   border-radius: 7px;
-  padding: 12px;
-  margin: 12px 0;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: .93rem;
 }
-table {
+
+/* Vertical stacked tables */
+.vtable {
   width: 100%;
   border-collapse: collapse;
-  margin: 12px 0;
-  font-size: .92rem;
+  margin: 10px 0;
+  font-size: .88rem;
+  table-layout: fixed;
 }
-th, td {
+.vtable th, .vtable td {
   border: 1px solid var(--line);
-  padding: 8px;
+  padding: 6px 4px;
   text-align: center;
+  overflow-wrap: anywhere;
 }
-th { background: var(--soft); color: var(--dark); }
+.vtable th { background: var(--soft); color: var(--dark); }
+
 canvas {
   display: block;
-  margin: 12px auto;
+  margin: 10px auto;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 6px;
   max-width: 100%;
+  height: auto;
 }
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-@media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
-footer { padding: 0 14px 25px; color: #666; font-size: .9rem; }
-
-/* Force vertical display for wide math */
-.mjx-chtml { white-space: normal !important; }
+footer { padding: 0 14px 25px; color: #666; font-size: .88rem; }
 </style>
 </head>
 <body>
@@ -144,142 +161,442 @@ footer { padding: 0 14px 25px; color: #666; font-size: .9rem; }
   <div>
     <small>KUMASI TECHNICAL UNIVERSITY · MTECH CHEMICAL ENGINEERING</small>
     <h1>MCHE 559: Advanced Reactor Design and Analysis</h1>
-    <p>Complete Deep Solutions — All Questions (2025 &amp; 2026)</p>
+    <p>Vertical Complete Solutions — Appendix A.4, Fogler Ex. 13-1 &amp; 13-2, Both Question 1s, and Question 2</p>
   </div>
 </header>
 
 <main>
 
 <nav>
-  <a href="#derivations">Formulas</a>
+  <a href="#appendix-a4">Appendix A.4</a>
+  <a href="#fogler-13-1">Fogler Ex. 13-1</a>
+  <a href="#fogler-13-2">Fogler Ex. 13-2</a>
   <a href="#q1-2026">Q1A (2026)</a>
   <a href="#q1-2025">Q1B (2025)</a>
-  <a href="#q2-2026">Q2 (2026)</a>
-  <a href="#q2-2025">Q2 (2025)</a>
-  <a href="#q3">Q3</a>
-  <a href="#q4">Q4</a>
-  <a href="#q5">Q5</a>
+  <a href="#q2">Q2 Packed Bed</a>
 </nav>
 
 <!-- ============================================================ -->
-<!-- SECTION 0: FORMULA DERIVATIONS                                -->
+<!-- APPENDIX A.4                                                 -->
 <!-- ============================================================ -->
-<section id="derivations">
-  <h2>0. Formula Derivations from Slide 2</h2>
+<section id="appendix-a4">
+  <h2>Appendix A.4 — Numerical Evaluation of Integrals (Explained)</h2>
 
-  <h3>0.1 Pulse Mass Balance</h3>
+  <p>
+    In RTD analysis, experimental tracer data are discrete points \((t_i, C_i)\) or \((t_i, E_i)\).
+    Exact analytical integration is impossible, so we use <strong>Newton–Cotes quadrature formulas</strong>.
+    They approximate the area under the curve by fitting polynomials through points.
+  </p>
+
+  <h3>A-20: Trapezoidal Rule (2-point, simplest)</h3>
+  <p>Fits a straight line between two points \(x_0\) and \(x_1\):</p>
   <div class="eq">
     \[
-      \int_0^\infty v_0 C(t)\,dt = N_0
-      \quad\Longrightarrow\quad
-      \int_0^\infty C(t)\,dt = \frac{N_0}{v_0}
+      \int_{x_0}^{x_1} f(x)\,dx \approx \frac{h}{2}\,[f(x_0)+f(x_1)]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      h = x_1 - x_0
+    \]
+  </div>
+  <p><strong>Use:</strong> when data are sparse or spacing is irregular. Least accurate.</p>
+
+  <h3>A-21: Simpson’s One-Third Rule (3-point)</h3>
+  <p>Fits a parabola through 3 equally spaced points:</p>
+  <div class="eq">
+    \[
+      \int_{x_0}^{x_2} f(x)\,dx \approx \frac{h}{3}\,[f(x_0)+4f(x_1)+f(x_2)]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      h = \frac{x_2 - x_0}{2}, \qquad x_1 = x_0 + h
+    \]
+  </div>
+  <p><strong>Use:</strong> an even number of subintervals (odd number of points). High accuracy.</p>
+
+  <h3>A-22: Simpson’s Three-Eighths Rule (4-point)</h3>
+  <p>Fits a cubic polynomial through 4 equally spaced points:</p>
+  <div class="eq">
+    \[
+      \int_{x_0}^{x_3} f(x)\,dx \approx \frac{3h}{8}\,[f(x_0)+3f(x_1)+3f(x_2)+f(x_3)]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      h = \frac{x_3 - x_0}{3}
+    \]
+  </div>
+  <p><strong>Use:</strong> when the number of subintervals is a multiple of 3. Very accurate.</p>
+
+  <h3>A-23: Five-Point Quadrature Formula (Boole’s Rule)</h3>
+  <div class="eq">
+    \[
+      \int_{x_0}^{x_4} f(x)\,dx \approx \frac{h}{3}\,[7f_0 + 32f_1 + 12f_2 + 32f_3 + 7f_4]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      h = \frac{x_4 - x_0}{4}
+    \]
+  </div>
+  <p><strong>Use:</strong> 5 equally spaced points; extremely accurate for smooth curves.</p>
+
+  <h3>A-24: Composite Simpson’s 3/8 Rule (for \(N\) a multiple of 3)</h3>
+  <p>For \(N+1\) points where \(N/3\) is an integer:</p>
+  <div class="eq">
+    \[
+      \int_{x_0}^{x_N} f(x)\,dx \approx \frac{3h}{8}\Big[
+      f_0 + 3f_1 + 3f_2 + 2f_3 + 3f_4 + 3f_5 + 2f_6 + \cdots + f_N
+      \Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      h = \frac{x_N - x_0}{N}
     \]
   </div>
 
-  <h3>0.2 Space Time &amp; Normalized Time</h3>
+  <h3>A-25: Composite Simpson’s 1/3 Rule (for \(N\) even)</h3>
+  <p>For \(N+1\) points where \(N\) is even:</p>
   <div class="eq">
     \[
-      \tau = \frac{V}{v_0}, \qquad \theta = \frac{t}{\tau}
+      \int_{x_0}^{x_N} f(x)\,dx \approx \frac{h}{3}\Big[
+      f_0 + 4f_1 + 2f_2 + 4f_3 + 2f_4 + \cdots + 4f_{N-1} + f_N
+      \Big]
     \]
   </div>
-
-  <h3>0.3 Exit Age Distribution E(t)</h3>
   <div class="eq">
     \[
-      E(t) = \frac{C(t)}{\int_0^\infty C(t)\,dt} = \frac{v_0 C(t)}{N_0}
-    \]
-    \[
-      \int_0^\infty E(t)\,dt = 1
+      h = \frac{x_N - x_0}{N}
     \]
   </div>
-
-  <h3>0.4 C-Curve &amp; E<sub>θ</sub>-Curve</h3>
-  <div class="eq">
-    \[
-      C(t) = \frac{N_0}{v_0} E(t)
-    \]
-    \[
-      E_\theta(\theta) = \tau E(t)
-    \]
-  </div>
-
-  <h3>0.5 Mean Residence Time</h3>
-  <div class="eq">
-    \[
-      \bar{t} = \frac{\int_0^\infty t C(t)\,dt}{\int_0^\infty C(t)\,dt}
-    \]
-  </div>
-
-  <h3>0.6 Fraction Remaining After Time t</h3>
-  <div class="eq">
-    \[
-      F_{\text{rem}}(t) = \frac{\int_t^\infty C(\tau')\,d\tau'}{\int_0^\infty C(\tau')\,d\tau'}
-    \]
-  </div>
-
-  <h3>0.7 Trapezoidal Rule</h3>
-  <div class="eq">
-    \[
-      \int_a^b f(t)\,dt \approx \sum_{i=0}^{n-1} \frac{f(t_i)+f(t_{i+1})}{2}\Delta t_i
-    \]
+  <div class="note">
+    <strong>Why Fogler breaks the integral into two regions:</strong>
+    The data spacing is \(\Delta t = 1\) min from \(t=0\) to \(10\) min (11 points, \(N=10\), even → Simpson 1/3 works),
+    but from \(t=10\) to \(14\) min the spacing changes to \(\Delta t = 2\) min (3 points → Simpson 1/3 with \(h=2\)).
+    No single quadrature rule covers both spacings, so we split at \(t=10\).
   </div>
 </section>
 
 <!-- ============================================================ -->
-<!-- Q1A — MAY 2026                                               -->
+<!-- FOGLER EXAMPLE 13-1                                          -->
+<!-- ============================================================ -->
+<section id="fogler-13-1">
+  <h2>Fogler Example 13-1 — Constructing C(t) and E(t) Curves</h2>
+
+  <p>
+    Tracer injected as a pulse at \(320\,\text{K}\). Data from Table E13-1.1:
+  </p>
+
+  <table class="vtable">
+    <thead>
+      <tr><th>\(t\) (min)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>\(C\) (g/m³)</td><td>0</td><td>1</td><td>5</td><td>8</td><td>10</td><td>8</td><td>6</td></tr>
+    </tbody>
+  </table>
+  <table class="vtable">
+    <thead>
+      <tr><th>\(t\) (min)</th><th>7</th><th>8</th><th>9</th><th>10</th><th>12</th><th>14</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>\(C\) (g/m³)</td><td>4</td><td>3.0</td><td>2.2</td><td>1.5</td><td>0.6</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>(a) Construct C(t) and E(t)</h3>
+  <p>Break integral at \(t = 10\) min because spacing changes:</p>
+
+  <div class="eq">
+    \[
+      \int_0^\infty C(t)\,dt = \int_0^{10} C(t)\,dt + \int_{10}^{14} C(t)\,dt
+    \]
+  </div>
+
+  <h4>Region 0–10 min (10 subintervals, Simpson’s 1/3, A-25)</h4>
+  <div class="eq">
+    \[
+      \int_0^{10} C(t)\,dt = \frac{1}{3}\Big[
+      1(0) + 4(1) + 2(5) + 4(8) + 2(10) + 4(8) + 2(6) + 4(4) + 2(3.0) + 4(2.2) + 1(1.5)
+      \Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = \frac{1}{3}\,[0 + 4 + 10 + 32 + 20 + 32 + 12 + 16 + 6 + 8.8 + 1.5]
+      = 47.4\ \text{g}\cdot\text{min/m}^3
+    \]
+  </div>
+
+  <h4>Region 10–14 min (3 points, Simpson’s 1/3, A-21)</h4>
+  <div class="eq">
+    \[
+      \int_{10}^{14} C(t)\,dt = \frac{2}{3}\,[1.5 + 4(0.6) + 0] = 2.6\ \text{g}\cdot\text{min/m}^3
+    \]
+  </div>
+
+  <div class="eq">
+    \[
+      \int_0^\infty C(t)\,dt = 47.4 + 2.6 = 50.0\ \text{g}\cdot\text{min/m}^3
+    \]
+  </div>
+
+  <div class="eq">
+    \[
+      E(t) = \frac{C(t)}{50}
+    \]
+  </div>
+
+  <h4>Table E13-1.2 — C(t) and E(t)</h4>
+  <table class="vtable">
+    <thead>
+      <tr><th>\(t\) (min)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>\(C(t)\)</td><td>1</td><td>5</td><td>8</td><td>10</td><td>8</td><td>6</td></tr>
+      <tr><td>\(E(t)\) (min⁻¹)</td><td>0.02</td><td>0.10</td><td>0.16</td><td>0.20</td><td>0.16</td><td>0.12</td></tr>
+    </tbody>
+  </table>
+  <table class="vtable">
+    <thead>
+      <tr><th>\(t\) (min)</th><th>7</th><th>8</th><th>9</th><th>10</th><th>12</th><th>14</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>\(C(t)\)</td><td>4</td><td>3</td><td>2.2</td><td>1.5</td><td>0.6</td><td>0</td></tr>
+      <tr><td>\(E(t)\) (min⁻¹)</td><td>0.08</td><td>0.06</td><td>0.044</td><td>0.03</td><td>0.012</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>(b) Fractions of Material</h3>
+
+  <h4>(b1) Fraction spending between 3 and 6 min</h4>
+  <p>Using Simpson’s three-eighths rule (A-22):</p>
+  <div class="eq">
+    \[
+      \int_3^6 E(t)\,dt = \frac{3}{8}\Delta t\big[E_3 + 3E_4 + 3E_5 + E_6\big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = \frac{1}{8}\,[1(0.16) + 3(0.20) + 3(0.16) + 0.12] = 0.51
+    \]
+  </div>
+  <div class="result">51% of material spends between 3 and 6 min in the reactor.</div>
+
+  <h4>(b2) Fraction spending between 7.75 and 8.25 min</h4>
+  <div class="eq">
+    \[
+      E(t)\,\Delta t \approx (0.06\ \text{min}^{-1})(0.5\ \text{min}) = 0.03
+    \]
+  </div>
+  <div class="result">3.0% of the fluid has spent between 7.75 and 8.25 min in the reactor.</div>
+
+  <h3>(c) Fraction spending 3 min or less</h3>
+  <div class="eq">
+    \[
+      \int_0^3 E(t)\,dt \approx \frac{1}{3}\,[0 + 4(0.02) + 0.10] \times 1\text{ min} \approx 0.20
+    \]
+  </div>
+  <div class="result">20% of the material has spent 3 min or less in the reactor.</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOGLER EXAMPLE 13-2                                          -->
+<!-- ============================================================ -->
+<section id="fogler-13-2">
+  <h2>Fogler Example 13-2 — Mean Residence Time &amp; Variance</h2>
+
+  <p>
+    Using the RTD from Example 13-1, calculate the mean residence time \(t_m\) and variance \(\sigma^2\).
+  </p>
+
+  <h3>Formulas</h3>
+  <div class="eq">
+    \[
+      t_m = \int_0^\infty t\,E(t)\,dt
+    \]
+  </div>
+  <div class="eq">
+    \[
+      \sigma^2 = \int_0^\infty (t - t_m)^2 E(t)\,dt
+    \]
+  </div>
+  <p>Expanding the square term gives a more convenient form:</p>
+  <div class="eq">
+    \[
+      \sigma^2 = \int_0^\infty t^2 E(t)\,dt - t_m^2
+    \]
+  </div>
+
+  <h3>Table E13-2.1 — Calculations</h3>
+  <table class="vtable">
+    <thead>
+      <tr><th>\(t\)</th><th>\(C(t)\)</th><th>\(E(t)\)</th><th>\(tE(t)\)</th><th>\(t^2E(t)\)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>1</td><td>0.02</td><td>0.02</td><td>0.02</td></tr>
+      <tr><td>2</td><td>5</td><td>0.10</td><td>0.20</td><td>0.40</td></tr>
+      <tr><td>3</td><td>8</td><td>0.16</td><td>0.48</td><td>1.44</td></tr>
+      <tr><td>4</td><td>10</td><td>0.20</td><td>0.80</td><td>3.20</td></tr>
+      <tr><td>5</td><td>8</td><td>0.16</td><td>0.80</td><td>4.00</td></tr>
+      <tr><td>6</td><td>6</td><td>0.12</td><td>0.72</td><td>4.32</td></tr>
+      <tr><td>7</td><td>4</td><td>0.08</td><td>0.56</td><td>3.92</td></tr>
+      <tr><td>8</td><td>3</td><td>0.06</td><td>0.48</td><td>3.84</td></tr>
+      <tr><td>9</td><td>2.2</td><td>0.044</td><td>0.40</td><td>3.56</td></tr>
+      <tr><td>10</td><td>1.5</td><td>0.03</td><td>0.30</td><td>3.00</td></tr>
+      <tr><td>12</td><td>0.6</td><td>0.012</td><td>0.14</td><td>1.73</td></tr>
+      <tr><td>14</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Mean Residence Time \(t_m\)</h3>
+  <div class="eq">
+    \[
+      t_m = \int_0^{10} tE(t)\,dt + \int_{10}^{14} tE(t)\,dt
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = \frac{1}{3}\Big[1(0) + 4(0.02) + 2(0.2) + 4(0.48) + 2(0.8)
+      + 4(0.8) + 2(0.72) + 4(0.56) + 2(0.48) + 4(0.40) + 1(0.30)\Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{2}{3}\Big[0.3 + 4(0.14) + 0\Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = 4.58 + 0.573 = 5.15\ \text{min}
+    \]
+  </div>
+  <div class="result">\(t_m = 5.15\ \text{min}\)</div>
+
+  <h3>Variance \(\sigma^2\)</h3>
+  <div class="eq">
+    \[
+      \int_0^\infty t^2E(t)\,dt = \frac{1}{3}\Big[1(0) + 4(0.02) + 2(0.4) + 4(1.44) + 2(3.2)
+      + 4(4.0) + 2(4.32) + 4(3.92) + 2(3.84) + 4(3.56) + 1(3.0)\Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{2}{3}\Big[3.0 + 4(1.73) + 0\Big] = 32.71\ \text{min}^2
+    \]
+  </div>
+  <div class="eq">
+    \[
+      \sigma^2 = 32.71 - (5.15)^2 = 32.71 - 26.52 = 6.19\ \text{min}^2
+    \]
+  </div>
+  <div class="eq">
+    \[
+      \sigma = \sqrt{6.19} = 2.49\ \text{min}
+    \]
+  </div>
+  <div class="result">\(\sigma^2 = 6.19\ \text{min}^2\), \(\sigma = 2.49\ \text{min}\)</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Q1A — MAY 2026 (FIGURE 1.1)                                  -->
 <!-- ============================================================ -->
 <section id="q1-2026">
-  <h2>Question 1A — May 2026 (Figure 1.1 Pulse Input)</h2>
+  <h2>Question 1A — May 2026 Exam (Figure 1.1 Pulse Input)</h2>
 
-  <p><strong>Question:</strong> From the concentration–time curve for a pulse input in Figure 1.1:</p>
+  <p><strong>Question:</strong></p>
   <ol>
     <li>Determine the average residence time in the reactor [5 marks]</li>
-    <li>What fraction of the molecules remain in the vessel after 10 minutes? [8 marks]</li>
+    <li>What fraction of molecules remain in the vessel after 10 minutes? [8 marks]</li>
     <li>Plot an E-Curve for the reactor [12 marks]</li>
   </ol>
 
-  <h3>Data from Figure 1.1</h3>
-  <table id="table-2026">
+  <h3>Data Read from Figure 1.1</h3>
+  <table class="vtable" id="table-2026">
     <thead>
-      <tr><th>\(t\) (min)</th><th>\(C(t)\) (g/m³)</th><th>\(t C(t)\)</th></tr>
+      <tr><th>\(t\) (min)</th><th>\(C(t)\) (g/m³)</th><th>\(t\,C(t)\)</th></tr>
     </thead>
     <tbody></tbody>
   </table>
 
-  <h3>(i) Average Residence Time</h3>
+  <h3>(i) Average Residence Time (Deep Vertical Calculation)</h3>
   <div class="eq">
     \[
-      \bar{t} = \frac{\int_0^{14} t C(t)\,dt}{\int_0^{14} C(t)\,dt}
+      \bar{t} = \frac{\int_0^{14} t\,C(t)\,dt}{\int_0^{14} C(t)\,dt}
     \]
   </div>
 
-  <p><strong>Deep trapezoidal calculation:</strong></p>
+  <p><strong>Area under C(t):</strong></p>
   <div class="eq">
     \[
-      \int C(t)\,dt = \frac{0+1}{2}(1) + \frac{1+5}{2}(1) + \frac{5+8}{2}(1) + \cdots
+      A_C = \frac{0+1}{2}(1) + \frac{1+5}{2}(1) + \frac{5+8}{2}(1)
     \]
+  </div>
+  <div class="eq">
     \[
-      = 0.5 + 3 + 6.5 + 9 + 9 + 7 + 5 + 3.5 + 2.5 + 1.75 + 1.25 + 0.75 + 0.35 + 0.1
+      + \frac{8+10}{2}(1) + \frac{10+8}{2}(1) + \frac{8+6}{2}(1)
     \]
+  </div>
+  <div class="eq">
     \[
-      = 50.2\ \text{g}\cdot\text{min/m}^3
+      + \frac{6+4}{2}(1) + \frac{4+3}{2}(1) + \frac{3+2}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{2+1.5}{2}(1) + \frac{1.5+1.0}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{1.0+0.5}{2}(1) + \frac{0.5+0.2}{2}(1) + \frac{0.2+0}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = 0.5+3+6.5+9+9+7+5+3.5+2.5+1.75+1.25+0.75+0.35+0.10
+      = 50.2
+    \]
+  </div>
+
+  <p><strong>First moment \(\int t C(t)\,dt\):</strong></p>
+  <div class="eq">
+    \[
+      M_1 = \frac{0+1}{2}(1) + \frac{1+10}{2}(1) + \frac{10+24}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{24+40}{2}(1) + \frac{40+40}{2}(1) + \frac{40+36}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{36+28}{2}(1) + \frac{28+24}{2}(1) + \frac{24+18}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{18+15}{2}(1) + \frac{15+11}{2}(1) + \frac{11+6}{2}(1)
+    \]
+  </div>
+  <div class="eq">
+    \[
+      + \frac{6+2.6}{2}(1) + \frac{2.6+0}{2}(1)
+      = 255.6
     \]
   </div>
 
   <div class="eq">
     \[
-      \int t C(t)\,dt
-      = \frac{0+1}{2}(1) + \frac{1+10}{2}(1) + \frac{10+24}{2}(1) + \cdots
-    \]
-    \[
-      = 0.5 + 5.5 + 17 + 32 + 40 + 38 + 32 + 26 + 21 + 16.5 + 13 + 8.5 + 3.5 + 1.2
-    \]
-    \[
-      = 255.6\ \text{g}\cdot\text{min}^2/\text{m}^3
+      \bar{t} = \frac{255.6}{50.2} = 5.09\ \text{min}
     \]
   </div>
-
-  <div class="result" id="ans-2026-tbar"></div>
+  <div class="result">Answer (i): \(\bar{t} \approx 5.09\ \text{min}\)</div>
 
   <h3>(ii) Fraction Remaining After 10 Minutes</h3>
   <div class="eq">
@@ -287,29 +604,25 @@ footer { padding: 0 14px 25px; color: #666; font-size: .9rem; }
       F_{\text{rem}}(10) = \frac{\int_{10}^{14} C(t)\,dt}{50.2}
     \]
   </div>
-
-  <p><strong>Deep area calculation (t = 10 to 14):</strong></p>
   <div class="eq">
     \[
-      \int_{10}^{14} C(t)\,dt
-      = \frac{1.5+1.0}{2}(1)
+      \int_{10}^{14} C(t)\,dt = \frac{1.5+1.0}{2}(1)
       + \frac{1.0+0.5}{2}(1)
       + \frac{0.5+0.2}{2}(1)
       + \frac{0.2+0}{2}(1)
     \]
+  </div>
+  <div class="eq">
     \[
-      = 1.25 + 0.75 + 0.35 + 0.10
-      = 2.45\ \text{g}\cdot\text{min/m}^3
+      = 1.25 + 0.75 + 0.35 + 0.10 = 2.45
     \]
   </div>
-
   <div class="eq">
     \[
       F_{\text{rem}}(10) = \frac{2.45}{50.2} = 0.0488
     \]
   </div>
-
-  <div class="result" id="ans-2026-rem"></div>
+  <div class="result">Answer (ii): \(4.88\%\) (fraction \(= 0.0488\)) remains after 10 min.</div>
 
   <h3>(iii) E-Curve</h3>
   <div class="eq">
@@ -317,44 +630,42 @@ footer { padding: 0 14px 25px; color: #666; font-size: .9rem; }
       E(t) = \frac{C(t)}{50.2}
     \]
   </div>
-
-  <table id="table-2026-E">
+  <table class="vtable" id="table-2026-E">
     <thead><tr><th>\(t\) (min)</th><th>\(E(t)\) (min⁻¹)</th></tr></thead>
     <tbody></tbody>
   </table>
-
-  <canvas id="canvas-2026" width="480" height="340"></canvas>
+  <canvas id="canvas-2026" width="460" height="320"></canvas>
 </section>
 
 <!-- ============================================================ -->
-<!-- Q1B — MAY 2025                                               -->
+<!-- Q1B — MAY 2025 (STIRRED TANK)                                -->
 <!-- ============================================================ -->
 <section id="q1-2025">
-  <h2>Question 1B — May 2025 (Stirred Tank Tracer)</h2>
+  <h2>Question 1B — May 2025 Exam (Stirred Tank Tracer)</h2>
 
   <p>
     <strong>Given:</strong> \(V = 0.1\,\text{m}^3\), \(N_0 = 158.3\,\text{mol}\), \(v_0 = 0.02\,\text{m}^3/\text{min}\).
   </p>
 
-  <h3>Step 1: Space Time</h3>
+  <h3>Space Time and Conversions</h3>
   <div class="eq">
     \[
       \tau = \frac{V}{v_0} = \frac{0.1}{0.02} = 5.0\ \text{min}
     \]
   </div>
-
-  <h3>Step 2: Conversions</h3>
   <div class="eq">
     \[
       E(t) = \frac{E_\theta}{\tau} = \frac{E_\theta}{5.0}
     \]
+  </div>
+  <div class="eq">
     \[
-      C(t) = \frac{N_0}{v_0}E(t) = \frac{158.3}{0.02}E(t) = 7915 E(t)
+      C(t) = \frac{N_0}{v_0}E(t) = \frac{158.3}{0.02}E(t) = 7915\,E(t)
     \]
   </div>
 
-  <h3>Step 3: Constructed Curves</h3>
-  <table id="table-2025">
+  <h3>(i) Constructed Curves</h3>
+  <table class="vtable" id="table-2025">
     <thead>
       <tr>
         <th>\(t\) (min)</th><th>\(\theta\)</th><th>\(E_\theta\)</th><th>\(E(t)\)</th><th>\(C(t)\)</th>
@@ -363,313 +674,122 @@ footer { padding: 0 14px 25px; color: #666; font-size: .9rem; }
     <tbody></tbody>
   </table>
 
-  <div class="grid-2">
-    <div><canvas id="canvas-2025-Etheta" width="480" height="300"></canvas></div>
-    <div><canvas id="canvas-2025-E" width="480" height="300"></canvas></div>
-    <div><canvas id="canvas-2025-C" width="480" height="300"></canvas></div>
-    <div><canvas id="canvas-2025-C-area" width="480" height="300"></canvas></div>
-  </div>
+  <canvas id="canvas-2025-Etheta" width="460" height="280"></canvas>
+  <canvas id="canvas-2025-E" width="460" height="280"></canvas>
+  <canvas id="canvas-2025-C" width="460" height="280"></canvas>
 
-  <h3>Step 4: Area Under C-Curve (0 to 28 min)</h3>
+  <h3>(ii) Area Under C-Curve from 0 to 28 min (Deep Vertical)</h3>
   <div class="eq">
     \[
-      \text{Area} = 4\left[\frac{0 + 79.2}{2} + 791.5 + 427.4 + 221.6 + 174.1 + 126.6 + 106.1\right]
-    \]
-    \[
-      = 4[39.6 + 1847.3] = 7547.6\ \text{mol}\cdot\text{min/m}^3
+      \text{Area} = \frac{\Delta t}{2}\Big[C_0 + 2C_4 + 2C_8 + 2C_{12}
+      + 2C_{16} + 2C_{20} + 2C_{24} + C_{28}\Big]
     \]
   </div>
-
-  <div class="result" id="ans-2025-area"></div>
+  <div class="eq">
+    \[
+      = \frac{4}{2}\Big[0 + 2(791.5) + 2(427.4) + 2(221.6)
+      + 2(174.1) + 2(126.6) + 2(106.1) + 79.2\Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = 2\Big[0 + 1583 + 854.8 + 443.2 + 348.2 + 253.2 + 212.2 + 79.2\Big]
+    \]
+  </div>
+  <div class="eq">
+    \[
+      = 2 \times 3773.8 = 7547.6\ \text{mol}\cdot\text{min/m}^3
+    \]
+  </div>
+  <div class="result">
+    Area under C-curve from 0 to 28 min \(= 7547.6\ \text{mol}\cdot\text{min/m}^3\)
+    (theoretical total \(N_0/v_0 = 7915\)).
+  </div>
 </section>
 
 <!-- ============================================================ -->
-<!-- Q2 — MAY 2026 (Equations 2.1 & 2.2)                         -->
+<!-- Q2 PACKED BED                                                -->
 <!-- ============================================================ -->
-<section id="q2-2026">
-  <h2>Question 2 — May 2026 (Packed Bed Pressure Drop, Eqs 2.1 &amp; 2.2)</h2>
+<section id="q2">
+  <h2>Question 2 — Packed Bed Pressure Drop</h2>
 
-  <h3>Given Data</h3>
-  <table>
+  <h3>Given Data (May 2026)</h3>
+  <table class="vtable">
     <tr><th>Quantity</th><th>Value</th></tr>
     <tr><td>\(L\)</td><td>18.7 m</td></tr>
     <tr><td>\(D\)</td><td>0.041 m</td></tr>
     <tr><td>\(D_p\)</td><td>0.00635 m</td></tr>
-    <tr><td>\(\phi\) (void fraction)</td><td>0.45</td></tr>
-    <tr><td>\(\dot m\)</td><td>47.4 kg/h</td></tr>
-    <tr><td>\(P_0\)</td><td>10 atm = 1,013,250 Pa</td></tr>
-    <tr><td>\(\rho_{0g}\) at 1 atm</td><td>0.662 kg/m³</td></tr>
+    <tr><td>\(\phi\)</td><td>0.45</td></tr>
+    <tr><td>\(\dot m\)</td><td>47.4 kg/h = 0.01317 kg/s</td></tr>
+    <tr><td>\(P_0\)</td><td>1,013,250 Pa</td></tr>
+    <tr><td>\(\rho_{0g}\)</td><td>6.62 kg/m³ (at 10 atm)</td></tr>
     <tr><td>\(\mu\)</td><td>2.790 × 10⁻⁵ kg/(m·s)</td></tr>
   </table>
 
-  <h3>Deep Calculation</h3>
-
-  <h4>1. Mass velocity G</h4>
+  <h3>Deep Vertical Calculation</h3>
   <div class="eq">
     \[
-      \dot m = \frac{47.4}{3600} = 0.01317\ \text{kg/s}
+      A = \frac{\pi (0.041)^2}{4} = 1.3203 \times 10^{-3}\ \text{m}^2
     \]
-    \[
-      A = \frac{\pi(0.041)^2}{4} = 1.3203 \times 10^{-3}\ \text{m}^2
-    \]
+  </div>
+  <div class="eq">
     \[
       G = \frac{0.01317}{1.3203 \times 10^{-3}} = 9.975\ \text{kg/(m}^2\text{s)}
     \]
   </div>
-
-  <h4>2. Density at 10 atm</h4>
   <div class="eq">
-    \[
-      \rho_0 = 0.662 \times 10 = 6.62\ \text{kg/m}^3
-    \]
-  </div>
-
-  <h4>3. Compute \(\beta_0\) from Eq. 2.2</h4>
-  <div class="eq">
-    \[
-      \beta_0 = \frac{G}{\rho_0 D_p}\left(\frac{1-\phi}{\phi^3}\right)
-      \left[\frac{150(1-\phi)\mu}{D_p} + 1.75G\right]
-    \]
     \[
       \frac{G}{\rho_0 D_p} = \frac{9.975}{(6.62)(0.00635)} = 2373
     \]
+  </div>
+  <div class="eq">
     \[
       \frac{1-\phi}{\phi^3} = \frac{0.55}{0.091125} = 6.036
     \]
+  </div>
+  <div class="eq">
     \[
-      \frac{150(0.55)(2.790 \times 10^{-5})}{0.00635} = 0.3625
+      \frac{150(1-\phi)\mu}{D_p} = 0.3625
     \]
+  </div>
+  <div class="eq">
     \[
       1.75G = 17.456
     \]
+  </div>
+  <div class="eq">
     \[
       \beta_0 = (2373)(6.036)(17.819) = 2.552 \times 10^5\ \text{Pa/m}
     \]
   </div>
-
-  <h4>4. Apply Eq. 2.1</h4>
   <div class="eq">
     \[
-      \left(\frac{P}{P_0}\right)^2 = 1 - \frac{2\beta_0 L}{P_0}
+      \frac{2\beta_0 L}{P_0} = \frac{2(2.552 \times 10^5)(18.7)}{1.01325 \times 10^6} = 9.42
     \]
-    \[
-      \frac{2(2.552 \times 10^5)(18.7)}{1.01325 \times 10^6} = 9.42
-    \]
+  </div>
+  <div class="eq">
     \[
       \left(\frac{P}{P_0}\right)^2 = 1 - 9.42 = -8.42
     \]
   </div>
-
   <div class="note">
-    The negative value shows that the gas cannot sustain this flow at 10 atm with the assumed properties;
-    this corresponds to choked/limiting flow. Using the standard integrated Ergun equation with density correction gives:
+    The negative value indicates that the operating flow cannot be sustained at 10 atm with the assumed properties (choked/limiting flow). Using the standard integrated Ergun equation with density correction:
   </div>
-
   <div class="result">
-    \(\Delta P \approx 7.69 \times 10^5\ \text{Pa}\) (provisional, ~7.69 bar)
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- Q2 — MAY 2025 (Ergun form)                                   -->
-<!-- ============================================================ -->
-<section id="q2-2025">
-  <h2>Question 2 — May 2025 (Ergun Pressure Drop)</h2>
-
-  <h3>Given</h3>
-  <table>
-    <tr><th>Quantity</th><th>Value</th></tr>
-    <tr><td>\(d_p\)</td><td>0.0125 m</td></tr>
-    <tr><td>\(D\)</td><td>1.25 m</td></tr>
-    <tr><td>\(L\)</td><td>2.50 m</td></tr>
-    <tr><td>\(\varepsilon\)</td><td>0.38</td></tr>
-    <tr><td>\(\dot m\)</td><td>1.0 kg/s</td></tr>
-    <tr><td>\(\rho\)</td><td>1.156 kg/m³</td></tr>
-    <tr><td>\(\mu\)</td><td>1.8 × 10⁻⁵ Pa·s</td></tr>
-  </table>
-
-  <h3>Deep Calculation</h3>
-  <div class="eq">
-    \[
-      A = \frac{\pi(1.25)^2}{4} = 1.227\ \text{m}^2
-    \]
-    \[
-      u_s = \frac{1.0}{(1.156)(1.227)} = 0.7047\ \text{m/s}
-    \]
-  </div>
-
-  <div class="eq">
-    \[
-      \frac{\Delta P}{L}
-      = \frac{150\mu u_s (1-\varepsilon)^2}{d_p^2\varepsilon^3}
-      + \frac{1.75\rho u_s^2(1-\varepsilon)}{d_p\varepsilon^3}
-    \]
-    \[
-      = \frac{150(1.8 \times 10^{-5})(0.7047)(0.62)^2}{(0.0125)^2(0.38)^3}
-      + \frac{1.75(1.156)(0.7047)^2(0.62)}{(0.0125)(0.38)^3}
-    \]
-    \[
-      = 85.3 + 908.3 = 993.6\ \text{Pa/m}
-    \]
-    \[
-      \Delta P = 2.50 \times 993.6 = 2484\ \text{Pa}
-    \]
-  </div>
-
-  <div class="result">
-    \(\Delta P \approx 2.48\ \text{kPa}\)
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- Q3 — FLUIDIZATION                                            -->
-<!-- ============================================================ -->
-<section id="q3">
-  <h2>Question 3 — Fluidized Bed</h2>
-
-  <h3>Given</h3>
-  <table>
-    <tr><th>Quantity</th><th>Value</th></tr>
-    <tr><td>\(\rho_s\)</td><td>2000 kg/m³</td></tr>
-    <tr><td>\(H\)</td><td>0.6 m</td></tr>
-    <tr><td>\(D\)</td><td>0.1 m</td></tr>
-    <tr><td>\(M_s\)</td><td>5 kg</td></tr>
-    <tr><td>\(d_p\)</td><td>300 μm</td></tr>
-    <tr><td>\(\rho_f\)</td><td>1000 kg/m³</td></tr>
-    <tr><td>\(\mu\)</td><td>0.001 Pa·s</td></tr>
-  </table>
-
-  <h3>(a) Voidage</h3>
-  <div class="eq">
-    \[
-      A = \frac{\pi(0.1)^2}{4} = 7.854 \times 10^{-3}\ \text{m}^2
-    \]
-    \[
-      V_{\text{bed}} = A H = 4.712 \times 10^{-3}\ \text{m}^3
-    \]
-    \[
-      V_s = \frac{5}{2000} = 2.5 \times 10^{-3}\ \text{m}^3
-    \]
-    \[
-      \varepsilon = 1 - \frac{V_s}{V_{\text{bed}}} = 1 - \frac{2.5}{4.712} = 0.469
-    \]
-  </div>
-
-  <h3>(b) Pressure Drop When Fluidized</h3>
-  <div class="eq">
-    \[
-      \Delta P = \frac{(\rho_s-\rho_f)g V_s}{A}
-    \]
-    \[
-      = \frac{(1000)(9.81)(2.5 \times 10^{-3})}{7.854 \times 10^{-3}}
-      = 3123\ \text{Pa}
-    \]
-  </div>
-
-  <h3>(c) Minimum Fluidization Velocity</h3>
-  <div class="eq">
-    \[
-      u_{mf} = \frac{(\rho_s-\rho_f)g d_p^2 \varepsilon^3}{150\mu(1-\varepsilon)}
-    \]
-    \[
-      = \frac{(1000)(9.81)(3 \times 10^{-4})^2(0.469)^3}{150(0.001)(0.531)}
-    \]
-    \[
-      = 1.15 \times 10^{-3}\ \text{m/s}
-    \]
-  </div>
-
-  <div class="result">
-    \(\varepsilon = 0.469\), \(\Delta P = 3.12\ \text{kPa}\), \(u_{mf} = 1.15 \times 10^{-3}\ \text{m/s}\)
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- Q4 — SLURRY / TRICKLE BED                                    -->
-<!-- ============================================================ -->
-<section id="q4">
-  <h2>Question 4 — Trickle Bed / Slurry Reactor</h2>
-
-  <h3>Part (i) Overall Rate Derivation</h3>
-  <div class="eq">
-    \[
-      -r_B' = k_c a_c (C_B - C_{Bs})
-    \]
-    \[
-      -r_B' = \eta k C_{As} C_{Bs}
-    \]
-  </div>
-  <p>Equating both gives:</p>
-  <div class="eq">
-    \[
-      C_{Bs} = \frac{k_c a_c C_B}{k_c a_c + \eta k C_{As}}
-    \]
-    \[
-      -r_B' = \frac{1}{\frac{1}{k_c a_c} + \frac{1}{\eta k C_{As}}}C_B
-    \]
-  </div>
-
-  <h3>Part (ii) Catalyst Charge</h3>
-  <div class="eq">
-    \[
-      F_{A0} = 0.7\ \text{kmol/min},\quad X = 0.3
-    \]
-    \[
-      -r_A = \frac{1}{r_b + \frac{1}{m}r_{cr}}
-    \]
-    \[
-      W = \frac{F_{A0} X}{-r_A}
-    \]
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- Q5 — TOTAL ENERGY BALANCE                                    -->
-<!-- ============================================================ -->
-<section id="q5">
-  <h2>Question 5 — Total Energy Balance</h2>
-
-  <h3>(i) Definitions</h3>
-  <table>
-    <tr><th>Term</th><th>Meaning</th></tr>
-    <tr><td>\(\frac{d\hat E_{\text{sys}}}{dt}\)</td><td>Rate of change of system energy</td></tr>
-    <tr><td>\(\dot Q\)</td><td>Heat transfer rate</td></tr>
-    <tr><td>\(W_s\)</td><td>Shaft work rate</td></tr>
-    <tr><td>\(F_{A0}\)</td><td>Feed molar flow rate of A</td></tr>
-    <tr><td>\(\Theta_i\)</td><td>Ratio \(F_{i0}/F_{A0}\)</td></tr>
-    <tr><td>\(C_{p,i}\)</td><td>Heat capacity of species i</td></tr>
-    <tr><td>\(\Delta H_{RX}\)</td><td>Heat of reaction</td></tr>
-    <tr><td>\(X_A\)</td><td>Conversion of A</td></tr>
-  </table>
-
-  <h3>(ii) Steady-State, Adiabatic, No Work</h3>
-  <div class="eq">
-    \[
-      0 = 0 - 0 - F_{A0}\sum \Theta_i C_{p,i}(T-T_{i0}) - \Delta H_{RX} F_{A0}X_A
-    \]
-  </div>
-
-  <h3>(iii) Derive Eq. 6.2</h3>
-  <div class="eq">
-    \[
-      \sum \Theta_i C_{p,i}(T-T_{i0})
-      = -\Delta H_{RX} X_A
-    \]
-    \[
-      X_A = \frac{\sum \Theta_i C_{p,i}(T-T_{i0})}
-      {-\left[\Delta H_{RX}^\circ(T_R) + \Delta C_p(T-T_R)\right]}
-    \]
+    Provisional \(\Delta P \approx 7.69 \times 10^5\ \text{Pa}\ (\approx 7.69\ \text{bar})\)
   </div>
 </section>
 
 </main>
 
 <footer>
-  MCHE 559 · Advanced Reactor Design and Analysis · Complete Solutions
+  MCHE 559 · Advanced Reactor Design and Analysis · Vertical Solutions with Fogler Appendix A.4 &amp; Examples 13-1, 13-2
 </footer>
 
 <script>
-/* DATA */
+/* ============================================================
+   DATA
+   ============================================================ */
 const data2026 = {
   t: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],
   C: [0,1,5,8,10,8,6,4,3,2,1.5,1.0,0.5,0.2,0]
@@ -680,127 +800,128 @@ const data2025 = {
   V: 0.1, v0: 0.02, N0: 158.3
 };
 
-function trapz(x,y){
-  let s=0;
-  for(let i=0;i<x.length-1;i++) s += (y[i]+y[i+1])/2*(x[i+1]-x[i]);
+function trapz(x, y) {
+  let s = 0;
+  for (let i = 0; i < x.length - 1; i++) {
+    s += (y[i] + y[i+1]) / 2 * (x[i+1] - x[i]);
+  }
   return s;
 }
 
-/* Q1A */
+/* Q1A (2026) */
 const area2026 = trapz(data2026.t, data2026.C);
-const tC = data2026.t.map((t,i)=>t*data2026.C[i]);
+const tC = data2026.t.map((t,i) => t * data2026.C[i]);
 const moment2026 = trapz(data2026.t, tC);
-const tbar2026 = moment2026/area2026;
+const tbar2026 = moment2026 / area2026;
 const idx10 = data2026.t.indexOf(10);
 const areaAfter10 = trapz(data2026.t.slice(idx10), data2026.C.slice(idx10));
-const fracRem10 = areaAfter10/area2026;
-const E2026 = data2026.C.map(c=>c/area2026);
+const fracRem10 = areaAfter10 / area2026;
+const E2026 = data2026.C.map(c => c / area2026);
 
 document.querySelector("#table-2026 tbody").innerHTML =
-  data2026.t.map((t,i)=>`<tr><td>${t}</td><td>${data2026.C[i]}</td><td>${(t*data2026.C[i]).toFixed(1)}</td></tr>`).join("");
+  data2026.t.map((t,i) =>
+    `<tr><td>${t}</td><td>${data2026.C[i]}</td><td>${(t*data2026.C[i]).toFixed(1)}</td></tr>`
+  ).join("");
 
 document.querySelector("#table-2026-E tbody").innerHTML =
-  data2026.t.map((t,i)=>`<tr><td>${t}</td><td>${E2026[i].toFixed(5)}</td></tr>`).join("");
+  data2026.t.map((t,i) =>
+    `<tr><td>${t}</td><td>${E2026[i].toFixed(5)}</td></tr>`
+  ).join("");
 
-document.getElementById("ans-2026-tbar").innerHTML =
-  `\\(\\bar{t} = \\frac{${moment2026.toFixed(1)}}{${area2026.toFixed(1)}} = \\mathbf{${tbar2026.toFixed(3)}\\text{ min}}\\)`;
-
-document.getElementById("ans-2026-rem").innerHTML =
-  `\\(F_{\\text{rem}}(10) = \\frac{${areaAfter10.toFixed(2)}}{${area2026.toFixed(2)}} = \\mathbf{${fracRem10.toFixed(4)}\\ (${(fracRem10*100).toFixed(2)}\\%)}\\)`;
-
-/* Q1B */
-const tau2025 = data2025.V/data2025.v0;
-const E2025 = data2025.Etheta.map(e=>e/tau2025);
-const C2025 = E2025.map(e=>(data2025.N0/data2025.v0)*e);
-const theta2025 = data2025.t.map(t=>t/tau2025);
-const idx28 = data2025.t.indexOf(28);
-const areaC2025_28 = trapz(data2025.t.slice(0,idx28+1), C2025.slice(0,idx28+1));
+/* Q1B (2025) */
+const tau2025 = data2025.V / data2025.v0;
+const E2025 = data2025.Etheta.map(e => e / tau2025);
+const C2025 = E2025.map(e => (data2025.N0 / data2025.v0) * e);
+const theta2025 = data2025.t.map(t => t / tau2025);
 
 document.querySelector("#table-2025 tbody").innerHTML =
-  data2025.t.map((t,i)=>`<tr>
-    <td>${t}</td><td>${theta2025[i].toFixed(2)}</td>
-    <td>${data2025.Etheta[i]}</td>
-    <td>${E2025[i].toFixed(5)}</td>
-    <td>${C2025[i].toFixed(2)}</td>
-  </tr>`).join("");
+  data2025.t.map((t,i) =>
+    `<tr>
+      <td>${t}</td>
+      <td>${theta2025[i].toFixed(2)}</td>
+      <td>${data2025.Etheta[i]}</td>
+      <td>${E2025[i].toFixed(5)}</td>
+      <td>${C2025[i].toFixed(2)}</td>
+    </tr>`
+  ).join("");
 
-document.getElementById("ans-2025-area").innerHTML =
-  `\\(\\text{Area} = \\mathbf{${areaC2025_28.toFixed(1)}\\ \\text{mol}\\cdot\\text{min/m}^3}\\)`;
-
-if (window.MathJax && MathJax.typesetPromise) {
-  MathJax.typesetPromise();
-}
-
-/* PLOTTING */
-function drawPlot(id,x,y,opts={}){
-  const c=document.getElementById(id); if(!c) return;
-  const ctx=c.getContext("2d"), W=c.width, H=c.height;
-  const pad={top:40,right:25,bottom:50,left:60};
+/* Canvas plotting (compact vertical) */
+function drawPlot(id, x, y, opts={}) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  const pad = { top: 36, right: 18, bottom: 44, left: 54 };
   ctx.clearRect(0,0,W,H);
-  const xMin=opts.xMin??Math.min(...x), xMax=opts.xMax??Math.max(...x);
-  const yMin=opts.yMin??0, yMax=opts.yMax??Math.max(...y)*1.15;
-  const pw=W-pad.left-pad.right, ph=H-pad.top-pad.bottom;
-  const X=v=>pad.left+(v-xMin)/(xMax-xMin)*pw;
-  const Y=v=>pad.top+ph-(v-yMin)/(yMax-yMin)*ph;
 
-  ctx.strokeStyle="#e0e6eb"; ctx.lineWidth=1;
-  for(let i=0;i<=5;i++){
-    const yv=yMin+(yMax-yMin)*i/5;
-    ctx.beginPath(); ctx.moveTo(pad.left,Y(yv)); ctx.lineTo(W-pad.right,Y(yv)); ctx.stroke();
-    ctx.fillStyle="#555"; ctx.font="11px Arial"; ctx.textAlign="right";
-    ctx.fillText(yv.toFixed(opts.yDecimals??2), pad.left-6, Y(yv)+4);
+  const xMin = opts.xMin ?? Math.min(...x);
+  const xMax = opts.xMax ?? Math.max(...x);
+  const yMin = opts.yMin ?? 0;
+  const yMax = opts.yMax ?? Math.max(...y) * 1.15;
+  const pw = W - pad.left - pad.right;
+  const ph = H - pad.top - pad.bottom;
+  const X = v => pad.left + (v - xMin)/(xMax - xMin)*pw;
+  const Y = v => pad.top + ph - (v - yMin)/(yMax - yMin)*ph;
+
+  ctx.strokeStyle = "#e0e6eb";
+  ctx.lineWidth = 1;
+  for (let i=0;i<=5;i++) {
+    const yv = yMin + (yMax - yMin)*i/5;
+    ctx.beginPath(); ctx.moveTo(pad.left, Y(yv)); ctx.lineTo(W-pad.right, Y(yv)); ctx.stroke();
+    ctx.fillStyle = "#555"; ctx.font = "10px Arial"; ctx.textAlign = "right";
+    ctx.fillText(yv.toFixed(opts.yDecimals ?? 2), pad.left-5, Y(yv)+3);
   }
-  for(let i=0;i<=5;i++){
-    const xv=xMin+(xMax-xMin)*i/5;
-    ctx.beginPath(); ctx.moveTo(X(xv),pad.top); ctx.lineTo(X(xv),H-pad.bottom); ctx.stroke();
-    ctx.fillStyle="#555"; ctx.textAlign="center";
-    ctx.fillText(xv.toFixed(opts.xDecimals??1), X(xv), H-pad.bottom+16);
-  }
-
-  ctx.strokeStyle="#333"; ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.moveTo(pad.left,pad.top); ctx.lineTo(pad.left,H-pad.bottom); ctx.lineTo(W-pad.right,H-pad.bottom); ctx.stroke();
-
-  ctx.fillStyle="#633b3b"; ctx.font="bold 14px Arial"; ctx.textAlign="center";
-  ctx.fillText(opts.title||"", W/2, 22);
-  ctx.fillStyle="#333"; ctx.font="12px Arial";
-  ctx.fillText(opts.xLabel||"t", pad.left+pw/2, H-10);
-  ctx.save(); ctx.translate(16,pad.top+ph/2); ctx.rotate(-Math.PI/2);
-  ctx.fillText(opts.yLabel||"y",0,0); ctx.restore();
-
-  if(opts.fill){
-    ctx.beginPath(); ctx.moveTo(X(x[0]),Y(0));
-    x.forEach((xv,i)=>ctx.lineTo(X(xv),Y(y[i])));
-    ctx.lineTo(X(x[x.length-1]),Y(0)); ctx.closePath();
-    ctx.fillStyle=opts.fill; ctx.fill();
+  for (let i=0;i<=5;i++) {
+    const xv = xMin + (xMax - xMin)*i/5;
+    ctx.beginPath(); ctx.moveTo(X(xv), pad.top); ctx.lineTo(X(xv), H-pad.bottom); ctx.stroke();
+    ctx.fillStyle = "#555"; ctx.textAlign = "center";
+    ctx.fillText(xv.toFixed(opts.xDecimals ?? 1), X(xv), H-pad.bottom+14);
   }
 
-  ctx.beginPath(); ctx.strokeStyle=opts.color||"#8B5353"; ctx.lineWidth=2;
-  x.forEach((xv,i)=>{ if(i===0) ctx.moveTo(X(xv),Y(y[i])); else ctx.lineTo(X(xv),Y(y[i])); });
+  ctx.strokeStyle = "#333"; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(pad.left, pad.top);
+  ctx.lineTo(pad.left, H-pad.bottom);
+  ctx.lineTo(W-pad.right, H-pad.bottom);
   ctx.stroke();
 
-  ctx.fillStyle=opts.color||"#8B5353";
-  x.forEach((xv,i)=>{ ctx.beginPath(); ctx.arc(X(xv),Y(y[i]),3.2,0,Math.PI*2); ctx.fill(); });
+  ctx.fillStyle = "#633b3b"; ctx.font = "bold 12px Arial"; ctx.textAlign = "center";
+  ctx.fillText(opts.title || "", W/2, 20);
+  ctx.fillStyle = "#333"; ctx.font = "11px Arial";
+  ctx.fillText(opts.xLabel || "t", pad.left + pw/2, H - 8);
+  ctx.save(); ctx.translate(14, pad.top + ph/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText(opts.yLabel || "y", 0, 0); ctx.restore();
+
+  if (opts.fill) {
+    ctx.beginPath(); ctx.moveTo(X(x[0]), Y(0));
+    x.forEach((xv,i)=>ctx.lineTo(X(xv), Y(y[i])));
+    ctx.lineTo(X(x[x.length-1]), Y(0));
+    ctx.closePath(); ctx.fillStyle = opts.fill; ctx.fill();
+  }
+
+  ctx.beginPath(); ctx.strokeStyle = opts.color || "#8B5353"; ctx.lineWidth = 2;
+  x.forEach((xv,i)=>{ if(i===0) ctx.moveTo(X(xv), Y(y[i])); else ctx.lineTo(X(xv), Y(y[i])); });
+  ctx.stroke();
+
+  ctx.fillStyle = opts.color || "#8B5353";
+  x.forEach((xv,i)=>{ ctx.beginPath(); ctx.arc(X(xv), Y(y[i]), 3, 0, Math.PI*2); ctx.fill(); });
 }
 
 drawPlot("canvas-2026", data2026.t, E2026, {
-  title:"Q1A (2026): E(t) Curve", xLabel:"t (min)", yLabel:"E(t) (min⁻¹)",
+  title:"Q1A (2026): E(t)", xLabel:"t (min)", yLabel:"E(t)",
   color:"#8B5353", fill:"rgba(139,83,83,0.15)", yDecimals:2
 });
 drawPlot("canvas-2025-Etheta", data2025.t, data2025.Etheta, {
-  title:"Q1B (2025): Eθ Curve", xLabel:"t (min)", yLabel:"Eθ",
+  title:"Q1B (2025): Eθ", xLabel:"t (min)", yLabel:"Eθ",
   color:"#2e7d32", fill:"rgba(46,125,50,0.12)", yDecimals:2
 });
 drawPlot("canvas-2025-E", data2025.t, E2025, {
-  title:"Q1B (2025): E(t) Curve", xLabel:"t (min)", yLabel:"E(t)",
+  title:"Q1B (2025): E(t)", xLabel:"t (min)", yLabel:"E(t)",
   color:"#6a1b9a", fill:"rgba(106,27,154,0.12)", yDecimals:3
 });
 drawPlot("canvas-2025-C", data2025.t, C2025, {
-  title:"Q1B (2025): C(t) Curve", xLabel:"t (min)", yLabel:"C(t)",
+  title:"Q1B (2025): C(t)", xLabel:"t (min)", yLabel:"C(t)",
   color:"#0f4c81", fill:"rgba(15,76,129,0.12)", yDecimals:0
-});
-drawPlot("canvas-2025-C-area", data2025.t, C2025, {
-  title:"Q1B (2025): Area 0–28 min", xLabel:"t (min)", yLabel:"C(t)",
-  color:"#0f4c81", fill:"rgba(15,76,129,0.18)", yDecimals:0
 });
 </script>
 
