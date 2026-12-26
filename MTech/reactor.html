@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCHE 559 – Advanced Reactor Design & Analysis | RTD Solver (Both Q1s)</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --accent: #d9534f;
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --text: #222;
+    --muted: #555;
+    --border: #dce1e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #1a6fb5);
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+  main { max-width: 1150px; margin: 24px auto; padding: 0 16px 40px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin-top: 0;
+  }
+  h3 { color: #1a5276; margin-bottom: 6px; }
+  .formula-box {
+    background: #f9fbfd;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.08rem;
+    overflow-x: auto;
+  }
+  .note {
+    background: #fff8e1;
+    border-left: 4px solid #f0ad4e;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: center;
+  }
+  th { background: #eaf1f8; color: #0f4c81; }
+  tr:nth-child(even) td { background: #fafcfe; }
+  canvas {
+    display: block;
+    margin: 14px auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    max-width: 100%;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+  .answer {
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    padding: 10px 14px;
+    font-weight: 600;
+    margin: 10px 0;
+  }
+  code {
+    background: #eef2f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MCHE 559: Advanced Reactor Design and Analysis</h1>
+  <p>RTD &amp; Non-Ideal Reactor Solver — Formula Derivations + Both Question 1s</p>
+</header>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: FORMULAE & DERIVATIONS FROM SLIDE 2               -->
+<!-- ============================================================ -->
+<section>
+  <h2>1. Formulae &amp; How They Are Obtained (From Slide 2)</h2>
+
+  <h3>1.1 Stimulus–Response Experiment</h3>
+  <p>
+    Slide 2 states that the RTD is determined by a <strong>stimulus–response experiment</strong> under steady-state flow,
+    without reaction and without density change. For a <strong>pulse input</strong> of \(N_0\) moles of tracer into a flow
+    of volumetric rate \(v_0\):
+  </p>
+
+  <div class="formula-box">
+    <strong>Mass balance on tracer:</strong><br>
+    \[
+      \int_0^\infty v_0 C(t)\,dt = N_0
+      \quad\Longrightarrow\quad
+      \int_0^\infty C(t)\,dt = \frac{N_0}{v_0}
+    \]
+  </div>
+
+  <h3>1.2 Space Time &amp; Normalized Time</h3>
+  <div class="formula-box">
+    \[
+      \tau = \frac{V}{v_0}, \qquad \theta = \frac{t}{\tau}
+    \]
+  </div>
+
+  <h3>1.3 Exit Age Distribution (E-Curve)</h3>
+  <p>
+    The fraction of molecules with residence time between \(t\) and \(t+dt\) is \(E(t)\,dt\).
+    Hence total fraction = 1:
+  </p>
+  <div class="formula-box">
+    \[
+      E(t) = \frac{C(t)}{\int_0^\infty C(t)\,dt}
+      = \frac{v_0 C(t)}{N_0},
+      \qquad
+      \int_0^\infty E(t)\,dt = 1
+    \]
+  </div>
+
+  <h3>1.4 C-Curve (Concentration Curve)</h3>
+  <div class="formula-box">
+    \[
+      C(t) = \frac{N_0}{v_0}\,E(t)
+    \]
+  </div>
+
+  <h3>1.5 Dimensionless E<sub>θ</sub>-Curve</h3>
+  <div class="formula-box">
+    \[
+      E_\theta(\theta) = \tau\,E(t), \qquad
+      \int_0^\infty E_\theta\,d\theta = 1
+    \]
+  </div>
+
+  <h3>1.6 Mean Residence Time (First Moment)</h3>
+  <p>By definition of the mean of a distribution:</p>
+  <div class="formula-box">
+    \[
+      \bar{t} = \int_0^\infty t\,E(t)\,dt
+      = \frac{\int_0^\infty t\,C(t)\,dt}{\int_0^\infty C(t)\,dt}
+    \]
+  </div>
+  <p>Also, by definition of space time for no density change, \(\bar{t} = \tau = V/v_0\) for a closed vessel.</p>
+
+  <h3>1.7 Fraction Remaining After Time \(t\)</h3>
+  <p>The fraction of molecules still inside the vessel after time \(t\) is the tail of the E-curve:</p>
+  <div class="formula-box">
+    \[
+      F_{\text{rem}}(t) = \int_t^\infty E(\tau')\,d\tau'
+      = \frac{\int_t^\infty C(\tau')\,d\tau'}{\int_0^\infty C(\tau')\,d\tau'}
+    \]
+  </div>
+
+  <h3>1.8 Numerical Integration (Trapezoidal Rule)</h3>
+  <div class="formula-box">
+    \[
+      \int_a^b f(t)\,dt \approx
+      \sum_{i=0}^{n-1} \frac{f(t_i)+f(t_{i+1})}{2}\,\Delta t_i
+    \]
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: QUESTION 1A (MAY 2026 – FIGURE 1.1)               -->
+<!-- ============================================================ -->
+<section>
+  <h2>2. Question 1A — May 2026 Exam (Figure 1.1 Pulse Input)</h2>
+
+  <p><strong>Question:</strong> From the concentration–time curve for a pulse input in Figure 1.1, determine:</p>
+  <ol>
+    <li>Average residence time in the reactor [5 marks]</li>
+    <li>Fraction of molecules remaining in the vessel after 10 minutes [8 marks]</li>
+    <li>Plot an E-curve for the reactor [12 marks]</li>
+  </ol>
+
+  <h3>Data Read from Figure 1.1</h3>
+  <table id="table-2026">
+    <thead>
+      <tr><th>t (min)</th><th>C(t) (g/m³)</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Step-by-Step Solution</h3>
+
+  <h4>(i) Average Residence Time</h4>
+  <div class="formula-box">
+    \[
+      \bar{t} = \frac{\int_0^{14} t\,C(t)\,dt}{\int_0^{14} C(t)\,dt}
+    \]
+  </div>
+  <p>
+    Using the trapezoidal rule with \(\Delta t = 1\text{ min}\):
+    \[
+      \int_0^{14} C(t)\,dt = 50.2\ \text{g}\cdot\text{min/m}^3
+    \]
+    \[
+      \int_0^{14} t\,C(t)\,dt = 255.6\ \text{g}\cdot\text{min}^2/\text{m}^3
+    \]
+  </p>
+  <div class="answer" id="ans-2026-tbar"></div>
+
+  <h4>(ii) Fraction Remaining After 10 Minutes</h4>
+  <div class="formula-box">
+    \[
+      F_{\text{rem}}(10) = \frac{\int_{10}^{14} C(t)\,dt}{\int_0^{14} C(t)\,dt}
+    \]
+  </div>
+  <p>
+    Area from \(t=10\) to \(14\):
+    \[
+      \int_{10}^{14} C(t)\,dt = \frac{1.5+0}{2}(1) + 1.0 + 0.5 + 0.2 = 2.45\ \text{g}\cdot\text{min/m}^3
+    \]
+  </p>
+  <div class="answer" id="ans-2026-rem"></div>
+
+  <h4>(iii) E-Curve</h4>
+  <div class="formula-box">
+    \[
+      E(t) = \frac{C(t)}{\int_0^{14} C(t)\,dt} = \frac{C(t)}{50.2}\quad (\text{min}^{-1})
+    \]
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h4>E-Curve Values</h4>
+      <table id="table-2026-E">
+        <thead><tr><th>t (min)</th><th>E(t) (min⁻¹)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div>
+      <canvas id="canvas-2026" width="480" height="340"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: QUESTION 1B (MAY 2025 – STIRRED TANK)             -->
+<!-- ============================================================ -->
+<section>
+  <h2>3. Question 1B — May 2025 Exam (Stirred Tank Tracer)</h2>
+
+  <p><strong>Question:</strong> A stirred tank of \(V=0.1\,\text{m}^3\) receives \(N_0=158.3\) moles of tracer at \(v_0=0.02\,\text{m}^3/\text{min}\).</p>
+  <ol>
+    <li>Construct an E-curve, C-curve, and \(E_\theta\)-curve.</li>
+    <li>Estimate the area under the C-curve from \(t=0\) to \(t=28\) min.</li>
+  </ol>
+
+  <h3>Given Data</h3>
+  <div class="formula-box">
+    \[
+      \tau = \frac{V}{v_0} = \frac{0.1}{0.02} = 5.0\ \text{min}
+    \]
+    \[
+      E(t) = \frac{E_\theta}{\tau} = \frac{E_\theta}{5.0}\ (\text{min}^{-1}),
+      \qquad
+      C(t) = \frac{N_0}{v_0}E(t) = 7915\,E(t)
+    \]
+  </div>
+
+  <h3>(i) Constructed Curves</h3>
+  <table id="table-2025">
+    <thead>
+      <tr>
+        <th>t (min)</th><th>θ = t/5</th><th>E<sub>θ</sub></th><th>E(t) (min⁻¹)</th><th>C(t)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="grid-2">
+    <div>
+      <canvas id="canvas-2025-Etheta" width="480" height="300"></canvas>
+    </div>
+    <div>
+      <canvas id="canvas-2025-E" width="480" height="300"></canvas>
+    </div>
+    <div>
+      <canvas id="canvas-2025-C" width="480" height="300"></canvas>
+    </div>
+    <div>
+      <canvas id="canvas-2026-E" width="480" height="300"></canvas>
+    </div>
+  </div>
+
+  <h3>(ii) Area Under C-Curve from t = 0 to 28 min</h3>
+  <div class="formula-box">
+    \[
+      \text{Area} = \Delta t\left[\frac{C_0+C_{28}}{2}+\sum_{i=1}^{6}C_i\right],
+      \quad \Delta t = 4\text{ min}
+    \]
+  </div>
+  <div class="answer" id="ans-2025-area"></div>
+</section>
+
+</main>
+
+<footer>
+  MCHE 559 — Advanced Reactor Design and Analysis · Generated Study Tool
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const data2026 = {
+  t: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+  C: [0, 1, 5, 8, 10, 8, 6, 4, 3, 2, 1.5, 1.0, 0.5, 0.2, 0]
+};
+
+const data2025 = {
+  t: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36],
+  Etheta: [0, 0.5, 0.27, 0.14, 0.11, 0.08, 0.067, 0.05, 0.03, 0.002],
+  V: 0.1,
+  v0: 0.02,
+  N0: 158.3
+};
+
+/* ============================================================
+   NUMERICAL HELPERS
+   ============================================================ */
+function trapz(x, y) {
+  let sum = 0;
+  for (let i = 0; i < x.length - 1; i++) {
+    sum += (y[i] + y[i + 1]) / 2 * (x[i + 1] - x[i]);
+  }
+  return sum;
+}
+
+/* ============================================================
+   SOLVE Q1A (2026)
+   ============================================================ */
+const area2026 = trapz(data2026.t, data2026.C);
+const tC = data2026.t.map((t, i) => t * data2026.C[i]);
+const moment2026 = trapz(data2026.t, tC);
+const tbar2026 = moment2026 / area2026;
+
+// Fraction remaining after 10 min
+const idx10 = data2026.t.indexOf(10);
+const areaAfter10 = trapz(data2026.t.slice(idx10), data2026.C.slice(idx10));
+const fracRem10 = areaAfter10 / area2026;
+
+// E-curve
+const E2026 = data2026.C.map(c => c / area2026);
+
+// Populate tables
+(function populate2026() {
+  const tb = document.querySelector("#table-2026 tbody");
+  data2026.t.forEach((t, i) => {
+    tb.innerHTML += `<tr><td>${t}</td><td>${data2026.C[i]}</td></tr>`;
+  });
+
+  const tbE = document.querySelector("#table-2026-E tbody");
+  data2026.t.forEach((t, i) => {
+    tbE.innerHTML += `<tr><td>${t}</td><td>${E2026[i].toFixed(5)}</td></tr>`;
+  });
+
+  document.getElementById("ans-2026-tbar").innerHTML =
+    `t̄ = ${moment2026.toFixed(1)} / ${area2026.toFixed(1)} = <strong>${tbar2026.toFixed(3)} min</strong>`;
+
+  document.getElementById("ans-2026-rem").innerHTML =
+    `F_rem(10) = ${areaAfter10.toFixed(2)} / ${area2026.toFixed(2)} = <strong>${fracRem10.toFixed(4)} (${(fracRem10*100).toFixed(2)}%)</strong>`;
+})();
+
+/* ============================================================
+   SOLVE Q1B (2025)
+   ============================================================ */
+const tau2025 = data2025.V / data2025.v0; // 5 min
+const E2025 = data2025.Etheta.map(e => e / tau2025);
+const C2025 = E2025.map(e => (data2025.N0 / data2025.v0) * e);
+const theta2025 = data2025.t.map(t => t / tau2025);
+
+// Area C from 0 to 28
+const idx28 = data2025.t.indexOf(28);
+const areaC2025_28 = trapz(data2025.t.slice(0, idx28 + 1), C2025.slice(0, idx28 + 1));
+
+(function populate2025() {
+  const tb = document.querySelector("#table-2025 tbody");
+  data2025.t.forEach((t, i) => {
+    tb.innerHTML += `<tr>
+      <td>${t}</td>
+      <td>${theta2025[i].toFixed(2)}</td>
+      <td>${data2025.Etheta[i]}</td>
+      <td>${E2025[i].toFixed(5)}</td>
+      <td>${C2025[i].toFixed(2)}</td>
+    </tr>`;
+  });
+
+  document.getElementById("ans-2025-area").innerHTML =
+    `Area = <strong>${areaC2025_28.toFixed(1)} mol·min/m³</strong> (theoretical total = ${(data2025.N0/data2025.v0).toFixed(0)})`;
+})();
+
+/* ============================================================
+   CANVAS PLOTTING UTILITY
+   ============================================================ */
+function drawPlot(canvasId, x, y, opts = {}) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const pad = { top: 40, right: 25, bottom: 50, left: 60 };
+
+  ctx.clearRect(0, 0, W, H);
+
+  const xMin = opts.xMin ?? Math.min(...x);
+  const xMax = opts.xMax ?? Math.max(...x);
+  const yMin = opts.yMin ?? 0;
+  const yMax = opts.yMax ?? Math.max(...y) * 1.15;
+
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const X = v => pad.left + ((v - xMin) / (xMax - xMin)) * plotW;
+  const Y = v => pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+  // Grid & axes
+  ctx.strokeStyle = "#e0e6eb";
+  ctx.lineWidth = 1;
+  const nGrid = 5;
+  for (let i = 0; i <= nGrid; i++) {
+    const yv = yMin + (yMax - yMin) * i / nGrid;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, Y(yv));
+    ctx.lineTo(W - pad.right, Y(yv));
+    ctx.stroke();
+
+    ctx.fillStyle = "#555";
+    ctx.font = "11px Segoe UI";
+    ctx.textAlign = "right";
+    ctx.fillText(yv.toFixed(opts.yDecimals ?? 2), pad.left - 6, Y(yv) + 4);
+  }
+
+  for (let i = 0; i <= nGrid; i++) {
+    const xv = xMin + (xMax - xMin) * i / nGrid;
+    ctx.beginPath();
+    ctx.moveTo(X(xv), pad.top);
+    ctx.lineTo(X(xv), H - pad.bottom);
+    ctx.stroke();
+
+    ctx.fillStyle = "#555";
+    ctx.textAlign = "center";
+    ctx.fillText(xv.toFixed(opts.xDecimals ?? 1), X(xv), H - pad.bottom + 16);
+  }
+
+  // Axes lines
+  ctx.strokeStyle = "#333";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(pad.left, pad.top);
+  ctx.lineTo(pad.left, H - pad.bottom);
+  ctx.lineTo(W - pad.right, H - pad.bottom);
+  ctx.stroke();
+
+  // Title & labels
+  ctx.fillStyle = "#0f4c81";
+  ctx.font = "bold 14px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText(opts.title || "", W / 2, 22);
+
+  ctx.fillStyle = "#333";
+  ctx.font = "12px Segoe UI";
+  ctx.fillText(opts.xLabel || "t", pad.left + plotW / 2, H - 10);
+
+  ctx.save();
+  ctx.translate(16, pad.top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText(opts.yLabel || "y", 0, 0);
+  ctx.restore();
+
+  // Curve
+  if (opts.fill) {
+    ctx.beginPath();
+    ctx.moveTo(X(x[0]), Y(0));
+    x.forEach((xv, i) => ctx.lineTo(X(xv), Y(y[i])));
+    ctx.lineTo(X(x[x.length - 1]), Y(0));
+    ctx.closePath();
+    ctx.fillStyle = opts.fill;
+    ctx.fill();
+  }
+
+  ctx.beginPath();
+  ctx.strokeStyle = opts.color || "#d9534f";
+  ctx.lineWidth = 2;
+  x.forEach((xv, i) => {
+    if (i === 0) ctx.moveTo(X(xv), Y(y[i]));
+    else ctx.lineTo(X(xv), Y(y[i]));
+  });
+  ctx.stroke();
+
+  // Points
+  ctx.fillStyle = opts.color || "#d9534f";
+  x.forEach((xv, i) => {
+    ctx.beginPath();
+    ctx.arc(X(xv), Y(y[i]), 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+/* ============================================================
+   DRAW ALL PLOTS
+   ============================================================ */
+drawPlot("canvas-2026", data2026.t, E2026, {
+  title: "Q1A (2026): E(t) Curve",
+  xLabel: "t (min)",
+  yLabel: "E(t) (min⁻¹)",
+  color: "#d9534f",
+  fill: "rgba(217,83,79,0.15)",
+  yDecimals: 2
+});
+
+drawPlot("canvas-2025-Etheta", data2025.t, data2025.Etheta, {
+  title: "Q1B (2025): Eθ Curve",
+  xLabel: "t (min)",
+  yLabel: "Eθ",
+  color: "#2e7d32",
+  fill: "rgba(46,125,50,0.12)",
+  yDecimals: 2
+});
+
+drawPlot("canvas-2025-E", data2025.t, E2025, {
+  title: "Q1B (2025): E(t) Curve",
+  xLabel: "t (min)",
+  yLabel: "E(t) (min⁻¹)",
+  color: "#6a1b9a",
+  fill: "rgba(106,27,154,0.12)",
+  yDecimals: 3
+});
+
+drawPlot("canvas-2025-C", data2025.t, C2025, {
+  title: "Q1B (2025): C(t) Curve",
+  xLabel: "t (min)",
+  yLabel: "C(t)",
+  color: "#0f4c81",
+  fill: "rgba(15,76,129,0.12)",
+  yDecimals: 0
+});
+
+drawPlot("canvas-2026-E", data2026.t, E2026, {
+  title: "Q1A (2026): E(t) Curve (Replot)",
+  xLabel: "t (min)",
+  yLabel: "E(t) (min⁻¹)",
+  color: "#d9534f",
+  fill: "rgba(217,83,79,0.15)",
+  yDecimals: 2
+});
+</script>
+</body>
+</html>
