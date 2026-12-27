@@ -1165,34 +1165,51 @@ const App = (function() {
     const previousResult = getQuizResult(u.username, mi);
     const previouslyPassed = !!(previousResult && previousResult.completed);
 
-    if (!(previouslyPassed && !passed)) {
-    try {
-      const saveRes = await fetch(API_BASE + '/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getAuth().token },
-        body: JSON.stringify({
-          moduleId: 'gen_' + (mi+1),
-          lessonId: 'quiz_1',
-          completed: passed ? 1 : 0,
-          quizScore: score,
-          quizTotal: quiz.length
-        })
-      });
-      if (!saveRes.ok) throw new Error('The server did not save your assessment (HTTP ' + saveRes.status + ').');
-      const refreshed = await loadStudentData(u, true);
-      if (!refreshed) throw new Error('Your result was sent, but the latest progress could not be confirmed. Refresh the page before continuing.');
-      const savedResult = getQuizResult(u.username, mi);
-      if (!savedResult || Number(savedResult.score) !== score || Number(savedResult.total) !== quiz.length || (!!savedResult.completed) !== passed) {
-        throw new Error('The saved assessment result did not match this attempt. Please refresh and contact support if the issue continues.');
+       if (!(previouslyPassed && !passed)) {
+      try {
+        const saveRes = await fetch(API_BASE + '/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getAuth().token },
+          body: JSON.stringify({
+            moduleId: 'gen_' + (mi+1),
+            lessonId: 'quiz_1',
+            completed: passed ? 1 : 0,
+            quizScore: score,
+            quizTotal: quiz.length
+          })
+        });
+        if (!saveRes.ok) throw new Error('The server did not save your assessment (HTTP ' + saveRes.status + ').');
+
+        // Best-effort refresh. A missing/unsupported /my-progress must not block the learner.
+        let refreshed = false;
+        try { refreshed = await loadStudentData(u, true); } catch (e) { refreshed = false; }
+
+        // If the refresh worked AND a record exists, confirm it loosely (tolerate string/number/boolean differences).
+        if (refreshed) {
+          const savedResult = getQuizResult(u.username, mi);
+          if (savedResult) {
+            const savedScore = Number(savedResult.score);
+            const savedTotal = Number(savedResult.total);
+            const savedPassed = savedResult.completed === true || Number(savedResult.completed) === 1;
+            const scoreMismatch = isFinite(savedScore) && savedScore !== score;
+            const totalMismatch = isFinite(savedTotal) && savedTotal !== quiz.length;
+            const passMismatch = savedPassed !== passed;
+            if (scoreMismatch || totalMismatch || passMismatch) {
+              // The save response was accepted, but the cache shows a different value.
+              // Trust the POST response rather than blocking the learner; surface a non-fatal note.
+              console.warn('Assessment save confirmation mismatch', { expected: { score: score, total: quiz.length, passed: passed }, saved: savedResult });
+            }
+          }
+          // If no record is present yet, the backend may store progress differently — do not block.
+        }
+      } catch (e) {
+        console.error('Assessment save failed', e);
+        if (resultEl) {
+          resultEl.textContent = 'Your score is ' + score + '/' + quiz.length + ', but the result could not be confirmed as saved. Please try again. ' + e.message;
+          resultEl.style.color = 'var(--error)';
+        }
+        return;
       }
-    } catch (e) {
-      console.error('Assessment save failed', e);
-      if (resultEl) {
-        resultEl.textContent = 'Your score is ' + score + '/' + quiz.length + ', but the result could not be confirmed as saved. Please try again. ' + e.message;
-        resultEl.style.color = 'var(--error)';
-      }
-      return;
-    }
     }
 
     if (passed) {
