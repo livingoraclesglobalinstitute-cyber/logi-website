@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/kkE49KM.png">
+  <link rel="shortcut icon" type="image/png" href="https://i.imgur.com/kkE49KM.png">
+  <meta name="description" content="LOGI LMS – Introduction to SQL and Database Management">
+  <title>LOGI LMS · Introduction to SQL and Database Management</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --p: #ff4b93;
+      --pd: #e93680;
+      --ink: #34343b;
+      --muted: #777780;
+      --line: #e9e8ef;
+      --soft: #f5f5f8;
+      --bg: #ffffff;
+      --success: #2e7d32;
+      --error: #b33;
+      --warn: #f0f7ff;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.65 Arial, sans-serif; color: var(--ink); background: #fbfafc; }
+    a { text-decoration: none; color: inherit; }
+    .inner { width: min(1160px, 92%); margin: auto; }
+
+    .top { height: 66px; border-bottom: 1px solid var(--line); display: flex; align-items: center; position: sticky; top: 0; background: white; z-index: 50; box-shadow: 0 1px 6px rgba(0,0,0,0.02); }
+    .nav { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand span { color: var(--p); }
+
+    .mobile-nav-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 18px; color: var(--ink); align-items: center; justify-content: center; }
+    .mobile-nav-toggle:hover { background: var(--soft); }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn { background: var(--p); color: white; border: 0; border-radius: 24px; padding: 10px 18px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--pd); }
+    .btn-outline { background: transparent; color: var(--pd); border: 1.5px solid var(--p); border-radius: 24px; padding: 9px 16px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.15s; }
+    .btn-outline:hover { background: #fff0f6; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-secondary { background: #f0edf3; color: var(--ink); border: 0; border-radius: 24px; padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-secondary:hover { background: #e5e1ea; }
+    .btn-social { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 24px; font-weight: bold; font-size: 14px; color: white; border: 0; cursor: pointer; transition: opacity 0.15s; }
+    .btn-social:hover { opacity: 0.88; }
+    .btn-li { background: #0a66c2; }
+    .btn-fb { background: #1877f2; }
+
+    .auth-wrap { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 66px); padding: 40px 16px; }
+    .auth-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px; width: 100%; max-width: 440px; box-shadow: 0 8px 28px rgba(0,0,0,0.05); }
+    .auth-card h2 { margin: 0 0 6px; font-size: 24px; }
+    .auth-card p.muted { margin: 0 0 22px; font-size: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 14px; background: white; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--p); outline-offset: 1px; border-color: transparent; }
+    .auth-switch { text-align: center; margin-top: 16px; font-size: 14px; }
+    .auth-switch a { color: var(--pd); font-weight: 600; cursor: pointer; }
+    .error-msg { color: var(--error); font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+    .dash-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 66px); position: relative; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; z-index: 40; transition: transform 0.25s ease-in-out; }
+    .sidebar .user-badge { background: var(--soft); border-radius: 8px; padding: 12px; margin-bottom: 10px; font-size: 13px; }
+    .sidebar .user-badge strong { display: block; font-size: 14px; }
+    .sidebar .user-badge span { color: var(--muted); font-size: 12px; word-break: break-all; }
+    .sidebar a, .sidebar button.nav-link { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 6px; background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background 0.1s; }
+    .sidebar a:hover, .sidebar button.nav-link:hover { background: #fff3f8; color: var(--pd); }
+    .sidebar .nav-link.active { background: #fff0f6; color: var(--pd); }
+    .sidebar .spacer { flex: 1; }
+
+    .main-panel { padding: 28px 32px 48px; overflow-y: auto; max-height: calc(100vh - 66px); background: #fbfafc; }
+    .main-panel h1 { font-size: 26px; margin: 0 0 4px; }
+    .main-panel .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .card h2 { font-size: 20px; margin: 0 0 10px; }
+    .card h3 { font-size: 17px; margin: 18px 0 8px; }
+    .card p, .card li { color: #555; line-height: 1.75; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat-box { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .stat-box .num { font-size: 26px; font-weight: 800; color: var(--pd); }
+    .stat-box .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .catalogue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .course-tile { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .course-tile h3 { margin: 0; font-size: 17px; }
+    .course-tile .meta { font-size: 12px; color: var(--muted); }
+    .course-tile .desc { font-size: 13px; color: #666; flex: 1; }
+
+    .lesson-card { max-width: 900px; }
+    .callout { background: var(--warn); border-left: 4px solid #438bd5; padding: 14px 17px; margin: 18px 0; border-radius: 0 6px 6px 0; }
+    .compare { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .compare td, .compare th { border: 1px solid var(--line); padding: 10px; text-align: left; font-size: 14px; }
+    .compare th { background: #fff3f8; }
+
+    .example-box {
+      background: #f7fbf7;
+      border: 1px solid #cde8cd;
+      border-left: 4px solid #2e7d32;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #2c3e50;
+    }
+    .example-box .label {
+      display: block;
+      color: #2e7d32;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .diagram { margin: 20px 0; padding: 16px; background: #fafafd; border: 1px solid var(--line); border-radius: 8px; text-align: center; }
+    .diagram svg { max-width: 100%; height: auto; }
+    .diagram-cap { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+    .q { border-top: 1px solid var(--line); padding: 14px 0; }
+    .q label { display: block; border: 1px solid var(--line); padding: 8px 12px; margin: 6px 0; border-radius: 5px; cursor: pointer; font-size: 14px; transition: background 0.1s; }
+    .q label:hover { background: #fafafa; }
+    .q label.selected { background: #fff0f6; border-color: var(--p); }
+    .feedback { font-size: 13px; margin-top: 6px; }
+    .actions { display: flex; justify-content: space-between; gap: 9px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 24px; }
+
+    .course-layout { display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start; }
+    .module-side { background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: sticky; top: 80px; }
+    .module-side .sidehead { padding: 16px; border-bottom: 1px solid var(--line); }
+    .module-side .sidehead h2 { font-size: 16px; margin: 0; }
+    .progress-bar { height: 7px; background: #f0edf3; border-radius: 9px; margin-top: 8px; overflow: hidden; }
+    .progress-bar span { display: block; height: 100%; width: 0; background: var(--p); transition: width 0.3s; }
+    .module-side .modules { padding: 8px; max-height: calc(100vh - 200px); overflow-y: auto; }
+
+    .mod-section { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+    .mod-section:last-child { border-bottom: none; }
+    .mod-header { width: 100%; text-align: left; background: white; border: 0; padding: 12px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 13px; display: flex; justify-content: space-between; align-items: center; transition: background 0.1s; }
+    .mod-header:hover { background: #fff3f8; color: var(--pd); }
+    .mod-header.locked { color: #aaa; cursor: not-allowed; }
+
+    .mod-lessons-list { padding: 4px 0 8px 10px; display: none; }
+    .mod-section.open .mod-lessons-list { display: block; }
+
+    .lesson-item-btn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: white; border: 0; border-radius: 6px; padding: 8px 10px; font-size: 12px; color: #555; cursor: pointer; transition: background 0.1s; }
+    .lesson-item-btn:hover { background: #fafafa; color: var(--pd); }
+    .lesson-item-btn.active { color: var(--pd); background: #fff0f6; font-weight: 700; }
+    .lesson-item-btn.done { color: var(--success); }
+
+    .drawer-overlay, .module-overlay { display: none; position: fixed; top: 66px; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); z-index: 35; }
+    .drawer-overlay.open, .module-overlay.open { display: block; }
+    .module-overlay { z-index: 45; }
+
+    .mobile-module-toggle { display: none; align-items: center; gap: 6px; background: white; border: 1.5px solid var(--p); color: var(--pd); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .mobile-module-toggle:hover { background: #fff0f6; }
+
+    .cert-display-area { width: 100%; display: flex; justify-content: center; overflow: hidden; padding: 10px 0; }
+    .cert-scaler { transform-origin: top center; width: 1000px; height: 707px; }
+    .cert-wrapper { background: #fafafa; width: 1000px; height: 707px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: grid; grid-template-columns: 1fr 220px; position: relative; overflow: hidden; color: var(--ink); }
+    .cert-watermark { position: absolute; top: 50%; left: 45%; transform: translate(-50%, -50%); width: 550px; opacity: 0.04; pointer-events: none; z-index: 0; }
+    .cert-main { padding: 40px 60px 30px 60px; display: flex; flex-direction: column; position: relative; z-index: 2; }
+    .cert-header { display: flex; align-items: center; gap: 15px; margin-bottom: 35px; }
+    .cert-header-logo { height: 45px; width: auto; object-fit: contain; }
+    .cert-logo-sub { font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; line-height: 1.2; font-weight: 600; }
+    .cert-date { font-size: 15px; color: var(--muted); margin-bottom: 25px; font-weight: 500; }
+    .cert-name { font-size: 36px; font-weight: 700; color: #222; margin-bottom: 12px; }
+    .cert-completion { font-size: 16px; color: #555; margin-bottom: 20px; }
+    .cert-course-title { font-size: 32px; font-weight: 800; color: #333; margin-bottom: 25px; line-height: 1.2; }
+    .cert-description { font-size: 14px; color: #666; line-height: 1.7; max-width: 560px; margin-bottom: 40px; letter-spacing: 0.2px; word-spacing: 1px; }
+    .cert-signature-area { display: flex; flex-direction: column; max-width: 300px; margin-top: auto; }
+    .cert-signature-img { height: 55px; width: auto; object-fit: contain; align-self: flex-start; margin-bottom: 15px; }
+    .cert-signer-name { font-size: 16px; font-weight: 700; color: #333; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 6px; }
+    .cert-signer-title { font-size: 12px; color: var(--muted); }
+    .cert-footer-info { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; border-top: 1px solid #e0e0e0; padding-top: 15px; font-size: 10px; color: #777; line-height: 1.5; }
+    .cert-footer-box { display: flex; align-items: center; gap: 10px; max-width: 48%; }
+    .cert-footer-logo { font-weight: 800; font-size: 16px; color: var(--p); }
+    .cert-sidebar { background-color: var(--pd); position: relative; display: flex; flex-direction: column; }
+    .cert-partner-box { background: white; padding: 25px 15px; text-align: center; font-size: 42px; font-weight: 900; color: #000; letter-spacing: 3px; border-bottom: 1px solid #eee; }
+    .cert-sidebar-pattern { flex: 1; position: relative; background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent), linear-gradient(45deg, rgba(255,255,255,0.15) 1px, transparent 1px); background-size: 20px 20px, 100% 100%; background-position: 0 0, 10px 10px; }
+    .cert-verify-area { padding: 25px 20px; text-align: center; background: white; }
+    .cert-verify-text { font-size: 9px; color: #555; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.4; }
+    .cert-qr { width: 100px; height: 100px; margin: 0 auto 15px; display: block; }
+    .cert-blockchain { font-size: 9px; color: #888; font-family: monospace; word-break: break-all; line-height: 1.4; }
+    .cert-bottom-block { height: 40px; background: #c2185b; }
+    .cert-controls { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+
+    .share-card { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .share-buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    @media (max-width: 900px) {
+      .mobile-nav-toggle { display: inline-flex; }
+      .dash-layout { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; top: 66px; left: 0; bottom: 0; width: 260px; background: white; box-shadow: 4px 0 16px rgba(0,0,0,0.1); transform: translateX(-100%); overflow-y: auto; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar .user-badge { display: block; }
+      .main-panel { max-height: none; padding: 20px 16px 40px; }
+      .course-layout { grid-template-columns: 1fr; gap: 16px; }
+      .mobile-module-toggle { display: inline-flex; }
+      .module-side { position: fixed; top: 66px; right: 0; bottom: 0; width: 300px; max-width: 85vw; background: white; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: -4px 0 16px rgba(0,0,0,0.15); z-index: 50; transform: translateX(100%); transition: transform 0.25s ease-in-out; }
+      .module-side.open { transform: translateX(0); }
+      .module-side .modules { max-height: calc(100vh - 140px); }
+    }
+
+    @media (max-width: 500px) {
+      .auth-card { padding: 24px 18px; }
+      .main-panel h1 { font-size: 22px; }
+      .brand { font-size: 18px; }
+      .nav-actions { gap: 6px; }
+      .btn, .btn-outline, .btn-secondary, .btn-social { font-size: 12px; padding: 7px 12px; }
+      .example-box { font-size: 12.5px; padding: 12px; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: white; padding: 0; margin: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .top, .sidebar, .mobile-nav-toggle, .drawer-overlay, .main-panel h1, .subtitle, .cert-controls, footer, .notice, .review-card-print-hide, .share-card { display: none !important; }
+      .dash-layout { display: block; }
+      .main-panel { padding: 0; margin: 0; max-height: none; background: white; }
+      .cert-display-area { padding: 0; overflow: visible; }
+      .cert-scaler { transform: none !important; width: 1000px !important; height: 707px !important; margin-bottom: 0 !important; }
+      .cert-wrapper { box-shadow: none; width: 1000px !important; height: 707px !important; border: none; margin: 0 auto; background: #fafafa !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner nav">
+    <div class="brand-wrap">
+      <button class="mobile-nav-toggle" id="menuToggleBtn" onclick="App.toggleMobileMenu()" aria-label="Toggle navigation menu">☰</button>
+      <a class="brand" href="#" onclick="App.goHome();return false;">LOGI<span>.</span></a>
+    </div>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="App.closeMobileMenu()"></div>
+<div class="module-overlay" id="moduleOverlay" onclick="App.closeModuleMenu()"></div>
+
+<div id="app"></div>
+
+<footer class="foot" style="background: #292832; color: white; text-align: center; padding: 22px; font-size: 13px;">
+  <strong style="color: #ff8cba;">Living Oracles Global Institute</strong><br>
+  Faith. Excellence. Impact.
+</footer>
+
+<script>
+/* ============================================================
+   LOGI LMS — Introduction to SQL and Database Management
+   ============================================================ */
+
+const API_BASE = 'https://logi-lms-api.livingoraclesglobalinstitute.workers.dev';
+
+const COURSE = {
+  id: 'intro-sql-database-management-101',
+  title: 'Introduction to SQL and Database Management',
+  desc: 'A practical, lesson-note based course on SQL and database management. Learners explore database fundamentals, working with data and digital tools, SQL queries and database design, analysis and interpretation, and an applied database project with worked examples, inline diagrams and short illustration screens throughout.',
+  passMark: 50,
+  modules: [
+    {
+      title: "Introduction and Core Concepts",
+      lessons: [{
+        title: "Lesson Notes — Why SQL and Database Management Matter",
+        duration: "50 minutes",
+        html: "<h3>Lesson Notes</h3>" +
+"<p><b>A database</b> is an organised collection of data that can be stored, searched and updated reliably. <b>Database management</b> is the practice of designing, maintaining and protecting that data. <b>SQL</b> (Structured Query Language) is the standard language used to ask questions of a relational database — to retrieve, filter, summarise and change data.</p>" +
+"<p>Good database practice keeps data accurate, consistent and safe. Good SQL turns that data into answers. The goal is trust: the right data, in the right structure, for the right question.</p>" +
+"<div class=\"callout\"><b>Core principle:</b> Start with the question and the data model, not the query. SQL is a tool, not a goal.</div>" +
+"<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to define a database and SQL, distinguish their main purposes, identify key terms, and explain why good database design matters.</p>" +
+"<h3>1. Where SQL and database management fit</h3>" +
+"<div class=\"diagram\"><svg viewBox=\"0 0 640 260\" role=\"img\" aria-label=\"From data to answer\"><g font-family=\"Arial\" font-size=\"11\"><text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">From data to answer</text><g><rect x=\"20\" y=\"60\" width=\"120\" height=\"90\" rx=\"8\" fill=\"#ffe0ee\" stroke=\"#e93680\" stroke-width=\"2\"/><text x=\"80\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">Data</text><text x=\"80\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">tables and</text><text x=\"80\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">records</text></g><g><rect x=\"160\" y=\"60\" width=\"130\" height=\"90\" rx=\"8\" fill=\"#fff2f7\" stroke=\"#e93680\"/><text x=\"225\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">Database</text><text x=\"225\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">structured and</text><text x=\"225\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">organised</text></g><g><rect x=\"310\" y=\"60\" width=\"130\" height=\"90\" rx=\"8\" fill=\"#ffe0ee\" stroke=\"#e93680\"/><text x=\"375\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">SQL</text><text x=\"375\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">ask the</text><text x=\"375\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">database</text></g><g><rect x=\"460\" y=\"60\" width=\"160\" height=\"90\" rx=\"8\" fill=\"#dcecff\" stroke=\"#438bd5\" stroke-width=\"2\"/><text x=\"540\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2b6cb0\">Answer</text><text x=\"540\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">clear results</text><text x=\"540\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">and insight</text></g><g stroke=\"#e93680\" stroke-width=\"2\" fill=\"none\"><line x1=\"142\" y1=\"105\" x2=\"158\" y2=\"105\"/><line x1=\"292\" y1=\"105\" x2=\"308\" y2=\"105\"/><line x1=\"442\" y1=\"105\" x2=\"458\" y2=\"105\"/></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" font-size=\"10\" fill=\"#777\">Data → Database → SQL → Answer → Decision</text><text x=\"320\" y=\"218\" text-anchor=\"middle\" font-size=\"10\" fill=\"#777\">Good design makes each step reliable</text></g></svg><div class=\"diagram-cap\">SQL and database management turn stored data into a trusted answer.</div></div>" +
+"<h3>2. Key terms</h3>" +
+"<ul><li><b>Database</b> — an organised collection of data.</li><li><b>Table</b> — a grid of rows and columns in a database.</li><li><b>Row</b> — a single record in a table.</li><li><b>Column</b> — a single field of data in a table.</li><li><b>Primary key</b> — a column that uniquely identifies each row.</li><li><b>Foreign key</b> — a column that links to another table.</li><li><b>Query</b> — a request for data written in SQL.</li><li><b>SQL</b> — Structured Query Language.</li><li><b>Relational database</b> — a database made of related tables.</li><li><b>Schema</b> — the structure or blueprint of a database.</li><li><b>Normalisation</b> — organising tables to reduce duplication.</li><li><b>Integrity</b> — the accuracy and consistency of data.</li></ul>" +
+"<h3>3. Core purposes</h3>" +
+"<table class=\"compare\"><tr><th>Purpose</th><th>What it means</th><th>Example</th></tr><tr><td>Store data reliably</td><td>Keep records accurate and safe</td><td>Customer table</td></tr><tr><td>Retrieve answers</td><td>Query the data for insight</td><td>Top customers this month</td></tr><tr><td>Link related data</td><td>Join tables together</td><td>Orders linked to customers</td></tr><tr><td>Maintain integrity</td><td>Prevent bad data</td><td>No duplicate primary keys</td></tr><tr><td>Support decisions</td><td>Inform an action</td><td>Which products sell best</td></tr></table>" +
+"<div class=\"example-box\"><span class=\"label\">Illustrative business scenario — the spreadsheet that could not scale</span>A small shop tracked orders in a spreadsheet. When orders passed 5,000 rows, totals broke and duplicates crept in. Moving to a database with a primary key and simple SQL queries fixed the problem. The lesson: structured data needs a structured store.</div>" +
+"<h3>4. Why database literacy matters</h3>" +
+"<ul><li>Poor database design causes wrong reports.</li><li>Good SQL answers questions fast.</li><li>Clear structure builds trust in data.</li><li>Understanding keys prevents duplication.</li><li>Database skills support better decisions.</li></ul>" +
+"<h3>5. Common myths</h3>" +
+"<ul><li><b>\"SQL is only for programmers.\"</b> — Basic SQL is approachable for anyone.</li><li><b>\"A spreadsheet is a database.\"</b> — Spreadsheets lack integrity rules.</li><li><b>\"Normalisation is always overkill.\"</b> — It prevents duplication and errors.</li><li><b>\"The database speaks for itself.\"</b> — The question and the query matter.</li></ul>" +
+"<h3>6. Practical activity</h3>" +
+"<p>List three data questions you need answered at work. For each, write one sentence describing the question and one table you would need. Note which one you would build first.</p>",
+        quiz: [
+          { q: "What is a database?", opts: ["An organised collection of data that can be stored, searched and updated", "A type of spreadsheet with formatting", "A programming language", "A file used only for images"], answer: 0, explanation: "A database is an organised collection of data that can be stored, searched and updated reliably." },
+          { q: "What does SQL stand for?", opts: ["Structured Query Language", "Simple Question Language", "Sequential Quick Login", "Standard Quality List"], answer: 0, explanation: "SQL stands for Structured Query Language." },
+          { q: "What is a primary key?", opts: ["A column that uniquely identifies each row", "A query that returns results", "A table that links to another table", "A column that stores duplicate values"], answer: 0, explanation: "A primary key uniquely identifies each row in a table." },
+          { q: "What is a foreign key?", opts: ["A column that links to another table", "A column that stores images", "A query that groups data", "A table that has no rows"], answer: 0, explanation: "A foreign key is a column that links to another table." },
+          { q: "Why does normalisation matter?", opts: ["It reduces duplication and errors", "It makes tables larger", "It hides data from users", "It removes the need for keys"], answer: 0, explanation: "Normalisation organises tables to reduce duplication and errors." },
+          { q: "Which is a myth?", opts: ["A spreadsheet is a database", "Keys prevent duplicates", "SQL answers questions fast", "Normalisation prevents errors"], answer: 0, explanation: "A spreadsheet lacks integrity rules and is not a proper database." }
+        ]
+      }]
+    },
+    {
+      title: "Working with Data and Digital Tools",
+      lessons: [{
+        title: "Lesson Notes — Tables, Keys and Basic SQL Queries",
+        duration: "60 minutes",
+        html: "<h3>Lesson Notes</h3>" +
+"<p>Good SQL starts with well-shaped tables and clear keys. This lesson covers tables, primary and foreign keys, and the basic SQL statements used to retrieve data.</p>" +
+"<div class=\"callout\"><b>Core principle:</b> Define the table and keys first, write the query second, refine the results third.</div>" +
+"<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to describe a table, use primary and foreign keys, and write basic SELECT queries with filtering and sorting.</p>" +
+"<h3>1. Worked example — a simple table</h3>" +
+"<div class=\"diagram\"><svg viewBox=\"0 0 640 220\" role=\"img\" aria-label=\"Customers table\"><g font-family=\"Arial\" font-size=\"11\"><text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Customers table</text><rect x=\"40\" y=\"40\" width=\"560\" height=\"30\" fill=\"#fff3f8\" stroke=\"#e93680\"/><rect x=\"40\" y=\"70\" width=\"560\" height=\"30\" fill=\"white\" stroke=\"#e9e8ef\"/><rect x=\"40\" y=\"100\" width=\"560\" height=\"30\" fill=\"#fafafd\" stroke=\"#e9e8ef\"/><rect x=\"40\" y=\"130\" width=\"560\" height=\"30\" fill=\"white\" stroke=\"#e9e8ef\"/><text x=\"70\" y=\"60\" font-weight=\"bold\" fill=\"#e93680\">customer_id</text><text x=\"220\" y=\"60\" font-weight=\"bold\" fill=\"#e93680\">full_name</text><text x=\"400\" y=\"60\" font-weight=\"bold\" fill=\"#e93680\">city</text><text x=\"70\" y=\"90\">1</text><text x=\"220\" y=\"90\">Ama Mensah</text><text x=\"400\" y=\"90\">Accra</text><text x=\"70\" y=\"120\">2</text><text x=\"220\" y=\"120\">Kofi Boateng</text><text x=\"400\" y=\"120\">Kumasi</text><text x=\"70\" y=\"150\">3</text><text x=\"220\" y=\"150\">Esi Owusu</text><text x=\"400\" y=\"150\">Accra</text><text x=\"320\" y=\"190\" text-anchor=\"middle\" font-size=\"10\" fill=\"#777\">customer_id is the primary key — each row is unique</text></g></svg><div class=\"diagram-cap\">A table is a grid of rows and columns with a primary key.</div></div>" +
+"<h3>2. Worked example — basic SELECT query</h3>" +
+"<div class=\"callout\"><b>Query:</b><br><code>SELECT full_name, city FROM customers;</code><br><b>Result:</b> returns every customer's name and city.</div>" +
+"<table class=\"compare\"><tr><th>Clause</th><th>What it does</th><th>Example</th></tr><tr><td>SELECT</td><td>Chooses columns</td><td>SELECT full_name</td></tr><tr><td>FROM</td><td>Chooses the table</td><td>FROM customers</td></tr><tr><td>WHERE</td><td>Filters rows</td><td>WHERE city = 'Accra'</td></tr><tr><td>ORDER BY</td><td>Sorts results</td><td>ORDER BY full_name</td></tr><tr><td>LIMIT</td><td>Limits rows returned</td><td>LIMIT 10</td></tr></table>" +
+"<div class=\"example-box\"><span class=\"label\">Illustrative business scenario — the query that returned everything</span>A team ran <code>SELECT * FROM orders;</code> and got 200,000 rows. The report timed out. Changing it to <code>SELECT customer_id, SUM(total) FROM orders GROUP BY customer_id;</code> returned 300 rows and loaded instantly. The lesson: ask for what you need, not everything.</div>" +
+"<h3>3. Worked example — filtering and sorting</h3>" +
+"<table class=\"compare\"><tr><th>Goal</th><th>SQL</th><th>Why</th></tr><tr><td>Customers in Accra</td><td>WHERE city = 'Accra'</td><td>Filter by one value</td></tr><tr><td>Orders over 100</td><td>WHERE total > 100</td><td>Numeric filter</td></tr><tr><td>Names starting with A</td><td>WHERE full_name LIKE 'A%'</td><td>Pattern match</td></tr><tr><td>Sort by date</td><td>ORDER BY order_date DESC</td><td>Newest first</td></tr><tr><td>Top 5 results</td><td>LIMIT 5</td><td>Limit output</td></tr></table>" +
+"<h3>4. Worked example — keys in action</h3>" +
+"<table class=\"compare\"><tr><th>Table</th><th>Key</th><th>Purpose</th></tr><tr><td>customers</td><td>customer_id (PK)</td><td>Unique customer</td></tr><tr><td>orders</td><td>order_id (PK)</td><td>Unique order</td></tr><tr><td>orders</td><td>customer_id (FK)</td><td>Links order to customer</td></tr></table>" +
+"<h3>5. Common mistakes</h3>" +
+"<ul><li><b>SELECT *</b> — returns too much data.</li><li><b>No WHERE clause</b> — filters missing.</li><li><b>Wrong data types</b> — dates and numbers stored as text.</li><li><b>No primary key</b> — duplicates creep in.</li><li><b>Hard-coded values</b> — fragile queries.</li></ul>" +
+"<h3>6. Practical activity</h3>" +
+"<p>Take a small table, write three queries: one that filters, one that sorts and one that limits results. Note one mistake you avoided.</p>",
+        quiz: [
+          { q: "Which clause chooses columns?", opts: ["SELECT", "FROM", "WHERE", "ORDER BY"], answer: 0, explanation: "SELECT chooses which columns to return." },
+          { q: "Which clause filters rows?", opts: ["WHERE", "SELECT", "FROM", "LIMIT"], answer: 0, explanation: "WHERE filters rows based on a condition." },
+          { q: "What does a primary key do?", opts: ["Uniquely identifies each row", "Links to another table", "Sorts the results", "Filters the query"], answer: 0, explanation: "A primary key uniquely identifies each row in a table." },
+          { q: "Why avoid SELECT *?", opts: ["It returns too much data", "It hides errors", "It breaks the table", "It removes keys"], answer: 0, explanation: "SELECT * returns every column, which is often unnecessary and slow." },
+          { q: "Which clause sorts results?", opts: ["ORDER BY", "WHERE", "SELECT", "LIMIT"], answer: 0, explanation: "ORDER BY sorts the returned rows." },
+          { q: "Which is a common mistake?", opts: ["No WHERE clause when filtering", "Using a primary key", "Using LIMIT", "Sorting results"], answer: 0, explanation: "Omitting WHERE returns all rows, which is often not what the question needs." }
+        ]
+      }]
+    },
+    {
+      title: "Methods, Tools and Practical Techniques",
+      lessons: [{
+        title: "Lesson Notes — Joins, Aggregation and Normalisation",
+        duration: "65 minutes",
+        html: "<h3>Lesson Notes</h3>" +
+"<p>This lesson covers joining tables, summarising data with aggregation and organising tables with normalisation. Each is shown with a worked example.</p>" +
+"<div class=\"callout\"><b>Core principle:</b> Join on keys, aggregate for answers, normalise to prevent duplication.</div>" +
+"<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to join tables, use GROUP BY and aggregate functions, and apply basic normalisation.</p>" +
+"<h3>1. Worked example — joining tables</h3>" +
+"<div class=\"diagram\"><svg viewBox=\"0 0 640 230\" role=\"img\" aria-label=\"Join customers and orders\"><g font-family=\"Arial\" font-size=\"11\"><text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Joining customers to orders</text><rect x=\"40\" y=\"50\" width=\"220\" height=\"120\" rx=\"8\" fill=\"#fff2f7\" stroke=\"#e93680\"/><text x=\"150\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">customers</text><text x=\"70\" y=\"100\">customer_id</text><text x=\"70\" y=\"120\">full_name</text><text x=\"70\" y=\"140\">city</text><rect x=\"380\" y=\"50\" width=\"220\" height=\"120\" rx=\"8\" fill=\"#dcecff\" stroke=\"#438bd5\"/><text x=\"490\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2b6cb0\">orders</text><text x=\"410\" y=\"100\">order_id</text><text x=\"410\" y=\"120\">customer_id</text><text x=\"410\" y=\"140\">total</text><line x1=\"260\" y1=\"120\" x2=\"380\" y2=\"120\" stroke=\"#e93680\" stroke-width=\"2\"/><text x=\"320\" y=\"112\" text-anchor=\"middle\" font-size=\"10\" fill=\"#777\">customer_id</text><text x=\"320\" y=\"200\" text-anchor=\"middle\" font-size=\"10\" fill=\"#777\">JOIN ON customers.customer_id = orders.customer_id</text></g></svg><div class=\"diagram-cap\">A join links two tables on a shared key.</div></div>" +
+"<div class=\"callout\"><b>Query:</b><br><code>SELECT c.full_name, o.total FROM customers c JOIN orders o ON c.customer_id = o.customer_id;</code><br><b>Result:</b> returns each customer with their order totals.</div>" +
+"<h3>2. Worked example — aggregation</h3>" +
+"<table class=\"compare\"><tr><th>Function</th><th>What it does</th><th>Example</th></tr><tr><td>COUNT</td><td>Counts rows</td><td>COUNT(order_id)</td></tr><tr><td>SUM</td><td>Adds values</td><td>SUM(total)</td></tr><tr><td>AVG</td><td>Averages values</td><td>AVG(total)</td></tr><tr><td>MIN / MAX</td><td>Smallest / largest</td><td>MAX(order_date)</td></tr><tr><td>GROUP BY</td><td>Groups rows</td><td>GROUP BY customer_id</td></tr></table>" +
+"<div class=\"example-box\"><span class=\"label\">Illustrative business scenario — the totals that did not add up</span>A report summed order totals without GROUP BY. Every row was returned with the same total, confusing the reader. Adding GROUP BY customer_id gave one row per customer with the right sum. The lesson: aggregate with GROUP BY.</div>" +
+"<h3>3. Worked example — normalisation</h3>" +
+"<div class=\"diagram\"><svg viewBox=\"0 0 640 210\" role=\"img\" aria-label=\"Normalisation\"><g font-family=\"Arial\" font-size=\"11\"><text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Normalising duplicated data</text><rect x=\"30\" y=\"50\" width=\"260\" height=\"120\" rx=\"8\" fill=\"#fff2f7\" stroke=\"#e93680\"/><text x=\"160\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">Before — one wide table</text><text x=\"50\" y=\"100\">order_id, customer_name</text><text x=\"50\" y=\"120\">customer_city, total</text><text x=\"50\" y=\"140\">(customer repeated in every order)</text><rect x=\"350\" y=\"50\" width=\"260\" height=\"120\" rx=\"8\" fill=\"#dcecff\" stroke=\"#438bd5\"/><text x=\"480\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2b6cb0\">After — two tables</text><text x=\"370\" y=\"100\">customers: id, name, city</text><text x=\"370\" y=\"120\">orders: id, customer_id, total</text><text x=\"370\" y=\"140\">(no duplication — join on id)</text></g></svg><div class=\"diagram-cap\">Normalisation splits duplicated data into related tables.</div></div>" +
+"<table class=\"compare\"><tr><th>Normal form</th><th>What it means</th><th>Example</th></tr><tr><td>1NF</td><td>No repeating groups</td><td>One value per cell</td></tr><tr><td>2NF</td><td>No partial dependencies</td><td>Separate tables for separate facts</td></tr><tr><td>3NF</td><td>No transitive dependencies</td><td>City stored once, not in every order</td></tr></table>" +
+"<h3>4. Worked example — joining with aggregation</h3>" +
+"<div class=\"callout\"><b>Query:</b><br><code>SELECT c.full_name, SUM(o.total) AS total_spent FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.full_name ORDER BY total_spent DESC;</code><br><b>Result:</b> top customers by total spent.</div>" +
+"<h3>5. Common mistakes</h3>" +
+"<ul><li><b>Missing GROUP BY</b> — totals wrong.</li><li><b>Joining without a key</b> — duplicates explode.</li><li><b>Storing repeated data</b> — updates go wrong.</li><li><b>No foreign key</b> — orphan rows appear.</li><li><b>Ignoring data types</b> — joins fail.</li></ul>" +
+"<h3>6. Practical activity</h3>" +
+"<p>Take two related tables and write one join query and one aggregate query. Note one normalisation change you would make.</p>",
+        quiz: [
+          { q: "Which SQL clause groups rows for aggregation?", opts: ["GROUP BY", "ORDER BY", "WHERE", "LIMIT"], answer: 0, explanation: "GROUP BY groups rows so aggregate functions like SUM and COUNT work per group." },
+          { q: "What does a join do?", opts: ["Links two tables on a shared key", "Deletes duplicate rows", "Sorts the results", "Creates a new database"], answer: 0, explanation: "A join links rows from two tables based on a shared key." },
+          { q: "What does normalisation reduce?", opts: ["Duplication and errors", "Query speed", "Table count", "Key usage"], answer: 0, explanation: "Normalisation reduces duplication and the errors that come with it." },
+          { q: "Which aggregate function adds values?", opts: ["SUM", "COUNT", "AVG", "MAX"], answer: 0, explanation: "SUM adds numeric values together." },
+          { q: "Why use a foreign key?", opts: ["To link rows to another table", "To sort rows", "To hide columns", "To delete rows"], answer: 0, explanation: "A foreign key links a row in one table to a row in another table." },
+          { q: "Which is a common mistake?", opts: ["Aggregating without GROUP BY", "Using a primary key", "Joining on a key", "Normalising tables"], answer: 0, explanation: "Aggregating without GROUP BY returns misleading totals." }
+        ]
+      }]
+    },
+    {
+      title: "Analysis, Interpretation and Applications",
+      lessons: [{
+        title: "Lesson Notes — Reading Results, Data Quality and Security",
+        duration: "55 minutes",
+        html: "<h3>Lesson Notes</h3>" +
+"<p>This lesson covers reading query results honestly, maintaining data quality and protecting data with basic security practice. Each topic is shown with a worked example.</p>" +
+"<div class=\"callout\"><b>Core principle:</b> A query result is not a conclusion. Interpret it carefully and state what the data can and cannot say.</div>" +
+"<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to interpret query results honestly, maintain data quality and apply basic database security.</p>" +
+"<h3>1. Worked example — interpreting results honestly</h3>" +
+"<table class=\"compare\"><tr><th>Observation</th><th>Question to ask</th><th>Good practice</th></tr><tr><td>Revenue rose 8%</td><td>Compared to what?</td><td>State the baseline</td></tr><tr><td>Region North fell</td><td>Is it seasonal?</td><td>Check prior years</td></tr><tr><td>Top product is 60% of sales</td><td>Is it a risk?</td><td>Mention concentration</td></tr><tr><td>Tickets rose with sales</td><td>Cause or coincidence?</td><td>Avoid causal claims</td></tr></table>" +
+"<div class=\"example-box\"><span class=\"label\">Illustrative business scenario — the correlation that was not a cause</span>A query showed support tickets rising with sales. Someone suggested more sales caused more tickets. A check showed both rise in the busy season. The recommendation changed to \"plan extra support for peak season\" instead of blaming sales. The lesson: correlation is not causation.</div>" +
+"<h3>2. Worked example — data quality checks</h3>" +
+"<table class=\"compare\"><tr><th>Check</th><th>SQL example</th><th>Why</th></tr><tr><td>Missing values</td><td>WHERE email IS NULL</td><td>Wrong totals</td></tr><tr><td>Duplicates</td><td>GROUP BY email HAVING COUNT(*) > 1</td><td>Inflated counts</td></tr><tr><td>Stale data</td><td>WHERE updated_at < '2024-01-01'</td><td>Outdated insight</td></tr><tr><td>Invalid values</td><td>WHERE total < 0</td><td>Misread values</td></tr><tr><td>Orphan rows</td><td>LEFT JOIN ... WHERE IS NULL</td><td>Broken links</td></tr></table>" +
+"<h3>3. Worked example — basic security</h3>" +
+"<div class=\"diagram\"><svg viewBox=\"0 0 640 200\" role=\"img\" aria-label=\"Database security\"><g font-family=\"Arial\" font-size=\"11\"><text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Protecting data</text><rect x=\"40\" y=\"50\" width=\"160\" height=\"100\" rx=\"8\" fill=\"#fff2f7\" stroke=\"#e93680\"/><text x=\"120\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">Users</text><text x=\"120\" y=\"105\" text-anchor=\"middle\" font-size=\"10\">least privilege</text><text x=\"120\" y=\"125\" text-anchor=\"middle\" font-size=\"10\">strong passwords</text><rect x=\"240\" y=\"50\" width=\"160\" height=\"100\" rx=\"8\" fill=\"#ffe0ee\" stroke=\"#e93680\"/><text x=\"320\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#e93680\">Queries</text><text x=\"320\" y=\"105\" text-anchor=\"middle\" font-size=\"10\">parameterised</text><text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"10\">no raw input</text><rect x=\"440\" y=\"50\" width=\"160\" height=\"100\" rx=\"8\" fill=\"#dcecff\" stroke=\"#438bd5\"/><text x=\"520\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2b6cb0\">Database</text><text x=\"520\" y=\"105\" text-anchor=\"middle\" font-size=\"10\">backups</text><text x=\"520\" y=\"125\" text-anchor=\"middle\" font-size=\"10\">encryption</text></g></svg><div class=\"diagram-cap\">Security protects users, queries and stored data.</div></div>" +
+"<table class=\"compare\"><tr><th>Practice</th><th>What to do</th><th>Why</th></tr><tr><td>Least privilege</td><td>Give only needed permissions</td><td>Reduces damage</td></tr><tr><td>Parameterised queries</td><td>Never build SQL from raw input</td><td>Prevents injection</td></tr><tr><td>Backups</td><td>Regular, tested backups</td><td>Recovery</td></tr><tr><td>Encryption</td><td>Encrypt sensitive data</td><td>Protection</td></tr><tr><td>Audit logs</td><td>Track who changed what</td><td>Accountability</td></tr></table>" +
+"<h3>4. Handling failures</h3>" +
+"<ul><li>If a query is slow — check indexes and SELECT only needed columns.</li><li>If results seem wrong — check joins and GROUP BY.</li><li>If numbers disagree — check data quality.</li><li>If the audience asks 'so what?' — add a clear interpretation.</li><li>If data is exposed — review permissions and parameterisation.</li></ul>" +
+"<h3>5. Practical activity</h3>" +
+"<p>Take a query result you have seen. Write a one-sentence interpretation, one caveat and one recommendation. Note one data quality check you would add.</p>",
+        quiz: [
+          { q: "Why state a baseline?", opts: ["So the comparison is clear", "To speed up queries", "To avoid indexes", "To hide values"], answer: 0, explanation: "A baseline gives context for a change, making the comparison clear." },
+          { q: "Why avoid causal claims?", opts: ["Correlation is not causation", "To speed up queries", "To avoid joins", "To hide values"], answer: 0, explanation: "Correlation does not prove causation, so causal claims should be avoided unless evidence supports them." },
+          { q: "How do you find duplicates?", opts: ["GROUP BY column HAVING COUNT(*) > 1", "ORDER BY column DESC", "SELECT * FROM table", "DELETE FROM table"], answer: 0, explanation: "GROUP BY with HAVING COUNT(*) > 1 finds duplicated values." },
+          { q: "Why use parameterised queries?", opts: ["To prevent SQL injection", "To speed up sorting", "To hide columns", "To delete rows"], answer: 0, explanation: "Parameterised queries prevent SQL injection by separating code from data." },
+          { q: "Why apply least privilege?", opts: ["To reduce the damage of mistakes or attacks", "To speed up queries", "To avoid backups", "To hide data"], answer: 0, explanation: "Least privilege limits each user to only the permissions they need." },
+          { q: "Why test backups?", opts: ["To confirm they can actually restore data", "To make them larger", "To avoid encryption", "To hide values"], answer: 0, explanation: "An untested backup may not restore when needed, so testing is essential." }
+        ]
+      }]
+    },
+    {
+      title: "Applied Exercise and Final Assessment",
+      lessons: [{
+        title: "Lesson Notes — Putting It All Together (Short Outputs)",
+        duration: "55 minutes",
+        html: "<h3>Lesson Notes</h3>" +
+"<p>This final module brings everything together in a realistic project. You will design a complete database and reporting solution from data to decision — with <b>short, terse worked outputs</b> so answers are not long.</p>" +
+"<div class=\"callout\"><b>Core principle:</b> Real database work combines every skill. Keep the outputs short and usable.</div>" +
+"<h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to design an end-to-end database solution, evaluate and refine it, document it briefly, and present the result.</p>" +
+"<h3>1. The scenario</h3>" +
+"<p>A sales team needs a weekly report showing revenue by region, top products and year-on-year change. Your job is to design the database and the queries behind the report.</p>" +
+"<h3>2. Step-by-step build (short)</h3>" +
+"<ul><li><b>Stage 1 — Question.</b> What the reader needs to decide.</li><li><b>Stage 2 — Data model.</b> Tables, keys, relationships.</li><li><b>Stage 3 — Queries.</b> One query per question.</li><li><b>Stage 4 — Design.</b> Indexes, naming, constraints.</li><li><b>Stage 5 — Structure.</b> Summary, queries, recommendation, limitations.</li><li><b>Stage 6 — Test.</b> Ask someone to read it.</li></ul>" +
+"<h3>3. Sample structured plan (short)</h3>" +
+"<div class=\"callout\"><b>Question:</b> Which regions are behind target and why?<br><b>Data:</b> 12 months sales by region and product; clean and aggregate.<br><b>Tables:</b> customers, orders, products, regions — linked by keys.<br><b>Queries:</b> revenue by region; top products; year-on-year change.<br><b>Design:</b> primary keys, foreign keys, clear column names.<br><b>Structure:</b> 3-bullet summary; queries; 1 recommendation; 1 limitation.<br><b>Test:</b> ask a colleague to read in 60 seconds.</div>" +
+"<h3>4. Worked example — the steps you would take (short outputs)</h3>" +
+"<table class=\"compare\"><tr><th>Stage</th><th>Action</th><th>Result</th></tr><tr><td>Question</td><td>State the decision</td><td>One clear question</td></tr><tr><td>Data model</td><td>Tables and keys</td><td>Schema</td></tr><tr><td>Queries</td><td>Join, filter, aggregate</td><td>Three queries</td></tr><tr><td>Design</td><td>Indexes and constraints</td><td>Reliable data</td></tr><tr><td>Structure</td><td>Summary, queries, recommendation, limitation</td><td>One-page report</td></tr><tr><td>Test</td><td>Colleague read</td><td>One change made</td></tr></table>" +
+"<h3>5. Evaluation (short)</h3>" +
+"<ul><li>Check one question per query.</li><li>Check keys and constraints are present.</li><li>Check summary has 3 bullets.</li><li>Check recommendation is one clear action.</li></ul>" +
+"<h3>6. Illustrative business scenario — the short report that worked</h3>" +
+"<div class=\"example-box\"><span class=\"label\">Illustrative business scenario</span>A team replaced a 6-page deck with a 1-page report: 3 bullets, 2 queries, 1 recommendation. Managers read it in under a minute and acted on the falling region. The lesson: focused, well-designed databases and reports are more useful than long ones.</div>" +
+"<h3>7. Responsible database review</h3>" +
+"<ul><li>Check no personal data is exposed in queries.</li><li>Check keys and constraints are in place.</li><li>Check recommendations are supported by the queries.</li><li>Check limitations are stated honestly.</li></ul>" +
+"<h3>8. Practical activity — portfolio project</h3>" +
+"<p>Build the full database and report using fictional or properly anonymised data. Keep every output short (max 3 bullets or 1 table row per item). Produce a one-page document with the question, schema, queries, summary, recommendation and limitation.</p>" +
+"<h3>Project deliverables</h3><ol><li>Question and audience (2 bullets).</li><li>Data model and keys (3 bullets).</li><li>Queries (2–3, one per question).</li><li>Summary (3 bullets).</li><li>Recommendation and limitation (2 bullets).</li></ol>" +
+"<h3>Self-assessment rubric (100 points)</h3><table class=\"compare\"><tr><th>Criterion</th><th>Points</th><th>Evidence</th></tr><tr><td>Question and audience</td><td>15</td><td>Clear question and audience stated.</td></tr><tr><td>Data model</td><td>15</td><td>Tables, keys and relationships listed.</td></tr><tr><td>Query choice</td><td>20</td><td>Right query for each question.</td></tr><tr><td>Design</td><td>20</td><td>Indexes, constraints and naming clear.</td></tr><tr><td>Interpretation</td><td>15</td><td>Summary with caveats and recommendation.</td></tr><tr><td>Documentation</td><td>15</td><td>Short, complete and usable.</td></tr></table>" +
+"<p><b>Self-review guide:</b> 80–100 = strong; 60–79 = promising; below 60 = revisit the question, data model and evidence. This rubric is for learner self-assessment; the current LMS page does not provide a project-upload or instructor-marking workflow.</p>",
+        quiz: [
+          { q: "Why keep final outputs short?", opts: ["They are easier to verify and act on", "They hide mistakes", "They avoid review", "They replace documentation"], answer: 0, explanation: "Short, verified outputs are easier for stakeholders to read and act on." },
+          { q: "Why one question per query?", opts: ["So the query is focused and clear", "To speed up queries", "To hide the data", "To avoid indexes"], answer: 0, explanation: "One question per query keeps the query focused and easy to verify." },
+          { q: "Why include a limitation?", opts: ["To be honest about what the data cannot say", "To make the report longer", "To avoid recommendations", "To slow the reader"], answer: 0, explanation: "Limitations make the report honest and prevent overstating certainty." },
+          { q: "Why test the report on a colleague?", opts: ["To catch confusion before sharing", "To make it longer", "To avoid labels", "To hide values"], answer: 0, explanation: "A quick colleague test catches confusion before the report is shared." },
+          { q: "Why state the audience?", opts: ["It shapes detail and tone", "To speed up queries", "To avoid titles", "To hide values"], answer: 0, explanation: "The audience shapes how much detail, which queries and what tone to use." },
+          { q: "Which is a responsible database practice?", opts: ["Stating limitations honestly", "Hiding data sources", "Ignoring keys", "Avoiding recommendations"], answer: 0, explanation: "Stating limitations honestly is essential for responsible database work." }
+        ]
+      }]
+    }
+  ]
+};
+
+function fmtDate(d) { return new Date(d).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }); }
+function esc(s) { return typeof s !== 'string' ? s : s.replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+let currentSessionUser = null;
+
+function getAuth() {
+  const raw = localStorage.getItem('logi_user');
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
+
+async function currentUser() {
+  if (currentSessionUser) return currentSessionUser;
+  const user = getAuth();
+  if (user) {
+    currentSessionUser = {
+      id: user.id,
+      username: user.email,
+      email: user.email,
+      fullName: user.fullName || user.email,
+      role: 'student'
+    };
+    return currentSessionUser;
+  }
+  return null;
+}
+
+const PROGRESS_KEY = 'logi_progress_cache';
+function getProgressCache() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch (e) { return {}; }
+}
+function setProgressCache(cache) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(cache)); }
+
+async function loadStudentData(user, force) {
+  if (!user || !user.id) return false;
+  try {
+    const res = await fetch(API_BASE + '/my-progress', {
+      headers: { 'Authorization': 'Bearer ' + getAuth().token }
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    const cache = getProgressCache();
+    Object.keys(cache).forEach(function(k) {
+      if (k.indexOf(COURSE.id) === 0) delete cache[k];
+    });
+    if (!Array.isArray(data.progress)) throw new Error('The progress service returned an unexpected response.');
+    data.progress.forEach(function(row) {
+      const key = COURSE.id + '_' + row.module_id + '_' + row.lesson_id;
+      cache[key] = { completed: row.completed, score: row.quiz_score, total: row.quiz_total };
+    });
+    setProgressCache(cache);
+    return true;
+  } catch (e) {
+    console.error('Could not load progress', e);
+    return false;
+  }
+}
+
+function isLessonDone(username, mi, li) {
+  const cache = getProgressCache();
+  const entry = cache[COURSE.id + '_sql_' + (mi+1) + '_lesson_' + (li+1)];
+  return !!(entry && entry.completed);
+}
+function getQuizResult(username, mi) {
+  const cache = getProgressCache();
+  return cache[COURSE.id + '_sql_' + (mi+1) + '_quiz_1'] || null;
+}
+function isModuleLocked(username, mi) {
+  if (mi === 0) return false;
+  const prev = getQuizResult(username, mi - 1);
+  return !prev || !prev.completed;
+}
+function courseProgressPct(username) {
+  let total = 0, done = 0;
+  COURSE.modules.forEach(function(m, mi) {
+    m.lessons.forEach(function(l, li) {
+      total++;
+      if (isLessonDone(username, mi, li)) done++;
+    });
+    total++;
+    const quizResult = getQuizResult(username, mi);
+    if (quizResult && quizResult.completed) done++;
+  });
+  return total ? Math.round(done / total * 100) : 0;
+}
+function courseCompleted(username) {
+  for (let mi = 0; mi < COURSE.modules.length; mi++) {
+    const qr = getQuizResult(username, mi);
+    if (!qr || !qr.completed) return false;
+    for (let li = 0; li < COURSE.modules[mi].lessons.length; li++) {
+      if (!isLessonDone(username, mi, li)) return false;
+    }
+  }
+  return true;
+}
+function nextIncompleteLesson(username) {
+  for (let mi = 0; mi < COURSE.modules.length; mi++) {
+    if (isModuleLocked(username, mi)) break;
+    for (let li = 0; li < COURSE.modules[mi].lessons.length; li++) {
+      if (!isLessonDone(username, mi, li)) return { mi: mi, li: li };
+    }
+    const qr = getQuizResult(username, mi);
+    if (!qr || !qr.completed) return { mi: mi, li: 0 };
+  }
+  return { mi: 0, li: 0 };
+}
+
+const App = (function() {
+  let state = {
+    screen: 'landing',
+    user: null,
+    activeCourseModule: 0,
+    activeCourseLesson: 0,
+    activeAssessment: false
+  };
+
+  function toggleMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('drawerOverlay');
+    if (sidebar) sidebar.classList.toggle('open');
+    if (overlay) overlay.classList.toggle('open');
+  }
+
+  function closeMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('drawerOverlay');
+    if (sidebar) sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+  }
+
+  function toggleModuleMenu() {
+    const modSide = document.querySelector('.module-side');
+    const overlay = document.getElementById('moduleOverlay');
+    if (modSide) modSide.classList.toggle('open');
+    if (overlay) overlay.classList.toggle('open');
+  }
+
+  function closeModuleMenu() {
+    const modSide = document.querySelector('.module-side');
+    const overlay = document.getElementById('moduleOverlay');
+    if (modSide) modSide.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+  }
+
+  async function renderNav() {
+    const el = document.getElementById('navActions');
+    const toggleBtn = document.getElementById('menuToggleBtn');
+    const u = await currentUser();
+
+    if (u) {
+      if (toggleBtn) toggleBtn.style.display = 'inline-flex';
+      el.innerHTML =
+        '<span style="font-size:13px;color:var(--muted);margin-right:8px;" class="user-greeting">Signed in as <b style="color:var(--pd)">' + esc(u.fullName) + '</b></span>' +
+        '<a href="https://www.logi.education/dashboard" class="btn-outline btn-sm">Main Portal</a>' +
+        '<button class="btn-secondary btn-sm" onclick="App.logout()">Log out</button>';
+    } else {
+      if (toggleBtn) toggleBtn.style.display = 'none';
+      el.innerHTML =
+        '<a href="https://www.logi.education/dashboard" class="btn-outline btn-sm">Main Portal</a>' +
+        '<button class="btn btn-sm" onclick="App.showRegister()">Register</button>';
+    }
+  }
+
+  function renderSidebarHTML(activeScreen) {
+    const u = state.user || {};
+    return '<aside class="sidebar">' +
+      '<div class="user-badge">' +
+        '<strong>' + esc(u.fullName || 'Learner') + '</strong>' +
+        '<span>@' + esc(u.username || '') + '</span>' +
+      '</div>' +
+      '<button class="nav-link ' + (activeScreen==='dashboard'?'active':'') + '" onclick="App.navigate(\'showDashboard\')">📊 <span>My dashboard</span></button>' +
+      '<button class="nav-link ' + (activeScreen==='course'?'active':'') + '" onclick="App.navigate(\'openCourse\', 0, 0)">📘 <span>Current course</span></button>' +
+      '<button class="nav-link ' + (activeScreen==='catalogue'?'active':'') + '" onclick="App.navigate(\'showCatalogue\')">🗂️ <span>Course catalogue</span></button>' +
+      '<button class="nav-link ' + (activeScreen==='certificate'?'active':'') + '" onclick="App.navigate(\'showCertificate\')">🏅 <span>My certificate</span></button>' +
+      '<div class="spacer"></div>' +
+      '<button class="nav-link" onclick="App.logout()" style="color:var(--muted);">↪ <span>Log out</span></button>' +
+    '</aside>';
+  }
+
+  function navigate(action) {
+    closeMobileMenu();
+    if (typeof App[action] === 'function') {
+      const args = Array.prototype.slice.call(arguments, 1);
+      App[action].apply(null, args);
+    }
+  }
+
+  async function showLanding() {
+    state.screen = 'landing';
+    closeMobileMenu();
+    const u = await currentUser();
+    if (u) { showDashboard(); return; }
+
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<section style="padding:52px 0;background:linear-gradient(120deg,#fff2f7,#f3f0fa);">' +
+        '<div class="inner">' +
+          '<div class="crumb" style="color:var(--muted);font-size:13px;">Home / Short Courses / Introduction to SQL and Database Management</div>' +
+          '<div class="eyebrow" style="color:var(--pd);font-weight:bold;letter-spacing:1.3px;font-size:12px;text-transform:uppercase;">Free online short course · Beginner level · 5–7 hours</div>' +
+          '<h1 style="font-size:clamp(30px,4vw,44px);line-height:1.15;margin:8px 0;">Introduction to <span style="color:var(--pd)">SQL and Database Management</span></h1>' +
+          '<p style="max-width:720px;color:#666;">' + esc(COURSE.desc) + '</p>' +
+          '<div style="margin-top:26px;">' +
+            '<button class="btn" onclick="App.showRegister()" style="margin-right:10px;">Get started — Register free</button>' +
+            '<button class="btn-outline" onclick="App.showLogin()">I already have an account</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    renderNav();
+  }
+
+  function showLogin() {
+    state.screen = 'login';
+    closeMobileMenu();
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="auth-wrap">' +
+        '<div class="auth-card">' +
+          '<h2>Welcome back</h2>' +
+          '<p class="muted">Log in to continue Introduction to SQL and Database Management.</p>' +
+          '<div class="field"><label for="loginUser">Email address</label><input id="loginUser" type="email" placeholder="Enter your email address"></div>' +
+          '<div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" placeholder="Your password"></div>' +
+          '<div class="error-msg" id="loginError"></div>' +
+          '<button class="btn" style="width:100%;justify-content:center;margin-top:8px;" onclick="App.doLogin()">Log in</button>' +
+          '<div class="auth-switch">Don\'t have an account? <a onclick="App.showRegister()">Register free</a></div>' +
+        '</div>' +
+      '</div>';
+    renderNav();
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('loginUser').value.trim().toLowerCase();
+    const password = document.getElementById('loginPass').value;
+    const err = document.getElementById('loginError');
+
+    if (!email || !password) { err.textContent = 'Please enter your email and password.'; return; }
+    err.textContent = 'Signing in...';
+
+    try {
+      const res = await fetch(API_BASE + '/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, password: password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      localStorage.setItem('logi_user', JSON.stringify(data));
+      currentSessionUser = null;
+      await showDashboard();
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  }
+
+  function showRegister() {
+    state.screen = 'register';
+    closeMobileMenu();
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="auth-wrap">' +
+        '<div class="auth-card">' +
+          '<h2>Create your free account</h2>' +
+          '<p class="muted">Register to enrol in Introduction to SQL and Database Management.</p>' +
+          '<div class="field"><label for="regName">Full name</label><input id="regName" placeholder="e.g. Jane Smith"></div>' +
+          '<div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" placeholder="Enter your email address"></div>' +
+          '<div class="field"><label for="regPass">Password</label><input id="regPass" type="password" placeholder="Choose a password"></div>' +
+          '<div class="field"><label for="regPass2">Confirm password</label><input id="regPass2" type="password" placeholder="Re-enter password"></div>' +
+          '<div class="error-msg" id="regError"></div>' +
+          '<button class="btn" style="width:100%;justify-content:center;margin-top:8px;" onclick="App.doRegister()">Create account</button>' +
+          '<div class="auth-switch">Already registered? <a onclick="App.showLogin()">Log in</a></div>' +
+        '</div>' +
+      '</div>';
+    renderNav();
+  }
+
+  async function doRegister() {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPass').value;
+    const password2 = document.getElementById('regPass2').value;
+    const err = document.getElementById('regError');
+
+    if (!name || !email || !password || !password2) { err.textContent = 'All fields are required.'; return; }
+    if (password !== password2) { err.textContent = 'Passwords do not match.'; return; }
+
+    err.textContent = 'Creating account...';
+
+    try {
+      const res = await fetch(API_BASE + '/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullName: name, email: email, password: password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      localStorage.setItem('logi_user', JSON.stringify(data));
+      currentSessionUser = null;
+      await showDashboard();
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  }
+
+  async function logout() {
+    closeMobileMenu();
+    localStorage.removeItem('logi_user');
+    currentSessionUser = null;
+    showLanding();
+  }
+
+  async function showDashboard() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+
+    await loadStudentData(u);
+    state.user = u;
+    state.screen = 'dashboard';
+    const username = u.username;
+    const pct = courseProgressPct(username);
+    const next = nextIncompleteLesson(username);
+
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="dash-layout">' +
+        renderSidebarHTML('dashboard') +
+        '<main class="main-panel">' +
+          '<h1>Welcome back, ' + esc((u.fullName || u.username).split(' ')[0]) + ' 👋</h1>' +
+          '<p class="subtitle">Here is an overview of your learning progress.</p>' +
+          '<div class="stat-grid">' +
+            '<div class="stat-box"><div class="num">' + pct + '%</div><div class="lbl">Course progress</div></div>' +
+            '<div class="stat-box"><div class="num">' + COURSE.modules.length + '</div><div class="lbl">Modules</div></div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<h2>Introduction to SQL and Database Management</h2>' +
+            '<div class="progress-bar" style="margin:14px 0 8px;"><span style="width:' + pct + '%;"></span></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
+              '<span style="font-size:13px;color:var(--muted);">' + pct + '% complete</span>' +
+              '<button class="btn" onclick="App.openCourse(' + next.mi + ',' + next.li + ')">' + (pct===0?'Start course':'Continue learning') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</main>' +
+      '</div>';
+    renderNav();
+  }
+
+  async function showCatalogue() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'catalogue';
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="dash-layout">' +
+        renderSidebarHTML('catalogue') +
+        '<main class="main-panel">' +
+          '<h1>Course catalogue</h1>' +
+          '<div class="catalogue-grid" style="margin-top:16px;">' +
+            '<div class="course-tile">' +
+              '<h3>' + esc(COURSE.title) + '</h3>' +
+              '<p class="desc">' + esc(COURSE.desc) + '</p>' +
+              '<button class="btn" onclick="App.openCourse(0,0)">Open course</button>' +
+            '</div>' +
+          '</div>' +
+        '</main>' +
+      '</div>';
+    renderNav();
+  }
+
+  async function openCourse(mi, li) {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'course';
+    state.activeCourseModule = mi;
+    state.activeCourseLesson = li;
+    state.activeAssessment = false;
+    closeModuleMenu();
+    renderCourse();
+  }
+
+  async function renderCourse() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+
+    const username = u.username;
+    const mi = state.activeCourseModule;
+    const li = state.activeCourseLesson;
+    const mod = COURSE.modules[mi];
+    if (!mod) { showDashboard(); return; }
+
+    if (isModuleLocked(username, mi)) {
+      alert('This module is locked. Pass the previous module assessment to unlock it.');
+      openCourse(Math.max(0, mi-1), 0);
+      return;
+    }
+    const lesson = mod.lessons[li];
+    if (state.activeAssessment) { renderAssessmentScreen(); return; }
+
+    const pct = courseProgressPct(username);
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="inner" style="padding:16px 0 48px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+          '<button class="mobile-module-toggle" onclick="App.toggleModuleMenu()">📚 Course Content (' + pct + '%)</button>' +
+        '</div>' +
+        '<div class="course-layout">' +
+          '<aside class="module-side">' +
+            '<div class="sidehead" style="display:flex;justify-content:space-between;align-items:flex-start;">' +
+              '<div>' +
+                '<h2>Course content</h2>' +
+                '<div style="font-size:12px;color:var(--muted);">' + pct + '% completed</div>' +
+                '<div class="progress-bar"><span style="width:' + pct + '%;"></span></div>' +
+              '</div>' +
+              '<button onclick="App.closeModuleMenu()" class="mobile-module-toggle" style="display:none;padding:2px 8px;font-size:14px;border:0;" id="closeModBtn">✕</button>' +
+            '</div>' +
+            '<div class="modules">' +
+              COURSE.modules.map(function(m, i) {
+                const locked = isModuleLocked(username, i);
+                const isOpen = (i === mi);
+                const modPassed = getQuizResult(username, i);
+                return '<div class="mod-section ' + (isOpen ? 'open' : '') + '">' +
+                  '<button class="mod-header ' + (locked ? 'locked' : '') + '" onclick="' + (locked ? 'App.alertLocked(' + i + ')' : 'App.toggleAccordion(' + i + ')') + '">' +
+                    '<span>Module ' + (i+1) + ': ' + esc(m.title) + '</span>' +
+                    '<span>' + (locked ? '🔒' : (isOpen ? '▲' : '▼')) + '</span>' +
+                  '</button>' +
+                  '<div class="mod-lessons-list">' +
+                    m.lessons.map(function(l, j) {
+                      const done = isLessonDone(username, i, j);
+                      const isCurrent = (i === mi && j === li && !state.activeAssessment);
+                      return '<button class="lesson-item-btn ' + (isCurrent ? 'active' : '') + ' ' + (done ? 'done' : '') + '" onclick="App.openCourse(' + i + ', ' + j + ')">' +
+                        '<span>' + (done ? '✓' : '📖') + '</span>' +
+                        '<span style="flex:1;">' + esc(l.title) + '</span>' +
+                      '</button>';
+                    }).join('') +
+                    '<button class="lesson-item-btn ' + (i === mi && state.activeAssessment ? 'active' : '') + '" onclick="' + (locked ? 'App.alertLocked(' + i + ')' : 'App.openAssessment(' + i + ')') + '">' +
+                      '<span>' + (modPassed && modPassed.completed ? '✅' : '📝') + '</span>' +
+                      '<span style="flex:1;">Module ' + (i+1) + ' Assessment</span>' +
+                    '</button>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</aside>' +
+          '<section class="content">' +
+            '<article class="card lesson-card">' +
+              '<div style="font-size:12px;color:var(--muted);text-transform:uppercase;">Module ' + (mi+1) + ' · ' + esc(lesson.duration) + '</div>' +
+              '<h1 style="font-size:24px;line-height:1.2;margin:6px 0 18px;">' + esc(lesson.title) + '</h1>' +
+              '<div>' + lesson.html + '</div>' +
+              '<div class="actions">' +
+                '<button class="btn-secondary" onclick="App.prevLesson()">← Previous</button>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button class="btn" onclick="App.markCurrentLesson()">' + (isLessonDone(username, mi, li) ? 'Completed ✓' : 'Mark complete') + '</button>' +
+                  '<button class="btn-secondary" onclick="App.nextLesson()">Next →</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>' +
+          '</section>' +
+        '</div>' +
+      '</div>';
+    renderNav();
+  }
+
+  function toggleAccordion(i) {
+    if (state.activeCourseModule === i && !state.activeAssessment) {
+      const modSections = document.querySelectorAll('.mod-section');
+      if (modSections[i]) modSections[i].classList.toggle('open');
+      return;
+    }
+    state.activeCourseModule = i;
+    state.activeCourseLesson = 0;
+    state.activeAssessment = false;
+    renderCourse();
+  }
+
+  function openAssessment(i) {
+    state.activeCourseModule = i;
+    state.activeAssessment = true;
+    closeModuleMenu();
+    renderAssessmentScreen();
+  }
+
+  async function renderAssessmentScreen() {
+    const u = await currentUser();
+    if (!u) return;
+    state.user = u;
+
+    const mi = state.activeCourseModule;
+    if (!isLessonDone(u.username, mi, 0)) {
+      alert('Complete the module lesson before attempting its assessment.');
+      state.activeAssessment = false;
+      state.activeCourseLesson = 0;
+      renderCourse();
+      return;
+    }
+    const mod = COURSE.modules[mi];
+    const quiz = mod.lessons[0].quiz || [];
+    const username = u.username;
+    const result = getQuizResult(username, mi);
+    const passed = !!(result && result.completed);
+    const pct = courseProgressPct(username);
+    const isLastModule = (mi + 1 >= COURSE.modules.length);
+    const allDone = courseCompleted(username);
+
+    let nextLabel = 'Next Module →';
+    if (isLastModule) nextLabel = allDone ? 'View Certificate →' : 'Finish →';
+
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="inner" style="padding:16px 0 48px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+          '<button class="mobile-module-toggle" onclick="App.toggleModuleMenu()">📚 Course Content (' + pct + '%)</button>' +
+        '</div>' +
+        '<div class="course-layout">' +
+          '<aside class="module-side">' +
+            '<div class="sidehead" style="display:flex;justify-content:space-between;align-items:flex-start;">' +
+              '<div>' +
+                '<h2>Course content</h2>' +
+                '<div class="progress-bar"><span style="width:' + pct + '%;"></span></div>' +
+              '</div>' +
+              '<button onclick="App.closeModuleMenu()" style="background:none;border:0;font-size:18px;cursor:pointer;">✕</button>' +
+            '</div>' +
+            '<div class="modules">' +
+              COURSE.modules.map(function(m, i) {
+                const locked = isModuleLocked(username, i);
+                const isOpen = (i === mi);
+                return '<div class="mod-section ' + (isOpen ? 'open' : '') + '">' +
+                  '<button class="mod-header ' + (locked ? 'locked' : '') + '" onclick="' + (locked ? 'App.alertLocked(' + i + ')' : 'App.toggleAccordion(' + i + ')') + '">' +
+                    '<span>Module ' + (i+1) + ': ' + esc(m.title) + '</span>' +
+                    '<span>' + (locked ? '🔒' : (isOpen ? '▲' : '▼')) + '</span>' +
+                  '</button>' +
+                  '<div class="mod-lessons-list">' +
+                    m.lessons.map(function(l, j) {
+                      return '<button class="lesson-item-btn" onclick="App.openCourse(' + i + ',' + j + ')">' +
+                        '<span>📖</span><span style="flex:1;">' + esc(l.title) + '</span>' +
+                      '</button>';
+                    }).join('') +
+                    '<button class="lesson-item-btn active" onclick="App.openAssessment(' + i + ')">' +
+                      '<span>📝</span><span style="flex:1;">Module ' + (i+1) + ' Assessment</span>' +
+                    '</button>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</aside>' +
+          '<section class="content">' +
+            '<article class="card lesson-card">' +
+              '<h2>Module ' + (mi+1) + ' Assessment</h2>' +
+              renderQuizUI(mi, quiz) +
+              '<div class="actions">' +
+                '<button class="btn-secondary" onclick="App.previousFromAssessment()">← Back to lesson</button>' +
+                '<button id="nextBtn_' + mi + '" class="btn ' + (passed ? '' : 'btn-secondary') + '" ' +
+                  (passed ? '' : 'disabled') + ' style="' + (passed ? '' : 'opacity:.5;') + '" ' +
+                  'onclick="App.continueAfterAssessment()">' + nextLabel + '</button>' +
+              '</div>' +
+            '</article>' +
+          '</section>' +
+        '</div>' +
+      '</div>';
+    renderNav();
+  }
+
+  function renderQuizUI(mi, quiz) {
+    const u = state.user;
+    const result = u ? getQuizResult(u.username, mi) : null;
+    let html = '<div style="margin-top:16px;">';
+    if (result) {
+      html += '<div class="callout">Previous attempt score: ' + result.score + '/' + result.total + '</div>';
+    }
+    html += quiz.map(function(q, qi) {
+      let qHtml = '<div class="q" data-qindex="' + qi + '">' +
+        '<b>' + (qi+1) + '. ' + esc(q.q) + '</b>';
+      qHtml += q.opts.map(function(opt, oi) {
+        return '<label data-opt="' + oi + '" onclick="App.selectOption(' + qi + ',' + oi + ')">' +
+          '<input type="radio" name="q' + mi + '_' + qi + '" value="' + oi + '"> ' + esc(opt) +
+        '</label>';
+      }).join('');
+      qHtml += '<div class="feedback" id="fb_' + mi + '_' + qi + '"></div></div>';
+      return qHtml;
+    }).join('');
+    html += '<button class="btn" style="margin-top:14px;" onclick="App.submitQuiz(' + mi + ')">Submit Answers</button>';
+    html += '<p id="quizResult_' + mi + '" style="font-weight:700;margin-top:8px;"></p>';
+    html += '</div>';
+    return html;
+  }
+
+  function selectOption(qi, oi) {
+    const wrap = document.querySelector('.q[data-qindex="' + qi + '"]');
+    if (!wrap) return;
+    wrap.querySelectorAll('label').forEach(function(l) { l.classList.remove('selected'); });
+    const lbl = wrap.querySelector('label[data-opt="' + oi + '"]');
+    if (lbl) {
+      lbl.classList.add('selected');
+      const radio = lbl.querySelector('input');
+      if (radio) radio.checked = true;
+    }
+  }
+
+  async function submitQuiz(mi) {
+    const u = await currentUser();
+    if (!u) return;
+    const quiz = COURSE.modules[mi].lessons[0].quiz;
+    let score = 0;
+    let answeredAll = true;
+
+    quiz.forEach(function(q, qi) {
+      const sel = document.querySelector('input[name="q' + mi + '_' + qi + '"]:checked');
+      const fb = document.getElementById('fb_' + mi + '_' + qi);
+      if (!sel) {
+        answeredAll = false;
+        if (fb) { fb.textContent = 'Please select an answer.'; fb.style.color = 'var(--error)'; }
+        return;
+      }
+      const isCorrect = parseInt(sel.value, 10) === q.answer;
+      if (isCorrect) score++;
+      if (fb) {
+        const correctText = 'Correct answer: ' + q.opts[q.answer] + '. ';
+        fb.textContent = (isCorrect ? 'Correct. ' : 'Incorrect. ' + correctText) + (q.explanation || 'Review the lesson section related to this question.');
+        fb.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+        fb.style.display = 'block';
+      }
+    });
+
+    const resultEl = document.getElementById('quizResult_' + mi);
+    if (!answeredAll) {
+      if (resultEl) {
+        resultEl.textContent = 'Please answer all questions before submitting.';
+        resultEl.style.color = 'var(--error)';
+      }
+      return;
+    }
+
+    const passed = (score / quiz.length * 100) >= COURSE.passMark;
+    const previousResult = getQuizResult(u.username, mi);
+    const previouslyPassed = !!(previousResult && previousResult.completed);
+
+    if (!(previouslyPassed && !passed)) {
+      try {
+        const saveRes = await fetch(API_BASE + '/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getAuth().token },
+          body: JSON.stringify({
+            moduleId: 'sql_' + (mi+1),
+            lessonId: 'quiz_1',
+            completed: passed ? 1 : 0,
+            quizScore: score,
+            quizTotal: quiz.length
+          })
+        });
+        if (!saveRes.ok) throw new Error('The server did not save your assessment (HTTP ' + saveRes.status + ').');
+
+        let refreshed = false;
+        try { refreshed = await loadStudentData(u, true); } catch (e) { refreshed = false; }
+
+        if (refreshed) {
+          const savedResult = getQuizResult(u.username, mi);
+          if (savedResult) {
+            const savedScore = Number(savedResult.score);
+            const savedTotal = Number(savedResult.total);
+            const savedPassed = savedResult.completed === true || Number(savedResult.completed) === 1;
+            const scoreMismatch = isFinite(savedScore) && savedScore !== score;
+            const totalMismatch = isFinite(savedTotal) && savedTotal !== quiz.length;
+            const passMismatch = savedPassed !== passed;
+            if (scoreMismatch || totalMismatch || passMismatch) {
+              console.warn('Assessment save confirmation mismatch', { expected: { score: score, total: quiz.length, passed: passed }, saved: savedResult });
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Assessment save failed', e);
+        if (resultEl) {
+          resultEl.textContent = 'Your score is ' + score + '/' + quiz.length + ', but the result could not be confirmed as saved. Please try again. ' + e.message;
+          resultEl.style.color = 'var(--error)';
+        }
+        return;
+      }
+    }
+
+    if (passed) {
+      if (resultEl) {
+        resultEl.textContent = 'Scored ' + score + '/' + quiz.length + '. Passed! ✅';
+        resultEl.style.color = 'var(--success)';
+      }
+      const nextBtn = document.getElementById('nextBtn_' + mi);
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('btn-secondary');
+        nextBtn.classList.add('btn');
+        nextBtn.style.opacity = '1';
+        const isLast = (mi + 1 >= COURSE.modules.length);
+        nextBtn.textContent = isLast
+          ? (courseCompleted(u.username) ? 'View Certificate →' : 'Finish →')
+          : 'Next Module →';
+      }
+    } else if (previouslyPassed) {
+      if (resultEl) {
+        resultEl.textContent = 'Scored ' + score + '/' + quiz.length + '. Your earlier passing result remains valid; this retake has not changed your course progress.';
+        resultEl.style.color = 'var(--success)';
+      }
+    } else {
+      if (resultEl) {
+        resultEl.textContent = 'Scored ' + score + '/' + quiz.length + '. Try again.';
+        resultEl.style.color = 'var(--error)';
+      }
+    }
+  }
+
+  function alertLocked(i) { alert('Module ' + (i+1) + ' is locked until you pass the previous assessment.'); }
+  function previousFromAssessment() { state.activeAssessment = false; renderCourse(); }
+
+  function continueAfterAssessment() {
+    const mi = state.activeCourseModule;
+    const username = state.user ? state.user.username : null;
+    if (!username) return;
+
+    if (mi + 1 < COURSE.modules.length) {
+      openCourse(mi + 1, 0);
+    } else if (courseCompleted(username)) {
+      showCertificate();
+    } else {
+      showDashboard();
+    }
+  }
+
+  async function markCurrentLesson() {
+    const u = await currentUser();
+    if (!u) return;
+
+    try {
+      const saveRes = await fetch(API_BASE + '/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getAuth().token },
+        body: JSON.stringify({
+          moduleId: 'sql_' + (state.activeCourseModule+1),
+          lessonId: 'lesson_' + (state.activeCourseLesson+1),
+          completed: 1,
+          quizScore: 0,
+          quizTotal: 0
+        })
+      });
+      if (!saveRes.ok) throw new Error('The server did not save this lesson (HTTP ' + saveRes.status + ').');
+      const refreshed = await loadStudentData(u, true);
+      if (!refreshed || !isLessonDone(u.username, state.activeCourseModule, state.activeCourseLesson)) {
+        throw new Error('The lesson was sent, but the latest progress could not be confirmed. Refresh the page before continuing.');
+      }
+    } catch (e) {
+      console.error('Lesson completion save failed', e);
+      alert('Your lesson completion could not be confirmed. Please try again.');
+      return;
+    }
+
+    renderCourse();
+  }
+
+  async function prevLesson() {
+    let mi = state.activeCourseModule, li = state.activeCourseLesson - 1;
+    if (li < 0) { mi--; li = 0; }
+    if (mi >= 0) openCourse(mi, li);
+  }
+
+  async function nextLesson() {
+    const mi = state.activeCourseModule, li = state.activeCourseLesson + 1;
+    if (li < COURSE.modules[mi].lessons.length) openCourse(mi, li);
+    else { state.activeAssessment = true; renderCourse(); }
+  }
+
+  async function showCertificate() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'certificate';
+    const completed = courseCompleted(u.username);
+
+    let cert = null;
+    if (completed) {
+      try {
+        const res = await fetch(API_BASE + '/certificates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getAuth().token },
+          body: JSON.stringify({
+            courseId: COURSE.id,
+            courseTitle: COURSE.title,
+            studentName: u.fullName || u.email
+          })
+        });
+        const data = await res.json();
+        if (data.success) cert = data.certificate;
+      } catch (e) { console.error(e); }
+    }
+
+    const reviewClicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    const showReviewCard = !!cert && !reviewClicked[u.username];
+
+    let certHtml = '';
+    if (cert) {
+      certHtml =
+        '<div class="cert-controls">' +
+          '<button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>' +
+          '<button class="btn" onclick="App.downloadCertificateImage()">📥 Download as PNG</button>' +
+        '</div>' +
+        '<div class="cert-display-area">' +
+          '<div class="cert-scaler" id="certScaler">' +
+            '<div class="cert-wrapper" id="printableCert">' +
+              '<img class="cert-watermark" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/logo.png" alt="Watermark" crossorigin="anonymous">' +
+              '<div class="cert-main">' +
+                '<div class="cert-header">' +
+                  '<img class="cert-header-logo" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/logo.png" alt="LOGI Logo" crossorigin="anonymous" onerror="this.style.display=\'none\'">' +
+                  '<div class="cert-logo-sub">Living Oracles<br>Global Institute</div>' +
+                '</div>' +
+                '<div class="cert-date">' + fmtDate(cert.date) + '</div>' +
+                '<div class="cert-name">' + esc(cert.studentName) + '</div>' +
+                '<div class="cert-completion">has successfully completed</div>' +
+                '<div class="cert-course-title">' + esc(cert.courseTitle) + '</div>' +
+                '<div class="cert-description">This course has been developed and delivered by Living Oracles Global Institute, covering database fundamentals, tables, keys and basic SQL queries, joins, aggregation and normalisation, interpretation, data quality and security, and a complete applied database project.</div>' +
+                '<div class="cert-signature-area">' +
+                  '<img class="cert-signature-img" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/president-signature.svg" alt="Signature" crossorigin="anonymous">' +
+                  '<div class="cert-signer-name">Prophet Ing Stephen Adusei</div>' +
+                  '<div class="cert-signer-title">Program Director | Living Oracles Global Institute</div>' +
+                '</div>' +
+                '<div class="cert-footer-info">' +
+                  '<div class="cert-footer-box"><div class="cert-footer-logo">LOGI</div><div>Living Oracles Global Institute is committed to delivering excellence in education and professional development.</div></div>' +
+                  '<div class="cert-footer-box" style="border-left: 1px solid #ccc; padding-left: 15px;"><div>This is a digitally generated certificate. Authenticity can be verified by scanning the QR code.</div></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="cert-sidebar">' +
+                '<div class="cert-partner-box">LOGI</div>' +
+                '<div class="cert-sidebar-pattern"></div>' +
+                '<div class="cert-verify-area">' +
+                  '<div class="cert-verify-text">Scan to verify<br>this certificate</div>' +
+                  '<img class="cert-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(cert.id) + '" alt="QR Code" crossorigin="anonymous">' +
+                  '<div class="cert-blockchain">Blockchain ID:<br>' + esc(cert.hash) + '</div>' +
+                '</div>' +
+                '<div class="cert-bottom-block"></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    } else if (completed) {
+      certHtml =
+        '<div class="card" style="text-align:center;padding:40px 20px; background:white;">' +
+          '<div style="font-size:48px;margin-bottom:12px;">⏳</div>' +
+          '<h2>Preparing your certificate</h2>' +
+          '<p>You\'ve completed the course. Your certificate is being generated — please refresh in a moment.</p>' +
+          '<button class="btn" onclick="App.showCertificate()">Retry</button>' +
+        '</div>';
+    } else {
+      certHtml =
+        '<div class="card" style="text-align:center;padding:40px 20px; background:white;">' +
+          '<div style="font-size:48px;margin-bottom:12px;">🔒</div>' +
+          '<h2>Certificate not yet available</h2>' +
+          '<p>You need to complete all lessons and pass every module assessment to unlock your certificate.</p>' +
+          '<button class="btn" onclick="App.openCourse(0,0)">Continue learning</button>' +
+        '</div>';
+    }
+
+    let reviewHtml = '';
+    if (showReviewCard) {
+      reviewHtml =
+        '<div class="card share-card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">' +
+          '<div style="font-size:32px;margin-bottom:6px;">⭐⭐⭐⭐⭐</div>' +
+          '<h2 style="margin:0 0 8px;">Enjoying the course?</h2>' +
+          '<p style="margin:0 0 16px;color:#666;">Your honest review on Google helps other learners find us. It only takes 30 seconds.</p>' +
+          '<div class="share-buttons">' +
+            '<a class="btn" href="https://g.page/r/CVymILKivi5SEAE/review" target="_blank" rel="noopener" onclick="App.markReviewClicked()">⭐ Leave a Google Review</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    let shareHtml = '';
+    if (cert) {
+      shareHtml =
+        '<div class="card share-card review-card-print-hide" style="text-align:center;padding:26px 20px;margin-top:24px;background:white;">' +
+          '<div style="font-size:32px;margin-bottom:6px;">🎉</div>' +
+          '<h2 style="margin:0 0 8px;">Share your achievement</h2>' +
+          '<p style="margin:0 0 16px;color:#666;">Let your network know you\'ve completed Introduction to SQL and Database Management with Living Oracles Global Institute.</p>' +
+          '<div class="share-buttons">' +
+            '<button class="btn-social btn-li" onclick="App.shareOnLinkedIn()">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>' +
+              ' Share on LinkedIn' +
+            '</button>' +
+            '<button class="btn-social btn-fb" onclick="App.shareOnFacebook()">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>' +
+              ' Share on Facebook' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="dash-layout">' +
+        renderSidebarHTML('certificate') +
+        '<main class="main-panel" style="background: #fbfafc;">' +
+          '<h1>My certificate</h1>' +
+          '<p class="subtitle">Your certificate becomes available once you complete all lessons and pass all module assessments.</p>' +
+          certHtml +
+          reviewHtml +
+          shareHtml +
+        '</main>' +
+      '</div>';
+    renderNav();
+    if (cert) {
+      scaleCertificate();
+      window.addEventListener('resize', scaleCertificate);
+    }
+  }
+
+  function scaleCertificate() {
+    const scaler = document.getElementById('certScaler');
+    if (!scaler) return;
+    const container = scaler.parentElement;
+    const containerWidth = container.clientWidth;
+    const certWidth = 1000;
+    if (containerWidth < certWidth) {
+      const scale = containerWidth / certWidth;
+      scaler.style.transform = 'scale(' + scale + ')';
+      scaler.style.marginBottom = '-' + (707 * (1 - scale)) + 'px';
+    } else {
+      scaler.style.transform = 'none';
+      scaler.style.marginBottom = '0';
+    }
+  }
+
+  function downloadCertificateImage() {
+    const cert = document.getElementById('printableCert');
+    const scaler = document.getElementById('certScaler');
+    if (!cert || !scaler) return;
+    const btn = document.querySelector('button[onclick="App.downloadCertificateImage()"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '⏳ Generating...';
+    btn.disabled = true;
+    const originalTransform = scaler.style.transform;
+    const originalMargin = scaler.style.marginBottom;
+    scaler.style.transform = 'none';
+    scaler.style.marginBottom = '0';
+    html2canvas(cert, {
+      scale: 2, useCORS: true, backgroundColor: '#fafafa',
+      width: 1000, height: 707, windowWidth: 1000, windowHeight: 707,
+      onclone: function(clonedDoc) {
+        const desc = clonedDoc.querySelector('.cert-description');
+        if (desc) { desc.style.wordSpacing = 'normal'; desc.style.letterSpacing = 'normal'; }
+      }
+    }).then(function(canvas) {
+      const imgData = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = 'LOGI_Certificate_IntroSQLAndDatabaseManagement.png';
+      link.href = imgData;
+      link.click();
+      scaler.style.transform = originalTransform;
+      scaler.style.marginBottom = originalMargin;
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }).catch(function(err) {
+      console.error('Error generating image:', err);
+      alert('Failed to generate image. Please ensure you are connected to the internet so the external signature and QR code can load.');
+      scaler.style.transform = originalTransform;
+      scaler.style.marginBottom = originalMargin;
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    });
+  }
+
+  function markReviewClicked() {
+    const reviewClicked = JSON.parse(localStorage.getItem('logi_review_clicked') || '{}');
+    const u = state.user;
+    if (u) {
+      reviewClicked[u.username] = true;
+      localStorage.setItem('logi_review_clicked', JSON.stringify(reviewClicked));
+    }
+  }
+
+  function shareOnLinkedIn() {
+    const certUrl = window.location.href;
+    const text = encodeURIComponent("I've just completed Introduction to SQL and Database Management with Living Oracles Global Institute! 🎓");
+    const url = encodeURIComponent(certUrl);
+    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + url + '&summary=' + text, '_blank', 'noopener');
+  }
+
+  function shareOnFacebook() {
+    const certUrl = window.location.href;
+    const url = encodeURIComponent(certUrl);
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'noopener');
+  }
+
+  async function showDiscussion() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'discussion';
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="dash-layout">' +
+        renderSidebarHTML('discussion') +
+        '<main class="main-panel">' +
+          '<h1>Discussion Forum</h1>' +
+          '<p class="subtitle">Ask questions and share ideas.</p>' +
+        '</main>' +
+      '</div>';
+    renderNav();
+  }
+
+  async function showAnnouncements() {
+    const u = await currentUser();
+    if (!u) { showLogin(); return; }
+    state.user = u;
+    state.screen = 'announcements';
+    const el = document.getElementById('app');
+    el.innerHTML =
+      '<div class="dash-layout">' +
+        renderSidebarHTML('announcements') +
+        '<main class="main-panel">' +
+          '<h1>Announcements</h1>' +
+          '<p class="subtitle">Important updates from your instructor.</p>' +
+        '</main>' +
+      '</div>';
+    renderNav();
+  }
+
+  function goHome() {
+    closeMobileMenu();
+    if (currentSessionUser) showDashboard();
+    else showLanding();
+  }
+
+  async function init() {
+    const u = await currentUser();
+    if (u) {
+      await loadStudentData(u, true);
+      await showDashboard();
+    } else {
+      showLanding();
+    }
+  }
+
+  return {
+    init: init,
+    showLanding: showLanding,
+    showLogin: showLogin,
+    showRegister: showRegister,
+    doLogin: doLogin,
+    doRegister: doRegister,
+    logout: logout,
+    showDashboard: showDashboard,
+    showCatalogue: showCatalogue,
+    showCertificate: showCertificate,
+    showDiscussion: showDiscussion,
+    showAnnouncements: showAnnouncements,
+    openCourse: openCourse,
+    prevLesson: prevLesson,
+    nextLesson: nextLesson,
+    markCurrentLesson: markCurrentLesson,
+    submitQuiz: submitQuiz,
+    selectOption: selectOption,
+    alertLocked: alertLocked,
+    previousFromAssessment: previousFromAssessment,
+    continueAfterAssessment: continueAfterAssessment,
+    goHome: goHome,
+    toggleAccordion: toggleAccordion,
+    openAssessment: openAssessment,
+    toggleMobileMenu: toggleMobileMenu,
+    closeMobileMenu: closeMobileMenu,
+    toggleModuleMenu: toggleModuleMenu,
+    closeModuleMenu: closeModuleMenu,
+    navigate: navigate,
+    downloadCertificateImage: downloadCertificateImage,
+    markReviewClicked: markReviewClicked,
+    shareOnLinkedIn: shareOnLinkedIn,
+    shareOnFacebook: shareOnFacebook
+  };
+})();
+
+document.addEventListener('DOMContentLoaded', function() {
+  App.init();
+});
+</script>
+</body>
+</html>
