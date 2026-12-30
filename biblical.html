@@ -107,10 +107,31 @@ a{text-decoration:none;color:var(--ink)}
 .auth-note{font-size:12px;border-top:1px solid var(--line);padding-top:14px}
 .mobile-menu-btn{display:none;background:var(--p);color:#fff;border:0;padding:8px 12px;border-radius:6px;margin-bottom:12px;cursor:pointer}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--success);color:#fff;padding:12px 18px;border-radius:6px;display:none;z-index:200}
+
+/* ============ PROJECT SUBMISSION FORM ============ */
+.project-submit-form{background:#faf7fb;border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}
+.project-submit-form .form-group{margin-bottom:14px}
+.project-submit-form label{display:block;font-weight:600;margin-bottom:5px;font-size:13px;color:var(--ink)}
+.project-submit-form input[type="text"],
+.project-submit-form input[type="email"],
+.project-submit-form input[type="file"],
+.project-submit-form textarea{width:100%;padding:10px 12px;border:1px solid #d9d8df;border-radius:6px;font:inherit;font-size:14px;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
+.project-submit-form input[type="text"]:focus,
+.project-submit-form input[type="email"]:focus,
+.project-submit-form input[type="file"]:focus,
+.project-submit-form textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(255,75,147,.1)}
+.project-submit-form input[type="file"]{padding:9px;font-size:13px}
+.project-submit-form textarea{resize:vertical;min-height:80px}
+.project-submit-form .hint{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.project-submit-btn{width:100%;margin-top:8px;padding:12px 18px;border:0;border-radius:6px;background:var(--p);color:#fff;font-weight:bold;font-size:15px;cursor:pointer;transition:background .2s}
+.project-submit-btn:hover:not(:disabled){background:var(--pd)}
+.project-submit-btn:disabled{opacity:.6;cursor:not-allowed;background:var(--pd)}
+.project-submit-status{font-size:13px;margin:12px 0 0;line-height:1.5}
+
 @media(max-width:800px){.main-area{padding:14px}.sidebar{position:fixed;top:50px;left:0;bottom:0;height:auto;transform:translateX(-100%);transition:transform .25s;box-shadow:2px 0 10px #0002}.sidebar.active{transform:translateX(0)}.mobile-menu-btn{display:inline-block}#reader-view,#grades-view{padding:20px}.nav-bar{flex-wrap:wrap}.nav-btn{padding:10px 12px}.top-nav .links{gap:12px}}
 @media(max-width:700px){.lesson-visual-grid{grid-template-columns:1fr;gap:10px}.lesson-illustration svg{max-width:145px}.lesson-map svg{max-height:none}.lesson-visual{padding:10px}}
-@media(max-width:600px){.auth-wrap{margin:18px auto;padding:12px}.auth-card{padding:22px 18px}.course-summary{grid-template-columns:1fr}.grades-table{font-size:12px}.grades-table th,.grades-table td{padding:7px}}
-@media print{.lesson-visual{break-inside:avoid;box-shadow:none}}
+@media(max-width:600px){.auth-wrap{margin:18px auto;padding:12px}.auth-card{padding:22px 18px}.course-summary{grid-template-columns:1fr}.grades-table{font-size:12px}.grades-table th,.grades-table td{padding:7px}.project-submit-form{padding:14px}}
+@media print{.lesson-visual{break-inside:avoid;box-shadow:none}.project-submit-form{display:none}}
 </style>
 </head>
 <body>
@@ -5314,7 +5335,7 @@ function openActivity(idx) {
   document.getElementById('grades-view').classList.remove('active');
   document.getElementById('reader-view').classList.add('active');
   document.getElementById('reader-title').textContent = a.title;
-    document.getElementById('reader-body').innerHTML =
+  document.getElementById('reader-body').innerHTML =
     (a.type === 'lesson' || a.type === 'project') ? renderLesson(a) : renderQuiz(a);
   updateNav();
   closeSidebar();
@@ -5323,6 +5344,7 @@ function openActivity(idx) {
 
 function renderLesson(a) {
   var rich = Array.isArray(a.sections);
+  var isProject = a.type === 'project';
 
   var objectivesHTML = (rich && Array.isArray(a.objectives))
     ? '<h3>Learning outcomes</h3><ul>' + a.objectives.map(function(o) { return '<li>' + escapeHTML(o) + '</li>'; }).join('') + '</ul>'
@@ -5361,28 +5383,69 @@ function renderLesson(a) {
       '<h3>Practical application</h3><p>Application begins with the central meaning of the passage and asks how that meaning should shape life today. Identify one personal response, one relational response and one possible implication for the wider Christian community.</p>';
 
   var summaryHTML = (rich && a.summary)
-    ? '<h3>Lecture summary</h3><p>' + escapeHTML(a.summary) + '</p>'
+    ? '<h3>' + (isProject ? 'Project summary' : 'Lecture summary') + '</h3><p>' + escapeHTML(a.summary) + '</p>'
     : '<h3>Lecture summary</h3><p>This lecture has introduced <b>' + escapeHTML(a.focus) + '</b> as an important part of the week\'s wider study. Effective learning requires more than memorising definitions: it involves reading primary biblical texts, considering their setting, explaining their central message and applying that message responsibly.</p>';
 
   var reflectionHTML = (rich && Array.isArray(a.reflection))
-    ? '<div class="reflection"><b>Reflection questions</b><ol>' + a.reflection.map(function(r) { return '<li>' + escapeHTML(r) + '</li>'; }).join('') + '</ol></div>'
+    ? '<div class="reflection"><b>' + (isProject ? 'Reflection questions' : 'Reflection questions') + '</b><ol>' + a.reflection.map(function(r) { return '<li>' + escapeHTML(r) + '</li>'; }).join('') + '</ol></div>'
     : '<div class="reflection"><b>Personal reflection</b><p>Write 150–200 words answering: What has challenged or clarified your understanding in this lecture, and what specific change in thinking or practice will you consider as a result?</p></div>';
 
-  return '<div class="callout"><b>Week ' + a.week + ' · Lecture ' + a.num + ' of 3</b>' +
-    '<p>Read this teaching note carefully. Use the biblical passages, complete the reflection tasks and record your learning before marking the lecture complete.</p></div>' +
+  var projectFormHTML = isProject
+    ? '<h3>Project submission</h3>' +
+      '<form class="project-submit-form" data-project="' + escapeHTML(a.id) + '" ' +
+      'action="https://formsubmit.co/registrar@logi.education" method="POST" enctype="multipart/form-data">' +
+        '<input type="hidden" name="_subject" value="Project Submission - ' + escapeHTML(a.title) + '">' +
+        '<input type="hidden" name="_captcha" value="false">' +
+        '<input type="hidden" name="_template" value="table">' +
+        '<input type="hidden" name="Project ID" value="' + escapeHTML(a.id) + '">' +
+        '<input type="hidden" name="Project Title" value="' + escapeHTML(a.title) + '">' +
+        '<div class="form-group">' +
+          '<label>Your Full Name</label>' +
+          '<input type="text" name="Student Name" required>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Email Address</label>' +
+          '<input type="email" name="Email" required>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Upload your project (PDF or DOCX)</label>' +
+          '<input type="file" name="Project File" accept=".pdf,.doc,.docx" required>' +
+          '<span class="hint">Max 5 MB. PDF preferred.</span>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Notes (optional)</label>' +
+          '<textarea name="Notes" placeholder="Anything the assessor should know"></textarea>' +
+        '</div>' +
+        '<button type="submit" class="submit-quiz-btn project-submit-btn">Submit Project</button>' +
+        '<p class="project-submit-status" style="margin-top:12px;"></p>' +
+      '</form>'
+    : '';
+
+  var kindLabel = isProject ? 'Project' : 'Lecture';
+  var kindSuffix = isProject ? '' : ' of 3';
+  var calloutText = isProject
+    ? 'Read this project brief carefully. Complete the task, prepare your submission and upload it using the form below.'
+    : 'Read this teaching note carefully. Use the biblical passages, complete the reflection tasks and record your learning before marking the lecture complete.';
+
+  return '<div class="callout"><b>Week ' + a.week + ' · ' + kindLabel + ' ' + a.num + kindSuffix + '</b>' +
+    '<p>' + calloutText + '</p></div>' +
     visualGrid(a.illustration, a.mapSteps, { focus: a.focus, map: a.mapCaption }) +
-    '<div class="callout"><b>Lecture focus</b><p>This lesson develops the topic <b>' + escapeHTML(a.focus) + '</b> and connects biblical understanding with responsible Christian thought and practice.</p></div>' +
+    '<div class="callout"><b>' + (isProject ? 'Project focus' : 'Lecture focus') + '</b><p>This ' +
+      (isProject ? 'project develops the topic ' : 'lesson develops the topic ') +
+      '<b>' + escapeHTML(a.focus) + '</b> and connects biblical understanding with responsible Christian thought and practice.</p></div>' +
     objectivesHTML + bodyHTML +
-    '<h3>Guided biblical reading</h3><p><b>Core passages for this lecture:</b> ' + escapeHTML(a.passages || '') + '</p>' +
+    '<h3>Guided biblical reading</h3><p><b>Core passages for this ' + (isProject ? 'project' : 'lecture') + ':</b> ' + escapeHTML(a.passages || '') + '</p>' +
     applicationHTML + keyTermsHTML + summaryHTML +
     '<h3>Review and independent study</h3><ol>' +
-    '<li>Define the main subject of this lecture in your own words.</li>' +
+    '<li>Define the main subject of this ' + (isProject ? 'project' : 'lecture') + ' in your own words.</li>' +
     '<li>Which biblical passage most directly supports the central teaching? Explain its context.</li>' +
     '<li>What misunderstanding could arise if this topic were studied without historical or literary context?</li>' +
     '<li>How does the topic connect with another major theme in the Bible?</li>' +
     '<li>Describe one practical response for personal Christian living or ministry.</li>' +
     '</ol>' + reflectionHTML +
-    '<h3>Further study task</h3><p>Prepare a one-page study note on one of the listed biblical passages. Include the passage\'s context, three observations, a concise interpretation and one carefully explained application.</p>';
+    projectFormHTML +
+    (isProject ? '' :
+      '<h3>Further study task</h3><p>Prepare a one-page study note on one of the listed biblical passages. Include the passage\'s context, three observations, a concise interpretation and one carefully explained application.</p>');
 }
 
 function renderQuiz(a) {
@@ -5397,6 +5460,37 @@ function renderQuiz(a) {
     }).join('') +
     '<button class="submit-quiz-btn" onclick="submitQuiz(\'' + a.id + '\')">Submit Assessment</button>';
 }
+
+/* ============================================================
+   PROJECT SUBMISSION (FormSubmit, stays in reader)
+   ============================================================ */
+document.addEventListener('submit', function (e) {
+  var form = e.target.closest('.project-submit-form');
+  if (!form) return;
+  e.preventDefault();
+
+  var btn = form.querySelector('.project-submit-btn');
+  var status = form.querySelector('.project-submit-status');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  status.textContent = '';
+  status.style.color = '';
+
+  fetch(form.action, { method: 'POST', body: new FormData(form) })
+    .then(function (r) {
+      if (!r.ok) throw new Error('Network error');
+      form.querySelectorAll('input, textarea, button').forEach(function (el) { el.disabled = true; });
+      btn.textContent = 'Submitted ✓';
+      status.textContent = 'Thank you — your project has been received by LOGI. A confirmation will be sent to your email.';
+      status.style.color = 'var(--success)';
+    })
+    .catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Submit Project';
+      status.textContent = 'Submission failed. Please try again.';
+      status.style.color = 'var(--error)';
+    });
+});
 
 
 /* ============================================================
