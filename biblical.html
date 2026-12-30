@@ -5314,8 +5314,8 @@ function openActivity(idx) {
   document.getElementById('grades-view').classList.remove('active');
   document.getElementById('reader-view').classList.add('active');
   document.getElementById('reader-title').textContent = a.title;
-  document.getElementById('reader-body').innerHTML =
-    a.type === 'lesson' ? renderLesson(a) : renderQuiz(a);
+    document.getElementById('reader-body').innerHTML =
+    (a.type === 'lesson' || a.type === 'project') ? renderLesson(a) : renderQuiz(a);
   updateNav();
   closeSidebar();
   window.scrollTo(0, 0);
