@@ -5217,6 +5217,8 @@ var currentActivityIndex = -1;
 var completed = new Set();
 var bestScores = {};
 var quizAnswers = {};
+var weekUnlocks = {};        // { moduleIndex: timestampMs } — when that week becomes available
+var progressKey = null;      // localStorage key for the signed-in user
 
 /* ============================================================
    4. HELPERS
@@ -5244,9 +5246,98 @@ function escapeHTML(s) {
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
   });
 }
+function todayStart() {
+  var d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+function nextDayStart() {
+  return todayStart() + 24 * 60 * 60 * 1000;
+}
+function formatDate(ms) {
+  var d = new Date(ms);
+  return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+}
 
 /* ============================================================
-   5. AUTH
+   5. PERSISTENCE
+   ============================================================ */
+function loadProgress() {
+  if (!currentUser) return;
+  progressKey = 'logi-biblical-studies:' + currentUser.email.toLowerCase();
+  try {
+    var raw = localStorage.getItem(progressKey);
+    if (!raw) return;
+    var data = JSON.parse(raw);
+    completed = new Set(data.completed || []);
+    bestScores = data.bestScores || {};
+    weekUnlocks = data.weekUnlocks || {};
+  } catch (e) { /* ignore corrupt storage */ }
+}
+function saveProgress() {
+  if (!progressKey) return;
+  try {
+    localStorage.setItem(progressKey, JSON.stringify({
+      completed: Array.from(completed),
+      bestScores: bestScores,
+      weekUnlocks: weekUnlocks
+    }));
+  } catch (e) { /* quota / private mode — fail silently */ }
+}
+function clearProgress() {
+  completed = new Set();
+  bestScores = {};
+  weekUnlocks = {};
+  quizAnswers = {};
+  if (progressKey) { try { localStorage.removeItem(progressKey); } catch (e) {} }
+}
+
+/* ============================================================
+   6. UNLOCK LOGIC
+   ============================================================ */
+// A module is unlocked when it is the first module, or when its
+// weekUnlocks timestamp is set and has passed.
+function isModuleUnlocked(mi) {
+  if (mi === 0) return true;
+  var unlockAt = weekUnlocks[mi];
+  return typeof unlockAt === 'number' && Date.now() >= unlockAt;
+}
+function moduleUnlockTime(mi) {
+  return weekUnlocks[mi] || null;
+}
+
+// An activity is unlocked when:
+//   - its module is unlocked, AND
+//   - it is the very first activity of that module, OR the previous
+//     activity (in the same module) is completed.
+function isActivityUnlocked(flatIdx) {
+  var list = allActivities();
+  var a = list[flatIdx];
+  if (!a) return false;
+  if (!isModuleUnlocked(a.moduleIndex)) return false;
+  var moduleStart = 0;
+  for (var i = 0; i < a.moduleIndex; i++) moduleStart += COURSE.modules[i].activities.length;
+  if (flatIdx === moduleStart) return true;
+  var prev = list[flatIdx - 1];
+  return completed.has(prev.id);
+}
+
+// Called after any completion. If the last activity of a module is now
+// complete and the next module has no unlock time yet, set it to the
+// start of the next day (local time).
+function maybeScheduleNextWeek(mi) {
+  var mod = COURSE.modules[mi];
+  var last = mod.activities[mod.activities.length - 1];
+  if (!completed.has(last.id)) return;
+  var next = mi + 1;
+  if (next >= COURSE.modules.length) return;
+  if (weekUnlocks[next]) return;            // already scheduled
+  weekUnlocks[next] = nextDayStart();
+  saveProgress();
+}
+
+/* ============================================================
+   7. AUTH
    ============================================================ */
 function setAuthMode(mode) {
   var isLogin = mode === 'login';
@@ -5260,6 +5351,7 @@ function handleLogin(e) {
   e.preventDefault();
   var email = document.getElementById('login-email').value;
   currentUser = { name: email.split('@')[0], email: email };
+  loadProgress();
   enterCourse();
 }
 
@@ -5268,11 +5360,14 @@ function handleRegister(e) {
   var name = document.getElementById('register-name').value;
   var email = document.getElementById('register-email').value;
   currentUser = { name: name, email: email };
+  clearProgress();
+  loadProgress();
   enterCourse();
 }
 
 function logout() {
   currentUser = null;
+  progressKey = null;
   document.getElementById('course-shell').classList.add('hidden');
   document.getElementById('auth-view').classList.remove('hidden');
   document.getElementById('nav-user').textContent = '';
@@ -5290,28 +5385,42 @@ function enterCourse() {
 }
 
 /* ============================================================
-   6. OUTLINE / SIDEBAR
+   8. OUTLINE / SIDEBAR
    ============================================================ */
 function renderSummary() {
   var lessons = allActivities().filter(function(a) { return a.type === 'lesson'; }).length;
+  var doneCount = allActivities().filter(function(a) { return completed.has(a.id); }).length;
   document.getElementById('course-summary').innerHTML =
     '<div class="summary-tile"><b>' + COURSE.modules.length + '</b><span>Weeks</span></div>' +
-    '<div class="summary-tile"><b>' + lessons + '</b><span>Lectures</span></div>' +
+    '<div class="summary-tile"><b>' + doneCount + '/' + allActivities().length + '</b><span>Completed</span></div>' +
     '<div class="summary-tile"><b>' + COURSE.passMark + '%</b><span>Pass mark</span></div>';
 }
 
 function renderModules() {
   document.getElementById('course-modules').innerHTML = COURSE.modules.map(function(m, mi) {
+    var unlocked = isModuleUnlocked(mi);
+    var unlockAt = moduleUnlockTime(mi);
+    var headerBadge = unlocked
+      ? ''
+      : '<span style="font-size:11px;color:var(--muted);font-weight:normal;margin-left:8px;">🔒 ' +
+        (unlockAt ? 'Opens ' + formatDate(unlockAt) : 'Locked') + '</span>';
     return '<div class="module-card">' +
       '<div class="module-header" onclick="toggleModule(' + mi + ')">' +
-      '<span>' + escapeHTML(m.title) + '</span><span>▾</span></div>' +
+      '<span>' + escapeHTML(m.title) + headerBadge + '</span><span>▾</span></div>' +
       '<div class="activities">' +
       m.activities.map(function(a, ai) {
         var idx = flatIndex(mi, ai);
         var done = completed.has(a.id);
+        var open = isActivityUnlocked(idx);
+        var desc = a.type === 'quiz' ? 'Assessment'
+                 : a.type === 'project' ? (a.duration || 'Project')
+                 : (a.duration || 'Lecture');
+        var status = done ? ' ✓' : (open ? '' : ' 🔒');
         return '<div class="activity"><div class="activity-content">' +
-          '<div class="activity-title" onclick="openActivity(' + idx + ')">' + escapeHTML(a.title) + '</div>' +
-          '<div class="activity-desc">' + (a.type === 'quiz' ? 'Assessment' : a.duration) + '</div>' +
+          '<div class="activity-title" ' +
+            (open ? 'onclick="openActivity(' + idx + ')"' : 'style="opacity:.5;cursor:not-allowed;"') +
+          '>' + escapeHTML(a.title) + status + '</div>' +
+          '<div class="activity-desc">' + desc + '</div>' +
           '<span class="badge-done ' + (done ? 'show' : '') + '">✓ Completed</span>' +
           '</div></div>';
       }).join('') +
@@ -5325,12 +5434,22 @@ function toggleModule(mi) {
 
 function renderSidebar() {
   document.getElementById('sidebar-content').innerHTML = COURSE.modules.map(function(m, mi) {
-    return '<div class="side-module">' +
-      '<div class="side-module-header" onclick="this.parentElement.classList.toggle(\'open\')">' + escapeHTML(m.title) + '</div>' +
+    var unlocked = isModuleUnlocked(mi);
+    var unlockAt = moduleUnlockTime(mi);
+    var headerBadge = unlocked ? '' :
+      ' <span style="font-size:10px;color:var(--muted);">🔒' +
+      (unlockAt ? ' ' + formatDate(unlockAt) : '') + '</span>';
+    return '<div class="side-module' + (unlocked ? '' : ' open') + '">' +
+      '<div class="side-module-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
+      escapeHTML(m.title) + headerBadge + '</div>' +
       '<div class="side-activities">' +
       m.activities.map(function(a, ai) {
         var idx = flatIndex(mi, ai);
-        return '<div class="side-activity ' + (completed.has(a.id) ? 'done' : '') + '" onclick="openActivity(' + idx + ')">' + escapeHTML(a.title) + '</div>';
+        var open = isActivityUnlocked(idx);
+        var done = completed.has(a.id);
+        return '<div class="side-activity ' + (done ? 'done' : '') + '" ' +
+          (open ? 'onclick="openActivity(' + idx + ')"' : 'style="opacity:.4;cursor:not-allowed;"') +
+          '>' + escapeHTML(a.title) + (open ? '' : ' 🔒') + '</div>';
       }).join('') +
       '</div></div>';
   }).join('');
@@ -5340,12 +5459,14 @@ function openSidebar()  { document.getElementById('sidebar-menu').classList.add(
 function closeSidebar() { document.getElementById('sidebar-menu').classList.remove('active'); document.getElementById('sidebar-overlay').classList.remove('active'); }
 
 /* ============================================================
-   7. VIEWS
+   9. VIEWS
    ============================================================ */
 function showOutline() {
   document.getElementById('outline-view').style.display = 'block';
   document.getElementById('reader-view').classList.remove('active');
   document.getElementById('grades-view').classList.remove('active');
+  renderModules();
+  renderSidebar();
 }
 
 function showGrades() {
@@ -5356,9 +5477,20 @@ function showGrades() {
 }
 
 /* ============================================================
-   8. READER
+   10. READER
    ============================================================ */
 function openActivity(idx) {
+  if (!isActivityUnlocked(idx)) {
+    var a0 = allActivities()[idx];
+    var mi = a0 ? a0.moduleIndex : 0;
+    if (!isModuleUnlocked(mi)) {
+      var u = moduleUnlockTime(mi);
+      toast(u ? 'This week opens on ' + formatDate(u) : 'This week is locked.');
+    } else {
+      toast('Complete the previous activity first.');
+    }
+    return;
+  }
   currentActivityIndex = idx;
   var a = allActivities()[idx];
   if (!a) return;
@@ -5374,7 +5506,6 @@ function openActivity(idx) {
   closeSidebar();
   window.scrollTo(0, 0);
 }
-
 function renderLesson(a) {
   var rich = Array.isArray(a.sections);
   var isProject = a.type === 'project';
@@ -5617,12 +5748,14 @@ document.addEventListener('submit', function (e) {
 });
   
 /* ============================================================
-   10. NAVIGATION
+   11. NAVIGATION
    ============================================================ */
 function updateNav() {
   var total = allActivities().length;
   document.getElementById('btn-prev').disabled = currentActivityIndex <= 0;
-  document.getElementById('btn-next').disabled = currentActivityIndex >= total - 1;
+  var nextIdx = currentActivityIndex + 1;
+  document.getElementById('btn-next').disabled =
+    currentActivityIndex >= total - 1 || !isActivityUnlocked(nextIdx);
   var a = allActivities()[currentActivityIndex];
   if (!a) return;
   var done = completed.has(a.id);
@@ -5632,19 +5765,63 @@ function updateNav() {
 }
 
 function navPrev() { if (currentActivityIndex > 0) openActivity(currentActivityIndex - 1); }
-function navNext() { if (currentActivityIndex < allActivities().length - 1) openActivity(currentActivityIndex + 1); }
+function navNext() {
+  var nextIdx = currentActivityIndex + 1;
+  if (nextIdx < allActivities().length && isActivityUnlocked(nextIdx)) openActivity(nextIdx);
+}
 
 function toggleMarkDone() {
   var a = allActivities()[currentActivityIndex];
   if (!a) return;
-  completed.has(a.id) ? completed.delete(a.id) : completed.add(a.id);
+  if (completed.has(a.id)) {
+    completed.delete(a.id);
+  } else {
+    completed.add(a.id);
+    maybeScheduleNextWeek(a.moduleIndex);
+  }
+  saveProgress();
   updateNav();
   renderSidebar();
   renderModules();
+  renderSummary();
 }
 
 /* ============================================================
-   11. GRADES
+   12. QUIZ
+   ============================================================ */
+function selectOption(qi, oi) {
+  quizAnswers[qi] = oi;
+  var labels = document.querySelectorAll('.q[data-qi="' + qi + '"] label');
+  labels.forEach(function(l, i) { l.classList.toggle('selected', i === oi); });
+}
+
+function submitQuiz(quizId) {
+  var a = allActivities().filter(function(x) { return x.id === quizId; })[0];
+  if (!a) return;
+  var correct = 0;
+  a.quiz.forEach(function(q, qi) { if (quizAnswers[qi] === q.answer) correct++; });
+  var pct = Math.round((correct / a.quiz.length) * 100);
+  var prev = bestScores[quizId];
+  bestScores[quizId] = (prev == null) ? pct : Math.max(prev, pct);
+  var passed = pct >= COURSE.passMark;
+
+  if (passed) {
+    completed.add(quizId);
+    maybeScheduleNextWeek(a.moduleIndex);
+  }
+  saveProgress();
+  toast('Score: ' + pct + '% — ' + (passed ? 'Passed' : 'Try again'));
+  for (var k in quizAnswers) delete quizAnswers[k];
+
+  // Refresh UI so the completion badge / lock states update
+  renderModules();
+  renderSidebar();
+  renderSummary();
+  updateNav();
+}
+
+/* ============================================================
+   13. GRADES
    ============================================================ */
 function renderGrades() {
   var quizzes = allActivities().filter(function(a) { return a.type === 'quiz'; });
