@@ -5736,6 +5736,20 @@ function renderSidebar() {
       '<div class="side-progress-bar"><div class="side-progress-fill" style="width:' + pct + '%"></div></div>' +
     '</div>';
 
+  var currentActivityId = currentActivityIndex >= 0 && allActivities()[currentActivityIndex]
+    ? allActivities()[currentActivityIndex].id : null;
+
+  // Decide which week should be open by default:
+  // current activity's week if inside reader, otherwise the first unlocked week.
+  var defaultOpenMi = -1;
+  if (currentActivityIndex >= 0 && allActivities()[currentActivityIndex]) {
+    defaultOpenMi = allActivities()[currentActivityIndex].moduleIndex;
+  } else {
+    for (var i = 0; i < COURSE.modules.length; i++) {
+      if (isModuleUnlocked(i)) { defaultOpenMi = i; break; }
+    }
+  }
+
   var weeksHTML = COURSE.modules.map(function(m, mi) {
     var unlocked = isModuleUnlocked(mi);
     var unlockAt = moduleUnlockTime(mi);
@@ -5744,11 +5758,10 @@ function renderSidebar() {
       ? '<span style="font-size:11px;font-weight:normal;color:var(--muted);">' + weekDone + '/' + m.activities.length + '</span>'
       : '<span style="font-size:10px;font-weight:normal;color:var(--muted);">🔒' + (unlockAt ? ' ' + formatDate(unlockAt) : '') + '</span>';
 
-    var currentActivityId = currentActivityIndex >= 0 && allActivities()[currentActivityIndex]
-      ? allActivities()[currentActivityIndex].id : null;
+    var isOpen = mi === defaultOpenMi;
 
-    return '<div class="side-module' + (unlocked ? '' : ' open') + '">' +
-      '<div class="side-module-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
+    return '<div class="side-module' + (isOpen ? ' open' : '') + '" data-mi="' + mi + '">' +
+      '<div class="side-module-header" onclick="toggleSideModule(' + mi + ')">' +
         '<span>' + escapeHTML(m.title) + '</span>' + badge +
       '</div>' +
       '<div class="side-activities">' +
@@ -5766,6 +5779,18 @@ function renderSidebar() {
 
   var el = document.getElementById('sidebar-content');
   if (el) el.innerHTML = profileHTML + linksHTML + progressHTML + weeksHTML;
+}
+
+function toggleSideModule(mi) {
+  var mods = document.querySelectorAll('#sidebar-content .side-module');
+  mods.forEach(function(el) {
+    var isTarget = el.dataset.mi === String(mi);
+    if (isTarget) {
+      el.classList.toggle('open');
+    } else {
+      el.classList.remove('open');
+    }
+  });
 }
 
 function toggleSidebar() {
