@@ -18,67 +18,83 @@ a{text-decoration:none;color:var(--ink)}
 .top-nav{
   background:var(--p);
   color:#fff;
-  padding:12px 20px;
+  padding:10px 20px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   position:sticky;
   top:0;
-  z-index:100;
+  z-index:110;
   gap:12px;
 }
 .top-nav .brand-wrap{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.25}
 .top-nav .brand-title{font-weight:700}
 .top-nav .brand-sub{font-size:12px;opacity:.88;font-weight:400}
-.top-nav .links{display:flex;gap:18px;align-items:center}
-.top-nav a{color:#fff;cursor:pointer;font-size:14px;white-space:nowrap}
-.top-nav a:hover{opacity:.85}
+.top-nav .links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top-nav a,.top-nav .menu-btn{
+  color:#fff;cursor:pointer;font-size:13.5px;white-space:nowrap;
+  padding:6px 11px;border-radius:6px;background:rgba(255,255,255,.16);
+  border:0;font-family:inherit;display:inline-flex;align-items:center;gap:4px;
+}
+.top-nav a:hover,.top-nav .menu-btn:hover{background:rgba(255,255,255,.28)}
+.top-nav .user-chip{
+  background:rgba(255,255,255,.18);
+  padding:5px 10px;border-radius:20px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;
+}
+.top-nav .user-chip .avatar{
+  width:20px;height:20px;border-radius:50%;background:#fff;color:var(--pd);
+  font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;
+}
+
+/* ===== DROPDOWN COURSE MENU IN TOP BAR ===== */
+.nav-dropdown{position:relative}
+.nav-dropdown .dropdown-panel{
+  display:none;
+  position:absolute;
+  right:0;
+  top:calc(100% + 8px);
+  width:min(92vw,360px);
+  max-height:70vh;
+  overflow-y:auto;
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 12px 32px rgba(0,0,0,.16);
+  z-index:200;
+  padding:6px 0;
+}
+.nav-dropdown.open .dropdown-panel{display:block}
+.dropdown-panel .side-module{border-bottom:1px solid var(--line)}
+.dropdown-panel .side-module:last-child{border-bottom:none}
+.dropdown-panel .side-module-header{
+  padding:10px 14px;font-weight:600;cursor:pointer;background:#fafafa;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;
+}
+.dropdown-panel .side-module-header:hover{background:#f5eef2}
+.dropdown-panel .side-activities{display:none}
+.dropdown-panel .side-module.open .side-activities{display:block}
+.dropdown-panel .side-activity{padding:9px 16px 9px 26px;font-size:13px;color:#0056b3;cursor:pointer;border-top:1px solid #f4f4f6}
+.dropdown-panel .side-activity:hover{background:#f2f7ff}
+.dropdown-panel .side-activity.active{background:#e3f2fd;font-weight:bold}
+.dropdown-panel .side-activity.done{color:var(--success)}
+.dropdown-panel .side-activity.locked{opacity:.45;cursor:not-allowed;color:var(--muted)}
 
 /* ===== MAIN LAYOUT ===== */
 .layout{display:flex;flex:1;position:relative;min-height:0}
 .main-area{flex:1;padding:30px;display:flex;flex-direction:column;min-width:0}
 .container,#reader-view,#grades-view{max-width:960px;margin:0 auto;width:100%}
 
-/* ===== FIXED COURSE MENU (SIDEBAR) ===== */
+/* ===== FIXED SIDEBAR (still used on mobile slide-over) ===== */
 .sidebar{
-  width:320px;
-  background:#fff;
-  border-right:1px solid var(--line);
-  display:none;
-  flex-direction:column;
-  position:fixed;
-  top:52px;
-  left:0;
-  bottom:0;
-  height:calc(100vh - 52px);
-  overflow-y:auto;
-  z-index:90;
-  box-shadow:2px 0 12px rgba(0,0,0,.06);
+  width:320px;background:#fff;border-right:1px solid var(--line);
+  display:none;flex-direction:column;position:fixed;top:52px;left:0;bottom:0;
+  height:calc(100vh - 52px);overflow-y:auto;z-index:90;box-shadow:2px 0 12px rgba(0,0,0,.06);
 }
 .sidebar.active{display:flex}
-.sidebar-header{
-  padding:16px 20px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#fff;
-  position:sticky;
-  top:0;
-  z-index:2;
-}
+.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff;position:sticky;top:0;z-index:2}
 .side-module{border-bottom:1px solid var(--line)}
-.side-module-header{
-  padding:12px 16px;
-  font-weight:600;
-  cursor:pointer;
-  background:#fafafa;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:6px;
-  font-size:14px;
-}
+.side-module-header{padding:12px 16px;font-weight:600;cursor:pointer;background:#fafafa;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
 .side-activities{display:none}
 .side-module.open .side-activities{display:block}
 .side-activity{padding:10px 18px 10px 28px;font-size:13px;color:#0056b3;cursor:pointer}
@@ -100,21 +116,22 @@ a{text-decoration:none;color:var(--ink)}
 .summary-tile b{font-size:22px;color:var(--pd);display:block}
 .summary-tile span{font-size:12px;color:var(--muted)}
 
+/* ===== WEEK GATE BANNER (top-bar pink) ===== */
+#week-gate-banner{
+  background:var(--p);
+  border-left-color:var(--pd);
+  color:#fff;
+}
+#week-gate-banner b,#week-gate-banner p{color:#fff}
+#week-gate-countdown{
+  display:inline-block;padding:1px 7px;border-radius:5px;
+  background:rgba(255,255,255,.22);font-weight:700;
+}
+
 /* ===== WEEK ACCORDION MENU (HOME PAGE) ===== */
 #course-modules{display:flex;flex-direction:column;gap:10px}
 .module-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
-.module-header{
-  padding:14px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  cursor:pointer;
-  background:#fff;
-  font-weight:600;
-  font-size:15px;
-  gap:10px;
-  transition:background .2s;
-}
+.module-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;font-weight:600;font-size:15px;gap:10px;transition:background .2s}
 .module-header:hover{background:#faf7fb}
 .module-header .module-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .module-meta{font-size:12px;color:var(--muted);font-weight:400}
@@ -212,16 +229,13 @@ a{text-decoration:none;color:var(--ink)}
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:800px){
-  .top-nav{padding:10px 14px;flex-wrap:wrap;align-items:flex-start}
-  .top-nav .brand-wrap{width:100%;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25)}
+  .top-nav{padding:10px 12px;flex-wrap:wrap;align-items:center}
+  .top-nav .brand-wrap{width:100%;justify-content:space-between;padding-bottom:6px}
   .top-nav .brand-sub{display:none}
-  .top-nav .links{width:100%;justify-content:flex-start;gap:10px;padding-top:8px;flex-wrap:wrap}
-  .top-nav a{font-size:13px;padding:5px 10px;background:rgba(255,255,255,.16);border-radius:6px}
-  .top-nav .static{background:none;padding:0;opacity:.9}
+  .top-nav .links{width:100%;justify-content:flex-start;gap:6px;padding-top:6px;flex-wrap:wrap}
+  .top-nav a,.top-nav .menu-btn{font-size:12.5px;padding:5px 9px}
+  .nav-dropdown .dropdown-panel{right:auto;left:0}
   .main-area{padding:14px}
-  .sidebar{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:320px;height:100vh;transform:translateX(-100%);transition:transform .25s;z-index:120}
-  .sidebar.active{transform:translateX(0)}
-  .mobile-menu-btn{display:inline-block}
   #reader-view,#grades-view{padding:20px}
   .nav-bar{flex-wrap:wrap}
   .nav-btn{padding:10px 12px}
@@ -243,9 +257,6 @@ a{text-decoration:none;color:var(--ink)}
   .project-submit-form{padding:14px}
   .activity-title{font-size:13.5px}
 }
-@media(min-width:801px){
-  .layout.sidebar-open .main-area{ margin-left:320px; }
-}
 @media print{
   .lesson-visual{break-inside:avoid;box-shadow:none}
   .project-submit-form{display:none}
@@ -259,10 +270,24 @@ a{text-decoration:none;color:var(--ink)}
     <span class="brand-title"><b>LOGI LMS</b></span>
     <span class="brand-sub">Certificate in Biblical Studies</span>
   </div>
+
   <nav class="links">
+    <div class="nav-dropdown" id="course-menu-dropdown">
+      <button class="menu-btn" onclick="toggleCourseMenu(event)">☰ Course Menu ▾</button>
+      <div class="dropdown-panel">
+        <div id="course-menu-content"></div>
+      </div>
+    </div>
+
+    <a onclick="showProgress()">Progress</a>
     <a onclick="showOutline()">Course Outline</a>
     <a onclick="showGrades()">Grades</a>
-    <a id="nav-user" class="static"></a>
+
+    <span class="user-chip" id="nav-user">
+      <span class="avatar" id="nav-user-avatar"></span>
+      <span id="nav-user-text"></span>
+    </span>
+
     <a id="nav-logout" onclick="logout()" class="hidden">Log out</a>
   </nav>
 </header>
@@ -5581,15 +5606,20 @@ function logout() {
   progressKey = null;
   document.getElementById('course-shell').classList.add('hidden');
   document.getElementById('auth-view').classList.remove('hidden');
-  document.getElementById('nav-user').textContent = '';
+  document.getElementById('nav-user-text').textContent = '';
   document.getElementById('nav-logout').classList.add('hidden');
+  closeCourseMenu();
 }
 function enterCourse() {
   document.getElementById('auth-view').classList.add('hidden');
   document.getElementById('course-shell').classList.remove('hidden');
-  var firstName = (currentUser.name || '').trim().split(/\s+/)[0] || currentUser.email.split('@')[0];
-  document.getElementById('nav-user').textContent = firstName;
+
+  var fullName = (currentUser.name || '').trim();
+  var first = fullName.split(/\s+/)[0] || currentUser.email.split('@')[0];
+  document.getElementById('nav-user-avatar').textContent = (first[0] || 'U').toUpperCase();
+  document.getElementById('nav-user-text').textContent = first + ' · ' + currentUser.email;
   document.getElementById('nav-logout').classList.remove('hidden');
+
   refreshUnlockState();
   renderSummary();
   renderModules();
@@ -5598,54 +5628,19 @@ function enterCourse() {
 }
 
 /* ============================================================
-   8. OUTLINE / SIDEBAR
+   8. OUTLINE / SIDEBAR / DROPDOWN COURSE MENU
    ============================================================ */
 function renderSummary() {
-  var lessons = allActivities().filter(function(a) { return a.type === 'lesson'; }).length;
   var doneCount = allActivities().filter(function(a) { return completed.has(a.id); }).length;
+  var total = allActivities().length;
   document.getElementById('course-summary').innerHTML =
     '<div class="summary-tile"><b>' + COURSE.modules.length + '</b><span>Weeks</span></div>' +
-    '<div class="summary-tile"><b>' + doneCount + '/' + allActivities().length + '</b><span>Completed</span></div>' +
+    '<div class="summary-tile"><b>' + doneCount + '/' + total + '</b><span>Completed</span></div>' +
     '<div class="summary-tile"><b>' + COURSE.passMark + '%</b><span>Pass mark</span></div>';
 }
-function renderModules() {
-  document.getElementById('course-modules').innerHTML = COURSE.modules.map(function(m, mi) {
-    var unlocked = isModuleUnlocked(mi);
-    var unlockAt = moduleUnlockTime(mi);
-    var doneCount = m.activities.filter(function(a) { return completed.has(a.id); }).length;
-    var badge = unlocked
-      ? '<span style="font-size:11px;color:var(--muted);font-weight:normal;margin-left:8px;">' +
-        doneCount + '/' + m.activities.length + ' done</span>'
-      : '<span style="font-size:11px;color:var(--muted);font-weight:normal;margin-left:8px;">🔒 ' +
-        (unlockAt ? 'Opens ' + formatDate(unlockAt) : 'Locked') + '</span>';
-    return '<div class="module-card">' +
-      '<div class="module-header" onclick="toggleModule(' + mi + ')">' +
-      '<span>' + escapeHTML(m.title) + badge + '</span><span>▾</span></div>' +
-      '<div class="activities">' +
-      m.activities.map(function(a, ai) {
-        var idx = flatIndex(mi, ai);
-        var done = completed.has(a.id);
-        var open = isActivityUnlocked(idx);
-        var desc = a.type === 'quiz' ? 'Assessment'
-                 : a.type === 'project' ? (a.duration || 'Project')
-                 : (a.duration || 'Lecture');
-        var status = done ? ' ✓' : (open ? '' : ' 🔒');
-        return '<div class="activity"><div class="activity-content">' +
-          '<div class="activity-title" ' +
-            (open ? 'onclick="openActivity(' + idx + ')"' : 'style="opacity:.5;cursor:not-allowed;"') +
-          '>' + escapeHTML(a.title) + status + '</div>' +
-          '<div class="activity-desc">' + desc + '</div>' +
-          '<span class="badge-done ' + (done ? 'show' : '') + '">✓ Completed</span>' +
-          '</div></div>';
-      }).join('') +
-      '</div></div>';
-  }).join('');
-}
-function toggleModule(mi) {
-  document.querySelectorAll('.module-header')[mi].classList.toggle('open');
-}
-function renderSidebar() {
-  document.getElementById('sidebar-content').innerHTML = COURSE.modules.map(function(m, mi) {
+
+function buildCourseMenuHTML() {
+  return COURSE.modules.map(function(m, mi) {
     var unlocked = isModuleUnlocked(mi);
     var unlockAt = moduleUnlockTime(mi);
     var headerBadge = unlocked ? '' :
@@ -5659,23 +5654,89 @@ function renderSidebar() {
         var idx = flatIndex(mi, ai);
         var open = isActivityUnlocked(idx);
         var done = completed.has(a.id);
-        return '<div class="side-activity ' + (done ? 'done' : '') + '" ' +
-          (open ? 'onclick="openActivity(' + idx + ')"' : 'style="opacity:.4;cursor:not-allowed;"') +
+        var cls = 'side-activity' + (done ? ' done' : '') + (open ? '' : ' locked');
+        return '<div class="' + cls + '" ' +
+          (open ? 'onclick="openActivity(' + idx + '); closeCourseMenu();"' : '') +
           '>' + escapeHTML(a.title) + (open ? '' : ' 🔒') + '</div>';
       }).join('') +
       '</div></div>';
   }).join('');
 }
-function openSidebar()  {
+
+function renderModules() {
+  document.getElementById('course-modules').innerHTML = COURSE.modules.map(function(m, mi) {
+    var unlocked = isModuleUnlocked(mi);
+    var unlockAt = moduleUnlockTime(mi);
+    var doneCount = m.activities.filter(function(a) { return completed.has(a.id); }).length;
+    var badge = unlocked
+      ? '<span class="module-meta">' + doneCount + '/' + m.activities.length + ' done</span>'
+      : '<span class="module-meta">🔒 ' + (unlockAt ? 'Opens ' + formatDate(unlockAt) : 'Locked') + '</span>';
+    return '<div class="module-card">' +
+      '<div class="module-header" onclick="toggleModule(' + mi + ')">' +
+        '<span class="module-title-wrap">' + escapeHTML(m.title) + badge + '</span>' +
+        '<span class="module-arrow">▾</span>' +
+      '</div>' +
+      '<div class="activities">' +
+      m.activities.map(function(a, ai) {
+        var idx = flatIndex(mi, ai);
+        var done = completed.has(a.id);
+        var open = isActivityUnlocked(idx);
+        var desc = a.type === 'quiz' ? 'Assessment'
+                 : a.type === 'project' ? (a.duration || 'Project')
+                 : (a.duration || 'Lecture');
+        var status = done ? ' ✓' : (open ? '' : ' 🔒');
+        return '<div class="activity">' +
+          '<div class="activity-content">' +
+            '<div class="activity-title" ' +
+              (open ? 'onclick="openActivity(' + idx + ')"' : 'style="opacity:.5;cursor:not-allowed;"') +
+            '>' + escapeHTML(a.title) + status + '</div>' +
+            '<div class="activity-desc">' + desc + '</div>' +
+          '</div>' +
+          '<span class="badge-done ' + (done ? 'show' : '') + '">✓</span>' +
+        '</div>';
+      }).join('') +
+      '</div></div>';
+  }).join('');
+}
+
+function toggleModule(mi) {
+  var headers = document.querySelectorAll('#course-modules .module-header');
+  headers.forEach(function(h, i) {
+    if (i === mi) h.classList.toggle('open');
+    else h.classList.remove('open');
+  });
+}
+
+function renderSidebar() {
+  var html = buildCourseMenuHTML();
+  var sidebarEl = document.getElementById('sidebar-content');
+  if (sidebarEl) sidebarEl.innerHTML = html;
+  var menuEl = document.getElementById('course-menu-content');
+  if (menuEl) menuEl.innerHTML = html;
+}
+
+function toggleCourseMenu(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('course-menu-dropdown').classList.toggle('open');
+}
+function closeCourseMenu() {
+  var dd = document.getElementById('course-menu-dropdown');
+  if (dd) dd.classList.remove('open');
+}
+document.addEventListener('click', function (e) {
+  var dd = document.getElementById('course-menu-dropdown');
+  if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+
+function openSidebar() {
   document.getElementById('sidebar-menu').classList.add('active');
   document.getElementById('sidebar-overlay').classList.add('active');
-  document.getElementById('course-shell').classList.add('sidebar-open');
 }
 function closeSidebar() {
   document.getElementById('sidebar-menu').classList.remove('active');
   document.getElementById('sidebar-overlay').classList.remove('active');
-  document.getElementById('course-shell').classList.remove('sidebar-open');
 }
+
 /* ============================================================
    9. VIEWS
    ============================================================ */
@@ -5692,6 +5753,19 @@ function showGrades() {
   document.getElementById('outline-view').style.display = 'none';
   document.getElementById('reader-view').classList.remove('active');
   document.getElementById('grades-view').classList.add('active');
+  document.getElementById('grade-summary').innerHTML = '';
+  renderGrades();
+}
+function showProgress() {
+  document.getElementById('outline-view').style.display = 'none';
+  document.getElementById('reader-view').classList.remove('active');
+  document.getElementById('grades-view').classList.add('active');
+  var done = allActivities().filter(function(a) { return completed.has(a.id); }).length;
+  var total = allActivities().length;
+  var pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('grade-summary').innerHTML =
+    '<div class="callout"><b>Your progress:</b> ' + done + ' of ' + total +
+    ' activities completed (' + pct + '%).</div>';
   renderGrades();
 }
 
@@ -5724,6 +5798,7 @@ function openActivity(idx) {
     : renderQuiz(a);
   updateNav();
   closeSidebar();
+  closeCourseMenu();
   window.scrollTo(0, 0);
 }
 function renderLesson(a) {
