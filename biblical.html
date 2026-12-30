@@ -5306,7 +5306,7 @@ function openActivity(idx) {
   document.getElementById('grades-view').classList.remove('active');
   document.getElementById('reader-view').classList.add('active');
   document.getElementById('reader-title').textContent = a.title;
-   document.getElementById('reader-body').innerHTML =
+  document.getElementById('reader-body').innerHTML =
     a.type === 'project' ? renderProject(a)
     : a.type === 'lesson' ? renderLesson(a)
     : renderQuiz(a);
@@ -5360,7 +5360,7 @@ function renderLesson(a) {
     : '<h3>Lecture summary</h3><p>This lecture has introduced <b>' + escapeHTML(a.focus) + '</b> as an important part of the week\'s wider study. Effective learning requires more than memorising definitions: it involves reading primary biblical texts, considering their setting, explaining their central message and applying that message responsibly.</p>';
 
   var reflectionHTML = (rich && Array.isArray(a.reflection))
-    ? '<div class="reflection"><b>' + (isProject ? 'Reflection questions' : 'Reflection questions') + '</b><ol>' + a.reflection.map(function(r) { return '<li>' + escapeHTML(r) + '</li>'; }).join('') + '</ol></div>'
+    ? '<div class="reflection"><b>Reflection questions</b><ol>' + a.reflection.map(function(r) { return '<li>' + escapeHTML(r) + '</li>'; }).join('') + '</ol></div>'
     : '<div class="reflection"><b>Personal reflection</b><p>Write 150–200 words answering: What has challenged or clarified your understanding in this lecture, and what specific change in thinking or practice will you consider as a result?</p></div>';
 
   var projectFormHTML = isProject
@@ -5421,6 +5421,57 @@ function renderLesson(a) {
       '<h3>Further study task</h3><p>Prepare a one-page study note on one of the listed biblical passages. Include the passage\'s context, three observations, a concise interpretation and one carefully explained application.</p>');
 }
 
+function renderProject(a) {
+  var chapters = a.chapters || [];
+  var taskHTML = '<h3>Task</h3><p>Write a 1,500–2,000 word study covering four chapters:</p>' +
+    chapters.map(function(c, i) {
+      return '<h4>Chapter ' + (i + 1) + ' — ' + escapeHTML(c.title) + '</h4><p>' + escapeHTML(c.body) + '</p>';
+    }).join('');
+
+  var criteria = a.criteria || [];
+  var criteriaHTML = '<h3>Assessment Criteria</h3><ul>' +
+    criteria.map(function(c) { return '<li>' + escapeHTML(c) + '</li>'; }).join('') + '</ul>';
+
+  var aiPolicyHTML = '<h3>Academic Integrity — Use of AI</h3>' +
+    '<p>Your project must be your own work. AI tools (ChatGPT, Gemini, Claude, Copilot or similar) may not be used to generate, draft, paraphrase or substantially edit your submission. AI may be used only to locate sources, provided you do not copy generated text and you cite what you consult. Submissions may be checked, and suspected misuse will be referred to the academic team. Ask your supervisor if unsure.</p>';
+
+  var formHTML =
+    '<h3>Project submission</h3>' +
+    '<form class="project-submit-form" data-project="' + escapeHTML(a.id) + '" ' +
+    'action="https://formsubmit.co/registrar@logi.education" method="POST" enctype="multipart/form-data">' +
+      '<input type="hidden" name="_subject" value="Project Submission - ' + escapeHTML(a.title) + '">' +
+      '<input type="hidden" name="_captcha" value="false">' +
+      '<input type="hidden" name="_template" value="table">' +
+      '<input type="hidden" name="Project ID" value="' + escapeHTML(a.id) + '">' +
+      '<input type="hidden" name="Project Title" value="' + escapeHTML(a.title) + '">' +
+      '<div class="form-group">' +
+        '<label>Your Full Name</label>' +
+        '<input type="text" name="Student Name" required>' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label>Email Address</label>' +
+        '<input type="email" name="Email" required>' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label>Upload your project (PDF or DOCX)</label>' +
+        '<input type="file" name="Project File" accept=".pdf,.doc,.docx" required>' +
+        '<span class="hint">Max 5 MB. PDF preferred.</span>' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label>Notes (optional)</label>' +
+        '<textarea name="Notes" placeholder="Anything the assessor should know"></textarea>' +
+      '</div>' +
+      '<button type="submit" class="submit-quiz-btn project-submit-btn">Submit Project</button>' +
+      '<p class="project-submit-status" style="margin-top:12px;"></p>' +
+    '</form>';
+
+  return '<div class="callout"><b>Week ' + a.week + ' · Project ' + a.num + '</b>' +
+    '<p>' + escapeHTML(a.focus) + '</p></div>' +
+    taskHTML + criteriaHTML + aiPolicyHTML +
+    '<h3>Core passages</h3><p>' + escapeHTML(a.passages || '') + '</p>' +
+    formHTML;
+}
+
 function renderQuiz(a) {
   return '<p>Answer all questions. Pass mark: ' + COURSE.passMark + '%. You may retry.</p>' +
     a.quiz.map(function(q, qi) {
@@ -5464,7 +5515,6 @@ document.addEventListener('submit', function (e) {
       status.style.color = 'var(--error)';
     });
 });
-
 
 /* ============================================================
    10. NAVIGATION
