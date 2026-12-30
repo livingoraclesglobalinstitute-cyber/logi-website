@@ -14,10 +14,10 @@
     --muted: #777780;
     --line: #e9e8ef;
     --white: #fff;
+    --green: #2e9e5b;
+    --red: #d9453d;
   }
-  
   * { box-sizing: border-box; }
-  
   body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -28,8 +28,6 @@
     flex-direction: column;
     min-height: 100vh;
   }
-
-  /* Topbar (Matching your website) */
   .topbar {
     height: 64px;
     display: flex;
@@ -53,10 +51,7 @@
     align-items: center;
     font-size: 13px;
   }
-  .nav a {
-    color: inherit;
-    text-decoration: none;
-  }
+  .nav a { color: inherit; text-decoration: none; }
   .nav .button {
     background: var(--pink);
     color: #fff;
@@ -64,8 +59,6 @@
     border-radius: 4px;
     font-weight: bold;
   }
-
-  /* Form Container */
   .form-wrapper {
     flex: 1;
     display: flex;
@@ -73,7 +66,6 @@
     align-items: center;
     padding: 40px 20px;
   }
-
   .form-container {
     background: #fff;
     padding: 40px;
@@ -84,37 +76,17 @@
     border-top: 5px solid var(--pink);
     position: relative;
   }
-
-  /* Header Section */
   .form-header {
     text-align: center;
     border-bottom: 1px solid var(--line);
     padding-bottom: 25px;
     margin-bottom: 25px;
   }
-  .form-header img {
-    height: 70px;
-    margin-bottom: 15px;
-  }
-  .form-header h2 {
-    color: var(--ink);
-    margin: 0;
-    font-size: 24px;
-    font-weight: 800;
-  }
-  .form-header h2 span {
-    color: var(--pink);
-  }
-  .form-header p {
-    margin: 5px 0 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  /* Form Fields */
-  .form-group {
-    margin-bottom: 20px;
-  }
+  .form-header img { height: 70px; margin-bottom: 15px; }
+  .form-header h2 { color: var(--ink); margin: 0; font-size: 24px; font-weight: 800; }
+  .form-header h2 span { color: var(--pink); }
+  .form-header p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+  .form-group { margin-bottom: 20px; }
   label {
     display: block;
     font-weight: bold;
@@ -138,8 +110,6 @@
     border-color: var(--pink);
     box-shadow: 0 0 0 3px rgba(255, 75, 147, 0.1);
   }
-
-  /* Checkbox */
   .checkbox-group {
     display: flex;
     align-items: flex-start;
@@ -166,8 +136,6 @@
     cursor: pointer;
     color: var(--muted);
   }
-
-  /* Submit Button */
   button {
     width: 100%;
     padding: 14px;
@@ -181,11 +149,32 @@
     font-family: Arial, sans-serif;
     transition: background 0.3s;
   }
-  button:hover {
-    background-color: var(--pink-dark);
+  button:hover { background-color: var(--pink-dark); }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  .status {
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: center;
+    min-height: 18px;
   }
-
-  /* Footer */
+  .success-box {
+    display: none;
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+  .success-box.show { display: block; }
+  .success-box .tick {
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 32px;
+    margin: 0 auto 18px;
+  }
+  .success-box h3 { margin: 0 0 8px; font-size: 21px; }
+  .success-box p { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
   .footer {
     background: #292832;
     color: #eee;
@@ -193,14 +182,11 @@
     padding: 24px 5%;
     font-size: 12px;
   }
-  .footer strong {
-    color: var(--pink);
-  }
+  .footer strong { color: var(--pink); }
 </style>
 </head>
 <body>
 
-<!-- Header matching your website -->
 <header class="topbar">
   <a class="logo" href="https://www.logi.education">LOGI<span>.</span></a>
   <nav class="nav">
@@ -209,7 +195,6 @@
   </nav>
 </header>
 
-<!-- Form Section -->
 <div class="form-wrapper">
   <div class="form-container">
     <div class="form-header">
@@ -218,52 +203,108 @@
       <p>Living Oracles Global Institute</p>
     </div>
 
-    <!-- FormSubmit.co handles the email delivery -->
-    <form action="https://formsubmit.com/registrar@logi.education" method="POST">
-      
-      <!-- FormSubmit Configuration -->
-      <input type="hidden" name="_subject" value="New Admission Acceptance - LOGI">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <!-- Where to redirect after submission (Change if needed) -->
-      <input type="hidden" name="_next" value="https://www.logi.education/thank-you">
-
+    <form id="acceptanceForm">
       <div class="form-group">
         <label>Student Full Name</label>
         <input type="text" name="Student Name" required placeholder="e.g. Akua Boatemaa">
       </div>
-
       <div class="form-group">
         <label>Application / Candidate Number</label>
         <input type="text" name="Application Number" required placeholder="e.g. APP-2026-0801">
       </div>
-
       <div class="form-group">
         <label>Student Email Address</label>
         <input type="email" name="Email" required placeholder="e.g. student@email.com">
       </div>
-
       <div class="form-group">
         <label>Programme Admitted To</label>
         <input type="text" name="Programme" required placeholder="Type your programme name exactly as it appears on your letter">
       </div>
-
       <div class="checkbox-group">
         <input type="checkbox" name="Terms Accepted" value="Yes" required id="terms">
         <label for="terms">
           I hereby accept the offer of admission to Living Oracles Global Institute (LOGI) and agree to the terms and conditions outlined in my admission letter.
         </label>
       </div>
-
-      <button type="submit">Accept Offer & Submit</button>
+      <button type="submit" id="submitBtn">Accept Offer & Submit</button>
+      <p class="status" id="status"></p>
     </form>
+
+    <div class="success-box" id="successBox">
+      <div class="tick">✓</div>
+      <h3>Acceptance Recorded</h3>
+      <p>Thank you — your acceptance has been received by LOGI.</p>
+      <p>A confirmation has been sent to your email address.</p>
+    </div>
   </div>
 </div>
 
-<!-- Footer matching your website -->
 <footer class="footer">
   Living Oracles Global Institute (LOGI) · <strong>Faith. Excellence. Impact.</strong>
 </footer>
+
+<script>
+(function () {
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwA2QdiWlAwfJLnrwoTV5v56CiuNY6jO5nguKZ3YJIxDPUnzX-LGrpUikNvdduErW0UZg/exec';
+  var form = document.getElementById('acceptanceForm');
+  var btn = document.getElementById('submitBtn');
+  var status = document.getElementById('status');
+  var successBox = document.getElementById('successBox');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    status.textContent = '';
+    status.style.color = '';
+
+    var payload = {
+      formType: 'admission_acceptance',
+      studentName: form.querySelector('input[name="Student Name"]').value.trim(),
+      applicationNumber: form.querySelector('input[name="Application Number"]').value.trim(),
+      email: form.querySelector('input[name="Email"]').value.trim(),
+      programme: form.querySelector('input[name="Programme"]').value.trim(),
+      termsAccepted: form.querySelector('input[name="Terms Accepted"]').checked
+    };
+
+    if (!payload.studentName || !payload.applicationNumber || !payload.email || !payload.programme) {
+      btn.disabled = false;
+      btn.textContent = 'Accept Offer & Submit';
+      status.textContent = 'Please complete all fields.';
+      status.style.color = 'var(--red)';
+      return;
+    }
+    if (!payload.termsAccepted) {
+      btn.disabled = false;
+      btn.textContent = 'Accept Offer & Submit';
+      status.textContent = 'Please accept the terms to continue.';
+      status.style.color = 'var(--red)';
+      return;
+    }
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.status === 'success') {
+          form.style.display = 'none';
+          successBox.classList.add('show');
+        } else {
+          throw new Error((data && data.message) || 'Submission failed');
+        }
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = 'Accept Offer & Submit';
+        status.textContent = 'Submission failed: ' + (err.message || 'Please try again.');
+        status.style.color = 'var(--red)';
+      });
+  });
+})();
+</script>
 
 </body>
 </html>
