@@ -13,24 +13,45 @@ a{text-decoration:none;color:var(--ink)}
 .hidden{display:none !important}
 .muted-light{opacity:.8}
 .static{cursor:default}
-.top-nav{background:var(--brand);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
-.top-nav .links{display:flex;gap:20px}
-.top-nav a{color:#fff;cursor:pointer}
+
+/* ===== TOP NAVIGATION (matches Next button pink, clean on all devices) ===== */
+.top-nav{
+  background:var(--p);
+  color:#fff;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  gap:12px;
+}
+.top-nav .brand-wrap{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.25}
+.top-nav .brand-title{font-weight:700}
+.top-nav .brand-sub{font-size:12px;opacity:.88;font-weight:400}
+.top-nav .links{display:flex;gap:18px;align-items:center}
+.top-nav a{color:#fff;cursor:pointer;font-size:14px;white-space:nowrap}
+.top-nav a:hover{opacity:.85}
+
 .layout{display:flex;flex:1;position:relative}
 .main-area{flex:1;padding:30px;display:flex;flex-direction:column}
 .container,#reader-view,#grades-view{max-width:960px;margin:0 auto;width:100%}
-.sidebar{width:320px;background:#fff;border-right:1px solid var(--line);display:none;flex-direction:column;height:calc(100vh - 50px);position:sticky;top:50px;overflow-y:auto;z-index:90}
+
+/* ===== SIDEBAR ===== */
+.sidebar{width:320px;background:#fff;border-right:1px solid var(--line);display:none;flex-direction:column;height:calc(100vh - 52px);position:sticky;top:52px;overflow-y:auto;z-index:90}
 .sidebar.active{display:flex}
-.sidebar-header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.sidebar-header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .side-module{border-bottom:1px solid var(--line)}
-.side-module-header{padding:12px 16px;font-weight:600;cursor:pointer;background:#fafafa}
+.side-module-header{padding:12px 16px;font-weight:600;cursor:pointer;background:#fafafa;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
 .side-activities{display:none}
 .side-module.open .side-activities{display:block}
 .side-activity{padding:10px 18px 10px 28px;font-size:13px;color:#0056b3;cursor:pointer}
 .side-activity.active{background:#e3f2fd;font-weight:bold}
 .side-activity.done{color:var(--success)}
-.sidebar-overlay{display:none;position:fixed;inset:50px 0 0;background:#0008;z-index:85}
+.sidebar-overlay{display:none;position:fixed;inset:52px 0 0;background:#0008;z-index:85}
 .sidebar-overlay.active{display:block}
+
 .course-title{font-size:26px;margin:0 0 10px;color:#222}
 .subline{color:var(--muted);margin:0 0 20px}
 .callout{background:var(--warn);border-left:4px solid #438bd5;padding:14px 18px;margin:18px 0}
@@ -42,16 +63,26 @@ a{text-decoration:none;color:var(--ink)}
 .summary-tile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
 .summary-tile b{font-size:22px;color:var(--pd);display:block}
 .summary-tile span{font-size:12px;color:var(--muted)}
-.module-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;margin:14px 0;overflow:hidden}
-.module-header{padding:15px 20px;display:flex;justify-content:space-between;cursor:pointer;background:#fdfdfd;font-weight:600}
-.activities{display:none;padding:10px 20px 18px}
+
+/* ===== WEEK ACCORDION MENU ===== */
+#course-modules{display:flex;flex-direction:column;gap:10px}
+.module-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
+.module-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;font-weight:600;font-size:15px;gap:10px;transition:background .2s}
+.module-header:hover{background:#faf7fb}
+.module-header .module-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.module-meta{font-size:12px;color:var(--muted);font-weight:400}
+.module-arrow{font-size:13px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.module-header.open .module-arrow{transform:rotate(180deg)}
+.activities{display:none;padding:6px 18px 14px;background:#fcfafd;border-top:1px solid var(--line)}
 .module-header.open + .activities{display:block}
-.activity{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #eee}
-.activity-content{flex:1}
-.activity-title{font-weight:600;color:#0056b3;cursor:pointer}
-.activity-desc{font-size:13px;color:var(--muted)}
+.activity{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #eee;align-items:flex-start}
+.activity:last-child{border-bottom:none}
+.activity-content{flex:1;min-width:0}
+.activity-title{font-weight:600;color:#0056b3;cursor:pointer;font-size:14px;line-height:1.4}
+.activity-desc{font-size:12.5px;color:var(--muted);margin-top:2px}
 .badge-done{display:none;color:var(--success);font-size:12px}
 .badge-done.show{display:inline-block}
+
 #reader-view,#grades-view{display:none;background:#fff;border-radius:8px;box-shadow:0 2px 10px #0000000c;padding:36px;min-height:75vh}
 #reader-view.active,#grades-view.active{display:block}
 .reader-title{font-size:24px;margin:0 0 24px;color:#222;border-bottom:2px solid var(--p);padding-bottom:12px}
@@ -129,10 +160,43 @@ a{text-decoration:none;color:var(--ink)}
 .project-submit-btn:disabled{opacity:.6;cursor:not-allowed;background:var(--pd)}
 .project-submit-status{font-size:13px;margin:12px 0 0;line-height:1.5}
 
-@media(max-width:800px){.main-area{padding:14px}.sidebar{position:fixed;top:50px;left:0;bottom:0;height:auto;transform:translateX(-100%);transition:transform .25s;box-shadow:2px 0 10px #0002}.sidebar.active{transform:translateX(0)}.mobile-menu-btn{display:inline-block}#reader-view,#grades-view{padding:20px}.nav-bar{flex-wrap:wrap}.nav-btn{padding:10px 12px}.top-nav .links{gap:12px}}
-@media(max-width:700px){.lesson-visual-grid{grid-template-columns:1fr;gap:10px}.lesson-illustration svg{max-width:145px}.lesson-map svg{max-height:none}.lesson-visual{padding:10px}}
-@media(max-width:600px){.auth-wrap{margin:18px auto;padding:12px}.auth-card{padding:22px 18px}.course-summary{grid-template-columns:1fr}.grades-table{font-size:12px}.grades-table th,.grades-table td{padding:7px}.project-submit-form{padding:14px}}
-@media print{.lesson-visual{break-inside:avoid;box-shadow:none}.project-submit-form{display:none}}
+/* ===== RESPONSIVE ===== */
+@media(max-width:800px){
+  .top-nav{padding:10px 14px;flex-wrap:wrap;align-items:flex-start}
+  .top-nav .brand-wrap{width:100%;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25)}
+  .top-nav .brand-sub{display:none}
+  .top-nav .links{width:100%;justify-content:flex-start;gap:10px;padding-top:8px;flex-wrap:wrap}
+  .top-nav a{font-size:13px;padding:5px 10px;background:rgba(255,255,255,.16);border-radius:6px}
+  .top-nav .static{background:none;padding:0;opacity:.9}
+  .main-area{padding:14px}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;height:100vh;transform:translateX(-100%);transition:transform .25s;box-shadow:2px 0 10px #0002;z-index:120}
+  .sidebar.active{transform:translateX(0)}
+  .mobile-menu-btn{display:inline-block}
+  #reader-view,#grades-view{padding:20px}
+  .nav-bar{flex-wrap:wrap}
+  .nav-btn{padding:10px 12px}
+  .module-header{padding:13px 14px;font-size:14px}
+  .activities{padding:6px 14px 12px}
+}
+@media(max-width:700px){
+  .lesson-visual-grid{grid-template-columns:1fr;gap:10px}
+  .lesson-illustration svg{max-width:145px}
+  .lesson-map svg{max-height:none}
+  .lesson-visual{padding:10px}
+}
+@media(max-width:600px){
+  .auth-wrap{margin:18px auto;padding:12px}
+  .auth-card{padding:22px 18px}
+  .course-summary{grid-template-columns:1fr}
+  .grades-table{font-size:12px}
+  .grades-table th,.grades-table td{padding:7px}
+  .project-submit-form{padding:14px}
+  .activity-title{font-size:13.5px}
+}
+@media print{
+  .lesson-visual{break-inside:avoid;box-shadow:none}
+  .project-submit-form{display:none}
+}
 </style>
 </head>
 <body>
@@ -5219,7 +5283,7 @@ var currentActivityIndex = -1;
 var completed = new Set();
 var bestScores = {};
 var quizAnswers = {};
-var weekUnlocks = {};        // { moduleIndex: timestampMs }
+var weekUnlocks = {};
 var progressKey = null;
 var countdownTimer = null;
 
@@ -5255,7 +5319,11 @@ function todayStart() {
   return d.getTime();
 }
 function nextDayStart() {
-  return todayStart() + 24 * 60 * 60 * 1000;
+  // Exact start of tomorrow in local time (safe across DST)
+  var d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  return d.getTime();
 }
 function formatDate(ms) {
   var d = new Date(ms);
@@ -5329,10 +5397,39 @@ function maybeScheduleNextWeek(mi) {
   toast('Week ' + (next + 1) + ' opens tomorrow at midnight.');
 }
 
+// Removes expired unlock timestamps so a week that has opened can
+// never accidentally be re-locked if storage changes later.
+function refreshUnlockState() {
+  var changed = false;
+  for (var mi = 1; mi < COURSE.modules.length; mi++) {
+    var u = weekUnlocks[mi];
+    if (typeof u === 'number' && Date.now() >= u) {
+      delete weekUnlocks[mi];
+      changed = true;
+    }
+  }
+  if (changed) saveProgress();
+}
+
+// Optional console helper: run debugUnlock() in DevTools to see
+// exactly when each locked week will open.
+function debugUnlock() {
+  console.log('Now:', new Date().toString());
+  console.log('weekUnlocks raw:', weekUnlocks);
+  for (var mi = 1; mi < COURSE.modules.length; mi++) {
+    if (weekUnlocks[mi]) {
+      console.log('Week ' + (mi + 1) + ' opens at', new Date(weekUnlocks[mi]).toString(),
+        '| unlocked now?', Date.now() >= weekUnlocks[mi]);
+    }
+  }
+  console.log('Module 1 unlocked?', isModuleUnlocked(1));
+}
+
 /* ============================================================
    WEEK GATE BANNER + COUNTDOWN
    ============================================================ */
 function renderWeekGateBanner() {
+  refreshUnlockState();
   var banner = document.getElementById('week-gate-banner');
   if (!banner) return;
   var now = Date.now();
@@ -5370,6 +5467,7 @@ function startCountdown(targetMs) {
     if (diff <= 0) {
       el.textContent = 'now available';
       stopCountdown();
+      refreshUnlockState();
       renderModules();
       renderSidebar();
       renderWeekGateBanner();
@@ -5431,8 +5529,10 @@ function logout() {
 function enterCourse() {
   document.getElementById('auth-view').classList.add('hidden');
   document.getElementById('course-shell').classList.remove('hidden');
-  document.getElementById('nav-user').textContent = currentUser.name;
+  var firstName = (currentUser.name || '').trim().split(/\s+/)[0] || currentUser.email.split('@')[0];
+  document.getElementById('nav-user').textContent = firstName;
   document.getElementById('nav-logout').classList.remove('hidden');
+  refreshUnlockState();
   renderSummary();
   renderModules();
   renderSidebar();
@@ -5454,12 +5554,15 @@ function renderModules() {
   document.getElementById('course-modules').innerHTML = COURSE.modules.map(function(m, mi) {
     var unlocked = isModuleUnlocked(mi);
     var unlockAt = moduleUnlockTime(mi);
-    var headerBadge = unlocked ? '' :
-      '<span style="font-size:11px;color:var(--muted);font-weight:normal;margin-left:8px;">🔒 ' +
-      (unlockAt ? 'Opens ' + formatDate(unlockAt) : 'Locked') + '</span>';
+    var doneCount = m.activities.filter(function(a) { return completed.has(a.id); }).length;
+    var badge = unlocked
+      ? '<span style="font-size:11px;color:var(--muted);font-weight:normal;margin-left:8px;">' +
+        doneCount + '/' + m.activities.length + ' done</span>'
+      : '<span style="font-size:11px;color:var(--muted);font-weight:normal;margin-left:8px;">🔒 ' +
+        (unlockAt ? 'Opens ' + formatDate(unlockAt) : 'Locked') + '</span>';
     return '<div class="module-card">' +
       '<div class="module-header" onclick="toggleModule(' + mi + ')">' +
-      '<span>' + escapeHTML(m.title) + headerBadge + '</span><span>▾</span></div>' +
+      '<span>' + escapeHTML(m.title) + badge + '</span><span>▾</span></div>' +
       '<div class="activities">' +
       m.activities.map(function(a, ai) {
         var idx = flatIndex(mi, ai);
@@ -5512,6 +5615,7 @@ function closeSidebar() { document.getElementById('sidebar-menu').classList.remo
    9. VIEWS
    ============================================================ */
 function showOutline() {
+  refreshUnlockState();
   document.getElementById('outline-view').style.display = 'block';
   document.getElementById('reader-view').classList.remove('active');
   document.getElementById('grades-view').classList.remove('active');
@@ -5530,6 +5634,7 @@ function showGrades() {
    10. READER
    ============================================================ */
 function openActivity(idx) {
+  refreshUnlockState();
   if (!isActivityUnlocked(idx)) {
     var a0 = allActivities()[idx];
     var mi = a0 ? a0.moduleIndex : 0;
@@ -5783,6 +5888,19 @@ document.addEventListener('submit', function (e) {
           btn.textContent = 'Submitted ✓';
           status.textContent = 'Thank you — your project has been received by LOGI. A confirmation has been sent to your email.';
           status.style.color = 'var(--success)';
+
+          // Auto-complete the project and unlock the next activity
+          var act = allActivities().filter(function(x) { return x.id === projectId; })[0];
+          if (act) {
+            completed.add(projectId);
+            maybeScheduleNextWeek(act.moduleIndex);
+            saveProgress();
+            updateNav();
+            renderModules();
+            renderSidebar();
+            renderSummary();
+            renderWeekGateBanner();
+          }
         } else {
           throw new Error((data && data.message) || 'Submission failed');
         }
@@ -5810,6 +5928,7 @@ function updateNav() {
   if (!a) return;
   var done = completed.has(a.id);
   var btn = document.getElementById('btn-done');
+  btn.style.display = (a.type === 'quiz' || a.type === 'project') ? 'none' : '';
   btn.textContent = done ? '✓ Completed' : 'Mark as Complete';
   btn.classList.toggle('done', done);
 }
@@ -5821,6 +5940,7 @@ function navNext() {
 function toggleMarkDone() {
   var a = allActivities()[currentActivityIndex];
   if (!a) return;
+  if (a.type === 'quiz' || a.type === 'project') return;
   if (completed.has(a.id)) {
     completed.delete(a.id);
   } else {
@@ -5881,6 +6001,26 @@ function renderGrades() {
       '<td>' + (s == null ? 'Not attempted' : 'Attempted') + '</td></tr>';
   }).join('');
 }
+
+/* ============================================================
+   14. RE-CHECK ON TAB FOCUS / VISIBILITY
+   ============================================================ */
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden && currentUser) {
+    refreshUnlockState();
+    renderModules();
+    renderSidebar();
+    renderWeekGateBanner();
+  }
+});
+window.addEventListener('focus', function () {
+  if (currentUser) {
+    refreshUnlockState();
+    renderModules();
+    renderSidebar();
+    renderWeekGateBanner();
+  }
+});
 </script>
 </body>
 </html>
