@@ -11,10 +11,10 @@
 body{margin:0;font:15px/1.6 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;min-height:100vh}
 a{text-decoration:none;color:var(--ink)}
 .hidden{display:none !important}
-.muted-light{opacity:.8}
+.muted-light{opacity:.85}
 .static{cursor:default}
 
-/* ===== TOP NAVIGATION (matches Next button pink, clean on all devices) ===== */
+/* ===== TOP NAVIGATION ===== */
 .top-nav{
   background:var(--p);
   color:#fff;
@@ -34,16 +34,51 @@ a{text-decoration:none;color:var(--ink)}
 .top-nav a{color:#fff;cursor:pointer;font-size:14px;white-space:nowrap}
 .top-nav a:hover{opacity:.85}
 
-.layout{display:flex;flex:1;position:relative}
-.main-area{flex:1;padding:30px;display:flex;flex-direction:column}
+/* ===== MAIN LAYOUT ===== */
+.layout{display:flex;flex:1;position:relative;min-height:0}
+.main-area{flex:1;padding:30px;display:flex;flex-direction:column;min-width:0}
 .container,#reader-view,#grades-view{max-width:960px;margin:0 auto;width:100%}
 
-/* ===== SIDEBAR ===== */
-.sidebar{width:320px;background:#fff;border-right:1px solid var(--line);display:none;flex-direction:column;height:calc(100vh - 52px);position:sticky;top:52px;overflow-y:auto;z-index:90}
+/* ===== FIXED COURSE MENU (SIDEBAR) ===== */
+.sidebar{
+  width:320px;
+  background:#fff;
+  border-right:1px solid var(--line);
+  display:none;
+  flex-direction:column;
+  position:fixed;
+  top:52px;
+  left:0;
+  bottom:0;
+  height:calc(100vh - 52px);
+  overflow-y:auto;
+  z-index:90;
+  box-shadow:2px 0 12px rgba(0,0,0,.06);
+}
 .sidebar.active{display:flex}
-.sidebar-header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.sidebar-header{
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
 .side-module{border-bottom:1px solid var(--line)}
-.side-module-header{padding:12px 16px;font-weight:600;cursor:pointer;background:#fafafa;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.side-module-header{
+  padding:12px 16px;
+  font-weight:600;
+  cursor:pointer;
+  background:#fafafa;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+}
 .side-activities{display:none}
 .side-module.open .side-activities{display:block}
 .side-activity{padding:10px 18px 10px 28px;font-size:13px;color:#0056b3;cursor:pointer}
@@ -52,9 +87,10 @@ a{text-decoration:none;color:var(--ink)}
 .sidebar-overlay{display:none;position:fixed;inset:52px 0 0;background:#0008;z-index:85}
 .sidebar-overlay.active{display:block}
 
+/* ===== HOME / OUTLINE ===== */
 .course-title{font-size:26px;margin:0 0 10px;color:#222}
 .subline{color:var(--muted);margin:0 0 20px}
-.callout{background:var(--warn);border-left:4px solid #438bd5;padding:14px 18px;margin:18px 0}
+.callout{background:var(--warn);border-left:4px solid #438bd5;padding:14px 18px;margin:18px 0;border-radius:6px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin:16px 0}
 .card table{width:100%;border-collapse:collapse}
 .card th,.card td{padding:9px;border:1px solid #e6e2e9;text-align:left}
@@ -64,10 +100,21 @@ a{text-decoration:none;color:var(--ink)}
 .summary-tile b{font-size:22px;color:var(--pd);display:block}
 .summary-tile span{font-size:12px;color:var(--muted)}
 
-/* ===== WEEK ACCORDION MENU ===== */
+/* ===== WEEK ACCORDION MENU (HOME PAGE) ===== */
 #course-modules{display:flex;flex-direction:column;gap:10px}
 .module-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
-.module-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;font-weight:600;font-size:15px;gap:10px;transition:background .2s}
+.module-header{
+  padding:14px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  background:#fff;
+  font-weight:600;
+  font-size:15px;
+  gap:10px;
+  transition:background .2s;
+}
 .module-header:hover{background:#faf7fb}
 .module-header .module-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .module-meta{font-size:12px;color:var(--muted);font-weight:400}
@@ -83,6 +130,7 @@ a{text-decoration:none;color:var(--ink)}
 .badge-done{display:none;color:var(--success);font-size:12px}
 .badge-done.show{display:inline-block}
 
+/* ===== READER / GRADES ===== */
 #reader-view,#grades-view{display:none;background:#fff;border-radius:8px;box-shadow:0 2px 10px #0000000c;padding:36px;min-height:75vh}
 #reader-view.active,#grades-view.active{display:block}
 .reader-title{font-size:24px;margin:0 0 24px;color:#222;border-bottom:2px solid var(--p);padding-bottom:12px}
@@ -122,6 +170,8 @@ a{text-decoration:none;color:var(--ink)}
 .grade-pass{color:var(--success);font-weight:bold}
 .grade-fail{color:var(--error);font-weight:bold}
 .grade-pending{color:var(--muted)}
+
+/* ===== AUTH ===== */
 .auth-wrap{max-width:620px;margin:44px auto;padding:18px;width:100%}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px #30203912;padding:32px}
 .auth-brand{font-size:28px;font-weight:900;color:var(--brand)}
@@ -140,7 +190,7 @@ a{text-decoration:none;color:var(--ink)}
 .mobile-menu-btn{display:none;background:var(--p);color:#fff;border:0;padding:8px 12px;border-radius:6px;margin-bottom:12px;cursor:pointer}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--success);color:#fff;padding:12px 18px;border-radius:6px;display:none;z-index:200}
 
-/* ============ PROJECT SUBMISSION FORM ============ */
+/* ===== PROJECT SUBMISSION FORM ===== */
 .project-submit-form{background:#faf7fb;border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}
 .project-submit-form .form-group{margin-bottom:14px}
 .project-submit-form label{display:block;font-weight:600;margin-bottom:5px;font-size:13px;color:var(--ink)}
@@ -169,7 +219,7 @@ a{text-decoration:none;color:var(--ink)}
   .top-nav a{font-size:13px;padding:5px 10px;background:rgba(255,255,255,.16);border-radius:6px}
   .top-nav .static{background:none;padding:0;opacity:.9}
   .main-area{padding:14px}
-  .sidebar{position:fixed;top:0;left:0;bottom:0;height:100vh;transform:translateX(-100%);transition:transform .25s;box-shadow:2px 0 10px #0002;z-index:120}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:320px;height:100vh;transform:translateX(-100%);transition:transform .25s;z-index:120}
   .sidebar.active{transform:translateX(0)}
   .mobile-menu-btn{display:inline-block}
   #reader-view,#grades-view{padding:20px}
@@ -193,6 +243,9 @@ a{text-decoration:none;color:var(--ink)}
   .project-submit-form{padding:14px}
   .activity-title{font-size:13.5px}
 }
+@media(min-width:801px){
+  .layout.sidebar-open .main-area{ margin-left:320px; }
+}
 @media print{
   .lesson-visual{break-inside:avoid;box-shadow:none}
   .project-submit-form{display:none}
@@ -202,7 +255,10 @@ a{text-decoration:none;color:var(--ink)}
 <body>
 
 <header class="top-nav">
-  <div><b>LOGI LMS</b> <span class="muted-light">| Certificate in Biblical Studies</span></div>
+  <div class="brand-wrap">
+    <span class="brand-title"><b>LOGI LMS</b></span>
+    <span class="brand-sub">Certificate in Biblical Studies</span>
+  </div>
   <nav class="links">
     <a onclick="showOutline()">Course Outline</a>
     <a onclick="showGrades()">Grades</a>
@@ -252,12 +308,13 @@ a{text-decoration:none;color:var(--ink)}
 
   <main class="main-area">
     <div id="outline-view" class="container">
+      <button class="mobile-menu-btn" onclick="openSidebar()">☰ Course Menu</button>
       <h1 class="course-title">Certificate in Biblical Studies</h1>
       <p class="subline">3 months · 12 weeks · Online and self-paced · School of Theology and Ministry · LOGI</p>
 
       <div class="callout">
         <b>Welcome to Biblical Studies.</b>
-        <p>This course develops a responsible, context-aware understanding of the Bible and its message. Work through three lecture notes each week, followed by that week's assessment. The next week opens 72 hours after you complete the third lecture of the current week. Complete the three projects and final reflection as additional course requirements. The programme is educational and does not replace the guidance of a local church or qualified pastoral leadership.</p>
+        <p>This course develops a responsible, context-aware understanding of the Bible and its message. Work through three lecture notes each week, followed by that week's assessment. The next week opens the day after you complete the current week. Complete the three projects and final reflection as additional course requirements. The programme is educational and does not replace the guidance of a local church or qualified pastoral leadership.</p>
       </div>
 
       <div id="course-summary" class="course-summary"></div>
@@ -279,13 +336,13 @@ a{text-decoration:none;color:var(--ink)}
       <div class="card">
         <h2>Assessment Structure</h2>
         <table>
-          <tr><th>Assessment component</th><th>Weight</th></tr>
-          <tr><td>Project 1 — Understanding the Old Testament</td><td>20%</td></tr>
-          <tr><td>Project 2 — Biblical Interpretation and Application</td><td>20%</td></tr>
-          <tr><td>Project 3 — Christian Living and Ministry</td><td>25%</td></tr>
-          <tr><td>Weekly module quizzes and knowledge checks</td><td>25%</td></tr>
-          <tr><td>Final programme reflection</td><td>10%</td></tr>
-          <tr><th>Total</th><th>100%</th></tr>
+          <tr><th>Assessment component</th><th>Weight</th><th>When</th></tr>
+          <tr><td>Project 1 — Understanding the Old Testament</td><td>20%</td><td>End of Month 1 (after Week 4)</td></tr>
+          <tr><td>Project 2 — Biblical Interpretation and Application</td><td>20%</td><td>End of Month 2 (after Week 8)</td></tr>
+          <tr><td>Project 3 — Christian Living and Ministry</td><td>25%</td><td>End of Month 3 (after Week 12)</td></tr>
+          <tr><td>Weekly module quizzes and knowledge checks</td><td>25%</td><td>End of each week</td></tr>
+          <tr><td>Final programme reflection</td><td>10%</td><td>End of Month 3 (after Week 12)</td></tr>
+          <tr><th>Total</th><th>100%</th><th></th></tr>
         </table>
         <p><b>Suggested programme pass mark: 50%.</b> The Grades page currently reports weekly quiz results. Project marking and the weighted final programme grade require academic assessment through LOGI's official process; they are not automatically calculated by this course page.</p>
       </div>
@@ -305,6 +362,7 @@ a{text-decoration:none;color:var(--ink)}
     </div>
 
     <div id="grades-view">
+      <button class="mobile-menu-btn" onclick="openSidebar()">☰ Course Menu</button>
       <h1 class="course-title">My Grades</h1>
       <p>Each weekly assessment follows the three lecture notes for that week and has a pass mark of 50%. You may retry an assessment. Your best result is displayed.</p>
       <table class="grades-table">
@@ -5608,9 +5666,16 @@ function renderSidebar() {
       '</div></div>';
   }).join('');
 }
-function openSidebar()  { document.getElementById('sidebar-menu').classList.add('active'); document.getElementById('sidebar-overlay').classList.add('active'); }
-function closeSidebar() { document.getElementById('sidebar-menu').classList.remove('active'); document.getElementById('sidebar-overlay').classList.remove('active'); }
-
+function openSidebar()  {
+  document.getElementById('sidebar-menu').classList.add('active');
+  document.getElementById('sidebar-overlay').classList.add('active');
+  document.getElementById('course-shell').classList.add('sidebar-open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar-menu').classList.remove('active');
+  document.getElementById('sidebar-overlay').classList.remove('active');
+  document.getElementById('course-shell').classList.remove('sidebar-open');
+}
 /* ============================================================
    9. VIEWS
    ============================================================ */
