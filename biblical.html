@@ -5425,12 +5425,7 @@ function renderLesson(a) {
 
   var projectFormHTML = isProject
     ? '<h3>Project submission</h3>' +
-      '<form class="project-submit-form" data-project="' + escapeHTML(a.id) + '" ' +
-      'action="https://formsubmit.co/registrar@logi.education" method="POST" enctype="multipart/form-data">' +
-        '<input type="hidden" name="_subject" value="Project Submission - ' + escapeHTML(a.title) + '">' +
-        '<input type="hidden" name="_captcha" value="false">' +
-        '<input type="hidden" name="_template" value="table">' +
-        '<input type="hidden" name="_next" value="https://www.logi.education/thank-you">' +
+      '<form class="project-submit-form" data-project="' + escapeHTML(a.id) + '">' +
         '<input type="hidden" name="Project ID" value="' + escapeHTML(a.id) + '">' +
         '<input type="hidden" name="Project Title" value="' + escapeHTML(a.title) + '">' +
         '<div class="form-group">' +
@@ -5498,12 +5493,7 @@ function renderProject(a) {
 
   var formHTML =
     '<h3>Project submission</h3>' +
-    '<form class="project-submit-form" data-project="' + escapeHTML(a.id) + '" ' +
-    'action="https://formsubmit.co/registrar@logi.education" method="POST" enctype="multipart/form-data">' +
-      '<input type="hidden" name="_subject" value="Project Submission - ' + escapeHTML(a.title) + '">' +
-      '<input type="hidden" name="_captcha" value="false">' +
-      '<input type="hidden" name="_template" value="table">' +
-      '<input type="hidden" name="_next" value="https://www.logi.education/thank-you">' +
+    '<form class="project-submit-form" data-project="' + escapeHTML(a.id) + '">' +
       '<input type="hidden" name="Project ID" value="' + escapeHTML(a.id) + '">' +
       '<input type="hidden" name="Project Title" value="' + escapeHTML(a.title) + '">' +
       '<div class="form-group">' +
@@ -5524,6 +5514,7 @@ function renderProject(a) {
         '<textarea name="Notes" placeholder="Anything the assessor should know"></textarea>' +
       '</div>' +
       '<button type="submit" class="submit-quiz-btn project-submit-btn">Submit Project</button>' +
+      '<p class="project-submit-status" style="margin-top:12px;"></p>' +
     '</form>';
 
   return '<div class="callout"><b>Week ' + a.week + ' · Project ' + a.num + '</b>' +
@@ -5545,6 +5536,85 @@ function renderQuiz(a) {
     }).join('') +
     '<button class="submit-quiz-btn" onclick="submitQuiz(\'' + a.id + '\')">Submit Assessment</button>';
 }
+
+/* ============================================================
+   PROJECT SUBMISSION (Google Apps Script → Drive + Sheet)
+   ============================================================ */
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwA2QdiWlAwfJLnrwoTV5v56CiuNY6jO5nguKZ3YJIxDPUnzX-LGrpUikNvdduErW0UZg/exec';
+
+document.addEventListener('submit', function (e) {
+  var form = e.target.closest('.project-submit-form');
+  if (!form) return;
+  e.preventDefault();
+
+  var btn = form.querySelector('.project-submit-btn');
+  var status = form.querySelector('.project-submit-status');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  status.textContent = '';
+  status.style.color = '';
+
+  var projectId = form.dataset.project;
+  var projectTitle = form.querySelector('input[name="Project Title"]').value;
+  var studentName = form.querySelector('input[name="Student Name"]').value.trim();
+  var email = form.querySelector('input[name="Email"]').value.trim();
+  var notes = form.querySelector('textarea[name="Notes"]').value.trim();
+  var fileInput = form.querySelector('input[name="Project File"]');
+  var file = fileInput.files[0];
+
+  function fail(msg) {
+    btn.disabled = false;
+    btn.textContent = 'Submit Project';
+    status.textContent = msg;
+    status.style.color = 'var(--error)';
+  }
+
+  if (!studentName) { fail('Please enter your full name.'); return; }
+  if (!email) { fail('Please enter your email address.'); return; }
+  if (!file) { fail('Please attach your project file.'); return; }
+  if (file.size > 5 * 1024 * 1024) { fail('File too large. Max 5 MB.'); return; }
+
+  var reader = new FileReader();
+  reader.onload = function () {
+    var base64 = reader.result.split(',')[1];
+
+    var payload = {
+      formType: 'project_submission',
+      projectId: projectId,
+      projectTitle: projectTitle,
+      studentName: studentName,
+      email: email,
+      notes: notes,
+      fileBase64: base64,
+      fileName: file.name,
+      fileType: file.type || 'application/octet-stream'
+    };
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.status === 'success') {
+          form.querySelectorAll('input, textarea, button').forEach(function (el) { el.disabled = true; });
+          btn.textContent = 'Submitted ✓';
+          status.textContent = 'Thank you — your project has been received by LOGI. A confirmation has been sent to your email.';
+          status.style.color = 'var(--success)';
+        } else {
+          throw new Error((data && data.message) || 'Submission failed');
+        }
+      })
+      .catch(function (err) {
+        fail('Submission failed: ' + (err.message || 'Please try again.'));
+      });
+  };
+  reader.onerror = function () {
+    fail('Could not read the file. Please try again.');
+  };
+  reader.readAsDataURL(file);
+});
   
 /* ============================================================
    10. NAVIGATION
