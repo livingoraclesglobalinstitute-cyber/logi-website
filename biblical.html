@@ -24,83 +24,119 @@ a{text-decoration:none;color:var(--ink)}
   align-items:center;
   position:sticky;
   top:0;
-  z-index:110;
+  z-index:120;
   gap:12px;
 }
 .top-nav .brand-wrap{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.25}
 .top-nav .brand-title{font-weight:700}
 .top-nav .brand-sub{font-size:12px;opacity:.88;font-weight:400}
-.top-nav .links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top-nav .links{display:flex;gap:8px;align-items:center}
 .top-nav a,.top-nav .menu-btn{
   color:#fff;cursor:pointer;font-size:13.5px;white-space:nowrap;
-  padding:6px 11px;border-radius:6px;background:rgba(255,255,255,.16);
-  border:0;font-family:inherit;display:inline-flex;align-items:center;gap:4px;
+  padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.18);
+  border:0;font-family:inherit;display:inline-flex;align-items:center;gap:5px;
+  font-weight:600;
 }
-.top-nav a:hover,.top-nav .menu-btn:hover{background:rgba(255,255,255,.28)}
-.top-nav .user-chip{
-  background:rgba(255,255,255,.18);
-  padding:5px 10px;border-radius:20px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;
-}
-.top-nav .user-chip .avatar{
-  width:20px;height:20px;border-radius:50%;background:#fff;color:var(--pd);
-  font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;
-}
-
-/* ===== DROPDOWN COURSE MENU IN TOP BAR ===== */
-.nav-dropdown{position:relative}
-.nav-dropdown .dropdown-panel{
-  display:none;
-  position:absolute;
-  right:0;
-  top:calc(100% + 8px);
-  width:min(92vw,360px);
-  max-height:70vh;
-  overflow-y:auto;
-  background:#fff;
-  color:var(--ink);
-  border:1px solid var(--line);
-  border-radius:10px;
-  box-shadow:0 12px 32px rgba(0,0,0,.16);
-  z-index:200;
-  padding:6px 0;
-}
-.nav-dropdown.open .dropdown-panel{display:block}
-.dropdown-panel .side-module{border-bottom:1px solid var(--line)}
-.dropdown-panel .side-module:last-child{border-bottom:none}
-.dropdown-panel .side-module-header{
-  padding:10px 14px;font-weight:600;cursor:pointer;background:#fafafa;
-  display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;
-}
-.dropdown-panel .side-module-header:hover{background:#f5eef2}
-.dropdown-panel .side-activities{display:none}
-.dropdown-panel .side-module.open .side-activities{display:block}
-.dropdown-panel .side-activity{padding:9px 16px 9px 26px;font-size:13px;color:#0056b3;cursor:pointer;border-top:1px solid #f4f4f6}
-.dropdown-panel .side-activity:hover{background:#f2f7ff}
-.dropdown-panel .side-activity.active{background:#e3f2fd;font-weight:bold}
-.dropdown-panel .side-activity.done{color:var(--success)}
-.dropdown-panel .side-activity.locked{opacity:.45;cursor:not-allowed;color:var(--muted)}
+.top-nav a:hover,.top-nav .menu-btn:hover{background:rgba(255,255,255,.30)}
 
 /* ===== MAIN LAYOUT ===== */
 .layout{display:flex;flex:1;position:relative;min-height:0}
 .main-area{flex:1;padding:30px;display:flex;flex-direction:column;min-width:0}
 .container,#reader-view,#grades-view{max-width:960px;margin:0 auto;width:100%}
 
-/* ===== FIXED SIDEBAR (still used on mobile slide-over) ===== */
+/* ===== FIXED SIDE COURSE MENU ===== */
 .sidebar{
-  width:320px;background:#fff;border-right:1px solid var(--line);
-  display:none;flex-direction:column;position:fixed;top:52px;left:0;bottom:0;
-  height:calc(100vh - 52px);overflow-y:auto;z-index:90;box-shadow:2px 0 12px rgba(0,0,0,.06);
+  width:310px;
+  background:#fff;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  height:100vh;
+  overflow-y:auto;
+  z-index:140;
+  box-shadow:2px 0 16px rgba(0,0,0,.12);
+  transform:translateX(-100%);
+  transition:transform .25s ease;
 }
-.sidebar.active{display:flex}
-.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff;position:sticky;top:0;z-index:2}
+.sidebar.active{transform:translateX(0)}
+.sidebar-header{
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--p);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+.sidebar-header b{font-size:15px}
+.sidebar-header button{
+  background:rgba(255,255,255,.2);
+  border:0;color:#fff;
+  width:30px;height:30px;border-radius:50%;
+  font-size:15px;cursor:pointer;
+}
+.sidebar-header button:hover{background:rgba(255,255,255,.32)}
+
+/* Profile card inside sidebar */
+.side-profile{
+  padding:16px 18px;border-bottom:1px solid var(--line);
+  background:#fcfafd;display:flex;align-items:center;gap:12px;
+}
+.side-avatar{
+  width:40px;height:40px;border-radius:50%;background:var(--p);
+  color:#fff;font-weight:800;font-size:16px;display:flex;
+  align-items:center;justify-content:center;flex-shrink:0;
+}
+.side-profile-info{min-width:0;flex:1}
+.side-profile-name{font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-profile-email{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Quick links inside sidebar */
+.side-nav-links{padding:6px 0;border-bottom:1px solid var(--line)}
+.side-nav-item{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 18px;font-size:14px;font-weight:600;color:var(--ink);
+  cursor:pointer;border-left:3px solid transparent;
+}
+.side-nav-item:hover{background:#faf7fb;color:var(--pd)}
+.side-nav-item.active{background:#fff0f6;color:var(--pd);border-left-color:var(--p)}
+
+/* Progress bar inside sidebar */
+.side-progress-box{padding:14px 18px;border-bottom:1px solid var(--line);background:#fff}
+.side-progress-box .label{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.side-progress-box .label b{color:var(--pd)}
+.side-progress-bar{height:8px;background:#eee;border-radius:99px;overflow:hidden}
+.side-progress-fill{height:100%;background:var(--p);border-radius:99px;transition:width .3s}
+
+/* Week accordion inside sidebar */
 .side-module{border-bottom:1px solid var(--line)}
-.side-module-header{padding:12px 16px;font-weight:600;cursor:pointer;background:#fafafa;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.side-module-header{
+  padding:11px 16px;font-weight:600;cursor:pointer;background:#fafafa;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;
+}
+.side-module-header:hover{background:#f5eef2}
 .side-activities{display:none}
 .side-module.open .side-activities{display:block}
-.side-activity{padding:10px 18px 10px 28px;font-size:13px;color:#0056b3;cursor:pointer}
+.side-activity{
+  padding:9px 16px 9px 26px;font-size:13px;color:#0056b3;cursor:pointer;
+  border-top:1px solid #f4f4f6;
+}
+.side-activity:hover{background:#f2f7ff}
 .side-activity.active{background:#e3f2fd;font-weight:bold}
 .side-activity.done{color:var(--success)}
-.sidebar-overlay{display:none;position:fixed;inset:52px 0 0;background:#0008;z-index:85}
+.side-activity.locked{opacity:.45;cursor:not-allowed;color:var(--muted)}
+
+/* Overlay */
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;background:#0008;z-index:130;
+}
 .sidebar-overlay.active{display:block}
 
 /* ===== HOME / OUTLINE ===== */
@@ -131,7 +167,11 @@ a{text-decoration:none;color:var(--ink)}
 /* ===== WEEK ACCORDION MENU (HOME PAGE) ===== */
 #course-modules{display:flex;flex-direction:column;gap:10px}
 .module-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
-.module-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;font-weight:600;font-size:15px;gap:10px;transition:background .2s}
+.module-header{
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;background:#fff;font-weight:600;font-size:15px;gap:10px;
+  transition:background .2s;
+}
 .module-header:hover{background:#faf7fb}
 .module-header .module-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .module-meta{font-size:12px;color:var(--muted);font-weight:400}
@@ -204,7 +244,7 @@ a{text-decoration:none;color:var(--ink)}
 .auth-submit{width:100%;padding:12px;border:0;border-radius:6px;background:var(--pd);color:#fff;font-weight:800;margin-top:18px;cursor:pointer}
 .auth-error{color:var(--error);font-size:13px;min-height:18px}
 .auth-note{font-size:12px;border-top:1px solid var(--line);padding-top:14px}
-.mobile-menu-btn{display:none;background:var(--p);color:#fff;border:0;padding:8px 12px;border-radius:6px;margin-bottom:12px;cursor:pointer}
+.mobile-menu-btn{display:none}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--success);color:#fff;padding:12px 18px;border-radius:6px;display:none;z-index:200}
 
 /* ===== PROJECT SUBMISSION FORM ===== */
@@ -229,13 +269,12 @@ a{text-decoration:none;color:var(--ink)}
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:800px){
-  .top-nav{padding:10px 12px;flex-wrap:wrap;align-items:center}
-  .top-nav .brand-wrap{width:100%;justify-content:space-between;padding-bottom:6px}
+  .top-nav{padding:10px 14px;gap:8px}
   .top-nav .brand-sub{display:none}
-  .top-nav .links{width:100%;justify-content:flex-start;gap:6px;padding-top:6px;flex-wrap:wrap}
-  .top-nav a,.top-nav .menu-btn{font-size:12.5px;padding:5px 9px}
-  .nav-dropdown .dropdown-panel{right:auto;left:0}
+  .top-nav .links{gap:6px}
+  .top-nav a,.top-nav .menu-btn{font-size:13px;padding:6px 10px}
   .main-area{padding:14px}
+  .sidebar{width:86%;max-width:320px}
   #reader-view,#grades-view{padding:20px}
   .nav-bar{flex-wrap:wrap}
   .nav-btn{padding:10px 12px}
@@ -260,6 +299,7 @@ a{text-decoration:none;color:var(--ink)}
 @media print{
   .lesson-visual{break-inside:avoid;box-shadow:none}
   .project-submit-form{display:none}
+  .sidebar,.sidebar-overlay,.top-nav{display:none}
 }
 </style>
 </head>
@@ -270,24 +310,8 @@ a{text-decoration:none;color:var(--ink)}
     <span class="brand-title"><b>LOGI LMS</b></span>
     <span class="brand-sub">Certificate in Biblical Studies</span>
   </div>
-
   <nav class="links">
-    <div class="nav-dropdown" id="course-menu-dropdown">
-      <button class="menu-btn" onclick="toggleCourseMenu(event)">☰ Course Menu ▾</button>
-      <div class="dropdown-panel">
-        <div id="course-menu-content"></div>
-      </div>
-    </div>
-
-    <a onclick="showProgress()">Progress</a>
-    <a onclick="showOutline()">Course Outline</a>
-    <a onclick="showGrades()">Grades</a>
-
-    <span class="user-chip" id="nav-user">
-      <span class="avatar" id="nav-user-avatar"></span>
-      <span id="nav-user-text"></span>
-    </span>
-
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
     <a id="nav-logout" onclick="logout()" class="hidden">Log out</a>
   </nav>
 </header>
@@ -326,14 +350,17 @@ a{text-decoration:none;color:var(--ink)}
 
 <div class="layout hidden" id="course-shell">
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
   <aside class="sidebar" id="sidebar-menu">
-    <div class="sidebar-header"><b>Course Menu</b><button onclick="closeSidebar()">✕</button></div>
+    <div class="sidebar-header">
+      <b>Course Menu</b>
+      <button onclick="closeSidebar()">✕</button>
+    </div>
     <div id="sidebar-content"></div>
   </aside>
 
   <main class="main-area">
     <div id="outline-view" class="container">
-      <button class="mobile-menu-btn" onclick="openSidebar()">☰ Course Menu</button>
       <h1 class="course-title">Certificate in Biblical Studies</h1>
       <p class="subline">3 months · 12 weeks · Online and self-paced · School of Theology and Ministry · LOGI</p>
 
@@ -376,7 +403,6 @@ a{text-decoration:none;color:var(--ink)}
     </div>
 
     <div id="reader-view">
-      <button class="mobile-menu-btn" onclick="openSidebar()">☰ Course Menu</button>
       <h1 class="reader-title" id="reader-title"></h1>
       <div class="lesson-content" id="reader-body"></div>
       <div class="nav-bar">
@@ -387,20 +413,18 @@ a{text-decoration:none;color:var(--ink)}
     </div>
 
     <div id="grades-view">
-      <button class="mobile-menu-btn" onclick="openSidebar()">☰ Course Menu</button>
-      <h1 class="course-title">My Grades</h1>
+      <h1 class="course-title">My Grades &amp; Progress</h1>
+      <div id="grade-summary"></div>
       <p>Each weekly assessment follows the three lecture notes for that week and has a pass mark of 50%. You may retry an assessment. Your best result is displayed.</p>
       <table class="grades-table">
         <thead><tr><th>Assessment</th><th>Best score</th><th>Grade</th><th>Status</th></tr></thead>
         <tbody id="grades-body"></tbody>
       </table>
-      <div id="grade-summary"></div>
     </div>
   </main>
 </div>
 
 <div id="toast" class="toast"></div>
-
 <script>
 /* ============================================================
    1. VISUALS
@@ -5602,24 +5626,17 @@ function handleRegister(e) {
 }
 function logout() {
   stopCountdown();
+  closeSidebar();
   currentUser = null;
   progressKey = null;
   document.getElementById('course-shell').classList.add('hidden');
   document.getElementById('auth-view').classList.remove('hidden');
-  document.getElementById('nav-user-text').textContent = '';
   document.getElementById('nav-logout').classList.add('hidden');
-  closeCourseMenu();
 }
 function enterCourse() {
   document.getElementById('auth-view').classList.add('hidden');
   document.getElementById('course-shell').classList.remove('hidden');
-
-  var fullName = (currentUser.name || '').trim();
-  var first = fullName.split(/\s+/)[0] || currentUser.email.split('@')[0];
-  document.getElementById('nav-user-avatar').textContent = (first[0] || 'U').toUpperCase();
-  document.getElementById('nav-user-text').textContent = first + ' · ' + currentUser.email;
   document.getElementById('nav-logout').classList.remove('hidden');
-
   refreshUnlockState();
   renderSummary();
   renderModules();
@@ -5628,7 +5645,7 @@ function enterCourse() {
 }
 
 /* ============================================================
-   8. OUTLINE / SIDEBAR / DROPDOWN COURSE MENU
+   8. OUTLINE / SIDEBAR
    ============================================================ */
 function renderSummary() {
   var doneCount = allActivities().filter(function(a) { return completed.has(a.id); }).length;
@@ -5637,30 +5654,6 @@ function renderSummary() {
     '<div class="summary-tile"><b>' + COURSE.modules.length + '</b><span>Weeks</span></div>' +
     '<div class="summary-tile"><b>' + doneCount + '/' + total + '</b><span>Completed</span></div>' +
     '<div class="summary-tile"><b>' + COURSE.passMark + '%</b><span>Pass mark</span></div>';
-}
-
-function buildCourseMenuHTML() {
-  return COURSE.modules.map(function(m, mi) {
-    var unlocked = isModuleUnlocked(mi);
-    var unlockAt = moduleUnlockTime(mi);
-    var headerBadge = unlocked ? '' :
-      ' <span style="font-size:10px;color:var(--muted);">🔒' +
-      (unlockAt ? ' ' + formatDate(unlockAt) : '') + '</span>';
-    return '<div class="side-module' + (unlocked ? '' : ' open') + '">' +
-      '<div class="side-module-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
-      escapeHTML(m.title) + headerBadge + '</div>' +
-      '<div class="side-activities">' +
-      m.activities.map(function(a, ai) {
-        var idx = flatIndex(mi, ai);
-        var open = isActivityUnlocked(idx);
-        var done = completed.has(a.id);
-        var cls = 'side-activity' + (done ? ' done' : '') + (open ? '' : ' locked');
-        return '<div class="' + cls + '" ' +
-          (open ? 'onclick="openActivity(' + idx + '); closeCourseMenu();"' : '') +
-          '>' + escapeHTML(a.title) + (open ? '' : ' 🔒') + '</div>';
-      }).join('') +
-      '</div></div>';
-  }).join('');
 }
 
 function renderModules() {
@@ -5708,26 +5701,78 @@ function toggleModule(mi) {
 }
 
 function renderSidebar() {
-  var html = buildCourseMenuHTML();
-  var sidebarEl = document.getElementById('sidebar-content');
-  if (sidebarEl) sidebarEl.innerHTML = html;
-  var menuEl = document.getElementById('course-menu-content');
-  if (menuEl) menuEl.innerHTML = html;
+  var doneCount = allActivities().filter(function(a) { return completed.has(a.id); }).length;
+  var total = allActivities().length;
+  var pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+  var fullName = (currentUser && currentUser.name || '').trim();
+  var first = fullName.split(/\s+/)[0] || (currentUser ? currentUser.email.split('@')[0] : 'User');
+  var initial = (first[0] || 'U').toUpperCase();
+  var email = currentUser ? currentUser.email : '';
+
+  var activeView = document.getElementById('grades-view').classList.contains('active') ? 'grades'
+    : document.getElementById('reader-view').classList.contains('active') ? 'reader'
+    : 'outline';
+
+  var profileHTML =
+    '<div class="side-profile">' +
+      '<div class="side-avatar">' + escapeHTML(initial) + '</div>' +
+      '<div class="side-profile-info">' +
+        '<div class="side-profile-name">' + escapeHTML(first) + '</div>' +
+        '<div class="side-profile-email">' + escapeHTML(email) + '</div>' +
+      '</div>' +
+    '</div>';
+
+  var linksHTML =
+    '<div class="side-nav-links">' +
+      '<div class="side-nav-item' + (activeView === 'outline' ? ' active' : '') + '" onclick="showOutline(); closeSidebarOnMobile();">Course Outline</div>' +
+      '<div class="side-nav-item' + (activeView === 'grades' ? ' active' : '') + '" onclick="showProgress(); closeSidebarOnMobile();">Progress</div>' +
+      '<div class="side-nav-item' + (activeView === 'grades' ? ' active' : '') + '" onclick="showGrades(); closeSidebarOnMobile();">Grades</div>' +
+    '</div>';
+
+  var progressHTML =
+    '<div class="side-progress-box">' +
+      '<div class="label"><span>Course Progress</span><b>' + doneCount + '/' + total + ' (' + pct + '%)</b></div>' +
+      '<div class="side-progress-bar"><div class="side-progress-fill" style="width:' + pct + '%"></div></div>' +
+    '</div>';
+
+  var weeksHTML = COURSE.modules.map(function(m, mi) {
+    var unlocked = isModuleUnlocked(mi);
+    var unlockAt = moduleUnlockTime(mi);
+    var weekDone = m.activities.filter(function(a) { return completed.has(a.id); }).length;
+    var badge = unlocked
+      ? '<span style="font-size:11px;font-weight:normal;color:var(--muted);">' + weekDone + '/' + m.activities.length + '</span>'
+      : '<span style="font-size:10px;font-weight:normal;color:var(--muted);">🔒' + (unlockAt ? ' ' + formatDate(unlockAt) : '') + '</span>';
+
+    var currentActivityId = currentActivityIndex >= 0 && allActivities()[currentActivityIndex]
+      ? allActivities()[currentActivityIndex].id : null;
+
+    return '<div class="side-module' + (unlocked ? '' : ' open') + '">' +
+      '<div class="side-module-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<span>' + escapeHTML(m.title) + '</span>' + badge +
+      '</div>' +
+      '<div class="side-activities">' +
+      m.activities.map(function(a, ai) {
+        var idx = flatIndex(mi, ai);
+        var open = isActivityUnlocked(idx);
+        var done = completed.has(a.id);
+        var cls = 'side-activity' + (done ? ' done' : '') + (open ? '' : ' locked') + (a.id === currentActivityId ? ' active' : '');
+        return '<div class="' + cls + '" ' +
+          (open ? 'onclick="openActivity(' + idx + '); closeSidebarOnMobile();"' : '') +
+          '>' + escapeHTML(a.title) + (open ? (done ? ' ✓' : '') : ' 🔒') + '</div>';
+      }).join('') +
+      '</div></div>';
+  }).join('');
+
+  var el = document.getElementById('sidebar-content');
+  if (el) el.innerHTML = profileHTML + linksHTML + progressHTML + weeksHTML;
 }
 
-function toggleCourseMenu(e) {
-  if (e) e.stopPropagation();
-  document.getElementById('course-menu-dropdown').classList.toggle('open');
+function toggleSidebar() {
+  var sb = document.getElementById('sidebar-menu');
+  if (sb.classList.contains('active')) closeSidebar();
+  else openSidebar();
 }
-function closeCourseMenu() {
-  var dd = document.getElementById('course-menu-dropdown');
-  if (dd) dd.classList.remove('open');
-}
-document.addEventListener('click', function (e) {
-  var dd = document.getElementById('course-menu-dropdown');
-  if (dd && !dd.contains(e.target)) dd.classList.remove('open');
-});
-
 function openSidebar() {
   document.getElementById('sidebar-menu').classList.add('active');
   document.getElementById('sidebar-overlay').classList.add('active');
@@ -5735,6 +5780,9 @@ function openSidebar() {
 function closeSidebar() {
   document.getElementById('sidebar-menu').classList.remove('active');
   document.getElementById('sidebar-overlay').classList.remove('active');
+}
+function closeSidebarOnMobile() {
+  if (window.innerWidth <= 800) closeSidebar();
 }
 
 /* ============================================================
@@ -5755,6 +5803,7 @@ function showGrades() {
   document.getElementById('grades-view').classList.add('active');
   document.getElementById('grade-summary').innerHTML = '';
   renderGrades();
+  renderSidebar();
 }
 function showProgress() {
   document.getElementById('outline-view').style.display = 'none';
@@ -5767,6 +5816,7 @@ function showProgress() {
     '<div class="callout"><b>Your progress:</b> ' + done + ' of ' + total +
     ' activities completed (' + pct + '%).</div>';
   renderGrades();
+  renderSidebar();
 }
 
 /* ============================================================
@@ -5797,8 +5847,8 @@ function openActivity(idx) {
     : a.type === 'lesson' ? renderLesson(a)
     : renderQuiz(a);
   updateNav();
+  renderSidebar();
   closeSidebar();
-  closeCourseMenu();
   window.scrollTo(0, 0);
 }
 function renderLesson(a) {
