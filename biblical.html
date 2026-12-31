@@ -6076,12 +6076,9 @@ function renderQuiz(a) {
 }
 
 /* ============================================================
-   PROJECT SUBMISSION (Google Apps Script → Drive + Sheet)
+   PROJECT SUBMISSION + GRADES API
    ============================================================ */
 var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwA2QdiWlAwfJLnrwoTV5v56CiuNY6jO5nguKZ3YJIxDPUnzX-LGrpUikNvdduErW0UZg/exec';
-/* ============================================================
-   GRADES API + FINAL GRADE CALCULATION
-   ============================================================ */
 const GRADES_API = APPS_SCRIPT_URL;
 
 const WEIGHTS = {
@@ -6092,25 +6089,10 @@ const WEIGHTS = {
 };
 const QUIZ_WEIGHT = 0.25;
 
-let projectGrades = {};   // { projectId: { score, grade, feedback } }
+let projectGrades = {};      // { projectId: { score, grade, feedback } }
+let savedQuizScores = {};    // { quizId: { score, total, percentage, passed } }
 
-async function fetchProjectGrades(email) {
-  if (!email) return {};
-  try {
-    const res = await fetch(GRADES_API + '?email=' + encodeURIComponent(email));
-    const data = await res.json();
-    if (data && data.status === 'success' && Array.isArray(data.projects)) {
-      const map = {};
-      data.projects.forEach(function(p) {
-        map[p.projectId] = {
-          score: Number(p.score) || 0,
-          grade: p.grade || '',
-          feedback: p.feedback || '',
-          projectTitle: p.projectTitle || ''
-        };
-      });
-      let savedQuizScores = {};   // { quizId: { score, total, percentage, passed } }
-
+/* ---- Fetch BOTH project grades and quiz results from the sheet ---- */
 async function fetchGradesFromSheet(email) {
   if (!email) return { projects: {}, quizzes: {} };
   try {
@@ -6141,12 +6123,19 @@ async function fetchGradesFromSheet(email) {
   } catch (e) { console.error('Could not load grades from sheet', e); }
   return { projects: {}, quizzes: {} };
 }
-      return map;
-    }
-  } catch (e) { console.error('Could not load project grades', e); }
-  return {};
+
+/* ---- Merge fetched data into local state ---- */
+function mergeGradesIntoLMS(result) {
+  projectGrades = result.projects || {};
+  Object.keys(result.quizzes || {}).forEach(function(qid) {
+    var q = result.quizzes[qid];
+    var local = bestScores[qid] || 0;
+    bestScores[qid] = Math.max(local, q.percentage);
+  });
+  saveProgress();
 }
 
+/* ---- Final grade calculation ---- */
 function getQuizAverage() {
   var total = 0, count = 0;
   var quizzes = allActivities().filter(function(a) { return a.type === 'quiz'; });
@@ -6211,6 +6200,7 @@ function calculateFinalGrade() {
   };
 }
 
+/* ---- Project submission (FormData → Apps Script → Drive + Sheet) ---- */
 document.addEventListener('submit', function (e) {
   var form = e.target.closest('.project-submit-form');
   if (!form) return;
@@ -6272,7 +6262,6 @@ document.addEventListener('submit', function (e) {
           status.textContent = 'Thank you — your project has been received by LOGI. A confirmation has been sent to your email.';
           status.style.color = 'var(--success)';
 
-          // Auto-complete the project and unlock the next activity
           var act = allActivities().filter(function(x) { return x.id === projectId; })[0];
           if (act) {
             completed.add(projectId);
