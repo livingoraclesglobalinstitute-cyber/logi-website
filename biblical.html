@@ -5649,14 +5649,28 @@ function enterCourse() {
   renderSidebar();
   renderWeekGateBanner();
 
-  fetchProjectGrades(currentUser ? currentUser.email : '').then(function(map) {
-    projectGrades = map;
+  // Fetch projects + quiz results from the Apps Script
+  fetchGradesFromSheet(currentUser ? currentUser.email : '').then(function(result) {
+    projectGrades = result.projects;
+
+    // Merge sheet quiz scores into bestScores (keep whichever is higher)
+    Object.keys(result.quizzes).forEach(function(qid) {
+      var q = result.quizzes[qid];
+      var local = bestScores[qid] || 0;
+      bestScores[qid] = Math.max(local, q.percentage);
+    });
+
+    saveProgress();
+    renderModules();
+    renderSidebar();
+    renderSummary();
+    renderWeekGateBanner();
+
     if (document.getElementById('grades-view').classList.contains('active')) {
       renderGrades();
     }
   });
 }
-
 /* ============================================================
    8. OUTLINE / SIDEBAR
    ============================================================ */
@@ -6095,6 +6109,38 @@ async function fetchProjectGrades(email) {
           projectTitle: p.projectTitle || ''
         };
       });
+      let savedQuizScores = {};   // { quizId: { score, total, percentage, passed } }
+
+async function fetchGradesFromSheet(email) {
+  if (!email) return { projects: {}, quizzes: {} };
+  try {
+    const res = await fetch(GRADES_API + '?email=' + encodeURIComponent(email));
+    const data = await res.json();
+    if (data && data.status === 'success') {
+      const projMap = {};
+      (data.projects || []).forEach(function(p) {
+        projMap[p.projectId] = {
+          score: Number(p.score) || 0,
+          grade: p.grade || '',
+          feedback: p.feedback || '',
+          projectTitle: p.projectTitle || ''
+        };
+      });
+      const quizMap = {};
+      (data.quiz || []).forEach(function(q) {
+        quizMap[q.quizId] = {
+          score: Number(q.score) || 0,
+          total: Number(q.total) || 0,
+          percentage: Number(q.percentage) || 0,
+          passed: !!q.passed
+        };
+      });
+      savedQuizScores = quizMap;
+      return { projects: projMap, quizzes: quizMap };
+    }
+  } catch (e) { console.error('Could not load grades from sheet', e); }
+  return { projects: {}, quizzes: {} };
+}
       return map;
     }
   } catch (e) { console.error('Could not load project grades', e); }
@@ -6390,23 +6436,53 @@ function submitQuiz(quizId) {
     if (quizAnswers[qi] === q.answer) correct++;
   });
 
-  var pct = Math.round((correct / a.quiz.length) * 100);
+  var total = a.quiz.length;
+  var pct = Math.round((correct / total) * 100);
   var prev = bestScores[quizId];
   bestScores[quizId] = (prev == null) ? pct : Math.max(prev, pct);
 
   var passed = pct >= COURSE.passMark;
 
-  saveProgress();
-  toast('Score: ' + pct + '% — ' + (passed ? 'Passed ✅ Now click Mark as Complete.' : 'Try again (need ' + COURSE.passMark + '%)'));
-  for (var k in quizAnswers) delete quizAnswers[k];
+  // Build payload
+  var payload = {
+    formType: 'quiz_result',
+    email: currentUser ? currentUser.email : '',
+    week: a.week,
+    quizId: quizId,
+    score: correct,
+    total: total,
+    percentage: pct,
+    passed: passed
+  };
 
-  renderModules();
-  renderSidebar();
-  renderSummary();
-  renderWeekGateBanner();
-  updateNav();
+  // Disable submit button during save
+  var quizBtn = document.querySelector('.submit-quiz-btn');
+  if (quizBtn) { quizBtn.disabled = true; quizBtn.textContent = 'Saving…'; }
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && data.status === 'success') {
+        toast('Score: ' + pct + '% — ' + (passed ? 'Passed ✅ Now click Mark as Complete.' : 'Try again (need ' + COURSE.passMark + '%)'));
+        for (var k in quizAnswers) delete quizAnswers[k];
+        renderModules();
+        renderSidebar();
+        renderSummary();
+        renderWeekGateBanner();
+        updateNav();
+      } else {
+        throw new Error((data && data.message) || 'Could not save quiz result.');
+      }
+    })
+    .catch(function (err) {
+      if (quizBtn) { quizBtn.disabled = false; quizBtn.textContent = 'Submit Assessment'; }
+      toast('Could not save result: ' + (err.message || 'try again'));
+    });
 }
-
 /* ============================================================
    13. GRADES
    ============================================================ */
