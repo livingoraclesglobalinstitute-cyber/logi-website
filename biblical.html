@@ -5494,14 +5494,19 @@ function isActivityUnlocked(flatIdx) {
 }
 function maybeScheduleNextWeek(mi) {
   var mod = COURSE.modules[mi];
-  var last = mod.activities[mod.activities.length - 1];
-  if (!completed.has(last.id)) return;
+  // Module is complete when every activity in it is completed
+  var allDone = mod.activities.every(function(a) { return completed.has(a.id); });
+  if (!allDone) return;
+
   var next = mi + 1;
   if (next >= COURSE.modules.length) return;
-  if (weekUnlocks[next]) return;
-  weekUnlocks[next] = Date.now();   // unlock immediately
-  saveProgress();
-  toast('Week ' + (next + 1) + ' is now unlocked.');
+
+  // Unlock immediately (1 second in the past so >= works without timing issues)
+  if (!weekUnlocks[next] || weekUnlocks[next] > Date.now()) {
+    weekUnlocks[next] = Date.now() - 1000;
+    saveProgress();
+    toast('Week ' + (next + 1) + ' is now unlocked.');
+  }
 }
 
 // Removes expired unlock timestamps so a week that has opened can
@@ -6251,21 +6256,36 @@ document.addEventListener('submit', function (e) {
    11. NAVIGATION
    ============================================================ */
 function updateNav() {
-  var total = allActivities().length;
-  document.getElementById('btn-prev').disabled = currentActivityIndex <= 0;
-
-  var nextIdx = currentActivityIndex + 1;
-  document.getElementById('btn-next').disabled =
-    currentActivityIndex >= total - 1 || !isActivityUnlocked(nextIdx);
-
-  var a = allActivities()[currentActivityIndex];
+  var list = allActivities();
+  var total = list.length;
+  var a = list[currentActivityIndex];
   if (!a) return;
 
+  document.getElementById('btn-prev').disabled = currentActivityIndex <= 0;
+
+  // Is this the last activity of its module?
+  var mod = COURSE.modules[a.moduleIndex];
+  var isLastInModule = (mod.activities[mod.activities.length - 1].id === a.id);
+
+  // Next button label: "Next Week →" when it's the last activity of the module
+  var nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = isLastInModule ? 'Next Week →' : 'Next →';
+
+  // Next button enabled when:
+  //  - the current activity is completed (or passed for quiz), AND
+  //  - next activity exists
+  var canAdvance = false;
+  var nextIdx = currentActivityIndex + 1;
+  if (nextIdx < total) {
+    canAdvance = isActivityUnlocked(nextIdx);
+  }
+  nextBtn.disabled = !canAdvance;
+
+  // Mark as Complete / Submit quiz first button
   var done = completed.has(a.id);
   var btn = document.getElementById('btn-done');
 
   if (a.type === 'project') {
-    // Projects are completed via file upload, not by button
     btn.style.display = 'none';
     return;
   }
@@ -6274,8 +6294,8 @@ function updateNav() {
 
   if (a.type === 'quiz') {
     var score = bestScores[a.id];
-    var quizPassed = score != null && score >= COURSE.passMark;
-    if (!quizPassed) {
+    var passed = score != null && score >= COURSE.passMark;
+    if (!passed) {
       btn.textContent = 'Submit quiz first';
       btn.disabled = true;
       btn.classList.remove('done');
@@ -6296,18 +6316,25 @@ function updateNav() {
   btn.disabled = false;
   btn.classList.toggle('done', done);
 }
+
 function navPrev() {
   if (currentActivityIndex > 0) openActivity(currentActivityIndex - 1);
 }
 
 function navNext() {
+  var list = allActivities();
   var nextIdx = currentActivityIndex + 1;
-  if (nextIdx >= allActivities().length) return;
+  if (nextIdx >= list.length) return;
+
   if (isActivityUnlocked(nextIdx)) {
     openActivity(nextIdx);
   } else {
-    toast('Complete the current activity first.');
-    updateNav();
+    var nextA = list[nextIdx];
+    if (nextA && !isModuleUnlocked(nextA.moduleIndex)) {
+      toast('Complete the current week first to unlock Week ' + (nextA.moduleIndex + 1) + '.');
+    } else {
+      toast('Complete the current activity first.');
+    }
   }
 }
 
@@ -6329,17 +6356,18 @@ function toggleMarkDone() {
     completed.delete(a.id);
   } else {
     completed.add(a.id);
-    maybeScheduleNextWeek(a.moduleIndex);
   }
 
-  saveProgress();
+  saveProgress();                          // ← save first
+  maybeScheduleNextWeek(a.moduleIndex);    // ← unlock next week if module now complete
+  saveProgress();                          // ← save again (unlock value)
+
   updateNav();
   renderSidebar();
   renderModules();
   renderSummary();
   renderWeekGateBanner();
 }
-
 /* ============================================================
    12. QUIZ
    ============================================================ */
