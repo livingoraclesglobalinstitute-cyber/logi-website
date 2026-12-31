@@ -6264,15 +6264,38 @@ function updateNav() {
   var done = completed.has(a.id);
   var btn = document.getElementById('btn-done');
 
-  if (a.type === 'quiz' || a.type === 'project') {
+  if (a.type === 'project') {
+    // Projects are completed via file upload, not by button
     btn.style.display = 'none';
-  } else {
-    btn.style.display = '';
-    btn.textContent = done ? '✓ Completed' : 'Mark as Complete';
-    btn.classList.toggle('done', done);
+    return;
   }
-}
 
+  btn.style.display = '';
+
+  if (a.type === 'quiz') {
+    var score = bestScores[a.id];
+    var quizPassed = score != null && score >= COURSE.passMark;
+    if (!quizPassed) {
+      btn.textContent = 'Submit quiz first';
+      btn.disabled = true;
+      btn.classList.remove('done');
+    } else if (done) {
+      btn.textContent = '✓ Completed';
+      btn.disabled = false;
+      btn.classList.add('done');
+    } else {
+      btn.textContent = 'Mark as Complete';
+      btn.disabled = false;
+      btn.classList.remove('done');
+    }
+    return;
+  }
+
+  // Lectures
+  btn.textContent = done ? '✓ Completed' : 'Mark as Complete';
+  btn.disabled = false;
+  btn.classList.toggle('done', done);
+}
 function navPrev() {
   if (currentActivityIndex > 0) openActivity(currentActivityIndex - 1);
 }
@@ -6291,7 +6314,16 @@ function navNext() {
 function toggleMarkDone() {
   var a = allActivities()[currentActivityIndex];
   if (!a) return;
-  if (a.type === 'quiz' || a.type === 'project') return;
+
+  if (a.type === 'project') return;
+
+  if (a.type === 'quiz') {
+    var score = bestScores[a.id];
+    if (score == null || score < COURSE.passMark) {
+      toast('Pass the quiz first before marking complete.');
+      return;
+    }
+  }
 
   if (completed.has(a.id)) {
     completed.delete(a.id);
@@ -6336,13 +6368,8 @@ function submitQuiz(quizId) {
 
   var passed = pct >= COURSE.passMark;
 
-  if (passed) {
-    completed.add(quizId);
-    maybeScheduleNextWeek(a.moduleIndex);
-  }
-
   saveProgress();
-  toast('Score: ' + pct + '% — ' + (passed ? 'Passed ✅' : 'Try again (need ' + COURSE.passMark + '%)'));
+  toast('Score: ' + pct + '% — ' + (passed ? 'Passed ✅ Now click Mark as Complete.' : 'Try again (need ' + COURSE.passMark + '%)'));
   for (var k in quizAnswers) delete quizAnswers[k];
 
   renderModules();
