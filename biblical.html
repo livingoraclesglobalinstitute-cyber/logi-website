@@ -6253,32 +6253,53 @@ document.addEventListener('submit', function (e) {
 function updateNav() {
   var total = allActivities().length;
   document.getElementById('btn-prev').disabled = currentActivityIndex <= 0;
+
   var nextIdx = currentActivityIndex + 1;
   document.getElementById('btn-next').disabled =
     currentActivityIndex >= total - 1 || !isActivityUnlocked(nextIdx);
+
   var a = allActivities()[currentActivityIndex];
   if (!a) return;
+
   var done = completed.has(a.id);
   var btn = document.getElementById('btn-done');
-  btn.style.display = (a.type === 'quiz' || a.type === 'project') ? 'none' : '';
-  btn.textContent = done ? '✓ Completed' : 'Mark as Complete';
-  btn.classList.toggle('done', done);
+
+  if (a.type === 'quiz' || a.type === 'project') {
+    btn.style.display = 'none';
+  } else {
+    btn.style.display = '';
+    btn.textContent = done ? '✓ Completed' : 'Mark as Complete';
+    btn.classList.toggle('done', done);
+  }
 }
-function navPrev() { if (currentActivityIndex > 0) openActivity(currentActivityIndex - 1); }
+
+function navPrev() {
+  if (currentActivityIndex > 0) openActivity(currentActivityIndex - 1);
+}
+
 function navNext() {
   var nextIdx = currentActivityIndex + 1;
-  if (nextIdx < allActivities().length && isActivityUnlocked(nextIdx)) openActivity(nextIdx);
+  if (nextIdx >= allActivities().length) return;
+  if (isActivityUnlocked(nextIdx)) {
+    openActivity(nextIdx);
+  } else {
+    toast('Complete the current activity first.');
+    updateNav();
+  }
 }
+
 function toggleMarkDone() {
   var a = allActivities()[currentActivityIndex];
   if (!a) return;
   if (a.type === 'quiz' || a.type === 'project') return;
+
   if (completed.has(a.id)) {
     completed.delete(a.id);
   } else {
     completed.add(a.id);
     maybeScheduleNextWeek(a.moduleIndex);
   }
+
   saveProgress();
   updateNav();
   renderSidebar();
@@ -6297,20 +6318,33 @@ function selectOption(qi, oi) {
 }
 function submitQuiz(quizId) {
   var a = allActivities().filter(function(x) { return x.id === quizId; })[0];
-  if (!a) return;
+  if (!a) { toast('Quiz not found.'); return; }
+
+  if (!Array.isArray(a.quiz) || !a.quiz.length) {
+    toast('This quiz has no questions configured.');
+    return;
+  }
+
   var correct = 0;
-  a.quiz.forEach(function(q, qi) { if (quizAnswers[qi] === q.answer) correct++; });
+  a.quiz.forEach(function(q, qi) {
+    if (quizAnswers[qi] === q.answer) correct++;
+  });
+
   var pct = Math.round((correct / a.quiz.length) * 100);
   var prev = bestScores[quizId];
   bestScores[quizId] = (prev == null) ? pct : Math.max(prev, pct);
+
   var passed = pct >= COURSE.passMark;
+
   if (passed) {
     completed.add(quizId);
     maybeScheduleNextWeek(a.moduleIndex);
   }
+
   saveProgress();
-  toast('Score: ' + pct + '% — ' + (passed ? 'Passed' : 'Try again'));
+  toast('Score: ' + pct + '% — ' + (passed ? 'Passed ✅' : 'Try again (need ' + COURSE.passMark + '%)'));
   for (var k in quizAnswers) delete quizAnswers[k];
+
   renderModules();
   renderSidebar();
   renderSummary();
