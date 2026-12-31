@@ -6042,6 +6042,105 @@ function renderQuiz(a) {
    PROJECT SUBMISSION (Google Apps Script → Drive + Sheet)
    ============================================================ */
 var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwA2QdiWlAwfJLnrwoTV5v56CiuNY6jO5nguKZ3YJIxDPUnzX-LGrpUikNvdduErW0UZg/exec';
+/* ============================================================
+   GRADES API + FINAL GRADE CALCULATION
+   ============================================================ */
+const GRADES_API = APPS_SCRIPT_URL;
+
+const WEIGHTS = {
+  'w4-project-1': 0.20,
+  'w8-project-2': 0.20,
+  'w12-project-3': 0.25,
+  'w12-final-reflection': 0.10
+};
+const QUIZ_WEIGHT = 0.25;
+
+let projectGrades = {};   // { projectId: { score, grade, feedback } }
+
+async function fetchProjectGrades(email) {
+  if (!email) return {};
+  try {
+    const res = await fetch(GRADES_API + '?email=' + encodeURIComponent(email));
+    const data = await res.json();
+    if (data && data.status === 'success' && Array.isArray(data.projects)) {
+      const map = {};
+      data.projects.forEach(function(p) {
+        map[p.projectId] = {
+          score: Number(p.score) || 0,
+          grade: p.grade || '',
+          feedback: p.feedback || '',
+          projectTitle: p.projectTitle || ''
+        };
+      });
+      return map;
+    }
+  } catch (e) { console.error('Could not load project grades', e); }
+  return {};
+}
+
+function getQuizAverage() {
+  var total = 0, count = 0;
+  var quizzes = allActivities().filter(function(a) { return a.type === 'quiz'; });
+  quizzes.forEach(function(q) {
+    if (bestScores[q.id] != null) {
+      total += bestScores[q.id];
+      count++;
+    }
+  });
+  return count ? total / count : null;
+}
+
+function allQuizzesPassed() {
+  var quizzes = allActivities().filter(function(a) { return a.type === 'quiz'; });
+  if (!quizzes.length) return false;
+  return quizzes.every(function(q) {
+    return bestScores[q.id] != null && bestScores[q.id] >= COURSE.passMark;
+  });
+}
+
+function allProjectsGraded() {
+  var projects = allActivities().filter(function(a) { return a.type === 'project'; });
+  if (!projects.length) return false;
+  return projects.every(function(p) { return projectGrades[p.id] != null; });
+}
+
+function gradeBand(pct) {
+  if (pct == null) return 'Pending';
+  if (pct >= 85) return 'Distinction';
+  if (pct >= 70) return 'Merit';
+  if (pct >= COURSE.passMark) return 'Pass';
+  return 'Fail';
+}
+
+function calculateFinalGrade() {
+  var quizzesReady = allQuizzesPassed();
+  var quizAvg = getQuizAverage();
+  var projectsReady = allProjectsGraded();
+
+  var weighted = null;
+  if (quizzesReady && quizAvg != null && projectsReady) {
+    var p1 = projectGrades['w4-project-1'];
+    var p2 = projectGrades['w8-project-2'];
+    var p3 = projectGrades['w12-project-3'];
+    var refl = projectGrades['w12-final-reflection'];
+    if (p1 && p2 && p3 && refl) {
+      weighted =
+        (Number(p1.score) || 0) * WEIGHTS['w4-project-1'] +
+        (Number(p2.score) || 0) * WEIGHTS['w8-project-2'] +
+        (Number(p3.score) || 0) * WEIGHTS['w12-project-3'] +
+        quizAvg * QUIZ_WEIGHT +
+        (Number(refl.score) || 0) * WEIGHTS['w12-final-reflection'];
+    }
+  }
+
+  return {
+    quizzesReady: quizzesReady,
+    projectsReady: projectsReady,
+    quizAvg: quizAvg,
+    weighted: weighted,
+    canAward: quizzesReady && projectsReady && weighted != null && weighted >= COURSE.passMark
+  };
+}
 
 document.addEventListener('submit', function (e) {
   var form = e.target.closest('.project-submit-form');
