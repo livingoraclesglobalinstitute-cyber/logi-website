@@ -5637,11 +5637,19 @@ function enterCourse() {
   document.getElementById('auth-view').classList.add('hidden');
   document.getElementById('course-shell').classList.remove('hidden');
   document.getElementById('nav-logout').classList.remove('hidden');
+
   refreshUnlockState();
   renderSummary();
   renderModules();
   renderSidebar();
   renderWeekGateBanner();
+
+  fetchProjectGrades(currentUser ? currentUser.email : '').then(function(map) {
+    projectGrades = map;
+    if (document.getElementById('grades-view').classList.contains('active')) {
+      renderGrades();
+    }
+  });
 }
 
 /* ============================================================
@@ -5827,8 +5835,13 @@ function showGrades() {
   document.getElementById('reader-view').classList.remove('active');
   document.getElementById('grades-view').classList.add('active');
   document.getElementById('grade-summary').innerHTML = '';
-  renderGrades();
+  renderGrades();             // show quizzes immediately
   renderSidebar();
+  fetchProjectGrades(currentUser ? currentUser.email : '').then(function(map) {
+    projectGrades = map;
+    renderGrades();           // re-render with fresh project scores
+    renderSidebar();
+  });
 }
 function showProgress() {
   document.getElementById('outline-view').style.display = 'none';
@@ -5842,6 +5855,11 @@ function showProgress() {
     ' activities completed (' + pct + '%).</div>';
   renderGrades();
   renderSidebar();
+  fetchProjectGrades(currentUser ? currentUser.email : '').then(function(map) {
+    projectGrades = map;
+    renderGrades();
+    renderSidebar();
+  });
 }
 
 /* ============================================================
@@ -6358,6 +6376,74 @@ function renderGrades() {
         ((finalPct != null && finalPct >= COURSE.passMark) ? '✅' : '❌') + ' weighted total ≥ ' + COURSE.passMark + '%.' +
         '</p>') +
     '</div>';
+  /* ============================================================
+   AWARD CERTIFICATE SCREEN
+   ============================================================ */
+function showCertificate() {
+  fetchProjectGrades(currentUser ? currentUser.email : '').then(function(map) {
+    projectGrades = map;
+    renderCertificateScreen();
+  });
+  renderCertificateScreen();
+}
+
+function renderCertificateScreen() {
+  var calc = calculateFinalGrade();
+  var u = currentUser || {};
+  var name = u.name || u.email || 'Learner';
+
+  document.getElementById('outline-view').style.display = 'none';
+  document.getElementById('reader-view').classList.remove('active');
+  document.getElementById('grades-view').classList.add('active');
+  document.getElementById('grades-body').innerHTML = '';
+
+  if (!calc.canAward) {
+    document.getElementById('grade-summary').innerHTML =
+      '<div class="card" style="text-align:center;padding:40px 20px;">' +
+        '<div style="font-size:48px;">🔒</div>' +
+        '<h2>Award Certificate not yet available</h2>' +
+        '<p>To unlock your Award Certificate you need:</p>' +
+        '<ul style="list-style:none;padding:0;font-size:14px;">' +
+          '<li>' + (calc.quizzesReady ? '✅' : '❌') + ' All 12 weekly quizzes passed</li>' +
+          '<li>' + (calc.projectsReady ? '✅' : '❌') + ' All projects graded</li>' +
+          '<li>' + ((calc.weighted != null && calc.weighted >= COURSE.passMark) ? '✅' : '❌') +
+            ' Weighted total ≥ ' + COURSE.passMark + '%' +
+            (calc.weighted != null ? ' (currently ' + calc.weighted.toFixed(1) + '%)' : '') + '</li>' +
+        '</ul>' +
+        '<button class="btn" onclick="showGrades()">View Grades</button>' +
+      '</div>';
+    return;
+  }
+
+  var band = gradeBand(calc.weighted);
+  var certHTML =
+    '<div class="card" style="text-align:center;padding:36px 20px;">' +
+      '<div style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Living Oracles Global Institute</div>' +
+      '<h2 style="margin:6px 0 4px;">Award Certificate of Completion</h2>' +
+      '<div style="font-size:12px;color:var(--muted);">Certificate in Biblical Studies</div>' +
+      '<div style="margin:26px 0 10px;font-size:14px;color:var(--muted);">This is to certify that</div>' +
+      '<div style="font-size:30px;font-weight:800;color:var(--pd);margin:6px 0;">' + escapeHTML(name) + '</div>' +
+      '<div style="font-size:14px;color:var(--muted);">has successfully completed all course requirements and is hereby awarded this</div>' +
+      '<div style="font-size:20px;font-weight:700;margin:16px 0 4px;">Award Certificate</div>' +
+      '<div style="font-size:16px;margin:10px 0;">with a weighted grade of</div>' +
+      '<div style="font-size:24px;font-weight:800;color:var(--pd);">' + calc.weighted.toFixed(1) + '% — ' + band + '</div>' +
+      '<div style="display:inline-flex;gap:24px;justify-content:center;margin-top:24px;flex-wrap:wrap;">' +
+        '<div style="font-size:13px;color:var(--muted);">Quizzes: <b>' + calc.quizAvg.toFixed(1) + '%</b></div>' +
+        '<div style="font-size:13px;color:var(--muted);">Projects: <b>' + (
+          ((projectGrades['w4-project-1']||{}).score||0) +
+          ((projectGrades['w8-project-2']||{}).score||0) +
+          ((projectGrades['w12-project-3']||{}).score||0) +
+          ((projectGrades['w12-final-reflection']||{}).score||0)
+        ) + '/400</b></div>' +
+      '</div>' +
+      '<div style="margin-top:24px;font-size:12px;color:var(--muted);">Date: ' + formatDate(Date.now()) + '</div>' +
+      '<div style="margin-top:26px;">' +
+        '<button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('grade-summary').innerHTML = certHTML;
+}
 }
 
 /* ============================================================
