@@ -6304,8 +6304,9 @@ function submitQuiz(quizId) {
    13. GRADES
    ============================================================ */
 function renderGrades() {
+  // ---- Quizzes ----
   var quizzes = allActivities().filter(function(a) { return a.type === 'quiz'; });
-  document.getElementById('grades-body').innerHTML = quizzes.map(function(q) {
+  var quizRows = quizzes.map(function(q) {
     var s = bestScores[q.id];
     var grade = s == null ? '—' : s >= COURSE.passMark ? 'Pass' : 'Fail';
     var cls = s == null ? 'grade-pending' : s >= COURSE.passMark ? 'grade-pass' : 'grade-fail';
@@ -6314,6 +6315,49 @@ function renderGrades() {
       '<td class="' + cls + '">' + grade + '</td>' +
       '<td>' + (s == null ? 'Not attempted' : 'Attempted') + '</td></tr>';
   }).join('');
+
+  // ---- Projects ----
+  var projects = allActivities().filter(function(a) { return a.type === 'project'; });
+  var projectRows = projects.map(function(p) {
+    var g = projectGrades[p.id];
+    var score = g ? g.score : null;
+    var grade = score == null ? '—' : gradeBand(score);
+    var cls = score == null ? 'grade-pending' : score >= COURSE.passMark ? 'grade-pass' : 'grade-fail';
+    return '<tr><td>' + escapeHTML(p.title) + '</td>' +
+      '<td>' + (score == null ? '—' : score + '%') + '</td>' +
+      '<td class="' + cls + '">' + grade + '</td>' +
+      '<td>' + (score == null ? 'Awaiting marking' : 'Graded') + '</td></tr>';
+  }).join('');
+
+  document.getElementById('grades-body').innerHTML = quizRows + projectRows;
+
+  // ---- Final weighted grade + certificate gate ----
+  var calc = calculateFinalGrade();
+  var finalPct = calc.weighted;
+  var finalLabel = finalPct == null
+    ? 'Pending — awaiting grading'
+    : finalPct.toFixed(1) + '% — ' + gradeBand(finalPct);
+
+  document.getElementById('grade-summary').innerHTML =
+    '<div class="callout">' +
+      '<b>Final weighted grade:</b> ' + finalLabel + '<br>' +
+      'Quizzes: ' + (calc.quizAvg == null ? '—' : calc.quizAvg.toFixed(1) + '%') +
+      ' · Projects: ' + (calc.projectsReady ? 'all graded' : 'awaiting marking') +
+    '</div>' +
+    '<div style="margin-top:14px;">' +
+      '<button class="btn" onclick="showCertificate()" ' +
+        (calc.canAward ? '' : 'disabled style="opacity:.5;cursor:not-allowed;"') +
+      '>' +
+        (calc.canAward ? '🏅 View Award Certificate' : '🔒 Award Certificate locked') +
+      '</button>' +
+      (calc.canAward ? '' :
+        '<p style="font-size:12px;color:var(--muted);margin-top:8px;">' +
+        'To unlock your Award Certificate: ' +
+        (calc.quizzesReady ? '✅' : '❌') + ' all 12 quizzes passed, ' +
+        (calc.projectsReady ? '✅' : '❌') + ' all projects graded, ' +
+        ((finalPct != null && finalPct >= COURSE.passMark) ? '✅' : '❌') + ' weighted total ≥ ' + COURSE.passMark + '%.' +
+        '</p>') +
+    '</div>';
 }
 
 /* ============================================================
