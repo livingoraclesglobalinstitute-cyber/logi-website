@@ -5499,9 +5499,9 @@ function maybeScheduleNextWeek(mi) {
   var next = mi + 1;
   if (next >= COURSE.modules.length) return;
   if (weekUnlocks[next]) return;
-  weekUnlocks[next] = nextDayStart();
+  weekUnlocks[next] = Date.now();   // unlock immediately
   saveProgress();
-  toast('Week ' + (next + 1) + ' opens tomorrow at midnight.');
+  toast('Week ' + (next + 1) + ' is now unlocked.');
 }
 
 // Removes expired unlock timestamps so a week that has opened can
