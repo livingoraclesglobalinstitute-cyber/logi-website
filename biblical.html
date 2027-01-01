@@ -5473,14 +5473,34 @@ function clearProgress() {
 /* ============================================================
    6. UNLOCK LOGIC
    ============================================================ */
+
+// Find the quiz ID inside a given module (used to test whether that week is passed)
+function getWeekQuizId(mi) {
+  var mod = COURSE.modules[mi];
+  if (!mod) return null;
+  var q = mod.activities.filter(function(a) { return a.type === 'quiz'; })[0];
+  return q ? q.id : null;
+}
+
+// Week 1 is always unlocked.
+// Any later week is unlocked the moment the previous week's quiz is passed.
 function isModuleUnlocked(mi) {
   if (mi === 0) return true;
-  var unlockAt = weekUnlocks[mi];
-  return typeof unlockAt === 'number' && Date.now() >= unlockAt;
+  var prevQuizId = getWeekQuizId(mi - 1);
+  if (!prevQuizId) return true;                   // fallback: no quiz in prev week → unlocked
+  var score = bestScores[prevQuizId];
+  return score != null && score >= COURSE.passMark;
 }
+
+// Kept for compatibility with older callers that may want a date.
+// We no longer schedule anything, so this simply returns null.
 function moduleUnlockTime(mi) {
-  return weekUnlocks[mi] || null;
+  return null;
 }
+
+// An activity is unlocked when:
+//   - its week is unlocked, AND
+//   - it is the first activity of that week, OR the previous activity is complete.
 function isActivityUnlocked(flatIdx) {
   var list = allActivities();
   var a = list[flatIdx];
@@ -5492,117 +5512,45 @@ function isActivityUnlocked(flatIdx) {
   var prev = list[flatIdx - 1];
   return completed.has(prev.id);
 }
-function maybeScheduleNextWeek(mi) {
-  var mod = COURSE.modules[mi];
-  // Module is complete when every activity in it is completed
-  var allDone = mod.activities.every(function(a) { return completed.has(a.id); });
-  if (!allDone) return;
 
-  var next = mi + 1;
-  if (next >= COURSE.modules.length) return;
+// No-op — kept so existing callers don't error.
+// Unlocking happens automatically through isModuleUnlocked().
+function maybeScheduleNextWeek() {}
 
-  // Unlock immediately (1 second in the past so >= works without timing issues)
-  if (!weekUnlocks[next] || weekUnlocks[next] > Date.now()) {
-    weekUnlocks[next] = Date.now() - 1000;
-    saveProgress();
-    toast('Week ' + (next + 1) + ' is now unlocked.');
-  }
-}
-
-// Removes expired unlock timestamps so a week that has opened can
-// never accidentally be re-locked if storage changes later.
-function refreshUnlockState() {
-  var changed = false;
-  for (var mi = 1; mi < COURSE.modules.length; mi++) {
-    var u = weekUnlocks[mi];
-    if (typeof u === 'number' && Date.now() >= u) {
-      delete weekUnlocks[mi];
-      changed = true;
-    }
-  }
-  if (changed) saveProgress();
-}
-
-// Optional console helper: run debugUnlock() in DevTools to see
-// exactly when each locked week will open.
-function debugUnlock() {
-  console.log('Now:', new Date().toString());
-  console.log('weekUnlocks raw:', weekUnlocks);
-  for (var mi = 1; mi < COURSE.modules.length; mi++) {
-    if (weekUnlocks[mi]) {
-      console.log('Week ' + (mi + 1) + ' opens at', new Date(weekUnlocks[mi]).toString(),
-        '| unlocked now?', Date.now() >= weekUnlocks[mi]);
-    }
-  }
-  console.log('Module 1 unlocked?', isModuleUnlocked(1));
-}
+// No-op — timestamps are gone.
+function refreshUnlockState() {}
 
 /* ============================================================
-   WEEK GATE BANNER + COUNTDOWN
+   WEEK GATE BANNER + COUNTDOWN  (now disabled — no wait times)
    ============================================================ */
 function renderWeekGateBanner() {
-  refreshUnlockState();
   var banner = document.getElementById('week-gate-banner');
-  if (!banner) return;
-  var now = Date.now();
-  var nextLockedMi = -1;
-  var nextUnlockAt = null;
-  for (var mi = 1; mi < COURSE.modules.length; mi++) {
-    var u = weekUnlocks[mi];
-    if (typeof u === 'number' && now < u) {
-      if (nextUnlockAt === null || u < nextUnlockAt) {
-        nextUnlockAt = u;
-        nextLockedMi = mi;
-      }
-    }
-  }
-  if (nextLockedMi === -1) {
+  if (banner) {
     banner.style.display = 'none';
     banner.innerHTML = '';
-    stopCountdown();
-    return;
   }
-  banner.style.display = 'block';
-  banner.innerHTML =
-    '<b>Next week opens ' + formatDate(nextUnlockAt) + '</b>' +
-    '<p style="margin:6px 0 0;">Week ' + (nextLockedMi + 1) + ' — <b>' +
-      escapeHTML(COURSE.modules[nextLockedMi].title.replace(/^Week \d+:\s*/, '')) +
-      '</b> will be available in <b id="week-gate-countdown">…</b>.</p>';
-  startCountdown(nextUnlockAt);
-}
-function startCountdown(targetMs) {
   stopCountdown();
-  function tick() {
-    var el = document.getElementById('week-gate-countdown');
-    if (!el) { stopCountdown(); return; }
-    var diff = targetMs - Date.now();
-    if (diff <= 0) {
-      el.textContent = 'now available';
-      stopCountdown();
-      refreshUnlockState();
-      renderModules();
-      renderSidebar();
-      renderWeekGateBanner();
-      return;
-    }
-    var d = Math.floor(diff / 86400000);
-    var h = Math.floor((diff % 86400000) / 3600000);
-    var m = Math.floor((diff % 3600000) / 60000);
-    var s = Math.floor((diff % 60000) / 1000);
-    var parts = [];
-    if (d > 0) parts.push(d + 'd');
-    parts.push(String(h).padStart(2, '0') + 'h');
-    parts.push(String(m).padStart(2, '0') + 'm');
-    parts.push(String(s).padStart(2, '0') + 's');
-    el.textContent = parts.join(' ');
-  }
-  tick();
-  countdownTimer = setInterval(tick, 1000);
-}
-function stopCountdown() {
-  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
 }
 
+function startCountdown() { /* disabled */ }
+function stopCountdown() {
+  if (typeof countdownTimer !== 'undefined' && countdownTimer) {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+  }
+}
+
+// Optional debug helper
+function debugUnlock() {
+  console.log('Module 0 unlocked?', isModuleUnlocked(0));
+  for (var mi = 1; mi < COURSE.modules.length; mi++) {
+    var prevQuiz = getWeekQuizId(mi - 1);
+    console.log(
+      'Week ' + (mi + 1) + ' unlocked?', isModuleUnlocked(mi),
+      '| prev quiz', prevQuiz, '=', bestScores[prevQuiz]
+    );
+  }
+}
 /* ============================================================
    7. AUTH
    ============================================================ */
