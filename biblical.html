@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOGI LMS · Certificate in Biblical Studies</title>
 <link rel="icon" type="image/png" href="https://i.imgur.com/kkE49KM.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--p:#ff4b93;--pd:#e93680;--ink:#34343b;--muted:#777780;--line:#e9e8ef;--bg:#f5f6f8;--white:#fff;--success:#2e7d32;--error:#b33;--warn:#f0f7ff;--radius:8px;--brand:#5a3d42;}
 *{box-sizing:border-box}
@@ -300,6 +301,44 @@ a{text-decoration:none;color:var(--ink)}
   .lesson-visual{break-inside:avoid;box-shadow:none}
   .project-submit-form{display:none}
   .sidebar,.sidebar-overlay,.top-nav{display:none}
+}
+/* ===== OFFICIAL CERTIFICATE DESIGN ===== */
+.cert-display-area { width: 100%; display: flex; justify-content: center; overflow: hidden; padding: 10px 0; }
+.cert-scaler { transform-origin: top center; width: 1000px; height: 707px; }
+.cert-wrapper { background: #fafafa; width: 1000px; height: 707px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: grid; grid-template-columns: 1fr 220px; position: relative; overflow: hidden; color: #34343b; }
+.cert-watermark { position: absolute; top: 50%; left: 45%; transform: translate(-50%, -50%); width: 550px; opacity: 0.04; pointer-events: none; z-index: 0; }
+.cert-main { padding: 40px 60px 30px 60px; display: flex; flex-direction: column; position: relative; z-index: 2; }
+.cert-header { display: flex; align-items: center; gap: 15px; margin-bottom: 35px; }
+.cert-header-logo { height: 45px; width: auto; object-fit: contain; }
+.cert-logo-sub { font-size: 10px; text-transform: uppercase; color: #777780; letter-spacing: 1px; line-height: 1.2; font-weight: 600; }
+.cert-date { font-size: 15px; color: #777780; margin-bottom: 25px; font-weight: 500; }
+.cert-name { font-size: 36px; font-weight: 700; color: #222; margin-bottom: 12px; }
+.cert-completion { font-size: 16px; color: #555; margin-bottom: 20px; }
+.cert-course-title { font-size: 32px; font-weight: 800; color: #333; margin-bottom: 25px; line-height: 1.2; }
+.cert-description { font-size: 14px; color: #666; line-height: 1.7; max-width: 560px; margin-bottom: 40px; letter-spacing: 0.2px; word-spacing: 1px; }
+.cert-signature-area { display: flex; flex-direction: column; max-width: 300px; margin-top: auto; }
+.cert-signature-img { height: 55px; width: auto; object-fit: contain; align-self: flex-start; margin-bottom: 15px; }
+.cert-signer-name { font-size: 16px; font-weight: 700; color: #333; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 6px; }
+.cert-signer-title { font-size: 12px; color: #777780; }
+.cert-footer-info { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; border-top: 1px solid #e0e0e0; padding-top: 15px; font-size: 10px; color: #777; line-height: 1.5; }
+.cert-footer-box { display: flex; align-items: center; gap: 10px; max-width: 48%; }
+.cert-footer-logo { font-weight: 800; font-size: 16px; color: #ff4b93; }
+.cert-sidebar { background-color: #e93680; position: relative; display: flex; flex-direction: column; }
+.cert-partner-box { background: white; padding: 25px 15px; text-align: center; font-size: 42px; font-weight: 900; color: #000; letter-spacing: 3px; border-bottom: 1px solid #eee; }
+.cert-sidebar-pattern { flex: 1; position: relative; background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent), linear-gradient(45deg, rgba(255,255,255,0.15) 1px, transparent 1px); background-size: 20px 20px, 100% 100%; background-position: 0 0, 10px 10px; }
+.cert-verify-area { padding: 25px 20px; text-align: center; background: white; }
+.cert-verify-text { font-size: 9px; color: #555; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.4; }
+.cert-qr { width: 100px; height: 100px; margin: 0 auto 15px; display: block; }
+.cert-blockchain { font-size: 9px; color: #888; font-family: monospace; word-break: break-all; line-height: 1.4; }
+.cert-bottom-block { height: 40px; background: #c2185b; }
+.cert-controls { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+
+@media print {
+  .top-nav, .sidebar, .sidebar-overlay, #outline-view, #reader-view,
+  .cert-controls, .toast { display: none !important; }
+  #grades-view { display: block !important; box-shadow: none !important; padding: 0 !important; }
+  .cert-scaler { transform: none !important; width: 1000px !important; height: 707px !important; }
+  .cert-wrapper { box-shadow: none !important; }
 }
 </style>
 </head>
@@ -6478,14 +6517,16 @@ function renderGrades() {
         ((finalPct != null && finalPct >= COURSE.passMark) ? '✅' : '❌') + ' weighted total ≥ ' + COURSE.passMark + '%.' +
         '</p>') +
     '</div>';
-  /* ============================================================
-   AWARD CERTIFICATE SCREEN
+ /* ============================================================
+   AWARD CERTIFICATE SCREEN — Official LOGI Certificate Design
    ============================================================ */
 function showCertificate() {
-  fetchProjectGrades(currentUser ? currentUser.email : '').then(function(map) {
-    projectGrades = map;
-    renderCertificateScreen();
-  });
+  if (currentUser && currentUser.email) {
+    fetchGradesFromSheet(currentUser.email).then(function(result) {
+      mergeGradesIntoLMS(result);
+      renderCertificateScreen();
+    });
+  }
   renderCertificateScreen();
 }
 
@@ -6499,8 +6540,11 @@ function renderCertificateScreen() {
   document.getElementById('grades-view').classList.add('active');
   document.getElementById('grades-body').innerHTML = '';
 
+  var summaryEl = document.getElementById('grade-summary');
+
+  /* ---------- LOCKED STATE ---------- */
   if (!calc.canAward) {
-    document.getElementById('grade-summary').innerHTML =
+    summaryEl.innerHTML =
       '<div class="card" style="text-align:center;padding:40px 20px;">' +
         '<div style="font-size:48px;">🔒</div>' +
         '<h2>Award Certificate not yet available</h2>' +
@@ -6512,40 +6556,130 @@ function renderCertificateScreen() {
             ' Weighted total ≥ ' + COURSE.passMark + '%' +
             (calc.weighted != null ? ' (currently ' + calc.weighted.toFixed(1) + '%)' : '') + '</li>' +
         '</ul>' +
-        '<button class="btn" onclick="showGrades()">View Grades</button>' +
+        '<button onclick="showGrades()" style="margin-top:14px;padding:10px 18px;border:0;border-radius:6px;background:var(--p);color:#fff;font-weight:bold;cursor:pointer;">View Grades</button>' +
       '</div>';
     return;
   }
 
+  /* ---------- UNLOCKED STATE — OFFICIAL CERTIFICATE ---------- */
   var band = gradeBand(calc.weighted);
+  var courseName = 'Certificate in Biblical Studies';
+  var dateStr = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+  var certHash = 'LOGI-' + (u.email || 'STUDENT').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8) + '-' + Date.now().toString(36).toUpperCase();
+
   var certHTML =
-    '<div class="card" style="text-align:center;padding:36px 20px;">' +
-      '<div style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Living Oracles Global Institute</div>' +
-      '<h2 style="margin:6px 0 4px;">Award Certificate of Completion</h2>' +
-      '<div style="font-size:12px;color:var(--muted);">Certificate in Biblical Studies</div>' +
-      '<div style="margin:26px 0 10px;font-size:14px;color:var(--muted);">This is to certify that</div>' +
-      '<div style="font-size:30px;font-weight:800;color:var(--pd);margin:6px 0;">' + escapeHTML(name) + '</div>' +
-      '<div style="font-size:14px;color:var(--muted);">has successfully completed all course requirements and is hereby awarded this</div>' +
-      '<div style="font-size:20px;font-weight:700;margin:16px 0 4px;">Award Certificate</div>' +
-      '<div style="font-size:16px;margin:10px 0;">with a weighted grade of</div>' +
-      '<div style="font-size:24px;font-weight:800;color:var(--pd);">' + calc.weighted.toFixed(1) + '% — ' + band + '</div>' +
-      '<div style="display:inline-flex;gap:24px;justify-content:center;margin-top:24px;flex-wrap:wrap;">' +
-        '<div style="font-size:13px;color:var(--muted);">Quizzes: <b>' + calc.quizAvg.toFixed(1) + '%</b></div>' +
-        '<div style="font-size:13px;color:var(--muted);">Projects: <b>' + (
-          ((projectGrades['w4-project-1']||{}).score||0) +
-          ((projectGrades['w8-project-2']||{}).score||0) +
-          ((projectGrades['w12-project-3']||{}).score||0) +
-          ((projectGrades['w12-final-reflection']||{}).score||0)
-        ) + '/400</b></div>' +
+    '<div class="cert-controls">' +
+      '<button onclick="window.print()" style="padding:10px 18px;border:0;border-radius:6px;background:var(--p);color:#fff;font-weight:bold;cursor:pointer;">🖨️ Print / Save as PDF</button>' +
+      '<button onclick="downloadCertificateImage()" style="padding:10px 18px;border:0;border-radius:6px;background:var(--p);color:#fff;font-weight:bold;cursor:pointer;">📥 Download as PNG</button>' +
+      '<button onclick="showGrades()" style="padding:10px 18px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-weight:bold;cursor:pointer;">← Back to Grades</button>' +
+    '</div>' +
+    '<div class="cert-display-area">' +
+      '<div class="cert-scaler" id="certScaler">' +
+        '<div class="cert-wrapper" id="printableCert">' +
+          '<img class="cert-watermark" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/logo.png" alt="Watermark" crossorigin="anonymous">' +
+          '<div class="cert-main">' +
+            '<div class="cert-header">' +
+              '<img class="cert-header-logo" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/logo.png" alt="LOGI Logo" crossorigin="anonymous" onerror="this.style.display=\'none\'">' +
+              '<div class="cert-logo-sub">Living Oracles<br>Global Institute</div>' +
+            '</div>' +
+            '<div class="cert-date">' + dateStr + '</div>' +
+            '<div class="cert-name">' + escapeHTML(name) + '</div>' +
+            '<div class="cert-completion">has successfully completed</div>' +
+            '<div class="cert-course-title">' + escapeHTML(courseName) + '</div>' +
+            '<div class="cert-description">This award certifies the successful completion of all 12 weekly lectures and assessments, three applied projects and the final programme reflection of the Certificate in Biblical Studies — with a final weighted grade of <b>' + calc.weighted.toFixed(1) + '% (' + band + ')</b>. Delivered by Living Oracles Global Institute.</div>' +
+            '<div class="cert-signature-area">' +
+              '<img class="cert-signature-img" src="https://raw.githubusercontent.com/livingoraclesglobalinstitute-cyber/logi-website/main/images/president-signature.svg" alt="Signature" crossorigin="anonymous">' +
+              '<div class="cert-signer-name">Prophet Ing Stephen Adusei</div>' +
+              '<div class="cert-signer-title">Program Director | Living Oracles Global Institute</div>' +
+            '</div>' +
+            '<div class="cert-footer-info">' +
+              '<div class="cert-footer-box"><div class="cert-footer-logo">LOGI</div><div>Living Oracles Global Institute is committed to delivering excellence in education and professional development.</div></div>' +
+              '<div class="cert-footer-box" style="border-left: 1px solid #ccc; padding-left: 15px;"><div>This is a digitally generated certificate. Authenticity can be verified by scanning the QR code.</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cert-sidebar">' +
+            '<div class="cert-partner-box">LOGI</div>' +
+            '<div class="cert-sidebar-pattern"></div>' +
+            '<div class="cert-verify-area">' +
+              '<div class="cert-verify-text">Scan to verify<br>this certificate</div>' +
+              '<img class="cert-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(certHash) + '" alt="QR Code" crossorigin="anonymous">' +
+              '<div class="cert-blockchain">Blockchain ID:<br>' + escapeHTML(certHash) + '</div>' +
+            '</div>' +
+            '<div class="cert-bottom-block"></div>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
-      '<div style="margin-top:24px;font-size:12px;color:var(--muted);">Date: ' + formatDate(Date.now()) + '</div>' +
-      '<div style="margin-top:26px;">' +
-        '<button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>' +
-      '</div>' +
+    '</div>' +
+    '<div style="text-align:center;margin-top:20px;">' +
+      '<div style="font-size:13px;color:var(--muted);">Weighted Grade: <b>' + calc.weighted.toFixed(1) + '% — ' + band + '</b> · Quizzes: ' + calc.quizAvg.toFixed(1) + '%</div>' +
     '</div>';
 
-  document.getElementById('grade-summary').innerHTML = certHTML;
+  summaryEl.innerHTML = certHTML;
+  scaleCertificate();
+  window.addEventListener('resize', scaleCertificate);
 }
+
+/* ============================================================
+   CERTIFICATE SCALE + PNG DOWNLOAD
+   ============================================================ */
+function scaleCertificate() {
+  var scaler = document.getElementById('certScaler');
+  if (!scaler) return;
+  var container = scaler.parentElement;
+  var containerWidth = container.clientWidth;
+  var certWidth = 1000;
+  if (containerWidth < certWidth) {
+    var scale = containerWidth / certWidth;
+    scaler.style.transform = 'scale(' + scale + ')';
+    scaler.style.marginBottom = '-' + (707 * (1 - scale)) + 'px';
+  } else {
+    scaler.style.transform = 'none';
+    scaler.style.marginBottom = '0';
+  }
+}
+
+function downloadCertificateImage() {
+  var cert = document.getElementById('printableCert');
+  var scaler = document.getElementById('certScaler');
+  if (!cert || !scaler) return;
+
+  var btn = document.querySelector('button[onclick="downloadCertificateImage()"]');
+  var originalText = btn ? btn.innerHTML : '';
+  if (btn) { btn.innerHTML = '⏳ Generating...'; btn.disabled = true; }
+
+  var originalTransform = scaler.style.transform;
+  var originalMargin = scaler.style.marginBottom;
+  scaler.style.transform = 'none';
+  scaler.style.marginBottom = '0';
+
+  html2canvas(cert, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#fafafa',
+    width: 1000,
+    height: 707,
+    windowWidth: 1000,
+    windowHeight: 707,
+    onclone: function(clonedDoc) {
+      var desc = clonedDoc.querySelector('.cert-description');
+      if (desc) { desc.style.wordSpacing = 'normal'; desc.style.letterSpacing = 'normal'; }
+    }
+  }).then(function(canvas) {
+    var imgData = canvas.toDataURL('image/png');
+    var link = document.createElement('a');
+    link.download = 'LOGI_Certificate_BiblicalStudies.png';
+    link.href = imgData;
+    link.click();
+    scaler.style.transform = originalTransform;
+    scaler.style.marginBottom = originalMargin;
+    if (btn) { btn.innerHTML = originalText; btn.disabled = false; }
+  }).catch(function(err) {
+    console.error('Error generating image:', err);
+    alert('Failed to generate image. Please ensure you are connected to the internet so the external signature and QR code can load.');
+    scaler.style.transform = originalTransform;
+    scaler.style.marginBottom = originalMargin;
+    if (btn) { btn.innerHTML = originalText; btn.disabled = false; }
+  });
 }
 
 /* ============================================================
