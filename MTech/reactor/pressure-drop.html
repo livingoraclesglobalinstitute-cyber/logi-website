@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCHE 559 — Advanced Reactor Design & Analysis: Complete Worked Solutions (with MathJax)</title>
+
+<!-- MathJax Configuration -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],
+      processEscapes: true
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --accent:#0f766e; --accent2:#b45309; --border:#e5e7eb;
+    --formula-bg:#f1f5f9; --ok:#15803d; --warn:#b91c1c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.65; font-size:16px;
+  }
+  header{
+    background:linear-gradient(135deg,#0f766e,#115e59);
+    color:#fff; padding:2.2rem 1.5rem; text-align:center;
+  }
+  header h1{margin:0 0 .4rem; font-size:1.6rem; letter-spacing:.3px;}
+  header p{margin:.2rem 0; opacity:.92; font-size:.95rem;}
+  nav{
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:.8rem 1rem; position:sticky; top:0; z-index:10;
+    display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center;
+  }
+  nav a{
+    text-decoration:none; color:var(--accent); font-weight:600;
+    padding:.35rem .7rem; border-radius:6px; font-size:.9rem;
+  }
+  nav a:hover{background:#e6f4f1;}
+  main{max-width:980px; margin:0 auto; padding:1.5rem 1rem 4rem;}
+  section{
+    background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:1.6rem 1.8rem; margin:1.6rem 0;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  h2{
+    margin-top:0; color:var(--accent); font-size:1.3rem;
+    border-bottom:2px solid var(--accent); padding-bottom:.4rem;
+  }
+  h3{color:var(--accent2); font-size:1.08rem; margin:1.4rem 0 .5rem;}
+  h4{font-size:1rem; margin:1rem 0 .4rem; color:#374151;}
+  .question{
+    background:#fffbeb; border-left:5px solid var(--accent2);
+    padding:1rem 1.2rem; border-radius:6px; margin:.8rem 0 1.2rem;
+  }
+  .question strong{color:var(--accent2);}
+  .explain{
+    background:#ecfdf5; border-left:5px solid var(--accent);
+    padding:.9rem 1.2rem; border-radius:6px; margin:1rem 0;
+  }
+  .explain strong{color:var(--accent);}
+  .formula{
+    background:var(--formula-bg); border:1px solid var(--border);
+    border-radius:6px; padding:.8rem 1rem; margin:.7rem 0;
+    overflow-x:auto;
+  }
+  .step{
+    margin:.9rem 0; padding-left:1rem; border-left:3px solid #cbd5e1;
+  }
+  .step .label{
+    font-weight:700; color:var(--accent); display:block; margin-bottom:.2rem;
+  }
+  table{
+    border-collapse:collapse; width:100%; margin:1rem 0;
+    font-size:.92rem;
+  }
+  th,td{border:1px solid var(--border); padding:.5rem .7rem; text-align:left;}
+  th{background:#f1f5f9; font-weight:700;}
+  tr:nth-child(even) td{background:#fafafa;}
+  .result{
+    background:#f0fdf4; border:1px solid #86efac; border-radius:8px;
+    padding:.8rem 1rem; margin:1rem 0; font-weight:600;
+  }
+  .result .boxed{
+    font-size:1.1rem; color:var(--ok);
+  }
+  .check{color:var(--ok); font-weight:600;}
+  .note{
+    background:#fef2f2; border-left:5px solid var(--warn);
+    padding:.8rem 1rem; border-radius:6px; margin:1rem 0; font-size:.93rem;
+  }
+  .badge{
+    display:inline-block; padding:.15rem .55rem; border-radius:999px;
+    font-size:.75rem; font-weight:700; margin-left:.4rem; vertical-align:middle;
+  }
+  .badge-new{background:#fee2e2; color:#b91c1c;}
+  .badge-old{background:#dcfce7; color:#15803d;}
+  .badge-may26{background:#dbeafe; color:#1d4ed8;}
+  .summary-table td:first-child{font-weight:600;}
+  footer{
+    text-align:center; color:var(--muted); font-size:.85rem;
+    padding:2rem 1rem; border-top:1px solid var(--border);
+  }
+  pre.ascii{
+    background:#f1f5f9; padding:1rem; border-radius:6px;
+    overflow-x:auto; font-size:.9rem; line-height:1.35;
+  }
+  @media(max-width:600px){
+    section{padding:1.1rem;}
+    header h1{font-size:1.25rem;}
+    .formula{font-size:.95rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MCHE 559 — Advanced Reactor Design &amp; Analysis</h1>
+  <p>Complete Worked Solutions: Pressure Drop, Rate Laws &amp; Fluidization</p>
+  <p>Kumasi Technical University · Department of Chemical Engineering</p>
+</header>
+
+<nav>
+  <a href="#q1">Q1 — Compressible ΔP</a>
+  <a href="#q2">Q2 — Ergun Friction Factor</a>
+  <a href="#q3">Q3 — Fluidization</a>
+  <a href="#q4">Q4 — Fluidized Bed</a>
+  <a href="#q5">Q5 — Quadratic Ergun</a>
+  <a href="#may26q2">May 2026 Q2 — 18.7 m Bed</a>
+  <a href="#aq1">Assignment Q1 — Secant</a>
+  <a href="#aq2">Assignment Q2 — Air ΔP</a>
+  <a href="#master">Master Summary</a>
+</nav>
+
+<main>
+
+<!-- ================= QUESTION 1 ================= -->
+<section id="q1">
+  <h2>Question 1 [25 Marks] — Compressible Gas Pressure Drop &amp; Exit Rate Impact</h2>
+
+  <div class="question">
+    <strong>(i)</strong> Define each term in
+    \(\left(\frac{P}{P_0}\right)^2 = 1 - \frac{2\beta_0L}{P_0}\)
+    and
+    \(\beta_0 = \frac{G}{\rho_0g_cD_p}\left(\frac{1-\phi}{\phi^3}\right)\left[\frac{150(1-\phi)\mu}{D_p} + 1.75G\right]\).
+    [5 marks]
+    <br><br>
+    <strong>(ii)</strong> An \(18.7\ \mathrm{m}\) length bed of diameter \(41.0\ \mathrm{mm}\) is packed with
+    catalyst pellets of \(\frac14\)-in. diameter. Temperature is constant at \(260^\circ\mathrm{C}\),
+    and bed void fraction is \(45\%\). Gas flows at \(47.4\ \mathrm{kg/h}\) and inlet pressure
+    \(P_0 = 10\ \mathrm{atm}\) (\(\mu = 2.790\times10^{-5}\ \mathrm{kg/(m\cdot s)}\), air density at
+    1 atm is \(0.662\ \mathrm{kg/m^3}\)). Calculate \(\Delta P\) in the vessel, and find the percentage
+    reduction in exit reaction rate for a first-order reaction \(-r_A' = k'C_A\) (\(\varepsilon = 0\)).
+    [20 marks]
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> This is a <b>compressible gas flow</b> problem.
+    Because pressure drops substantially (from 10 atm to ~2.4 atm), gas density changes along the bed.
+    You cannot use the simple incompressible Ergun equation with constant density. Instead you use the
+    <b>integrated compressible form</b>. Once you find the exit pressure \(P\), the exit reaction rate for
+    a first-order reaction is proportional to \(C_A \propto P\) (isothermal, \(\varepsilon = 0\)).
+    So the fractional reduction in exit rate is \(1 - P/P_0\).
+  </div>
+
+  <h3>Part (i) — Definitions of every term</h3>
+
+  <h4>From the integrated compressible equation \(\left(\frac{P}{P_0}\right)^2 = 1 - \frac{2\beta_0L}{P_0}\):</h4>
+  <table>
+    <tr><th>Symbol</th><th>Definition</th><th>Units</th></tr>
+    <tr><td>\(P\)</td><td>Local (exit) pressure at the end of the bed</td><td>Pa</td></tr>
+    <tr><td>\(P_0\)</td><td>Inlet pressure at the entrance of the bed</td><td>Pa</td></tr>
+    <tr><td>\(L\)</td><td>Total length (height) of the packed bed</td><td>m</td></tr>
+    <tr><td>\(\beta_0\)</td><td>Ergun pressure-gradient constant evaluated at <b>inlet conditions</b></td><td>Pa/m</td></tr>
+    <tr><td>\(P/P_0\)</td><td>Dimensionless pressure ratio (exit pressure divided by inlet pressure)</td><td>dimensionless</td></tr>
+  </table>
+
+  <h4>From the Ergun constant \(\beta_0\):</h4>
+  <table>
+    <tr><th>Symbol</th><th>Definition</th><th>Units</th></tr>
+    <tr><td>\(G\)</td><td>Superficial mass flux \(= \dot m / A_c\)</td><td>kg/(m²·s)</td></tr>
+    <tr><td>\(\rho_0\)</td><td>Gas density at <b>inlet</b> conditions \((P_0, T_0)\)</td><td>kg/m³</td></tr>
+    <tr><td>\(g_c\)</td><td>Gravitational conversion factor \(= 1\ \mathrm{kg\cdot m/(N\cdot s^2)}\)</td><td>kg·m/(N·s²)</td></tr>
+    <tr><td>\(D_p\)</td><td>Catalyst pellet diameter</td><td>m</td></tr>
+    <tr><td>\(\phi\)</td><td>Bed porosity (void fraction)</td><td>dimensionless</td></tr>
+    <tr><td>\(1-\phi\)</td><td>Solid fraction of the bed</td><td>dimensionless</td></tr>
+    <tr><td>\(\mu\)</td><td>Gas dynamic viscosity</td><td>kg/(m·s)</td></tr>
+    <tr><td>\(150\)</td><td>Blake–Kozeny laminar constant</td><td>dimensionless</td></tr>
+    <tr><td>\(1.75\)</td><td>Burke–Plummer turbulent constant</td><td>dimensionless</td></tr>
+  </table>
+
+  <h4>How the terms are related</h4>
+  <div class="formula">
+    \[
+    \dot m \;\xrightarrow{/A_c}\; G \;\xrightarrow{\text{with }\rho_0,\,D_p,\,\phi,\,\mu}\; \beta_0 \;\xrightarrow{\times L,\;/P_0}\; \frac{P}{P_0}
+    \]
+  </div>
+  <p>
+    <b>1.</b> Mass flow rate \(\dot m\) and cross-sectional area \(A_c\) give the mass flux:
+    \(G = \dot m / A_c\).<br>
+    <b>2.</b> \(G\), \(\rho_0\), \(D_p\), \(\phi\), \(\mu\) all combine inside \(\beta_0\).
+    The viscous term \(\frac{150(1-\phi)\mu}{D_p}\) dominates at low Reynolds number; the inertial term
+    \(1.75G\) dominates at high Reynolds number.<br>
+    <b>3.</b> \(\beta_0\), \(L\), and \(P_0\) combine in the integrated equation.
+    \(\beta_0 L\) is the total pressure-gradient contribution over the bed length.<br>
+    <b>4.</b> Exit pressure \(P\) determines exit concentration \(C_A \propto P\), which determines the exit
+    reaction rate \(-r_A' = k'C_A\).
+  </p>
+  <p>
+    <b>Physical meaning of the minus sign:</b> \(dp/dz < 0\) because pressure <b>decreases</b> in the
+    direction of flow. In the integrated form, \(-\frac{2\beta_0L}{P_0}\) is negative, so \(P < P_0\).
+  </p>
+
+  <h3>Part (ii) — Step-by-step calculation</h3>
+
+  <table>
+    <tr><th>Quantity</th><th>Value</th><th>Converted to SI</th></tr>
+    <tr><td>\(L\)</td><td>\(18.7\ \mathrm{m}\)</td><td>\(18.7\ \mathrm{m}\)</td></tr>
+    <tr><td>\(D\)</td><td>\(41.0\ \mathrm{mm}\)</td><td>\(0.0410\ \mathrm{m}\)</td></tr>
+    <tr><td>\(D_p\)</td><td>\(\frac14\ \mathrm{in}\)</td><td>\(0.00635\ \mathrm{m}\)</td></tr>
+    <tr><td>\(T\)</td><td>\(260^\circ\mathrm{C}\)</td><td>constant</td></tr>
+    <tr><td>\(\phi\)</td><td>\(45\%\)</td><td>\(0.45\)</td></tr>
+    <tr><td>\(\dot m\)</td><td>\(47.4\ \mathrm{kg/h}\)</td><td>\(0.01317\ \mathrm{kg/s}\)</td></tr>
+    <tr><td>\(P_0\)</td><td>\(10\ \mathrm{atm}\)</td><td>\(1{,}013{,}250\ \mathrm{Pa}\)</td></tr>
+    <tr><td>\(\mu\)</td><td>\(2.790\times10^{-5}\ \mathrm{kg/(m\cdot s)}\)</td><td>same</td></tr>
+    <tr><td>\(\rho_{\text{air,1atm}}\)</td><td>\(0.662\ \mathrm{kg/m^3}\)</td><td>—</td></tr>
+  </table>
+
+  <div class="step">
+    <span class="label">Step 1 — Mass flux \(G\)</span>
+    <div class="formula">
+      \[
+      \dot m = \frac{47.4}{3600} = 0.01317\ \mathrm{kg/s}
+      \]
+      \[
+      A_c = \frac{\pi(0.0410)^2}{4} = 1.3203\times10^{-3}\ \mathrm{m^2}
+      \]
+      \[
+      G = \frac{\dot m}{A_c} = \frac{0.01317}{1.3203\times10^{-3}} = \boxed{9.973\ \mathrm{kg/(m^2\cdot s)}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Inlet density \(\rho_0\)</span>
+    <div class="formula">
+      \[
+      \rho_0 = 0.662 \times 10 = \boxed{6.62\ \mathrm{kg/m^3}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Ergun constant \(\beta_0\)</span>
+    <div class="formula">
+      \[
+      \beta_0 = \frac{G}{\rho_0 g_c D_p}\left(\frac{1-\phi}{\phi^3}\right)\left[\frac{150(1-\phi)\mu}{D_p} + 1.75G\right]
+      \]
+    </div>
+    <p><b>Voidage factor:</b></p>
+    <div class="formula">
+      \[
+      \frac{1-\phi}{\phi^3} = \frac{0.55}{0.45^3} = \frac{0.55}{0.091125} = 6.0357
+      \]
+    </div>
+    <p><b>Viscous term:</b></p>
+    <div class="formula">
+      \[
+      \frac{150(0.55)(2.790\times10^{-5})}{0.00635} = \frac{2.3018\times10^{-3}}{0.00635} = 0.3625
+      \]
+    </div>
+    <p><b>Inertial term:</b></p>
+    <div class="formula">
+      \[
+      1.75G = 1.75(9.973) = 17.453
+      \]
+    </div>
+    <p><b>Bracket total:</b> \(0.3625 + 17.453 = 17.815\)</p>
+    <p><b>Prefactor:</b></p>
+    <div class="formula">
+      \[
+      \frac{G}{\rho_0 g_c D_p} = \frac{9.973}{(6.62)(1)(0.00635)} = 237.24
+      \]
+      \[
+      \beta_0 = (237.24)(6.0357)(17.815) = \boxed{25{,}510\ \mathrm{Pa/m}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Exit pressure \(P\)</span>
+    <div class="formula">
+      \[
+      \left(\frac{P}{P_0}\right)^2 = 1 - \frac{2(25{,}510)(18.7)}{1{,}013{,}250} = 1 - \frac{954{,}074}{1{,}013{,}250} = 1 - 0.9416 = 0.0584
+      \]
+      \[
+      \frac{P}{P_0} = \sqrt{0.0584} = \boxed{0.2417} \quad\Longrightarrow\quad P = 0.2417 \times 10 = \boxed{2.42\ \mathrm{atm}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 5 — Pressure drop \(\Delta P\)</span>
+    <div class="formula">
+      \[
+      \Delta P = 10 - 2.42 = \boxed{7.58\ \mathrm{atm}} = 7.58 \times 101.325 = \boxed{768\ \mathrm{kPa}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 6 — Percentage reduction in exit reaction rate</span>
+    <p>For first-order isothermal \(\varepsilon = 0\): \(C_A \propto P\), so</p>
+    <div class="formula">
+      \[
+      \frac{-r_{A,\text{exit}}'}{-r_{A,\text{inlet}}'} = \frac{P}{P_0} = 0.2417
+      \]
+      \[
+      \text{Reduction} = 1 - 0.2417 = 0.7583 = \boxed{75.8\%}
+      \]
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(\beta_0 = 25{,}510\ \mathrm{Pa/m}\); \(P/P_0 = 0.2417\); \(\Delta P = 7.58\ \mathrm{atm}\) (768 kPa); exit rate reduction = 75.8%</span>
+  </div>
+</section>
+
+<!-- ================= QUESTION 2 ================= -->
+<section id="q2">
+  <h2>Question 2 [25 Marks] — Packed-Bed Friction Factor &amp; Pressure Gradient <span class="badge badge-old">Also in Assignment Q2</span></h2>
+
+  <div class="question">
+    <strong>(i)</strong> Given \(-\frac{dp}{dz} = \frac{fu_s^2\rho}{\psi d_p}\) (Equation 3.1), define each term,
+    state the two causes of pressure drop in a packed bed, and explain the significance of the minus sign. [7 marks]
+    <br><br>
+    <strong>(ii)</strong> Air at \(\dot m = 1.0\ \mathrm{kg/s}\) (\(\rho = 1.156\ \mathrm{kg/m^3}\),
+    \(\mu = 1.8\times10^{-5}\ \mathrm{kg/(m\cdot s)}\)) flows through a packed bed of diameter \(125\ \mathrm{cm}\)
+    and height \(250\ \mathrm{cm}\) packed with spheres (\(\psi = 1.0\)) of diameter \(1.25\ \mathrm{cm}\) and
+    porosity \(\varepsilon = 0.38\). Calculate \(\Delta p\) across the bed. [18 marks]
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> This is the <b>standard incompressible Ergun calculation</b>.
+    Compute superficial velocity from mass flow, then particle Reynolds number, then friction factor \(f\),
+    then pressure gradient, then multiply by bed height. Part (i) is bookwork definitions.
+  </div>
+
+  <h3>Part (i) — Definitions</h3>
+  <table>
+    <tr><th>Symbol</th><th>Definition</th><th>Units</th></tr>
+    <tr><td>\(p\)</td><td>Fluid pressure</td><td>Pa</td></tr>
+    <tr><td>\(z\)</td><td>Axial distance along the bed in the flow direction</td><td>m</td></tr>
+    <tr><td>\(dp/dz\)</td><td>Pressure gradient along the bed</td><td>Pa/m</td></tr>
+    <tr><td>\(f\)</td><td>Packed-bed friction factor</td><td>dimensionless</td></tr>
+    <tr><td>\(u_s\)</td><td>Superficial velocity \(= Q/A_c\)</td><td>m/s</td></tr>
+    <tr><td>\(\rho\)</td><td>Fluid density</td><td>kg/m³</td></tr>
+    <tr><td>\(\psi\)</td><td>Particle sphericity (\(=1\) for spheres)</td><td>dimensionless</td></tr>
+    <tr><td>\(d_p\)</td><td>Particle diameter</td><td>m</td></tr>
+  </table>
+
+  <p><b>Two causes of pressure drop:</b></p>
+  <ol>
+    <li><b>Viscous drag (skin friction):</b> Shear stress at the fluid–solid interface.
+        Dominant at low Reynolds numbers (laminar regime).</li>
+    <li><b>Form drag and inertial losses:</b> Continuous expansion, contraction, and changes in flow
+        direction as the fluid navigates tortuous void channels. Dominant at high Reynolds numbers
+        (turbulent regime).</li>
+  </ol>
+
+  <p><b>Significance of the minus sign:</b> Pressure <b>decreases</b> as axial distance increases in
+  the direction of flow: \(dp/dz < 0\). The minus sign ensures that \(-dp/dz\) is a <b>positive</b>
+  quantity (a positive pressure drop per unit length).</p>
+
+  <h3>Part (ii) — Step-by-step calculation</h3>
+
+  <div class="step">
+    <span class="label">Step 1 — Superficial velocity \(u_s\)</span>
+    <div class="formula">
+      \[
+      Q = \frac{\dot m}{\rho} = \frac{1.0}{1.156} = 0.8651\ \mathrm{m^3/s}
+      \]
+      \[
+      A_c = \frac{\pi(1.25)^2}{4} = 1.2272\ \mathrm{m^2}
+      \]
+      \[
+      u_s = \frac{0.8651}{1.2272} = \boxed{0.7049\ \mathrm{m/s}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Particle Reynolds number</span>
+    <div class="formula">
+      \[
+      \mathrm{Re}_{pm} = \frac{d_p u_s \rho}{\mu(1-\phi)} = \frac{(0.0125)(0.7049)(1.156)}{(1.8\times10^{-5})(0.62)} = \boxed{912.7}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Friction factor \(f\)</span>
+    <div class="formula">
+      \[
+      f = \frac{1-\phi}{\phi^3}\left(\frac{150}{\mathrm{Re}_{pm}} + 1.75\right) = \frac{0.62}{0.38^3}\left(\frac{150}{912.7} + 1.75\right)
+      \]
+      \[
+      = 11.299 \times (0.16435 + 1.75) = 11.299 \times 1.91435 = \boxed{21.63}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Pressure gradient</span>
+    <div class="formula">
+      \[
+      -\frac{dp}{dz} = \frac{f u_s^2 \rho}{\psi d_p} = \frac{(21.63)(0.7049)^2(1.156)}{(1.0)(0.0125)} = \frac{12.425}{0.0125} = \boxed{994.0\ \mathrm{Pa/m}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 5 — Total pressure drop</span>
+    <div class="formula">
+      \[
+      \Delta p = 994.0 \times 2.50 = \boxed{2485\ \mathrm{Pa}} \approx \boxed{2.49\ \mathrm{kPa}}
+      \]
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(u_s = 0.7049\ \mathrm{m/s}\); \(\mathrm{Re}_{pm} = 912.7\); \(f = 21.63\); \(\Delta p = 2485\ \mathrm{Pa}\) (2.49 kPa)</span>
+  </div>
+</section>
+
+<!-- ================= QUESTION 3 ================= -->
+<section id="q3">
+  <h2>Question 3 [25 Marks] — Fluidized Bed Curves, Voidage &amp; Laminar Minimum Fluidization</h2>
+
+  <div class="question">
+    <strong>(i)</strong> Sketch the curve of pressure drop versus superficial velocity for a fluidized bed
+    reactor and interpret the behavior of the curve. [4 marks]
+    <br><br>
+    <strong>(ii)</strong> Sketch a curve of height of a fluidized bed versus superficial velocity and
+    interpret the behavior of the curve. [4 marks]
+    <br><br>
+    <strong>(iii)</strong> A packed bed of solids density \(2000\ \mathrm{kg/m^3}\) occupies a depth of
+    \(0.6\ \mathrm{m}\) in a cylindrical vessel of inside diameter \(0.1\ \mathrm{m}\). The mass of solids
+    is \(5\ \mathrm{kg}\) and the surface-volume mean diameter is \(300\ \mu\mathrm{m}\). Water
+    (\(\rho = 1000\ \mathrm{kg/m^3}\), \(\mu = 0.001\ \mathrm{Pa\cdot s}\)) flows upwards.
+    (a) Voidage? (b) Pressure drop when fluidized? (c) Minimum fluidization velocity assuming laminar flow?
+    [17 marks]
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> Parts (i) and (ii) are sketch-and-explain. Part (iii):
+    (a) voidage from volume balance; (b) \(\Delta p_{\mathrm{mf}}\) from buoyant weight balance;
+    (c) \(u_{s,\mathrm{mf}}\) from laminar Blake–Kozeny equation.
+  </div>
+
+  <h3>Part (i) — \(\Delta p\) vs \(u_s\) curve</h3>
+  <pre class="ascii">
+Δp
+ ↑
+ |                    ┌────────────── constant Δp = Δp_mf
+ |                   /
+ |                  /
+ |                 /
+ |                /
+ |               /
+ |              /
+ |             /
+ |            /
+ |           /
+ |          /
+ |         /
+ |        /
+ |       /
+ |      /
+ |     /
+ |    /
+ |   /
+ |  /
+ | /
+ |/
+ └──────────────────────────────→ u_s
+                  u_{s,mf}</pre>
+
+  <ul>
+    <li><b>Fixed-bed region (\(u_s < u_{s,\mathrm{mf}}\)):</b> \(\Delta p\) rises rapidly with \(u_s\)
+        according to the Ergun equation — linearly (laminar) or quadratically (turbulent).</li>
+    <li><b>Incipient fluidization (\(u_s = u_{s,\mathrm{mf}}\)):</b> Upward drag equals buoyant weight.
+        The bed "unlocks" — often with a slight hump to overcome interparticle friction.</li>
+    <li><b>Fluidized region (\(u_s > u_{s,\mathrm{mf}}\)):</b> \(\Delta p\) remains nearly constant at
+        \(\Delta p_{\mathrm{mf}} = L_{\mathrm{mf}}(1-\phi_{\mathrm{mf}})(\rho_p - \rho)g\), until
+        entrainment at \(u_t\).</li>
+  </ul>
+
+  <h3>Part (ii) — \(L\) vs \(u_s\) curve</h3>
+  <pre class="ascii">
+L
+ ↑
+ |                         /
+ |                        /
+ |                       /
+ |                      /
+ |                     /
+ |                    /
+ |                   /
+ |                  /
+ |                 /
+ |                /
+ |               /
+ |              /
+ |             /
+ |            /
+ |           /
+ |          /
+ |         /
+ |        /
+ |       /
+ |      /
+ |     /
+ |    /
+ |   /
+ |  /
+ | /
+ |/
+ ├──────────────────────────────→ u_s
+ L_0              u_{s,mf}</pre>
+
+  <ul>
+    <li><b>Fixed-bed region:</b> \(L = L_0\) constant — particles stationary.</li>
+    <li><b>Fluidized region:</b> \(L\) increases with \(u_s\) as voidage \(\phi\) grows, while
+        \(\Delta p\) stays constant at \(\Delta p_{\mathrm{mf}}\).</li>
+  </ul>
+
+  <h3>Part (iii) — Step-by-step calculation</h3>
+
+  <div class="step">
+    <span class="label">(a) Voidage of the bed</span>
+    <div class="formula">
+      \[
+      V_{\text{bed}} = A_c L = \frac{\pi(0.1)^2}{4}(0.6) = 4.7124\times10^{-3}\ \mathrm{m^3}
+      \]
+      \[
+      V_{\text{solids}} = \frac{M_s}{\rho_p} = \frac{5}{2000} = 2.50\times10^{-3}\ \mathrm{m^3}
+      \]
+      \[
+      \varepsilon = 1 - \frac{2.50\times10^{-3}}{4.7124\times10^{-3}} = 1 - 0.5305 = \boxed{0.4695} \approx \boxed{0.470}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">(b) Pressure drop when fluidized</span>
+    <div class="formula">
+      \[
+      \Delta p_{\mathrm{mf}} = L(1-\varepsilon)(\rho_p - \rho)g = (0.6)(0.5305)(1000)(9.81) = \boxed{3123\ \mathrm{Pa}} \approx \boxed{3.12\ \mathrm{kPa}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">(c) Minimum fluidization velocity (laminar)</span>
+    <div class="formula">
+      \[
+      u_{s,\mathrm{mf}} = \frac{d_p^2(\rho_p - \rho)g}{150\mu}\left(\frac{\varepsilon^3}{1-\varepsilon}\right)
+      \]
+      \[
+      \frac{d_p^2(\rho_p-\rho)g}{150\mu} = \frac{(9.0\times10^{-8})(1000)(9.81)}{150(0.001)} = 5.886\times10^{-3}\ \mathrm{m/s}
+      \]
+      \[
+      \frac{\varepsilon^3}{1-\varepsilon} = \frac{(0.4695)^3}{0.5305} = \frac{0.10349}{0.5305} = 0.1951
+      \]
+      \[
+      u_{s,\mathrm{mf}} = (5.886\times10^{-3})(0.1951) = \boxed{1.15\times10^{-3}\ \mathrm{m/s}} = \boxed{1.15\ \mathrm{mm/s}}
+      \]
+    </div>
+    <p><b>Laminar check:</b></p>
+    <div class="formula">
+      \[
+      \mathrm{Re}_{pm} = \frac{(3\times10^{-4})(1.15\times10^{-3})(1000)}{(0.001)(0.5305)} = 0.65 < 10 \quad \text{✅ laminar confirmed}
+      \]
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(\varepsilon = 0.4695\); \(\Delta p_{\mathrm{mf}} = 3123\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 1.15\times10^{-3}\ \mathrm{m/s}\)</span>
+  </div>
+</section>
+
+<!-- ================= QUESTION 4 ================= -->
+<section id="q4">
+  <h2>Question 4 [25 Marks] — Derivation &amp; Gas-Solid Fluidized Catalyst Bed</h2>
+
+  <div class="question">
+    <strong>(i)</strong> Derive the Carman–Kozeny laminar minimum fluidization velocity equation
+    \(u_{s,\mathrm{mf}} = \frac{\psi^2 d_p^2(\rho_p-\rho)g}{150\mu}\left(\frac{\varepsilon_{\mathrm{mf}}^3}{1-\varepsilon_{\mathrm{mf}}}\right)\)
+    starting from the laminar Ergun equation and the fluidized-bed force balance. [6 marks]
+    <br><br>
+    <strong>(ii)</strong> A vertical fluidized-bed reactor of internal diameter \(0.40\ \mathrm{m}\) contains
+    \(M_s = 80\ \mathrm{kg}\) of spherical catalyst particles (\(\psi = 1.0\), \(d_p = 120\ \mu\mathrm{m}\),
+    \(\rho_p = 2500\ \mathrm{kg/m^3}\)). Air at \(20^\circ\mathrm{C}\) and \(1\ \mathrm{atm}\)
+    (\(\rho = 1.20\ \mathrm{kg/m^3}\), \(\mu = 1.80\times10^{-5}\ \mathrm{Pa\cdot s}\)) flows upward.
+    At incipient fluidization, \(\varepsilon_{\mathrm{mf}} = 0.48\). Calculate:
+    (1) \(L_{\mathrm{mf}}\); (2) \(\Delta p_{\mathrm{mf}}\); (3) \(u_{s,\mathrm{mf}}\) and \(Q_{\mathrm{mf}}\)
+    (verify laminar). [19 marks]
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> Part (i) is a derivation — equate laminar Ergun gradient
+    to buoyant weight gradient and cancel \((1-\varepsilon)\). Part (ii) applies the result to an air–catalyst
+    system: \(L_{\mathrm{mf}}\) from solids volume balance; \(\Delta p_{\mathrm{mf}}\) from buoyant weight;
+    \(u_{s,\mathrm{mf}}\) from Carman–Kozeny, then \(Q_{\mathrm{mf}} = u_{s,\mathrm{mf}} A_c\), then check
+    \(\mathrm{Re}_{pm} < 10\).
+  </div>
+
+  <h3>Part (i) — Derivation</h3>
+
+  <div class="step">
+    <span class="label">Step 1 — Laminar Ergun (Blake–Kozeny) gradient</span>
+    <div class="formula">
+      \[
+      \frac{\Delta p}{L} = \frac{150\mu u_{s,\mathrm{mf}}(1-\varepsilon_{\mathrm{mf}})^2}{\psi^2 d_p^2 \varepsilon_{\mathrm{mf}}^3}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Fluidized-bed force balance</span>
+    <div class="formula">
+      \[
+      \Delta p_{\mathrm{mf}} \cdot A_c = M_s\left(1 - \frac{\rho}{\rho_p}\right)g \quad\Longrightarrow\quad \frac{\Delta p_{\mathrm{mf}}}{L_{\mathrm{mf}}} = (1-\varepsilon_{\mathrm{mf}})(\rho_p - \rho)g
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Equate and cancel \((1-\varepsilon_{\mathrm{mf}})\)</span>
+    <div class="formula">
+      \[
+      \frac{150\mu u_{s,\mathrm{mf}}(1-\varepsilon_{\mathrm{mf}})^2}{\psi^2 d_p^2 \varepsilon_{\mathrm{mf}}^3} = (1-\varepsilon_{\mathrm{mf}})(\rho_p - \rho)g
+      \]
+      \[
+      \frac{150\mu u_{s,\mathrm{mf}}(1-\varepsilon_{\mathrm{mf}})}{\psi^2 d_p^2 \varepsilon_{\mathrm{mf}}^3} = (\rho_p - \rho)g
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Solve for \(u_{s,\mathrm{mf}}\)</span>
+    <div class="formula">
+      \[
+      \boxed{u_{s,\mathrm{mf}} = \frac{\psi^2 d_p^2(\rho_p-\rho)g}{150\mu}\left(\frac{\varepsilon_{\mathrm{mf}}^3}{1-\varepsilon_{\mathrm{mf}}}\right)}
+      \]
+    </div>
+  </div>
+
+  <h3>Part (ii) — Step-by-step calculation</h3>
+
+  <div class="step">
+    <span class="label">(1) Expanded bed height \(L_{\mathrm{mf}}\)</span>
+    <div class="formula">
+      \[
+      A_c = \frac{\pi(0.40)^2}{4} = 0.12566\ \mathrm{m^2}, \qquad V_{\text{solids}} = \frac{80}{2500} = 0.0320\ \mathrm{m^3}
+      \]
+      \[
+      L_{\mathrm{mf}} = \frac{0.0320}{(0.12566)(1-0.48)} = \frac{0.0320}{0.06534} = \boxed{0.490\ \mathrm{m}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">(2) Fluidized pressure drop \(\Delta p_{\mathrm{mf}}\)</span>
+    <div class="formula">
+      \[
+      \Delta p_{\mathrm{mf}} = (0.490)(0.52)(2500 - 1.20)(9.81) = \boxed{6246\ \mathrm{Pa}} \approx \boxed{6.25\ \mathrm{kPa}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">(3) Minimum fluidization velocity and flow rate</span>
+    <div class="formula">
+      \[
+      u_{s,\mathrm{mf}} = \frac{(1.0)^2(1.44\times10^{-8})(2498.8)(9.81)}{150(1.80\times10^{-5})}\left(\frac{0.48^3}{0.52}\right)
+      \]
+      \[
+      = (0.1307)(0.21268) = \boxed{0.0278\ \mathrm{m/s}}
+      \]
+      \[
+      Q_{\mathrm{mf}} = (0.0278)(0.12566) = \boxed{3.49\times10^{-3}\ \mathrm{m^3/s}}
+      \]
+    </div>
+    <p><b>Laminar check:</b></p>
+    <div class="formula">
+      \[
+      \mathrm{Re}_{pm} = \frac{(1.20\times10^{-4})(0.0278)(1.20)}{(1.80\times10^{-5})(0.52)} = 0.43 < 10 \quad \text{✅ laminar confirmed}
+      \]
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(L_{\mathrm{mf}} = 0.490\ \mathrm{m}\); \(\Delta p_{\mathrm{mf}} = 6246\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 0.0278\ \mathrm{m/s}\); \(Q_{\mathrm{mf}} = 3.49\times10^{-3}\ \mathrm{m^3/s}\)</span>
+  </div>
+</section>
+
+<!-- ================= QUESTION 5 ================= -->
+<section id="q5">
+  <h2>Question 5 [25 Marks] — Full-Ergun Fluidization Velocity (Transitional/Turbulent Regime)</h2>
+
+  <div class="question">
+    <strong>(i)</strong> Explain why the quadratic Ergun equation must be used instead of the simplified
+    Carman–Kozeny equation when computing \(u_{s,\mathrm{mf}}\) for coarse catalyst particles
+    (\(d_p > 0.5\ \mathrm{mm}\)), and write the quadratic equation in terms of \(u_{s,\mathrm{mf}}\). [6 marks]
+    <br><br>
+    <strong>(ii)</strong> A vertical catalytic reactor of diameter \(0.50\ \mathrm{m}\) contains spherical
+    catalyst particles of diameter \(d_p = 0.50\ \mathrm{mm}\) (\(\psi = 1.0\)) and density
+    \(\rho_p = 2400\ \mathrm{kg/m^3}\). Air at \(30^\circ\mathrm{C}\) and 1 atm
+    (\(\rho = 1.165\ \mathrm{kg/m^3}\), \(\mu = 1.86\times10^{-5}\ \mathrm{Pa\cdot s}\)) flows upward.
+    At incipient fluidization, \(L_{\mathrm{mf}} = 1.20\ \mathrm{m}\) and \(\phi_{\mathrm{mf}} = 0.45\).
+    Calculate \(\Delta p_{\mathrm{mf}}\), \(u_{s,\mathrm{mf}}\), and \(Q_{\mathrm{mf}}\). [19 marks]
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> For coarse particles, \(\mathrm{Re}_{pm} > 10\) at
+    fluidization, so the inertial term is no longer negligible. You must solve the full quadratic Ergun
+    equation \(A u_{s,\mathrm{mf}} + B u_{s,\mathrm{mf}}^2 = (1-\phi)(\rho_p-\rho)g\), solved by the
+    quadratic formula.
+  </div>
+
+  <h3>Part (i) — Why quadratic?</h3>
+  <p>
+    For coarse particles (\(d_p > 0.5\ \mathrm{mm}\)), \(\mathrm{Re}_{pm} > 10\) at fluidization.
+    The inertial term is significant. The simplified Carman–Kozeny equation assumes purely laminar flow
+    and ignores the inertial term — it would <b>under-predict</b> \(u_{s,\mathrm{mf}}\). Therefore use:
+  </p>
+  <div class="formula">
+    \[
+    \boxed{A\,u_{s,\mathrm{mf}} + B\,u_{s,\mathrm{mf}}^2 = (1-\phi)(\rho_p - \rho)g}
+    \]
+  </div>
+  <div class="formula">
+    \[
+    A = \frac{150\mu(1-\phi)^2}{\psi^2 d_p^2 \phi^3}, \qquad B = \frac{1.75\rho(1-\phi)}{\psi d_p \phi^3}
+    \]
+  </div>
+  <div class="formula">
+    \[
+    u_{s,\mathrm{mf}} = \frac{-A + \sqrt{A^2 + 4B(1-\phi)(\rho_p-\rho)g}}{2B}
+    \]
+  </div>
+
+  <h3>Part (ii) — Step-by-step calculation</h3>
+
+  <div class="step">
+    <span class="label">Step 1 — Pressure drop \(\Delta p_{\mathrm{mf}}\)</span>
+    <div class="formula">
+      \[
+      \Delta p_{\mathrm{mf}} = (1.20)(0.55)(2400 - 1.165)(9.81) = \boxed{15{,}531\ \mathrm{Pa}} \approx \boxed{15.5\ \mathrm{kPa}}
+      \]
+      \[
+      \frac{\Delta p_{\mathrm{mf}}}{L_{\mathrm{mf}}} = \frac{15{,}531}{1.20} = \boxed{12{,}943\ \mathrm{Pa/m}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Quadratic coefficients</span>
+    <p>With \(\phi = 0.45\), \(1-\phi = 0.55\), \(\phi^3 = 0.091125\):</p>
+    <div class="formula">
+      \[
+      A = \frac{150(1.86\times10^{-5})(0.3025)}{(1.0)^2(2.5\times10^{-7})(0.091125)} = \boxed{37{,}048\ \mathrm{Pa\cdot s/m^2}}
+      \]
+      \[
+      B = \frac{1.75(1.165)(0.55)}{(1.0)(5.0\times10^{-4})(0.091125)} = \boxed{24{,}610\ \mathrm{Pa\cdot s^2/m^2}}
+      \]
+      \[
+      C = (0.55)(2398.835)(9.81) = \boxed{12{,}943\ \mathrm{Pa/m}}
+      \]
+      \[
+      \boxed{37{,}048\,u_{s,\mathrm{mf}} + 24{,}610\,u_{s,\mathrm{mf}}^2 = 12{,}943}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Solve the quadratic</span>
+    <div class="formula">
+      \[
+      u = \frac{-37{,}048 + \sqrt{(37{,}048)^2 + 4(24{,}610)(12{,}943)}}{2(24{,}610)}
+      \]
+      \[
+      = \frac{-37{,}048 + 51{,}446}{49{,}220} = \frac{14{,}398}{49{,}220} = \boxed{0.2925\ \mathrm{m/s}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Volumetric flow rate</span>
+    <div class="formula">
+      \[
+      A_c = \frac{\pi(0.50)^2}{4} = 0.19635\ \mathrm{m^2}
+      \]
+      \[
+      Q_{\mathrm{mf}} = (0.2925)(0.19635) = \boxed{0.0574\ \mathrm{m^3/s}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 5 — Reynolds number check</span>
+    <div class="formula">
+      \[
+      \mathrm{Re}_{pm} = \frac{(5.0\times10^{-4})(0.2925)(1.165)}{(1.86\times10^{-5})(0.55)} = \boxed{16.7} > 10 \quad \text{✅ quadratic justified}
+      \]
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(\Delta p_{\mathrm{mf}} = 15{,}531\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 0.2925\ \mathrm{m/s}\); \(Q_{\mathrm{mf}} = 0.0574\ \mathrm{m^3/s}\); \(\mathrm{Re}_{pm} = 16.7 > 10\)</span>
+  </div>
+</section>
+
+<!-- ================= MAY 2026 QUESTION 2 ================= -->
+<section id="may26q2">
+  <h2>May 2026 Exam — Question 2 [25 Marks] — 18.7 m Packed Bed with Air Property Table <span class="badge badge-may26">New</span></h2>
+
+  <div class="question">
+    An \(18.7\ \mathrm{m}\) length bed of diameter \(41.0\ \mathrm{mm}\) is packed with catalyst pellets of
+    \(\frac14\)-in. diameter. The temperature is constant along the length of pipe at \(260^\circ\mathrm{C}\).
+    The void fraction in the bed is \(45\%\). A gas flows through the bed at a rate of \(47.4\ \mathrm{kg/h}\)
+    and a pressure of \(10\ \mathrm{atm}\). The properties of the gas are similar to those of air at this
+    temperature.
+    <br><br>
+    From Table 2.1: at \(260^\circ\mathrm{C}\), \(\rho = 0.662\ \mathrm{kg/m^3}\) (at 1 atm) and
+    \(\mu = 2.790\times10^{-5}\ \mathrm{kg/(m\cdot s)}\).
+    <br><br>
+    If it is established that the following relationships describe the bed:
+    \[
+    \left(\frac{P}{P_0}\right)^2 = 1 - \frac{2\beta_0 L}{P_0} \tag{2.1}
+    \]
+    \[
+    \beta = -\frac{G}{\rho_0 g_c D_p}\left(\frac{1-\phi}{\phi^3}\right)\left[\frac{150(1-\phi)\mu}{D_p} + 1.75G\right] \tag{2.2}
+    \]
+    <strong>(i)</strong> Define each term in equations 2.1 &amp; 2.2. [5 marks]
+    <br>
+    <strong>(ii)</strong> Calculate the pressure drop in the vessel. [20 marks]
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> This is the <b>same physical system as Study Pack Q1</b>
+    (compressible flow through a long packed bed, 10 atm inlet, 260 °C, 18.7 m bed), except the exam
+    explicitly supplies an air-property table and equations 2.1–2.2. You must:
+    <ol>
+      <li>Define all terms in the integrated compressible Ergun equation and the \(\beta\) constant.</li>
+      <li>Look up \(\rho\) and \(\mu\) for air at \(260^\circ\mathrm{C}\) from Table 2.1
+          (\(\rho = 0.662\ \mathrm{kg/m^3}\) at 1 atm; \(\mu = 2.790\times10^{-5}\ \mathrm{kg/(m\cdot s)}\)).</li>
+      <li>Scale density to 10 atm: \(\rho_0 = 0.662 \times 10 = 6.62\ \mathrm{kg/m^3}\).</li>
+      <li>Compute \(G\), then \(\beta_0\), then use equation 2.1 to find \(P\) and \(\Delta P\).</li>
+    </ol>
+  </div>
+
+  <h3>Part (i) — Definitions of terms in equations 2.1 and 2.2</h3>
+  <table>
+    <tr><th>Symbol</th><th>Definition</th><th>Units</th></tr>
+    <tr><td>\(P\)</td><td>Local (exit) pressure at the end of the bed</td><td>Pa</td></tr>
+    <tr><td>\(P_0\)</td><td>Inlet pressure at the entrance of the bed</td><td>Pa</td></tr>
+    <tr><td>\(L\)</td><td>Length (height) of the packed bed</td><td>m</td></tr>
+    <tr><td>\(\beta_0\) (or \(\beta\))</td><td>Ergun pressure-gradient constant evaluated at inlet conditions</td><td>Pa/m</td></tr>
+    <tr><td>\(G\)</td><td>Superficial mass flux \(= \dot m / A_c\)</td><td>kg/(m²·s)</td></tr>
+    <tr><td>\(\rho_0\)</td><td>Inlet gas density at \(P_0, T_0\)</td><td>kg/m³</td></tr>
+    <tr><td>\(g_c\)</td><td>Gravitational conversion factor \(= 1\ \mathrm{kg\cdot m/(N\cdot s^2)}\)</td><td>kg·m/(N·s²)</td></tr>
+    <tr><td>\(D_p\)</td><td>Catalyst pellet diameter</td><td>m</td></tr>
+    <tr><td>\(\phi\)</td><td>Bed void fraction (porosity)</td><td>dimensionless</td></tr>
+    <tr><td>\(\mu\)</td><td>Gas dynamic viscosity</td><td>kg/(m·s)</td></tr>
+    <tr><td>\(150\)</td><td>Blake–Kozeny viscous constant</td><td>dimensionless</td></tr>
+    <tr><td>\(1.75\)</td><td>Burke–Plummer inertial constant</td><td>dimensionless</td></tr>
+    <tr><td>\(P/P_0\)</td><td>Dimensionless exit-to-inlet pressure ratio</td><td>dimensionless</td></tr>
+  </table>
+
+  <h3>Part (ii) — Step-by-step calculation of pressure drop</h3>
+
+  <h4>Given data</h4>
+  <table>
+    <tr><th>Quantity</th><th>Value</th><th>SI</th></tr>
+    <tr><td>\(L\)</td><td>\(18.7\ \mathrm{m}\)</td><td>\(18.7\ \mathrm{m}\)</td></tr>
+    <tr><td>\(D\)</td><td>\(41.0\ \mathrm{mm}\)</td><td>\(0.0410\ \mathrm{m}\)</td></tr>
+    <tr><td>\(D_p\)</td><td>\(\frac14\ \mathrm{in}\)</td><td>\(0.00635\ \mathrm{m}\)</td></tr>
+    <tr><td>\(T\)</td><td>\(260^\circ\mathrm{C}\)</td><td>constant</td></tr>
+    <tr><td>\(\phi\)</td><td>\(45\%\)</td><td>\(0.45\)</td></tr>
+    <tr><td>\(\dot m\)</td><td>\(47.4\ \mathrm{kg/h}\)</td><td>\(0.01317\ \mathrm{kg/s}\)</td></tr>
+    <tr><td>\(P_0\)</td><td>\(10\ \mathrm{atm}\)</td><td>\(1{,}013{,}250\ \mathrm{Pa}\)</td></tr>
+    <tr><td>\(\rho_{\text{air,1atm}}\) at \(260^\circ\mathrm{C}\)</td><td>\(0.662\ \mathrm{kg/m^3}\)</td><td>—</td></tr>
+    <tr><td>\(\mu\) at \(260^\circ\mathrm{C}\)</td><td>\(2.790\times10^{-5}\ \mathrm{kg/(m\cdot s)}\)</td><td>same</td></tr>
+  </table>
+
+  <div class="step">
+    <span class="label">Step 1 — Mass flux \(G\)</span>
+    <div class="formula">
+      \[
+      \dot m = \frac{47.4}{3600} = 0.01317\ \mathrm{kg/s}
+      \]
+      \[
+      A_c = \frac{\pi(0.0410)^2}{4} = 1.3203\times10^{-3}\ \mathrm{m^2}
+      \]
+      \[
+      G = \frac{\dot m}{A_c} = \frac{0.01317}{1.3203\times10^{-3}} = \boxed{9.973\ \mathrm{kg/(m^2\cdot s)}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Inlet density \(\rho_0\)</span>
+    <p>From Table 2.1 at \(260^\circ\mathrm{C}\), \(\rho = 0.662\ \mathrm{kg/m^3}\) at 1 atm. At 10 atm:</p>
+    <div class="formula">
+      \[
+      \rho_0 = 0.662 \times 10 = \boxed{6.62\ \mathrm{kg/m^3}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Ergun constant \(\beta_0\)</span>
+    <div class="formula">
+      \[
+      \beta_0 = \frac{G}{\rho_0 g_c D_p}\left(\frac{1-\phi}{\phi^3}\right)\left[\frac{150(1-\phi)\mu}{D_p} + 1.75G\right]
+      \]
+    </div>
+    <p><b>Voidage factor:</b></p>
+    <div class="formula">
+      \[
+      \frac{1-\phi}{\phi^3} = \frac{0.55}{0.45^3} = \frac{0.55}{0.091125} = 6.0357
+      \]
+    </div>
+    <p><b>Viscous term:</b></p>
+    <div class="formula">
+      \[
+      \frac{150(0.55)(2.790\times10^{-5})}{0.00635} = \frac{2.3018\times10^{-3}}{0.00635} = 0.3625
+      \]
+    </div>
+    <p><b>Inertial term:</b></p>
+    <div class="formula">
+      \[
+      1.75G = 1.75(9.973) = 17.453
+      \]
+    </div>
+    <p><b>Bracket total:</b> \(0.3625 + 17.453 = 17.815\)</p>
+    <p><b>Prefactor:</b></p>
+    <div class="formula">
+      \[
+      \frac{G}{\rho_0 g_c D_p} = \frac{9.973}{(6.62)(1)(0.00635)} = 237.24
+      \]
+      \[
+      \beta_0 = (237.24)(6.0357)(17.815) = \boxed{25{,}510\ \mathrm{Pa/m}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Exit pressure from equation 2.1</span>
+    <div class="formula">
+      \[
+      \left(\frac{P}{P_0}\right)^2 = 1 - \frac{2\beta_0 L}{P_0} = 1 - \frac{2(25{,}510)(18.7)}{1{,}013{,}250}
+      \]
+      \[
+      = 1 - \frac{954{,}074}{1{,}013{,}250} = 1 - 0.9416 = 0.0584
+      \]
+      \[
+      \frac{P}{P_0} = \sqrt{0.0584} = \boxed{0.2417}
+      \]
+      \[
+      P = 0.2417 \times 10 = \boxed{2.42\ \mathrm{atm}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 5 — Pressure drop in the vessel</span>
+    <div class="formula">
+      \[
+      \Delta P = P_0 - P = 10 - 2.42 = \boxed{7.58\ \mathrm{atm}}
+      \]
+      \[
+      \Delta P = 7.58 \times 101.325 = \boxed{768\ \mathrm{kPa}}
+      \]
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(\beta_0 = 25{,}510\ \mathrm{Pa/m}\); \(P/P_0 = 0.2417\); exit pressure \(P = 2.42\ \mathrm{atm}\); \(\Delta P = 7.58\ \mathrm{atm} \approx 768\ \mathrm{kPa}\)</span>
+  </div>
+
+  <div class="note">
+    <b>Note:</b> This is the same numerical system as Study Pack Question 1. The May 2026 exam adds
+    the explicit Table 2.1 for air properties and labels the equations as (2.1) and (2.2). The
+    value \(g_c = 1\ \mathrm{kg\cdot m/(N\cdot s^2)}\) is used in SI units. The \(\beta\) in equation
+    (2.2) is written with a leading minus sign in the exam; in magnitude form \(\beta_0 = |\beta| = 25{,}510\ \mathrm{Pa/m}\).
+  </div>
+</section>
+
+<!-- ================= ASSIGNMENT Q1 ================= -->
+<section id="aq1">
+  <h2>Assignment Q1 [NEW] — Secant Method for Void Fraction</h2>
+
+  <div class="question">
+    For a packed bed, the Ergun equation provides a relationship between the pressure drop per unit length
+    and the properties of the bed:
+    \[
+    \frac{\Delta P}{L} = 150\left(\frac{\eta v_0}{D_p^2}\right)\frac{(1-\varepsilon)^2}{\varepsilon^3} + \frac{7}{4}\left(\frac{\rho v_0^2}{D_p}\right)\frac{1-\varepsilon}{\varepsilon^3} \tag{1}
+    \]
+    where \(\eta\) is the fluid viscosity, \(v_0\) is the superficial velocity, \(D_p\) is the particle
+    diameter, \(\rho\) is the fluid density, and \(\varepsilon\) is the void fraction of the bed.
+    Consider a \(1.5\ \mathrm{m}\) packed bed containing \(5\ \mathrm{cm}\) diameter particles. Fluid of
+    density \(2\ \mathrm{g/cm^3}\) and viscosity \(1\ \mathrm{cP}\) flows through the bed at a superficial
+    velocity of \(0.1\ \mathrm{m/s}\). The pressure drop in the bed is \(416\ \mathrm{Pa}\).
+    <b>Using the Secant Method, estimate the void fraction of the bed.</b>
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> This is the <b>inverse</b> of the usual Ergun problem.
+    Normally you are given \(\varepsilon\) and asked for \(\Delta P\). Here you are given
+    \(\Delta P = 416\ \mathrm{Pa}\) and asked for \(\varepsilon\). The Ergun equation is nonlinear in
+    \(\varepsilon\), so you cannot solve algebraically. You must use a numerical root-finding method —
+    the <b>Secant Method</b>:
+    \[
+    x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+    \]
+    where \(f(\varepsilon) = \text{Ergun LHS} - \text{Ergun RHS} = 0\).
+  </div>
+
+  <h3>Given data (converted to SI)</h3>
+  <table>
+    <tr><th>Quantity</th><th>Value</th><th>SI</th></tr>
+    <tr><td>\(L\)</td><td>\(1.5\ \mathrm{m}\)</td><td>\(1.5\ \mathrm{m}\)</td></tr>
+    <tr><td>\(D_p\)</td><td>\(5\ \mathrm{cm}\)</td><td>\(0.05\ \mathrm{m}\)</td></tr>
+    <tr><td>\(\rho\)</td><td>\(2\ \mathrm{g/cm^3}\)</td><td>\(2000\ \mathrm{kg/m^3}\)</td></tr>
+    <tr><td>\(\eta = \mu\)</td><td>\(1\ \mathrm{cP}\)</td><td>\(1.0\times10^{-3}\ \mathrm{Pa\cdot s}\)</td></tr>
+    <tr><td>\(v_0 = u_s\)</td><td>\(0.1\ \mathrm{m/s}\)</td><td>\(0.1\ \mathrm{m/s}\)</td></tr>
+    <tr><td>\(\Delta P\)</td><td>\(416\ \mathrm{Pa}\)</td><td>\(416\ \mathrm{Pa}\)</td></tr>
+  </table>
+
+  <div class="step">
+    <span class="label">Step 1 — Set up the function \(f(\varepsilon)\)</span>
+    <p><b>Viscous coefficient:</b></p>
+    <div class="formula">
+      \[
+      150\frac{\eta v_0}{D_p^2} = 150\frac{(1.0\times10^{-3})(0.1)}{(0.05)^2} = 150 \times 0.04 = 6.0\ \mathrm{Pa/m}
+      \]
+    </div>
+    <p><b>Inertial coefficient:</b></p>
+    <div class="formula">
+      \[
+      \frac{7}{4}\frac{\rho v_0^2}{D_p} = 1.75\frac{(2000)(0.1)^2}{0.05} = 1.75 \times 400 = 700\ \mathrm{Pa/m}
+      \]
+    </div>
+    <p><b>Target pressure gradient:</b></p>
+    <div class="formula">
+      \[
+      \frac{\Delta P}{L} = \frac{416}{1.5} = 277.333\ \mathrm{Pa/m}
+      \]
+      \[
+      \boxed{f(\varepsilon) = \frac{1-\varepsilon}{\varepsilon^3}(706 - 6\varepsilon) - 277.333 = 0}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Choose two initial guesses and evaluate \(f\)</span>
+    <p>The root lies between \(\varepsilon = 0.70\) and \(\varepsilon = 0.80\). Let:</p>
+    <div class="formula">
+      \[
+      f(0.70) = \frac{0.30}{0.343}(701.8) - 277.333 = 336.6
+      \]
+      \[
+      f(0.80) = \frac{0.20}{0.512}(701.2) - 277.333 = -3.4
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Secant Method iterations</span>
+    <table>
+      <tr><th>Iteration</th><th>\(\varepsilon_{n-1}\)</th><th>\(\varepsilon_n\)</th><th>\(f(\varepsilon_{n-1})\)</th><th>\(f(\varepsilon_n)\)</th><th>\(\varepsilon_{n+1}\)</th></tr>
+      <tr><td>1</td><td>0.70</td><td>0.80</td><td>336.6</td><td>−3.4</td><td>0.7990</td></tr>
+      <tr><td>2</td><td>0.80</td><td>0.7990</td><td>−3.4</td><td>−1.03</td><td>0.7986</td></tr>
+      <tr><td>3</td><td>0.7990</td><td>0.7986</td><td>−1.03</td><td>−0.03</td><td>0.79859</td></tr>
+    </table>
+    <div class="formula">
+      \[
+      \boxed{\varepsilon \approx 0.7986 \approx 0.80}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Verification</span>
+    <div class="formula">
+      \[
+      \frac{\Delta P}{L} = 6.0\frac{(0.2014)^2}{0.5093} + 700\frac{0.2014}{0.5093} = 0.478 + 276.8 = 277.3\ \mathrm{Pa/m}
+      \]
+      \[
+      \Delta P = 277.3 \times 1.5 = \boxed{416\ \mathrm{Pa}} \quad \text{✅}
+      \]
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Why is \(\varepsilon \approx 0.80\) so high?</b> A void fraction of 0.80 is unusually high for a
+    packed bed (typical: 0.35–0.45). The given pressure drop (416 Pa over 1.5 m = 277 Pa/m) is very low
+    for the given flow conditions and large 5 cm particles. The Ergun equation can only produce such a
+    low pressure gradient if the bed is very loosely packed (high voidage). This is physically consistent
+    with large particles creating large voids.
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(\varepsilon \approx 0.7986 \approx 0.80\)</span>
+  </div>
+</section>
+
+<!-- ================= ASSIGNMENT Q2 ================= -->
+<section id="aq2">
+  <h2>Assignment Q2 — Pressure Drop of Air Through a Packed Bed <span class="badge badge-old">Same as Exam Q2</span></h2>
+
+  <div class="question">
+    Calculate the pressure drop of air flowing at \(30^\circ\mathrm{C}\) and 1 atm pressure through a bed
+    of \(1.25\ \mathrm{cm}\) diameter spheres, at a rate of \(60\ \mathrm{kg/min}\). The bed is
+    \(125\ \mathrm{cm}\) diameter and \(250\ \mathrm{cm}\) height. The porosity of the bed is 0.38.
+    The viscosity of air is \(0.0182\ \mathrm{cP}\) and the density is \(0.001156\ \mathrm{g/cm^3}\).
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> This is the <b>standard incompressible Ergun
+    pressure-drop calculation</b> for air through a packed bed of spheres. Convert units, find superficial
+    velocity, compute \(\mathrm{Re}_{PM}\), use the Ergun equation (2.3) to find the pressure gradient,
+    then multiply by bed length.
+  </div>
+
+  <h3>Given data</h3>
+  <table>
+    <tr><th>Quantity</th><th>Value</th><th>SI</th></tr>
+    <tr><td>\(\dot m\)</td><td>\(60\ \mathrm{kg/min}\)</td><td>\(1.0\ \mathrm{kg/s}\)</td></tr>
+    <tr><td>\(\rho\)</td><td>\(0.001156\ \mathrm{g/cm^3}\)</td><td>\(1.156\ \mathrm{kg/m^3}\)</td></tr>
+    <tr><td>\(\mu\)</td><td>\(0.0182\ \mathrm{cP}\)</td><td>\(1.82\times10^{-5}\ \mathrm{kg/(m\cdot s)}\)</td></tr>
+    <tr><td>\(\varepsilon\)</td><td>0.38</td><td>—</td></tr>
+    <tr><td>\(D\)</td><td>\(125\ \mathrm{cm}\)</td><td>\(1.25\ \mathrm{m}\)</td></tr>
+    <tr><td>\(L\)</td><td>\(250\ \mathrm{cm}\)</td><td>\(2.5\ \mathrm{m}\)</td></tr>
+    <tr><td>\(D_p\)</td><td>\(1.25\ \mathrm{cm}\)</td><td>\(0.0125\ \mathrm{m}\)</td></tr>
+    <tr><td>\(\Phi_s\)</td><td>1 (sphere)</td><td>—</td></tr>
+  </table>
+
+  <div class="step">
+    <span class="label">Step 1 — Superficial velocity \(V_0\)</span>
+    <div class="formula">
+      \[
+      Q = \frac{\dot m}{\rho} = \frac{1.0}{1.156} = 0.8651\ \mathrm{m^3/s}
+      \]
+      \[
+      A_c = \frac{\pi(1.25)^2}{4} = 1.2272\ \mathrm{m^2}
+      \]
+      \[
+      V_0 = \frac{0.8651}{1.2272} = \boxed{0.7049\ \mathrm{m/s}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 2 — Particle Reynolds number \(\mathrm{Re}_{PM}\)</span>
+    <div class="formula">
+      \[
+      \mathrm{Re}_{PM} = \frac{D_p V_0 \rho}{\mu(1-\varepsilon)} = \frac{(0.0125)(0.7049)(1.156)}{(1.82\times10^{-5})(0.62)} = \boxed{902.7}
+      \]
+    </div>
+    <p><b>Regime check:</b> \(10 < \mathrm{Re}_{PM} < 1000\) → intermediate (transitional) regime —
+    use the full Ergun equation (2.3). ✅</p>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 3 — Ergun equation (2.3)</span>
+    <div class="formula">
+      \[
+      \frac{\Delta p\,\Phi_s D_p \varepsilon^3}{L \rho V_0^2 (1-\varepsilon)} = \frac{150\mu(1-\varepsilon)}{\Phi_s D_p V_0 \rho} + 1.75
+      \]
+    </div>
+    <p><b>Viscous term:</b></p>
+    <div class="formula">
+      \[
+      \frac{150(1.82\times10^{-5})(0.62)}{(1)(0.0125)(0.7049)(1.156)} = \frac{1.6926\times10^{-3}}{0.010186} = 0.1662
+      \]
+      \[
+      \text{RHS} = 0.1662 + 1.75 = \boxed{1.9162}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 4 — Pressure gradient</span>
+    <div class="formula">
+      \[
+      \frac{\Delta p}{L} = \frac{\rho V_0^2 (1-\varepsilon)}{\Phi_s D_p \varepsilon^3} \times \text{RHS} = \frac{(0.5744)(0.62)}{6.859\times10^{-4}} \times 1.9162 = 519.2 \times 1.9162 = \boxed{994.9\ \mathrm{Pa/m}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Step 5 — Total pressure drop</span>
+    <div class="formula">
+      \[
+      \Delta p = 994.9 \times 2.5 = \boxed{2487\ \mathrm{Pa}} \approx \boxed{2.49\ \mathrm{kPa}}
+      \]
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="label">Verification using friction-factor form</span>
+    <div class="formula">
+      \[
+      f = \frac{0.62}{0.38^3}\left(\frac{150}{902.7} + 1.75\right) = 11.299 \times 1.9162 = 21.65
+      \]
+      \[
+      -\frac{dp}{dz} = \frac{(21.65)(0.4969)(1.156)}{(1)(0.0125)} = 994.9\ \mathrm{Pa/m} \quad\Longrightarrow\quad \Delta p = \boxed{2487\ \mathrm{Pa}} \quad \text{✅}
+      \]
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Note on the difference from the study pack:</b> The study pack used
+    \(\mu = 1.8\times10^{-5}\ \mathrm{kg/(m\cdot s)}\) and obtained \(\mathrm{Re}_{PM} = 912.7\),
+    \(f = 21.63\), \(\Delta p = 2485\ \mathrm{Pa}\). Here, with
+    \(\mu = 1.82\times10^{-5}\ \mathrm{kg/(m\cdot s)}\) (0.0182 cP), we get \(\mathrm{Re}_{PM} = 902.7\),
+    \(f = 21.65\), \(\Delta p = 2487\ \mathrm{Pa}\). The difference is negligible (< 0.1%) because the
+    inertial term (1.75) dominates at \(\mathrm{Re}_{PM} \approx 900\).
+  </div>
+
+  <div class="result">
+    <span class="boxed">Answer: \(\Delta p \approx 2487\ \mathrm{Pa} \approx 2.49\ \mathrm{kPa}\)</span>
+  </div>
+</section>
+
+<!-- ================= MASTER SUMMARY ================= -->
+<section id="master">
+  <h2>Master Summary — All Questions</h2>
+  <table class="summary-table">
+    <tr><th>Question</th><th>Status</th><th>Key Results</th></tr>
+    <tr>
+      <td>Q1 — Compressible ΔP</td>
+      <td>Study Pack</td>
+      <td>\(\beta_0 = 25{,}510\ \mathrm{Pa/m}\); \(P/P_0 = 0.2417\); \(\Delta P = 7.58\ \mathrm{atm}\) (768 kPa); exit rate reduction = <b>75.8%</b></td>
+    </tr>
+    <tr>
+      <td>Q2 — Ergun friction factor</td>
+      <td>Study Pack (also Assignment Q2)</td>
+      <td>\(u_s = 0.7049\ \mathrm{m/s}\); \(\mathrm{Re}_{pm} = 912.7\); \(f = 21.63\); \(\Delta p = 2485\ \mathrm{Pa}\) (2.49 kPa)</td>
+    </tr>
+    <tr>
+      <td>Q3 — Fluidization</td>
+      <td>Study Pack</td>
+      <td>\(\varepsilon = 0.4695\); \(\Delta p_{\mathrm{mf}} = 3123\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 1.15\times10^{-3}\ \mathrm{m/s}\); \(\mathrm{Re}_{pm} = 0.65 < 10\) ✅</td>
+    </tr>
+    <tr>
+      <td>Q4 — Fluidized bed</td>
+      <td>Study Pack</td>
+      <td>\(L_{\mathrm{mf}} = 0.490\ \mathrm{m}\); \(\Delta p_{\mathrm{mf}} = 6246\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 0.0278\ \mathrm{m/s}\); \(Q_{\mathrm{mf}} = 3.49\times10^{-3}\ \mathrm{m^3/s}\); \(\mathrm{Re}_{pm} = 0.43 < 10\) ✅</td>
+    </tr>
+    <tr>
+      <td>Q5 — Quadratic Ergun</td>
+      <td>Study Pack</td>
+      <td>\(\Delta p_{\mathrm{mf}} = 15{,}531\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 0.2925\ \mathrm{m/s}\); \(Q_{\mathrm{mf}} = 0.0574\ \mathrm{m^3/s}\); \(\mathrm{Re}_{pm} = 16.7 > 10\) ✅</td>
+    </tr>
+    <tr>
+      <td>May 2026 Q2 — 18.7 m bed</td>
+      <td><b>New (May 2026 paper)</b></td>
+      <td>\(\beta_0 = 25{,}510\ \mathrm{Pa/m}\); \(P/P_0 = 0.2417\); \(P = 2.42\ \mathrm{atm}\); \(\Delta P = 7.58\ \mathrm{atm} \approx 768\ \mathrm{kPa}\)</td>
+    </tr>
+    <tr>
+      <td>Assignment Q1 — Secant Method</td>
+      <td><b>NEW</b></td>
+      <td>\(\varepsilon \approx 0.7986 \approx 0.80\) (verified: \(\Delta P = 416\ \mathrm{Pa}\))</td>
+    </tr>
+    <tr>
+      <td>Assignment Q2 — Air ΔP</td>
+      <td>Same as Q2</td>
+      <td>\(u_s = 0.7049\ \mathrm{m/s}\); \(\mathrm{Re}_{PM} = 902.7\); \(f = 21.65\); \(\Delta p = 2487\ \mathrm{Pa}\) (2.49 kPa)</td>
+    </tr>
+  </table>
+
+  <h3>Comparison: Exam Q2 vs Assignment Q2 vs May 2026 Q2</h3>
+  <table>
+    <tr><th>Quantity</th><th>Exam Q2 (Study Pack)</th><th>Assignment Q2</th><th>May 2026 Q2</th></tr>
+    <tr><td>Bed length</td><td>2.5 m</td><td>2.5 m</td><td>18.7 m</td></tr>
+    <tr><td>\(\mu\)</td><td>\(1.8\times10^{-5}\)</td><td>\(1.82\times10^{-5}\)</td><td>\(2.790\times10^{-5}\)</td></tr>
+    <tr><td>\(\rho\)</td><td>1.156 kg/m³</td><td>1.156 kg/m³</td><td>6.62 kg/m³ (at 10 atm)</td></tr>
+    <tr><td>Regime</td><td>Intermediate</td><td>Intermediate</td><td>Compressible</td></tr>
+    <tr><td>\(\Delta p\)</td><td>2485 Pa (2.49 kPa)</td><td>2487 Pa (2.49 kPa)</td><td>768 kPa (7.58 atm)</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  MCHE 559 — Advanced Reactor Design &amp; Analysis · Kumasi Technical University<br>
+  Complete worked solutions · Organized HTML study document with MathJax
+</footer>
+
+</body>
+</html>
