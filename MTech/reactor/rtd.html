@@ -134,7 +134,7 @@
 
 <header>
   <h1>MCHE 559 — Residence Time Distribution (RTD) &amp; Non-Ideal Reactors</h1>
-  <p>Complete Lecture Notes (Pulse Input, C-Curve vs. E-Curve, Moments, Normalized RTD, Internal Age) &amp; KsTU Exam Bank</p>
+  <p>Complete Lecture Notes (Pulse Input, C-Curve vs. E-Curve, Moments, Normalized RTD, Internal Age) &amp; KsTU Exam/Assignment Bank</p>
   <p>Kumasi Technical University · Department of Chemical Engineering</p>
 </header>
 
@@ -143,8 +143,9 @@
   <a href="#rtd-q1">Q1 — Pulse Tracer &amp; E-Curve</a>
   <a href="#rtd-q2">Q2 — Moments &amp; Dead Zone</a>
   <a href="#rtd-q3">Q3 — E(θ) &amp; I(α)</a>
-  <a href="#may25-q1">May 2025 Q1 — Stirred Tank Tracer</a>
-  <a href="#may26-q1">May 2026 Q1 — Pulse Curve Figure</a>
+  <a href="#may25-q1">May 2025 Q1</a>
+  <a href="#may26-q1">May 2026 Q1</a>
+  <a href="#assign1-q1">Assignment 1 Q1 (2026)</a>
   <a href="#master">Master Summary</a>
 </nav>
 
@@ -746,7 +747,6 @@ Pulse injection (N₀)                         Pulse response C(t)
       = 2(3773.75) = \boxed{7547.5\ \mathrm{mol\cdot min/m^3}}
       \]
     </div>
-    <p><em>(If using Simpson's rule or normalized units, the numerical value scales accordingly; the trapezoidal estimate above is the standard hand-calculation method for uneven/discrete experimental data.)</em></p>
   </div>
 
   <div class="result">
@@ -778,20 +778,13 @@ Pulse injection (N₀)                         Pulse response C(t)
       <tr><th>\(t\) (min)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td></tr>
       <tr><th>\(C(t)\) (g/m³)</th><td>0</td><td>1</td><td>5</td><td>10</td><td>8</td><td>4</td><td>2</td><td>0</td></tr>
     </table>
-    <em>(Note: the curve also has intermediate markers at odd minutes \(t=1,3,5,7,9,11,13\), corresponding to the handwritten table on the exam sheet: \(t = 0,1,2,3,4,5,6,7,8,9,10,12,14\) with \(C = 0,1,5,8,10,8,6,4,3,2.2,1.5,0.6,0\). We use this full 13-point dataset for the most accurate numerical integration.)</em>
-    <ol>
-      <li>Integrate \(C(t)\,dt\) to get total area \(A\).</li>
-      <li>Integrate \(tC(t)\,dt\) to get \(t_m = \frac{\int tC\,dt}{\int C\,dt}\).</li>
-      <li>The fraction remaining after 10 min is \(1 - \frac{\int_0^{10} C\,dt}{A}\).</li>
-      <li>The \(E\)-curve is \(E(t) = C(t)/A\).</li>
-    </ol>
+    <em>(Using the full 13-point dataset from the handwritten table on the exam sheet: \(t = 0,1,2,3,4,5,6,7,8,9,10,12,14\) with \(C = 0,1,5,8,10,8,6,4,3,2.2,1.5,0.6,0\) for accurate numerical integration.)</em>
   </div>
 
-  <h3>Step-by-step calculation (using full 13-point dataset from Figure 1.1 / handwritten table)</h3>
+  <h3>Step-by-step calculation</h3>
 
   <div class="step">
     <span class="label">Step 1 — Total area \(A = \int_0^{14} C(t)\,dt\) (Simpson's rule)</span>
-    <p>Split at \(t=10\) (\(\Delta t=1\) for \(0\text{–}10\); \(\Delta t=2\) for \(10\text{–}14\)):</p>
     <div class="formula">
       \[
       A_1 = \frac{1}{3}\left[0 + 4(1.0) + 2(5.0) + 4(8.0) + 2(10.0) + 4(8.0) + 2(6.0) + 4(4.0) + 2(3.0) + 4(2.2) + 1.5\right]
@@ -807,7 +800,7 @@ Pulse injection (N₀)                         Pulse response C(t)
   </div>
 
   <div class="step">
-    <span class="label">Step 2 — Mean residence time \(t_m\) (average residence time)</span>
+    <span class="label">Step 2 — Mean residence time \(t_m\)</span>
     <div class="formula">
       \[
       I_1 = \frac{1}{3}\left[0 + 4(1) + 2(10) + 4(24) + 2(40) + 4(40) + 2(36) + 4(28) + 2(24) + 4(19.8) + 15\right]
@@ -824,14 +817,10 @@ Pulse injection (N₀)                         Pulse response C(t)
 
   <div class="step">
     <span class="label">Step 3 — Fraction remaining after 10 minutes</span>
-    <p>Fraction exited by 10 min:</p>
     <div class="formula">
       \[
       F(10) = \frac{\int_0^{10} C(t)\,dt}{A_{\text{total}}} = \frac{47.43}{50.03} = \boxed{0.948}
       \]
-    </div>
-    <p>Fraction <b>remaining</b> in the vessel after 10 min:</p>
-    <div class="formula">
       \[
       1 - F(10) = 1 - 0.948 = \boxed{0.052}\ (\boxed{5.2\%})
       \]
@@ -866,6 +855,210 @@ E(t) (min⁻¹)
   </div>
 </section>
 
+<!-- ================= ASSIGNMENT 1 QUESTION 1 ================= -->
+<section id="assign1-q1">
+  <h2>Assignment 1 (Due 10/12/2026) — Question 1 [Tracer Pulse, RTD, Reactor Volume &amp; Variance] <span class="badge badge-new">New</span></h2>
+
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> KsTU MCHE 559 Assignment 1 (Due 10/12/2026), Question 1. Based on pulse tracer RTD analysis from <b>H. Scott Fogler, Ch. 16</b> and <b>Octave Levenspiel, Ch. 11</b>.
+  </div>
+
+  <div class="question">
+    A sample of the tracer <em>hytane</em> at \(320\ \mathrm{K}\) was injected as a pulse into a reactor, and the
+    effluent concentration was measured as a function of time, resulting in the data shown in Table 1 below.
+    <br><br>
+    <table>
+      <tr><th>Time (min)</th><td>0</td><td>0.5</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>14</td></tr>
+      <tr><th>\(C\) (g/m³)</th><td>0</td><td>0.6</td><td>1.4</td><td>5</td><td>8</td><td>10</td><td>8</td><td>6</td><td>4</td><td>3</td><td>2.2</td><td>1.5</td><td>0.6</td><td>0</td></tr>
+    </table>
+    <em>Note: The measurements represent the exact concentrations at the times indicated and not average values between the various sampling tests.</em>
+    <br><br>
+    <strong>i.</strong> Construct a curve of the tracer concentration \(C(t)\) as a function of time.
+    <br>
+    <strong>ii.</strong> Construct the graphs of RTD function \(E(t)\), the normalized RTD function \(E_\theta(t)\), and the cumulative distribution function \(F(t)\) of the flow through the reactor.
+    <br>
+    <strong>iii.</strong> Estimate the volume of the reactor if the volumetric flow rate through the reactor is assumed to be \(2\ \mathrm{L/s}\). Indicate the assumptions underlying your estimate.
+    <br>
+    <strong>iv.</strong> Estimate the variance of the RTD.
+  </div>
+
+  <div class="explain">
+    <strong>What the question is asking:</strong> This is a complete pulse-tracer RTD analysis with uneven time spacing:
+    <ul>
+      <li>Integrate \(C(t)\) over \(0\text{–}14\ \mathrm{min}\) (trapezoidal rule for uneven spacing) to find total area \(A\).</li>
+      <li>Normalize \(E(t) = C(t)/A\) (units \(\mathrm{min}^{-1}\)).</li>
+      <li>Find mean residence time \(t_m = \frac{\int t C(t)\,dt}{A}\), which is the space time \(\tau\) in a closed vessel.</li>
+      <li>Normalize time \(\theta = t/t_m\) and compute \(E_\theta(\theta) = t_m E(t)\).</li>
+      <li>Cumulative distribution \(F(t) = \int_0^t E(t)\,dt\).</li>
+      <li>Reactor volume \(V = v t_m\) (convert \(v = 2\ \mathrm{L/s} = 0.12\ \mathrm{m^3/min}\)).</li>
+      <li>Variance \(\sigma^2 = \int (t - t_m)^2 E(t)\,dt = \int t^2 E(t)\,dt - t_m^2\).</li>
+    </ul>
+  </div>
+
+  <h3>Given Data &amp; Uneven Time Spacing</h3>
+  <table>
+    <tr><th>\(t\) (min)</th><td>0</td><td>0.5</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>14</td></tr>
+    <tr><th>\(C(t)\) (g/m³)</th><td>0</td><td>0.6</td><td>1.4</td><td>5</td><td>8</td><td>10</td><td>8</td><td>6</td><td>4</td><td>3</td><td>2.2</td><td>1.5</td><td>0.6</td><td>0</td></tr>
+  </table>
+  <p>
+    The time increments are \(\Delta t = 0.5, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3\ \mathrm{min}\).
+    Because the spacing is uneven, the <b>trapezoidal rule for non-uniform intervals</b> is used:
+  </p>
+  <div class="formula">
+    \[
+    \int_a^b f(t)\,dt \approx \sum_{i=1}^{n} \frac{f(t_{i-1}) + f(t_i)}{2}(t_i - t_{i-1})
+    \]
+  </div>
+
+  <h3>Step 1 — Total Area \(A = \int_0^{14} C(t)\,dt\)</h3>
+  <table>
+    <tr><th>Interval</th><th>\(\Delta t\)</th><th>\(C_{i-1}\)</th><th>\(C_i\)</th><th>\(\frac{C_{i-1}+C_i}{2}\Delta t\)</th></tr>
+    <tr><td>0 – 0.5</td><td>0.5</td><td>0</td><td>0.6</td><td>0.150</td></tr>
+    <tr><td>0.5 – 1</td><td>0.5</td><td>0.6</td><td>1.4</td><td>0.500</td></tr>
+    <tr><td>1 – 2</td><td>1</td><td>1.4</td><td>5</td><td>3.200</td></tr>
+    <tr><td>2 – 3</td><td>1</td><td>5</td><td>8</td><td>6.500</td></tr>
+    <tr><td>3 – 4</td><td>1</td><td>8</td><td>10</td><td>9.000</td></tr>
+    <tr><td>4 – 5</td><td>1</td><td>10</td><td>8</td><td>9.000</td></tr>
+    <tr><td>5 – 6</td><td>1</td><td>8</td><td>6</td><td>7.000</td></tr>
+    <tr><td>6 – 7</td><td>1</td><td>6</td><td>4</td><td>5.000</td></tr>
+    <tr><td>7 – 8</td><td>1</td><td>4</td><td>3</td><td>3.500</td></tr>
+    <tr><td>8 – 9</td><td>1</td><td>3</td><td>2.2</td><td>2.600</td></tr>
+    <tr><td>9 – 10</td><td>1</td><td>2.2</td><td>1.5</td><td>1.850</td></tr>
+    <tr><td>10 – 11</td><td>1</td><td>1.5</td><td>0.6</td><td>1.050</td></tr>
+    <tr><td>11 – 14</td><td>3</td><td>0.6</td><td>0</td><td>0.900</td></tr>
+    <tr><th colspan="4">Total Area \(A\)</th><th>\(\boxed{50.25\ \mathrm{g\cdot min/m^3}}\)</th></tr>
+  </table>
+
+  <h3>Step 2 — Mean Residence Time \(t_m\) and First Moment</h3>
+  <p>Compute \(\int_0^{14} t C(t)\,dt\) using trapezoidal rule on \(tC(t)\):</p>
+  <table>
+    <tr><th>\(t\) (min)</th><td>0</td><td>0.5</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>14</td></tr>
+    <tr><th>\(t C(t)\)</th><td>0</td><td>0.3</td><td>1.4</td><td>10</td><td>24</td><td>40</td><td>40</td><td>36</td><td>28</td><td>24</td><td>19.8</td><td>15</td><td>6.6</td><td>0</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Interval</th><th>\(\Delta t\)</th><th>\(f_{i-1}\)</th><th>\(f_i\)</th><th>\(\frac{f_{i-1}+f_i}{2}\Delta t\)</th></tr>
+    <tr><td>0 – 0.5</td><td>0.5</td><td>0</td><td>0.3</td><td>0.075</td></tr>
+    <tr><td>0.5 – 1</td><td>0.5</td><td>0.3</td><td>1.4</td><td>0.425</td></tr>
+    <tr><td>1 – 2</td><td>1</td><td>1.4</td><td>10</td><td>5.700</td></tr>
+    <tr><td>2 – 3</td><td>1</td><td>10</td><td>24</td><td>17.000</td></tr>
+    <tr><td>3 – 4</td><td>1</td><td>24</td><td>40</td><td>32.000</td></tr>
+    <tr><td>4 – 5</td><td>1</td><td>40</td><td>40</td><td>40.000</td></tr>
+    <tr><td>5 – 6</td><td>1</td><td>40</td><td>36</td><td>38.000</td></tr>
+    <tr><td>6 – 7</td><td>1</td><td>36</td><td>28</td><td>32.000</td></tr>
+    <tr><td>7 – 8</td><td>1</td><td>28</td><td>24</td><td>26.000</td></tr>
+    <tr><td>8 – 9</td><td>1</td><td>24</td><td>19.8</td><td>21.900</td></tr>
+    <tr><td>9 – 10</td><td>1</td><td>19.8</td><td>15</td><td>17.400</td></tr>
+    <tr><td>10 – 11</td><td>1</td><td>15</td><td>6.6</td><td>10.800</td></tr>
+    <tr><td>11 – 14</td><td>3</td><td>6.6</td><td>0</td><td>9.900</td></tr>
+    <tr><th colspan="4">\(\int_0^{14} tC(t)\,dt\)</th><th>\(\boxed{251.20\ \mathrm{g\cdot min^2/m^3}}\)</th></tr>
+  </table>
+
+  <div class="formula">
+    \[
+    t_m = \frac{\int_0^{14} t C(t)\,dt}{\int_0^{14} C(t)\,dt} = \frac{251.20}{50.25} = \boxed{5.00\ \mathrm{min}}
+    \]
+  </div>
+
+  <h3>Step 3 — Normalized RTD \(E(t)\), \(E_\theta(\theta)\), and \(F(t)\)</h3>
+  <p>Since \(A = 50.25\ \mathrm{g\cdot min/m^3}\) and \(t_m = 5.00\ \mathrm{min}\):</p>
+  <div class="formula">
+    \[
+    E(t) = \frac{C(t)}{50.25}, \qquad \theta = \frac{t}{5.00}, \qquad E_\theta(\theta) = t_m E(t) = \frac{C(t)}{10.05}
+    \]
+  </div>
+  <table>
+    <tr><th>\(t\) (min)</th><th>\(C(t)\)</th><th>\(E(t)\) (min⁻¹)</th><th>\(\theta = t/t_m\)</th><th>\(E_\theta(\theta)\)</th><th>\(F(t)\) (cumulative)</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0.5</td><td>0.6</td><td>0.0119</td><td>0.10</td><td>0.0597</td><td>0.0030</td></tr>
+    <tr><td>1</td><td>1.4</td><td>0.0279</td><td>0.20</td><td>0.1393</td><td>0.0129</td></tr>
+    <tr><td>2</td><td>5</td><td>0.0995</td><td>0.40</td><td>0.4975</td><td>0.0766</td></tr>
+    <tr><td>3</td><td>8</td><td>0.1592</td><td>0.60</td><td>0.7960</td><td>0.2060</td></tr>
+    <tr><td>4</td><td>10</td><td>0.1990</td><td>0.80</td><td>0.9950</td><td>0.3851</td></tr>
+    <tr><td>5</td><td>8</td><td>0.1592</td><td>1.00</td><td>0.7960</td><td>0.5642</td></tr>
+    <tr><td>6</td><td>6</td><td>0.1194</td><td>1.20</td><td>0.5970</td><td>0.7035</td></tr>
+    <tr><td>7</td><td>4</td><td>0.0796</td><td>1.40</td><td>0.3980</td><td>0.8030</td></tr>
+    <tr><td>8</td><td>3</td><td>0.0597</td><td>1.60</td><td>0.2985</td><td>0.8726</td></tr>
+    <tr><td>9</td><td>2.2</td><td>0.0438</td><td>1.80</td><td>0.2189</td><td>0.9244</td></tr>
+    <tr><td>10</td><td>1.5</td><td>0.0299</td><td>2.00</td><td>0.1493</td><td>0.9612</td></tr>
+    <tr><td>11</td><td>0.6</td><td>0.0119</td><td>2.20</td><td>0.0597</td><td>0.9821</td></tr>
+    <tr><td>14</td><td>0</td><td>0</td><td>2.80</td><td>0</td><td>1.0000</td></tr>
+  </table>
+
+  <h3>Step 4 — Reactor Volume Estimate</h3>
+  <p>Given volumetric flow rate \(v = 2\ \mathrm{L/s}\):</p>
+  <div class="formula">
+    \[
+    v = 2\ \mathrm{L/s} = 2\times10^{-3}\ \mathrm{m^3/s} \times 60 = \boxed{0.12\ \mathrm{m^3/min}}
+    \]
+    \[
+    V = v t_m = (0.12\ \mathrm{m^3/min})(5.00\ \mathrm{min}) = \boxed{0.60\ \mathrm{m^3}} = \boxed{600\ \mathrm{L}}
+    \]
+  </div>
+  <p><b>Assumptions underlying the volume estimate:</b></p>
+  <ol>
+    <li>The reactor is a <b>closed system</b> (no dispersion across inlet/outlet boundaries).</li>
+    <li>Constant volumetric flow rate (\(v = 0.12\ \mathrm{m^3/min}\)) throughout the experiment.</li>
+    <li>No stagnant dead zones or bypassing — the active volume equals the geometric volume.</li>
+    <li>Tracer is non-reactive, inert, and perfectly mixed at the injection point.</li>
+    <li>Temperature and pressure remain constant (isothermal, incompressible liquid at \(320\ \mathrm{K}\)).</li>
+  </ol>
+
+  <h3>Step 5 — Variance of the RTD</h3>
+  <p>Compute \(\int_0^{14} t^2 C(t)\,dt\) via trapezoidal rule:</p>
+  <table>
+    <tr><th>\(t\) (min)</th><td>0</td><td>0.5</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>14</td></tr>
+    <tr><th>\(t^2 C(t)\)</th><td>0</td><td>0.15</td><td>1.4</td><td>20</td><td>72</td><td>160</td><td>200</td><td>216</td><td>196</td><td>192</td><td>178.2</td><td>150</td><td>72.6</td><td>0</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Interval</th><th>\(\Delta t\)</th><th>\(f_{i-1}\)</th><th>\(f_i\)</th><th>\(\frac{f_{i-1}+f_i}{2}\Delta t\)</th></tr>
+    <tr><td>0 – 0.5</td><td>0.5</td><td>0</td><td>0.15</td><td>0.0375</td></tr>
+    <tr><td>0.5 – 1</td><td>0.5</td><td>0.15</td><td>1.4</td><td>0.3875</td></tr>
+    <tr><td>1 – 2</td><td>1</td><td>1.4</td><td>20</td><td>10.700</td></tr>
+    <tr><td>2 – 3</td><td>1</td><td>20</td><td>72</td><td>46.000</td></tr>
+    <tr><td>3 – 4</td><td>1</td><td>72</td><td>160</td><td>116.000</td></tr>
+    <tr><td>4 – 5</td><td>1</td><td>160</td><td>200</td><td>180.000</td></tr>
+    <tr><td>5 – 6</td><td>1</td><td>200</td><td>216</td><td>208.000</td></tr>
+    <tr><td>6 – 7</td><td>1</td><td>216</td><td>196</td><td>206.000</td></tr>
+    <tr><td>7 – 8</td><td>1</td><td>196</td><td>192</td><td>194.000</td></tr>
+    <tr><td>8 – 9</td><td>1</td><td>192</td><td>178.2</td><td>185.100</td></tr>
+    <tr><td>9 – 10</td><td>1</td><td>178.2</td><td>150</td><td>164.100</td></tr>
+    <tr><td>10 – 11</td><td>1</td><td>150</td><td>72.6</td><td>111.300</td></tr>
+    <tr><td>11 – 14</td><td>3</td><td>72.6</td><td>0</td><td>108.900</td></tr>
+    <tr><th colspan="4">\(\int_0^{14} t^2 C(t)\,dt\)</th><th>\(\boxed{1530.53\ \mathrm{g\cdot min^3/m^3}}\)</th></tr>
+  </table>
+
+  <div class="formula">
+    \[
+    \overline{t^2} = \frac{\int_0^{14} t^2 C(t)\,dt}{\int_0^{14} C(t)\,dt} = \frac{1530.53}{50.25} = 30.458\ \mathrm{min^2}
+    \]
+    \[
+    \sigma^2 = \overline{t^2} - t_m^2 = 30.458 - (5.00)^2 = 30.458 - 25.00 = \boxed{5.458\ \mathrm{min^2}}
+    \]
+  </div>
+  <p><b>Dimensionless variance:</b></p>
+  <div class="formula">
+    \[
+    \sigma_\theta^2 = \frac{\sigma^2}{t_m^2} = \frac{5.458}{25.00} = \boxed{0.2183}
+    \]
+  </div>
+  <p><b>Equivalent tanks-in-series:</b></p>
+  <div class="formula">
+    \[
+    N = \frac{1}{\sigma_\theta^2} = \frac{1}{0.2183} \approx \boxed{4.6\ \text{tanks}}
+    \]
+  </div>
+
+  <div class="result">
+    <span class="boxed">
+      Answer: (i) \(C(t)\) curve from table; (ii) \(E(t) = C(t)/50.25\), \(E_\theta = C(t)/10.05\), \(F(t)\) table above;
+      (iii) \(t_m = 5.00\ \mathrm{min}\), \(V = v t_m = (0.12)(5.00) = \mathbf{0.60\ \mathrm{m^3}}\) (\(600\ \mathrm{L}\));
+      (iv) \(\sigma^2 = \mathbf{5.46\ \mathrm{min^2}}\), \(\sigma_\theta^2 = 0.218\), \(N \approx 4.6\) tanks
+    </span>
+  </div>
+</section>
+
 <!-- ================= MASTER SUMMARY ================= -->
 <section id="master">
   <h2>Master Summary — RTD Questions</h2>
@@ -895,6 +1088,11 @@ E(t) (min⁻¹)
       <td>May 2026 Q1 — Pulse Curve Figure 1.1</td>
       <td>May 2026 Exam Image · Fogler / Levenspiel</td>
       <td>\(A = 50.03\ \mathrm{g\cdot min/m^3}\); \(t_m = 5.16\ \mathrm{min}\); fraction remaining after 10 min = 5.2%; \(E(t) = C(t)/50.03\)</td>
+    </tr>
+    <tr>
+      <td>Assignment 1 Q1 (2026) — Tracer Hytane</td>
+      <td>Assignment 1 (Due 10/12/2026) · Fogler Ch. 16 / Levenspiel Ch. 11</td>
+      <td>\(A = 50.25\ \mathrm{g\cdot min/m^3}\); \(t_m = 5.00\ \mathrm{min}\); \(E(t) = C(t)/50.25\); \(E_\theta = C(t)/10.05\); \(V = 0.60\ \mathrm{m^3}\) (\(600\ \mathrm{L}\)); \(\sigma^2 = 5.46\ \mathrm{min^2}\); \(\sigma_\theta^2 = 0.218\); \(N \approx 4.6\) tanks</td>
     </tr>
   </table>
 </section>
