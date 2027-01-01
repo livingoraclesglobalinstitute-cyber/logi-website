@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MCHE 559 — Advanced Reactor Design & Analysis: Complete Worked Solutions (with MathJax)</title>
+<title>MCHE 559 — Advanced Reactor Design & Analysis: Complete Worked Solutions &amp; Lecture Notes (with MathJax)</title>
 
 <!-- MathJax Configuration -->
 <script>
@@ -70,6 +70,12 @@
     padding:.9rem 1.2rem; border-radius:6px; margin:1rem 0;
   }
   .explain strong{color:var(--accent);}
+  .source{
+    background:#eff6ff; border-left:5px solid #2563eb;
+    padding:.6rem 1rem; border-radius:6px; margin:.6rem 0 1rem;
+    font-size:.88rem; color:#1e3a8a;
+  }
+  .source strong{color:#1d4ed8;}
   .formula{
     background:var(--formula-bg); border:1px solid var(--border);
     border-radius:6px; padding:.8rem 1rem; margin:.7rem 0;
@@ -116,6 +122,7 @@
     background:#f1f5f9; padding:1rem; border-radius:6px;
     overflow-x:auto; font-size:.9rem; line-height:1.35;
   }
+  ol.obj li{margin-bottom:.35rem;}
   @media(max-width:600px){
     section{padding:1.1rem;}
     header h1{font-size:1.25rem;}
@@ -127,11 +134,12 @@
 
 <header>
   <h1>MCHE 559 — Advanced Reactor Design &amp; Analysis</h1>
-  <p>Complete Worked Solutions: Pressure Drop, Rate Laws &amp; Fluidization</p>
+  <p>Comprehensive Lesson Notes, Derivations &amp; Complete Worked Solutions</p>
   <p>Kumasi Technical University · Department of Chemical Engineering</p>
 </header>
 
 <nav>
+  <a href="#part1">Part I — Lecture Notes</a>
   <a href="#q1">Q1 — Compressible ΔP</a>
   <a href="#q2">Q2 — Ergun Friction Factor</a>
   <a href="#q3">Q3 — Fluidization</a>
@@ -145,9 +153,186 @@
 
 <main>
 
+<!-- ================= PART I: LECTURE NOTES ================= -->
+<section id="part1">
+  <h2>PART I: Lecture Notes &amp; Derivations</h2>
+
+  <div class="source">
+    <strong>Core Textbook Sources for Part I:</strong>
+    McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Ch. 7 ·
+    H. Scott Fogler, <em>Elements of Chemical Reaction Engineering</em>, Ch. 5 &amp; Ch. 14 ·
+    Froment &amp; Bischoff, <em>Chemical Reactor Analysis and Design</em>, Ch. 11 ·
+    J. M. Smith, <em>Chemical Engineering Kinetics</em>, Ch. 11
+  </div>
+
+  <h3>1. Learning Objectives</h3>
+  <p>By the end of this lesson, you should be able to:</p>
+  <ol class="obj">
+    <li>Explain the physical mechanisms causing pressure drop in packed beds and define all terms in the Ergun equation.</li>
+    <li>Derive the Ergun equation from the hydraulic radius of a packed bed (Blake–Kozeny and Burke–Plummer regimes).</li>
+    <li>Calculate pressure drop for both incompressible (constant-density) and compressible (ideal-gas) flows, as well as minimum fluidization velocity \(u_{s,\mathrm{mf}}\).</li>
+    <li>Sketch and interpret \(\Delta p\) vs. \(u_s\) and bed height \(L\) vs. \(u_s\) curves for fluidized bed reactors.</li>
+    <li>Couple the pressure-drop differential equation with the PFR/PBR mole balance and gas-phase rate law to determine reactor sizing \(W\), conversion \(X\), and optimal pellet diameter \(D_p\).</li>
+  </ol>
+
+  <h3>2. Physical Basis of Packed-Bed Pressure Drop</h3>
+  <p>
+    When a fluid flows through a vessel packed with solid particles (catalyst pellets, tower packing, or filter media),
+    its static pressure \(p\) decreases along the axial flow direction \(z\) (\(dp/dz < 0\)) due to two irreversible
+    mechanical energy losses:
+  </p>
+  <ul>
+    <li><b>Viscous drag (skin friction):</b> Shear stress at the fluid–solid interface as the fluid rubs against the
+        large external surface area of the particles (dominant at low Reynolds numbers).</li>
+    <li><b>Form drag and inertial losses:</b> Continuous expansion, contraction, and changes in flow direction as the
+        fluid navigates the tortuous void channels between particles (dominant at high Reynolds numbers).</li>
+  </ul>
+
+  <h3>3. Step-by-Step Derivation of the Ergun Equation</h3>
+  <p>
+    To model flow through a packed bed of height \(L\) and cross-sectional area \(A_c\), the void spaces are treated as
+    a bundle of parallel, non-circular channels with equivalent hydraulic radius \(r_H\).
+  </p>
+
+  <h4>Step 1: Hydraulic Radius \(r_H\) and Equivalent Diameter \(D_e\)</h4>
+  <div class="formula">
+    \[
+    r_H = \frac{\text{Void volume available for flow}}{\text{Total wetted surface area of particles}} = \frac{\phi V_{\mathrm{bed}}}{N_p S_p}
+    \]
+  </div>
+  <p>
+    With bed porosity (voidage) \(\phi\), the solid volume is \((1-\phi)V_{\mathrm{bed}}\), so
+    \(N_p = \frac{(1-\phi)V_{\mathrm{bed}}}{V_p}\). For a particle of diameter \(d_p\) and sphericity \(\psi\),
+    \(\frac{S_p}{V_p} = \frac{6}{\psi d_p}\). Substituting into \(r_H\) and using \(D_e = 4r_H\):
+  </p>
+  <div class="formula">
+    \[
+    r_H = \frac{\phi}{1-\phi}\left(\frac{\psi d_p}{6}\right), \qquad D_e = 4r_H = \frac{2}{3}\left(\frac{\phi}{1-\phi}\right)\psi d_p
+    \]
+  </div>
+
+  <h4>Step 2: Interstitial Velocity \(u_i\), Laminar Regime, Turbulent Regime</h4>
+  <ul>
+    <li>Interstitial velocity: \(u_i = \frac{u_s}{\phi}\), where \(u_s = Q/A_c\) is superficial velocity.</li>
+    <li><b>Laminar Flow (Blake–Kozeny Equation, \(\mathrm{Re}_{pm} < 10\)):</b> Replacing theoretical 72 with
+        experimental tortuosity factor 150 in Hagen–Poiseuille gives:
+      <div class="formula">
+        \[
+        \left(-\frac{dp}{dz}\right)_{\text{laminar}} = \frac{150\mu u_s (1-\phi)^2}{\psi^2 d_p^2 \phi^3}
+        \]
+      </div>
+    </li>
+    <li><b>Turbulent Flow (Burke–Plummer Equation, \(\mathrm{Re}_{pm} > 1000\)):</b> Setting
+        \(3f_{\text{fanning}} = 1.75\) in Darcy–Weisbach gives:
+      <div class="formula">
+        \[
+        \left(-\frac{dp}{dz}\right)_{\text{turbulent}} = \frac{1.75\rho u_s^2 (1-\phi)}{\psi d_p \phi^3}
+        \]
+      </div>
+    </li>
+    <li><b>Full Ergun Equation (Friction-Factor Form, McCabe, Smith &amp; Harriott, Ch. 7):</b>
+      <div class="formula">
+        \[
+        -\frac{dp}{dz} = \frac{150\mu u_s (1-\phi)^2}{\psi^2 d_p^2 \phi^3} + \frac{1.75\rho u_s^2 (1-\phi)}{\psi d_p \phi^3}
+        = \frac{f u_s^2 \rho}{\psi d_p}, \qquad
+        f = \frac{1-\phi}{\phi^3}\left(\frac{150}{\mathrm{Re}_{pm}} + 1.75\right)
+        \]
+      </div>
+    </li>
+  </ul>
+
+  <h3>4. Fluidization Behavior: \(\Delta p\) vs. \(u_s\) and Bed Height \(L\) vs. \(u_s\)</h3>
+  <p>
+    When fluid flows upward through a packed bed and superficial velocity \(u_s\) increases gradually:
+  </p>
+  <ul>
+    <li><b>Fixed-Bed Region (\(u_s < u_{s,\mathrm{mf}}\)):</b> Particles remain stationary; bed height \(L = L_0\)
+        stays constant while pressure drop \(\Delta p\) rises rapidly according to the Ergun equation.</li>
+    <li><b>Incipient Fluidization (\(u_s = u_{s,\mathrm{mf}}\)):</b> Upward fluid drag equals the net buoyant weight
+        of the particles:
+      <div class="formula">
+        \[
+        \Delta p_{\mathrm{mf}} = L_{\mathrm{mf}}(1-\phi_{\mathrm{mf}})(\rho_p - \rho)g
+        = \frac{M_s}{A_c}\left(1 - \frac{\rho}{\rho_p}\right)g
+        \]
+      </div>
+    </li>
+    <li><b>Fluidized Region (\(u_s > u_{s,\mathrm{mf}}\)):</b> The bed expands (\(L\) increases linearly/steadily
+        with \(u_s\) as voidage \(\phi\) grows) while <b>\(\Delta p\) stays nearly constant</b> at
+        \(\Delta p_{\mathrm{mf}}\) until \(u_s\) reaches particle terminal velocity \(u_t\)
+        (entrainment/pneumatic transport).</li>
+  </ul>
+
+  <h4>Sketch: Pressure Drop vs. Superficial Velocity and Bed Height vs. Superficial Velocity</h4>
+  <pre class="ascii">
+(a) Δp vs. u_s                              (b) L vs. u_s
+
+Δp                                           L
+ ↑                    ┌─────────── constant    ↑                         /
+ |                   /   Δp = Δp_mf            |                        /
+ |                  /                          |                       /
+ |                 /                           |                      /
+ |                /                            |                     /
+ |               /                             |                    /
+ |              /                              |                   /
+ |             /                               |                  /
+ |            /                                |                 /
+ |           /                                 |                /
+ |          /                                  |               /
+ |         /                                   |              /
+ |        /                                    |             /
+ |       /                                     |            /
+ |      /                                      |           /
+ |     /                                       |          /
+ |    /                                        |         /
+ |   /                                         |        /
+ |  /                                          |       /
+ | /                                           |      /
+ |/                                            |     /
+ └──────────────────────→ u_s                  ├──────────────────────→ u_s
+              u_{s,mf}                         L_0        u_{s,mf}
+  </pre>
+
+  <h3>5. Coupling Pressure Drop with PFR/PBR Rate Laws</h3>
+  <p>
+    In a gas-phase reactor, molar concentration \(C_i\) depends directly on total pressure \(P\):
+  </p>
+  <div class="formula">
+    \[
+    C_i = C_{A0}\left(\frac{\Theta_i + \nu_i X}{1 + \varepsilon X}\right)\left(\frac{P}{P_0}\right)\left(\frac{T_0}{T}\right)
+    = C_{A0}\left(\frac{\Theta_i + \nu_i X}{1 + \varepsilon X}\right) y \left(\frac{T_0}{T}\right)
+    \]
+  </div>
+  <p>
+    where \(y = P/P_0\) and \(\varepsilon = y_{A0}\delta\). Coupling the mole balance and Ergun equation gives:
+  </p>
+  <div class="formula">
+    \[
+    \frac{dX}{dW} = \frac{-r_A'(X,y,T)}{F_{A0}}, \qquad
+    \frac{dy}{dW} = -\frac{\alpha}{2y}(1+\varepsilon X)\left(\frac{T}{T_0}\right)
+    \]
+  </div>
+  <p>
+    where
+    \(\beta_0 = \frac{G}{\rho_0 g_c D_p}\left(\frac{1-\phi}{\phi^3}\right)\left[\frac{150(1-\phi)\mu}{D_p} + 1.75G\right]\)
+    and \(\alpha = \frac{2\beta_0}{A_c \rho_c (1-\phi)P_0}\).
+  </p>
+  <p>For <b>isothermal operation (\(T = T_0\)) with \(\varepsilon = 0\)</b>:</p>
+  <div class="formula">
+    \[
+    y = \frac{P}{P_0} = (1-\alpha W)^{1/2} = \left(1 - \frac{2\beta_0 L}{P_0}\right)^{1/2}, \qquad
+    -\ln(1-X) = \frac{2k'C_{A0}}{3\alpha F_{A0}}\left[1 - (1-\alpha W)^{3/2}\right]
+    \]
+  </div>
+</section>
+
 <!-- ================= QUESTION 1 ================= -->
 <section id="q1">
   <h2>Question 1 [25 Marks] — Compressible Gas Pressure Drop &amp; Exit Rate Impact</h2>
+
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> Adapted from <b>H. Scott Fogler, <em>Elements of Chemical Reaction Engineering</em>, Example 4-5</b> (KsTU MCHE 559 — Q2).
+  </div>
 
   <div class="question">
     <strong>(i)</strong> Define each term in
@@ -341,6 +526,10 @@
 <section id="q2">
   <h2>Question 2 [25 Marks] — Packed-Bed Friction Factor &amp; Pressure Gradient <span class="badge badge-old">Also in Assignment Q2</span></h2>
 
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> Adapted from <b>McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Chapter 7</b> (KsTU CHE 225 — Q2).
+  </div>
+
   <div class="question">
     <strong>(i)</strong> Given \(-\frac{dp}{dz} = \frac{fu_s^2\rho}{\psi d_p}\) (Equation 3.1), define each term,
     state the two causes of pressure drop in a packed bed, and explain the significance of the minus sign. [7 marks]
@@ -447,6 +636,10 @@
 <!-- ================= QUESTION 3 ================= -->
 <section id="q3">
   <h2>Question 3 [25 Marks] — Fluidized Bed Curves, Voidage &amp; Laminar Minimum Fluidization</h2>
+
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> Adapted from <b>McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Ch. 7</b> &amp; <b>Richardson, Harker &amp; Backhurst, <em>Chemical Engineering Vol. 2</em></b> (KsTU Past Q3).
+  </div>
 
   <div class="question">
     <strong>(i)</strong> Sketch the curve of pressure drop versus superficial velocity for a fluidized bed
@@ -605,6 +798,10 @@ L
 <section id="q4">
   <h2>Question 4 [25 Marks] — Derivation &amp; Gas-Solid Fluidized Catalyst Bed</h2>
 
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> Adapted from <b>McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Chapter 7 (Example 7.4)</b>.
+  </div>
+
   <div class="question">
     <strong>(i)</strong> Derive the Carman–Kozeny laminar minimum fluidization velocity equation
     \(u_{s,\mathrm{mf}} = \frac{\psi^2 d_p^2(\rho_p-\rho)g}{150\mu}\left(\frac{\varepsilon_{\mathrm{mf}}^3}{1-\varepsilon_{\mathrm{mf}}}\right)\)
@@ -720,6 +917,10 @@ L
 <!-- ================= QUESTION 5 ================= -->
 <section id="q5">
   <h2>Question 5 [25 Marks] — Full-Ergun Fluidization Velocity (Transitional/Turbulent Regime)</h2>
+
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> Adapted from <b>McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Chapter 7</b>.
+  </div>
 
   <div class="question">
     <strong>(i)</strong> Explain why the quadratic Ergun equation must be used instead of the simplified
@@ -837,6 +1038,10 @@ L
 <!-- ================= MAY 2026 QUESTION 2 ================= -->
 <section id="may26q2">
   <h2>May 2026 Exam — Question 2 [25 Marks] — 18.7 m Packed Bed with Air Property Table <span class="badge badge-may26">New</span></h2>
+
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> KsTU MCHE 559 End of First Semester Examinations (May 2026), Set A, Question 2. Adapted from <b>H. Scott Fogler, <em>Elements of Chemical Reaction Engineering</em>, Example 4-5</b> and <b>McCabe, Smith &amp; Harriott, Ch. 7</b>.
+  </div>
 
   <div class="question">
     An \(18.7\ \mathrm{m}\) length bed of diameter \(41.0\ \mathrm{mm}\) is packed with catalyst pellets of
@@ -1015,6 +1220,10 @@ L
 <section id="aq1">
   <h2>Assignment Q1 [NEW] — Secant Method for Void Fraction</h2>
 
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> KsTU MCHE 559 Assignment 2 (Due 07/01/2027), Question 1. Based on the Ergun equation from <b>McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Ch. 7</b>.
+  </div>
+
   <div class="question">
     For a packed bed, the Ergun equation provides a relationship between the pressure drop per unit length
     and the properties of the bed:
@@ -1133,6 +1342,10 @@ L
 <!-- ================= ASSIGNMENT Q2 ================= -->
 <section id="aq2">
   <h2>Assignment Q2 — Pressure Drop of Air Through a Packed Bed <span class="badge badge-old">Same as Exam Q2</span></h2>
+
+  <div class="source">
+    <strong>Source / Textbook Reference:</strong> KsTU MCHE 559 Assignment 2 (Due 07/01/2027), Question 2. Adapted from <b>McCabe, Smith &amp; Harriott, <em>Unit Operations of Chemical Engineering</em>, Ch. 7</b> (same numerical system as Exam Q2).
+  </div>
 
   <div class="question">
     Calculate the pressure drop of air flowing at \(30^\circ\mathrm{C}\) and 1 atm pressure through a bed
@@ -1253,45 +1466,45 @@ L
 <section id="master">
   <h2>Master Summary — All Questions</h2>
   <table class="summary-table">
-    <tr><th>Question</th><th>Status</th><th>Key Results</th></tr>
+    <tr><th>Question</th><th>Status / Source</th><th>Key Results</th></tr>
     <tr>
       <td>Q1 — Compressible ΔP</td>
-      <td>Study Pack</td>
+      <td>Study Pack · Fogler Example 4-5</td>
       <td>\(\beta_0 = 25{,}510\ \mathrm{Pa/m}\); \(P/P_0 = 0.2417\); \(\Delta P = 7.58\ \mathrm{atm}\) (768 kPa); exit rate reduction = <b>75.8%</b></td>
     </tr>
     <tr>
       <td>Q2 — Ergun friction factor</td>
-      <td>Study Pack (also Assignment Q2)</td>
+      <td>Study Pack · McCabe Ch. 7</td>
       <td>\(u_s = 0.7049\ \mathrm{m/s}\); \(\mathrm{Re}_{pm} = 912.7\); \(f = 21.63\); \(\Delta p = 2485\ \mathrm{Pa}\) (2.49 kPa)</td>
     </tr>
     <tr>
       <td>Q3 — Fluidization</td>
-      <td>Study Pack</td>
+      <td>Study Pack · McCabe Ch. 7 &amp; Richardson Vol. 2</td>
       <td>\(\varepsilon = 0.4695\); \(\Delta p_{\mathrm{mf}} = 3123\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 1.15\times10^{-3}\ \mathrm{m/s}\); \(\mathrm{Re}_{pm} = 0.65 < 10\) ✅</td>
     </tr>
     <tr>
       <td>Q4 — Fluidized bed</td>
-      <td>Study Pack</td>
+      <td>Study Pack · McCabe Ch. 7 (Ex. 7.4)</td>
       <td>\(L_{\mathrm{mf}} = 0.490\ \mathrm{m}\); \(\Delta p_{\mathrm{mf}} = 6246\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 0.0278\ \mathrm{m/s}\); \(Q_{\mathrm{mf}} = 3.49\times10^{-3}\ \mathrm{m^3/s}\); \(\mathrm{Re}_{pm} = 0.43 < 10\) ✅</td>
     </tr>
     <tr>
       <td>Q5 — Quadratic Ergun</td>
-      <td>Study Pack</td>
+      <td>Study Pack · McCabe Ch. 7</td>
       <td>\(\Delta p_{\mathrm{mf}} = 15{,}531\ \mathrm{Pa}\); \(u_{s,\mathrm{mf}} = 0.2925\ \mathrm{m/s}\); \(Q_{\mathrm{mf}} = 0.0574\ \mathrm{m^3/s}\); \(\mathrm{Re}_{pm} = 16.7 > 10\) ✅</td>
     </tr>
     <tr>
       <td>May 2026 Q2 — 18.7 m bed</td>
-      <td><b>New (May 2026 paper)</b></td>
+      <td>May 2026 Exam · Fogler &amp; McCabe</td>
       <td>\(\beta_0 = 25{,}510\ \mathrm{Pa/m}\); \(P/P_0 = 0.2417\); \(P = 2.42\ \mathrm{atm}\); \(\Delta P = 7.58\ \mathrm{atm} \approx 768\ \mathrm{kPa}\)</td>
     </tr>
     <tr>
       <td>Assignment Q1 — Secant Method</td>
-      <td><b>NEW</b></td>
+      <td>Assignment 2 · McCabe Ch. 7 (inverse)</td>
       <td>\(\varepsilon \approx 0.7986 \approx 0.80\) (verified: \(\Delta P = 416\ \mathrm{Pa}\))</td>
     </tr>
     <tr>
       <td>Assignment Q2 — Air ΔP</td>
-      <td>Same as Q2</td>
+      <td>Assignment 2 · McCabe Ch. 7</td>
       <td>\(u_s = 0.7049\ \mathrm{m/s}\); \(\mathrm{Re}_{PM} = 902.7\); \(f = 21.65\); \(\Delta p = 2487\ \mathrm{Pa}\) (2.49 kPa)</td>
     </tr>
   </table>
@@ -1311,7 +1524,7 @@ L
 
 <footer>
   MCHE 559 — Advanced Reactor Design &amp; Analysis · Kumasi Technical University<br>
-  Complete worked solutions · Organized HTML study document with MathJax
+  Complete worked solutions &amp; lecture notes · Organized HTML study document with MathJax
 </footer>
 
 </body>
